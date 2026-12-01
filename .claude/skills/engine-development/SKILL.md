@@ -1,0 +1,73 @@
+---
+name: engine-development
+description: How to build a phase of display-engine, add a module, example game or browser check, and keep the checks green. Use for any code change in this repo.
+---
+
+# Building display-engine
+
+## Run a phase (PLAN.md 11.1)
+
+1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
+   start at the build step. Phases with an Opus design step get `docs/design/E<n>-<name>.md` first.
+2. Build one sub-step at a time. Commit each time the checks pass.
+3. Finish by adding three parts to the design note: what was built, where it differs from the design, what was not done.
+
+## The checks (PLAN.md 11.2)
+
+| Check | Command |
+|---|---|
+| Types | `npm run check` |
+| Unit and simulation tests | `npm test` |
+| Content (from E2) | `npm run content:check` |
+| Boundaries | `npm run lint:boundaries` |
+| Browser acceptance | `npm run accept:<name>`, or `npm run accept` for all |
+| Repeatability | part of `npm test`: same seed and commands give the same state hash |
+
+`npm run session -- checks` runs them all and prints one line each.
+
+## Add an engine module
+
+1. Make `packages/engine/src/<module>/index.ts`.
+2. Add the module to `ENGINE_AREAS` in `tools/boundaries/config.ts` with its layer from PLAN.md 5.1, and `sim: true`
+   if simulation rules apply. Until you do, the lint fails with `unknown-module`.
+3. Add an entry point to `exports` in `packages/engine/package.json`: `"./<module>": "./src/<module>/index.ts"`.
+4. Put tests beside the code as `<file>.test.ts`. Test files may time themselves; the clock ban skips them.
+
+Kits (`kit-common`, `kit-fps`, `kit-tps`, `kit-rts`) are already known to the lint: put the simulation half in
+`<kit>/sim/` and the view half anywhere else in the kit.
+
+## Add an example game
+
+1. Make `examples/<name>/` with `package.json` (name `example-<name>`, private, exact versions), `index.html`,
+   `vite.config.ts`, `tsconfig.json` and `src/main.ts`. Copy `examples/smoke` as a start.
+2. Append `&& tsc -p examples/<name>` to the `check` script in the root `package.json`.
+3. Import the engine by package name (`display-engine/core`), never by relative path. Put simulation code in
+   `src/sim/`, where the simulation rules apply.
+4. Set the test hook: `globalThis.__engineTest = { ready, error?, info }` (`tools/harness/hook.ts`). Set `ready`
+   once the first frame is drawn, `error` if start-up fails, and put whatever checks need in `info`.
+
+## Add a browser check
+
+1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the
+   example with `test.use({ exampleName: '<example>' })`. The fixture builds the example, serves it and closes it.
+2. Add `"accept:<name>": "playwright test --trace off tests/accept/<name>.spec.ts"` to the root `package.json`.
+3. For a stored picture, use `toHaveScreenshot('<picture>.png')` on the canvas. Draw a fixed frame: no clock, no
+   animation loop, fixed animation steps. Create or update the picture with
+   `npx playwright test --trace off --update-snapshots tests/accept/<name>.spec.ts`, then look at it before committing.
+   Pictures live in `tests/accept/__screenshots__/`.
+
+Drawing in this environment and in CI is WebGL 2 in software (SwiftShader). The launch flags are in
+`tools/harness/browser.ts`. Real graphics speed is measured only by the E16 benchmark page on real hardware.
+
+## The session tool
+
+`npm run session -- help`. Today: `examples`, `screenshot <example>` (saves `.session/<example>.png` and prints the hook's
+`info` as JSON) and `checks`. Later phases add commands to `tools/session/args.ts` and `cli.ts`: content checks (E2),
+running a level for some ticks, replays (E15) and the benchmark (E16).
+
+## Mistakes to avoid
+
+- Changing game state outside a fixed tick, or from a drawing, sound or 2D-layer callback.
+- Putting a number, asset name or player-facing string in TypeScript when it belongs in KDL.
+- Silencing the boundary lint by moving code into a lower layer. Move the shared part up instead.
+- Adding a binary asset with no recipe. Fixture art copied from image_tools names its source in a README beside it.

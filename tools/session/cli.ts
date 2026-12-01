@@ -1,0 +1,82 @@
+// The session tool: commands that let a Claude session check the engine and its games without a person watching.
+// docs/PLAN.md section 9.1 lists where it grows: content checks (E2), running a level for some ticks, replays (E15)
+// and the benchmark (E16).
+//
+//   npm run session -- help
+
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { chromium } from '@playwright/test';
+import { CHROMIUM_ARGS } from '../harness/browser.ts';
+import { waitForHook } from '../harness/hook.ts';
+import { listExamples, repoRoot, serveExample } from '../harness/serve.ts';
+import { parseCommand, USAGE, UsageError, type Command } from './args.ts';
+
+async function run(cmd: Command): Promise<number> {
+  switch (cmd.name) {
+    case 'help':
+      process.stdout.write(USAGE);
+      return 0;
+    case 'examples':
+      for (const name of listExamples()) console.log(name);
+      return 0;
+    case 'screenshot':
+      return screenshot(cmd);
+    case 'checks':
+      return checks(cmd.skipAccept);
+  }
+}
+
+async function screenshot(cmd: Extract<Command, { name: 'screenshot' }>): Promise<number> {
+  const served = await serveExample(cmd.example, { build: cmd.build });
+  const browser = await chromium.launch({ args: CHROMIUM_ARGS });
+  try {
+    const page = await browser.newPage({ viewport: { width: cmd.width, height: cmd.height }, deviceScaleFactor: 1 });
+    await page.goto(served.url);
+    const hook = await waitForHook(page);
+    const out = path.resolve(repoRoot, cmd.out);
+    mkdirSync(path.dirname(out), { recursive: true });
+    await page.screenshot({ path: out });
+    console.log(JSON.stringify({ example: cmd.example, picture: path.relative(repoRoot, out), info: hook.info }, null, 2));
+    return 0;
+  } finally {
+    await browser.close();
+    await served.close();
+  }
+}
+
+function checks(skipAccept: boolean): number {
+  const scripts = ['check', 'test', 'lint:boundaries'];
+  if (!skipAccept) {
+    const specs = readdirSync(path.join(repoRoot, 'tests/accept')).filter((f) => f.endsWith('.spec.ts'));
+    scripts.push(...specs.map((f) => `accept:${f.replace(/\.spec\.ts$/, '')}`));
+  }
+  let failed = 0;
+  for (const script of scripts) {
+    const started = Date.now();
+    const result = spawnSync('npm', ['run', '--silent', script], { cwd: repoRoot, encoding: 'utf8' });
+    const seconds = ((Date.now() - started) / 1000).toFixed(1);
+    if (result.status === 0) {
+      console.log(`pass  ${script}  (${seconds} s)`);
+    } else {
+      failed++;
+      console.log(`FAIL  ${script}  (${seconds} s)`);
+      const output = `${result.stdout ?? ''}${result.stderr ?? ''}`.trim().split('\n').slice(-40).join('\n');
+      console.log(output.replace(/^/gm, '      '));
+    }
+  }
+  console.log(failed === 0 ? `All ${scripts.length} checks passed.` : `${failed} of ${scripts.length} checks failed.`);
+  return failed === 0 ? 0 : 1;
+}
+
+try {
+  process.exitCode = await run(parseCommand(process.argv.slice(2)));
+} catch (err) {
+  if (err instanceof UsageError) {
+    console.error(err.message);
+    process.exitCode = 2;
+  } else {
+    throw err;
+  }
+}
