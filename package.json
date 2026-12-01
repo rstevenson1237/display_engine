@@ -1,0 +1,30 @@
+{
+  "name": "display-engine-repo",
+  "private": true,
+  "type": "module",
+  "description": "A reusable three.js game engine. See docs/PLAN.md.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "check": "tsc -p packages/engine && tsc -p examples/smoke && tsc -p tools && tsc -p tests",
+    "test": "vitest run",
+    "lint:boundaries": "node tools/boundaries/cli.ts",
+    "accept:smoke": "playwright test --trace off tests/accept/smoke.spec.ts",
+    "accept": "playwright test --trace off",
+    "session": "node tools/session/cli.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.7",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "4.1.12"
+  }
+}

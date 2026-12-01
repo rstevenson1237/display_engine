@@ -1,0 +1,17 @@
+{
+  "name": "example-smoke",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The smoke scene: the artgen ghoul sprite and rigged warden model drawn by three.js, for the E0 browser check.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.14.0/artgen-runtime-1.5.0.tgz",
+    "display-engine": "0.0.0",
+    "three": "0.187.0"
+  }
+}
