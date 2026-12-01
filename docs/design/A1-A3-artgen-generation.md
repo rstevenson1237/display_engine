@@ -36,7 +36,8 @@ packaged. So the work is mostly packaging and a stable interface. This note fixe
    have each passed the checks. The game picks a number. It never invents parameter values.
 
 **What you do with it.** In `image_tools`, build A1, then A2, then A3, each to the accept list in its section. In this
-repo, build the artgen part of E7 from section 7 once A1 and A2 are released.
+repo, build the artgen part of E7 from section 7 once A1 and A2 are released. Robert decided on 2026-12-01 that A1 to
+A6 ship together as one artgen release, so in practice that is when the whole release lands.
 
 **Qualifications.**
 
