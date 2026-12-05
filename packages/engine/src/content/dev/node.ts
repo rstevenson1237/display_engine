@@ -3,9 +3,16 @@
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { type Plugin } from '../../core/index.ts';
 import { compileContent, contentJson, contentTs, type CompileResult, type ContentLayer } from '../compile.ts';
 import { contentReference } from '../reference.ts';
+
+/**
+ * The engine's own content layer: render settings and other engine tuning numbers in KDL. A game that draws lists it
+ * first: `layers: [ENGINE_CONTENT, 'content']`.
+ */
+export const ENGINE_CONTENT = fileURLToPath(new URL('../../../content', import.meta.url));
 
 /** A game's content set-up: its `content.config.ts` exports one of these as default. */
 export interface ContentConfig {

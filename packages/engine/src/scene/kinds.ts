@@ -1,0 +1,63 @@
+// Content kinds and the level block that drawing reads (docs/design/E3-render-and-art.md sections 4.2 to 4.4).
+
+import { defineKind, defineLevelBlock, t } from '../core/index.ts';
+
+/** A model: written by `art:sync` from artgen's export, or by hand as a stand-in with no file yet. */
+export const ModelKind = defineKind('model', {
+  file: t.str(''),
+  rigged: t.bool(false),
+  height: t.num(1),
+  bounds: t.struct({ min: t.vec3(-0.5, 0, -0.5), max: t.vec3(0.5, 1, 0.5) }),
+  clips: t.list(t.struct({ state: t.str(), duration: t.num(1), loop: t.bool(true) }, { args: ['state'] }),
+    { each: 'clip' }),
+  lods: t.list(t.num()),
+});
+
+/** A sprite in an artgen pack, written by `art:sync`. Sizes are in pixels. */
+export const SpriteKind = defineKind('sprite', {
+  pack: t.ref('pack'),
+  kind: t.str(''),
+  states: t.list(t.str()),
+  facings: t.int(1),
+  size: t.vec2(32, 32),
+  anchor: t.vec2(16, 32),
+});
+
+/** An artgen pack. Its files are at `<asset base>/<id>/pack.json`. Written by hand in the game's content. */
+export const PackKind = defineKind('pack', {
+  pixelsPerMetre: t.num(32),
+  normals: t.bool(false),
+});
+
+/** A display profile, picked by `game.profile`. `internalHeight` 0 draws at full resolution. */
+export const DisplayKind = defineKind('display', {
+  internalHeight: t.int(0),
+  maxPixelRatio: t.num(2),
+  antialias: t.bool(false),
+});
+
+/** A quality preset. `shadowMapSize` 0 turns shadow maps off. */
+export const QualityKind = defineKind('quality', {
+  resolutionScale: t.num(1),
+  shadowMapSize: t.int(1024),
+  drawDistance: t.num(80),
+});
+
+/** Render settings. The engine layer has one record, `default`; a game record of the same id replaces it. */
+export const RenderSettingsKind = defineKind('render-settings', {
+  quality: t.ref('quality', 'medium'),
+  snapDistance: t.num(2),
+});
+
+/** A level's look: background, fog, ambient light, a gradient sky and a sun. Every part is optional. */
+export const Environment = defineLevelBlock('environment', {
+  background: t.maybe(t.color('#000000')),
+  fog: t.maybe(t.struct({ color: t.color('#000000'), near: t.num(1), far: t.num(100) }, { args: ['color'] })),
+  ambient: t.maybe(t.struct({ color: t.color('#ffffff'), intensity: t.num(0.2) }, { args: ['color'] })),
+  sky: t.maybe(t.struct({ top: t.color('#203050'), bottom: t.color('#000000') })),
+  sun: t.maybe(t.struct({
+    color: t.color('#ffffff'), intensity: t.num(1), direction: t.vec3(-0.4, -1, -0.3),
+  }, { args: ['color'] })),
+});
+
+export const SCENE_KINDS = [ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind];

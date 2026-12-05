@@ -1,0 +1,63 @@
+// The data side of drawing (docs/design/E3-render-and-art.md section 4.1). These are simulation components: content
+// checks them in Node and game systems set them. The render and artgen modules read them to draw.
+
+import { defineComponent, t, type Entity, type World } from '../core/index.ts';
+
+/** A greybox shape. `size` is its bounding box in metres; it stands on the entity's origin, a plane lies at y = 0. */
+export const Shape = defineComponent('Shape', {
+  kind: t.oneOf('box', 'sphere', 'capsule', 'cylinder', 'cone', 'plane'),
+  size: t.vec3(1, 1, 1),
+  color: t.color('#a0a0a0'),
+  castShadow: t.bool(true),
+  receiveShadow: t.bool(true),
+}, { args: ['kind'] });
+
+/** Draws a model from the `model` kind. Its clip follows `Animator`. */
+export const ArtModel = defineComponent('ArtModel', {
+  model: t.ref('model'),
+  scale: t.num(1),
+}, { args: ['model'] });
+
+/** A billboard sprite from the `sprite` kind. Facing comes from the entity's yaw and the camera. */
+export const ArtSprite = defineComponent('ArtSprite', {
+  sprite: t.ref('sprite'),
+  lit: t.bool(false),
+  variant: t.int(0),
+}, { args: ['sprite'] });
+
+/** A repeating tile on the entity's `Shape`, one tile per `tileSize` metres. */
+export const ArtSurface = defineComponent('ArtSurface', {
+  tile: t.ref('sprite'),
+  tileSize: t.num(1),
+}, { args: ['tile'] });
+
+/** The animation state and the tick it began. Views compute clip time from ticks, never from a clock. */
+export const Animator = defineComponent('Animator', {
+  state: t.str('idle').state(),
+  since: t.int(0).state(),
+  rate: t.num(1).state(),
+});
+
+/** A light at the entity. Spot and directional lights point along the entity's +z. `range` 0 means no limit. */
+export const Light = defineComponent('Light', {
+  kind: t.oneOf('point', 'spot', 'directional'),
+  color: t.color('#ffffff'),
+  intensity: t.num(1),
+  range: t.num(0),
+  decay: t.num(2),
+  angle: t.angle(Math.PI / 6),
+  castShadow: t.bool(false),
+}, { args: ['kind'] });
+
+/** The entity keeps its views, but they are not drawn. */
+export const Hidden = defineComponent('Hidden', {});
+
+/** Sets an entity's animation state. `since` changes only when the state does, so the clip is not restarted. */
+export function setAnimation(world: World, e: Entity, state: string): void {
+  const animator = world.get(e, Animator);
+  if (animator === undefined || animator.state === state) return;
+  animator.state = state;
+  animator.since = world.tick;
+}
+
+export const SCENE_COMPONENTS = [Shape, ArtModel, ArtSprite, ArtSurface, Animator, Light, Hidden];

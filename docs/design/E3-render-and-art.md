@@ -112,8 +112,7 @@ changes.
 ### 4.3. The `environment` level block
 
 ```kdl
-environment {
-    background "#06070c"
+environment background="#06070c" {
     fog "#06070c" near=2.5 far=9
     ambient "#8090b0" intensity=0.35
     sky top="#101828" bottom="#06070c"
