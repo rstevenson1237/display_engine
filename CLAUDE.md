@@ -11,6 +11,7 @@ Every phase ends with all of these green, locally and in CI:
 ```bash
 npm run check             # strict TypeScript, every package
 npm test                  # unit and simulation tests in Node
+npm run content:check     # every game's KDL content, and the generated files are current
 npm run lint:boundaries   # layers and simulation-code rules
 npm run accept            # browser checks in headless Chromium
 npm run session -- checks # all of the above, one line each

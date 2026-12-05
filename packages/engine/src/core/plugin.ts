@@ -1,14 +1,33 @@
 // Plugins and the registration checks (data contract 4.10). Every module and every game is a plugin.
 
-import { type CommandType, type Component, type EventType, type Kind, type Resource, type Schema } from './schema.ts';
+import {
+  type CommandType, type Component, type EventType, type Generator, type Kind, type LevelBlock, type Resource,
+  type Schema,
+} from './schema.ts';
+import { type Entity } from './entity.ts';
 import { type System } from './schedule.ts';
 import { type Sim } from './sim.ts';
+import { type World } from './world.ts';
 
-/** A level-rule action. The content module (E2) gives actions their behaviour; the core only registers the name. */
+/** What an action's `run` gets besides its data: a way to find the entities a rule names. */
+export interface ActionContext {
+  /** A level name, or `@field` for an entity field of the event that fired the rule. 0 when nothing matches. */
+  entity(name: string): Entity;
+}
+
+/**
+ * A level-rule action (data contract 5.5). Its data is decoded from KDL with its schema; entity fields arrive as names
+ * for `context.entity` to resolve. The content module defines the core actions; modules add theirs with
+ * `defineAction` from `display-engine/content`.
+ */
 export interface Action {
   readonly type: 'action';
   readonly name: string;
   readonly schema: Schema;
+  /** Fields that may be written as arguments, in order. */
+  readonly args: readonly string[];
+  /** Runs the action inside the rules stage. Entity fields of `data` hold names. */
+  run(world: World, data: Record<string, unknown>, context: ActionContext): void;
 }
 
 /** A bundle of components, events, commands, resources, content kinds, actions and systems. */
@@ -22,6 +41,10 @@ export interface Plugin {
   resources?: Resource<any>[];
   kinds?: Kind<any>[];
   actions?: Action[];
+  /** Level settings blocks, such as `environment`. */
+  levelBlocks?: LevelBlock<any>[];
+  /** Generator settings schemas, which level `generate` nodes are checked against. */
+  generators?: Generator<any>[];
   systems?: System[];
   /** Runs once when the sim is made, after every plugin is registered, in plugin order. */
   setup?(sim: Sim): void;
@@ -40,6 +63,8 @@ export interface Registry {
   readonly resources: readonly Resource[];
   readonly kinds: ReadonlyMap<string, Kind>;
   readonly actions: ReadonlyMap<string, Action>;
+  readonly levelBlocks: ReadonlyMap<string, LevelBlock>;
+  readonly generators: ReadonlyMap<string, Generator>;
   readonly systems: readonly System[];
   /** The plugin that registered a system. */
   ownerOf(system: System): string;
@@ -74,6 +99,8 @@ export function registerPlugins(plugins: readonly Plugin[]): Registry {
   const resources: Resource[] = [];
   const kinds = new Map<string, Kind>();
   const actions = new Map<string, Action>();
+  const levelBlocks = new Map<string, LevelBlock>();
+  const generators = new Map<string, Generator>();
   const systems: System[] = [];
   const systemOwner = new Map<System, string>();
 
@@ -84,6 +111,8 @@ export function registerPlugins(plugins: readonly Plugin[]): Registry {
     for (const r of p.resources ?? []) { claim('resource', r.name, p.name); resources.push(r); }
     for (const k of p.kinds ?? []) { claim('kind', k.name, p.name); kinds.set(k.name, k); }
     for (const a of p.actions ?? []) { claim('action', a.name, p.name); actions.set(a.name, a); }
+    for (const b of p.levelBlocks ?? []) { claim('level block', b.name, p.name); levelBlocks.set(b.name, b); }
+    for (const g of p.generators ?? []) { claim('generator', g.name, p.name); generators.set(g.name, g); }
     for (const s of p.systems ?? []) {
       claim('system', s.name, p.name);
       systems.push(s);
@@ -92,7 +121,7 @@ export function registerPlugins(plugins: readonly Plugin[]): Registry {
   }
 
   return {
-    plugins, components, events, commands, resources, kinds, actions, systems,
+    plugins, components, events, commands, resources, kinds, actions, levelBlocks, generators, systems,
     ownerOf: (s) => `plugin "${systemOwner.get(s) ?? '?'}"`,
   };
 }

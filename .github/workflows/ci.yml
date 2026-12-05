@@ -29,6 +29,8 @@ jobs:
         run: npm run check
       - name: Unit and simulation tests
         run: npm test
+      - name: Content
+        run: npm run content:check
       - name: Boundaries
         run: npm run lint:boundaries
       - name: Browser acceptance

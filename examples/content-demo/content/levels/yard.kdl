@@ -1,0 +1,8 @@
+level "yard" {
+    spawn "warden" name="warden" {
+        at 0 0 2
+    }
+    on "level-loaded" {
+        announce "welcome"
+    }
+}

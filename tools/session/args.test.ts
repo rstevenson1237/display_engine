@@ -18,6 +18,11 @@ describe('parseCommand', () => {
       .toMatchObject({ out: 'a.png', width: 320, height: 200, build: false });
   });
 
+  it('reads content', () => {
+    expect(parseCommand(['content'])).toEqual({ name: 'content', build: false });
+    expect(parseCommand(['content', '--build'])).toEqual({ name: 'content', build: true });
+  });
+
   it('reads checks', () => {
     expect(parseCommand(['checks'])).toEqual({ name: 'checks', skipAccept: false });
     expect(parseCommand(['checks', '--skip-accept'])).toEqual({ name: 'checks', skipAccept: true });
