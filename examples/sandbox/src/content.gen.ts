@@ -5,6 +5,17 @@ import data from './content.gen.json' with { type: 'json' };
 
 export const content = loadContent(data as CompiledContent);
 
+export const CameraSettingss = {
+  "default": "default",
+} as const;
+export type CameraSettingsId = keyof typeof CameraSettingss;
+
+export const CameraShakes = {
+  "heavy": "heavy",
+  "light": "light",
+} as const;
+export type CameraShakeId = keyof typeof CameraShakes;
+
 export const Displays = {
   "pixel": "pixel",
   "smooth": "smooth",

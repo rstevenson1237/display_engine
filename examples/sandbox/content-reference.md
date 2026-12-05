@@ -107,6 +107,163 @@ Written `render-settings "<id>"`.
 | `quality` | the id of a quality | "medium" | config | property |
 | `snap-distance` | a number | 2 | config | property |
 
+### `first-person-camera`
+
+Written `first-person-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `eye-height` | a number | 1.6 | config | property |
+| `pitch-min` | an angle in degrees | -85 | config | property |
+| `pitch-max` | an angle in degrees | 85 | config | property |
+
+### `third-person-camera`
+
+Written `third-person-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `height` | a number | 1.5 | config | property |
+| `distance` | a number | 4 | config | property |
+| `min-distance` | a number | 1.5 | config | property |
+| `max-distance` | a number | 8 | config | property |
+| `shoulder` | a number | 0 | config | property |
+| `pitch` | an angle in degrees | 15 | config | property |
+| `pitch-min` | an angle in degrees | -30 | config | property |
+| `pitch-max` | an angle in degrees | 70 | config | property |
+| `lag` | a number | 0 | config | property |
+
+### `strategy-camera`
+
+Written `strategy-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 50 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `distance` | a number | 20 | config | property |
+| `min-distance` | a number | 8 | config | property |
+| `max-distance` | a number | 50 | config | property |
+| `pitch` | an angle in degrees | 55 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+| `bounds-min` | 2 numbers | 0 0 | config | child node |
+| `bounds-max` | 2 numbers | 0 0 | config | child node |
+
+### `top-down-camera`
+
+Written `top-down-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `height` | a number | 15 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+
+### `isometric-camera`
+
+Written `isometric-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 45 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `pitch` | an angle in degrees | 35.264 | config | property |
+| `distance` | a number | 30 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+
+### `free-camera`
+
+Written `free-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `speed` | a number | 6 | config | property |
+| `start` | 3 numbers | 0 2 5 | config | child node |
+| `pitch` | an angle in degrees | 0 | config | property |
+| `pitch-min` | an angle in degrees | -89 | config | property |
+| `pitch-max` | an angle in degrees | 89 | config | property |
+
+### `camera-settings`
+
+Written `camera-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `blend` | a number | 0.5 | config | property |
+| `shake-angle` | an angle in degrees | 4 | config | property |
+| `shake-offset` | a number | 0.08 | config | property |
+| `shake-frequency` | a number | 12 | config | property |
+| `shake-decay` | a number | 1.5 | config | property |
+
+### `camera-shake`
+
+Written `camera-shake "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `trauma` | a number | 0.4 | config | property |
+
 ### `orbit`
 
 Written `orbit "<id>"`.

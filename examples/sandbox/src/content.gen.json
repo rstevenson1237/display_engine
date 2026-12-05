@@ -1,7 +1,24 @@
 {
   "format": 1,
-  "hash": "65a4a16bf800d1b1",
+  "hash": "b34e60d691092737",
   "kinds": {
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
     "display": {
       "pixel": {
         "antialias": false,
