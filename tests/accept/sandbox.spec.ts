@@ -101,3 +101,13 @@ test('the pixel profile keeps the buffer 200 pixels high when the page resizes (
   await page.evaluate(() => { document.querySelector<HTMLElement>('#view')!.style.cssText = 'width: 1200px; height: 600px'; });
   expect((await step(page, 0)).stats.buffer).toEqual([400, 200]);
 });
+
+test('1,000 moving entities hold the tick budget in the browser too (stress)', async ({ page, example }) => {
+  await open(page, example.url, '&movers=1000');
+  await step(page, 10);
+  const info = await step(page, 30) as Info & { timings: { ticks: number; draw: number } };
+  expect(info.stats.views).toBeGreaterThan(1000);
+  // 30 ticks in one frame: the budget is 4 ms a tick.
+  expect(info.timings.ticks / 30).toBeLessThan(4);
+  console.log(`1,000 movers: ${(info.timings.ticks / 30).toFixed(2)} ms a tick, ${info.timings.draw.toFixed(1)} ms to draw`);
+});

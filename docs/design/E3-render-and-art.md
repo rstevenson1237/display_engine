@@ -3,7 +3,7 @@
 - **Purpose:** Build phase E3: the `render`, `assets` and `artgen` modules, the data they read, the `art:sync` script,
   the animation-state component and the sandbox example.
 - **For:** The sessions that build E3, and later phases that draw something (E4 cameras, E7 generation, E16 effects).
-- **Version:** 1, 2026-12-05. Status: designed.
+- **Version:** 1, 2026-12-05. Status: built 2026-12-05 (sections 13 to 15).
 - **Read first:** [the plan](../PLAN.md) sections 5, 7.2, 8 and phase E3, and [the data contract](E1-E2-data-contract.md)
   sections 3 to 5. This note builds on both and changes neither.
 
@@ -21,6 +21,9 @@
 - [10. Files to create](#10-files-to-create)
 - [11. Tests that define done](#11-tests-that-define-done)
 - [12. Left open for the build sessions](#12-left-open-for-the-build-sessions)
+- [13. What was built](#13-what-was-built)
+- [14. Where it differs from the design](#14-where-it-differs-from-the-design)
+- [15. What was not done](#15-what-was-not-done)
 
 ## 1. Summary
 
@@ -408,3 +411,63 @@ beside it that runs in Node. The rest of render and artgen is covered by the bro
 
 Decided against, so do not add them: a second scene graph or component for parenting views (use `Parent`), a clock
 anywhere in animation, views that write to the world, and asset loading inside a tick.
+
+## 13. What was built
+
+| Part | Where |
+|---|---|
+| The `scene` module: `Shape`, `ArtModel`, `ArtSprite`, `ArtSurface`, `Animator`, `Light`, `Hidden`, `setAnimation`, the six kinds, the `environment` block, `scenePlugin` | `packages/engine/src/scene/` |
+| The engine content layer (display profiles, quality presets, render settings) and `ENGINE_CONTENT` | `packages/engine/content/render.kdl`, `content/dev/node.ts` |
+| The asset store: one load per key, holder counts, disposal at zero, release while loading, warn-once failures, groups with progress, the checked placeholder | `packages/engine/src/assets/` |
+| `createEngine`: auto and manual loops, at most 5 ticks a frame, frame stages, level preload and group swap (also for rule-driven level changes), `setQuality`, `stats`, context loss and restore, resize every frame | `render/engine.ts` |
+| Views matched every frame, entity roots, `Hidden` | `render/views.ts` |
+| Tick blending with snapping | `render/blend.ts` |
+| Greybox geometry and materials shared through the store, tiles on shapes | `render/greybox.ts` |
+| Lights, the environment (background, fog, ambient, sky dome, sun with shadows) | `render/lights.ts` |
+| Display profiles and buffer sizing | `render/display.ts` |
+| Debug lines | `render/debug.ts` |
+| Clip time from ticks | `render/anim.ts` |
+| The artgen bridge: `pack`, `pack-lit`, `model`, `tile` loaders; `ArtModel` and `ArtSprite` views with clip playback, levels of detail, facing from the camera; `artgenPlugin` | `packages/engine/src/artgen/` |
+| `npm run art:sync` and its `check`, which `content:check` now runs | `artgen/dev/`, root `package.json` |
+| The sandbox: room, five greybox shapes, the lamp, the warden on its patrol, the ghoul, the `empty` and `missing` levels, `?movers=1000` | `examples/sandbox/` |
+| Seven browser checks | `tests/accept/sandbox.spec.ts` (`npm run accept:sandbox`) |
+
+All of 11.1 passes in Node (tests 1 to 3 in `scene/scene.test.ts` and `content/dev/node.test.ts`, 4 in
+`assets/store.test.ts`, 5 in `render/views.test.ts`, 6 in `render/blend.test.ts`, 7 in `artgen/dev/sync.test.ts`, 8 in
+`examples/sandbox/src/game.test.ts`). All of 11.2 passes in headless Chromium, plus a seventh check that runs the
+thousand movers in the page: about 0.5 ms a tick and 10 ms to draw a frame in software drawing.
+
+## 14. Where it differs from the design
+
+- **Tiles live in the geometry, not in a cloned texture.** A shape with an `ArtSurface` gets its own geometry whose UVs
+  count tiles (`geometry:box:8,2,0.2:1`), so every surface shares one texture per tile with no clones. Boxes tile each
+  face by that face's own size.
+- **`ArtSurface` is drawn by the shape view**, which reads the optional component, rather than by a view of its own.
+- **Single values in a level block are properties**, as everywhere since E2: `environment background="#06070c" { … }`.
+  Section 4.3's example was written with a child node before the build found that.
+- **Billboards cancel their entity's rotation.** The entity's yaw picks the facing; the sprite itself stays upright and
+  unturned. A lit billboard is also turned to the camera in the view, because artgen's adapter does it in
+  `onBeforeRender`, one frame too late for a single drawn frame. Both are worth raising with image_tools.
+- **Model copies dispose their skeletons.** Each copy of a rigged model gets its own skeletons from
+  `SkeletonUtils.clone`, and three.js makes a bone texture for each when it is first drawn. The view frees them.
+- **The leak check runs one round first.** three.js makes a few objects once per renderer on first use, such as the
+  lookup texture its physically based materials share, and keeps them until the renderer goes. The check loads and
+  unloads the level once, then measures a second round, which returns exactly to its start.
+- **A rigged model shows the placeholder for its first frame.** `riggedModel` answers through a promise even with a
+  loaded file, so the model appears on the next frame. Checks step past it.
+- **The sandbox's orbit and stress settings are KDL kinds** (`orbit`, `stress`) of its own plugin, so no tuning number
+  sits in its TypeScript.
+- **`examples/smoke` is kept** as the raw three.js reference that E0 checks; the sandbox is the engine's example.
+- **`artgen-runtime` is now a dependency of the engine package**, at the same release file the smoke example uses.
+
+## 15. What was not done
+
+- Choosing a quality preset from a start-up measurement, and saving the player's choice: E8, with the settings store.
+- Levels of detail for static models: they wait for artgen package A5. Rigged models use artgen's levels.
+- Theme colours from the art direction's palette: E8, with the 2D layer.
+- Colliders from model bounds: E5. The bounds are in the `model` records already.
+- A session command that runs a level for some ticks in Node. `npm run session -- screenshot sandbox` shows the page.
+- Reload does not yet re-preload assets: a prefab changed to name a new model draws a placeholder until its file loads,
+  which the view's own holder starts. The E2 gap stays too: reload does not touch a prefab's child entities.
+- The repo has no artgen install of its own, so `art:sync` here reads the committed fixture export. Running
+  `artgen export` first is written but untested until a game in the repo has `tools/artgen/`.
