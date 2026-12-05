@@ -1,0 +1,41 @@
+level "sandbox" {
+    environment background="#06070c" {
+        fog "#06070c" near=2.5 far=9
+        ambient "#8090b0" intensity=0.6
+    }
+    spawn "floor"
+    spawn "wall" {
+        at 0 0 -3
+    }
+    spawn "lamp" {
+        at 0.7 0.9 1.6
+    }
+    spawn "crate" {
+        at -2 0 -1.6
+        facing 20
+    }
+    spawn "ball" {
+        at -0.5 0 -1.8
+    }
+    spawn "post" {
+        at 0.2 0 -1.8
+    }
+    spawn "pill" {
+        at 0.9 0 -1.7
+    }
+    spawn "spike" {
+        at 1.6 0 -1.6
+    }
+    spawn "warden" name="warden" {
+        at 0.9 0 -0.6
+    }
+    spawn "ghoul" name="ghoul" {
+        at -0.7 0 0.2
+        facing 45
+    }
+}
+level "empty" {
+}
+level "missing" {
+    spawn "ghost" name="ghost"
+}

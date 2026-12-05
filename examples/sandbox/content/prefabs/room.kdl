@@ -1,0 +1,15 @@
+prefab "floor" {
+    shape "plane" {
+        size 8 0 8
+    }
+    art-surface "linoleum" tile-size=0.75
+}
+prefab "wall" {
+    shape "box" {
+        size 8 2 0.2
+    }
+    art-surface "ward-wall" tile-size=1
+}
+prefab "lamp" {
+    light "point" color="#ffc890" intensity=2.6 range=6 decay=1.4
+}

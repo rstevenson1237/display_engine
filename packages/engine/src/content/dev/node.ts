@@ -24,6 +24,11 @@ export interface ContentConfig {
   plugins: Plugin[];
   /** Where `content.gen.json` and `content.gen.ts` go, relative to the game folder. Default `src`. */
   out?: string;
+  /**
+   * For games with artgen art: where artgen's export is and where `npm run art:sync` writes the generated art layer
+   * (docs/design/E3-render-and-art.md section 8.2). List that layer, `art.gen` by default, last in `layers`.
+   */
+  art?: { exportDir?: string; layer?: string };
 }
 
 /** Type help for `content.config.ts`. */

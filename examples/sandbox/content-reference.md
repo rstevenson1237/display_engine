@@ -1,0 +1,322 @@
+# Content reference: sandbox
+
+Generated from the registered schemas by `npm run content:build`. Do not edit it by hand.
+How nodes are read is in [the data contract](../../docs/design/E1-E2-data-contract.md) section 5.2: one value is a property,
+more than one value is a child node, and fields listed as arguments may be written as arguments in order.
+Files use metres, seconds and degrees.
+
+## Kinds
+
+### `prefab`
+
+Written `prefab "<id>"`.
+
+A body of component nodes, plus `use "a" "b"`, `without "<component>"` and `child "<name>" { … }` (data contract 5.3).
+
+### `level`
+
+Written `level "<id>"`.
+
+A body of settings blocks, `generate`, `spawn` and `on` rules (data contract 5.4 and 5.5).
+
+### `language`
+
+Written `language "<id>"`.
+
+A body of `text "<id>" "<text>"` nodes. `{name}` in a text is filled by the caller (data contract 5.9).
+
+### `game`
+
+`game` has no id, and there is one. Without a `game` record every field takes its default.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `title` | text | "Untitled" | config | property |
+| `start-level` | the id of a level or #null | #null | config | property |
+| `tick-rate` | a whole number | 60 | config | property |
+| `language` | text | "en" | config | property |
+| `kits` | a list of text | (empty) | config | child node |
+| `profile` | one of "smooth", "pixel" | "smooth" | config | property |
+
+### `model`
+
+Written `model "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `file` | text | "" | config | property |
+| `rigged` | #true or #false | #false | config | property |
+| `height` | a number | 1 | config | property |
+| `bounds` | a child node | (see fields) | config | child node |
+| `bounds › min` | 3 numbers | -0.5 0 -0.5 | config | child node |
+| `bounds › max` | 3 numbers | 0.5 1 0.5 | config | child node |
+| `clips` | a list of a child node | (empty) | config | one `clip` child node per item |
+| `clip › state` | text | "" | config | property, or argument 1 |
+| `clip › duration` | a number | 1 | config | property |
+| `clip › loop` | #true or #false | #true | config | property |
+| `lods` | a list of a number | (empty) | config | child node |
+
+### `sprite`
+
+Written `sprite "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pack` | the id of a pack | "" | config | property |
+| `kind` | text | "" | config | property |
+| `states` | a list of text | (empty) | config | child node |
+| `facings` | a whole number | 1 | config | property |
+| `size` | 2 numbers | 32 32 | config | child node |
+| `anchor` | 2 numbers | 16 32 | config | child node |
+
+### `pack`
+
+Written `pack "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pixels-per-metre` | a number | 32 | config | property |
+| `normals` | #true or #false | #false | config | property |
+
+### `display`
+
+Written `display "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `internal-height` | a whole number | 0 | config | property |
+| `max-pixel-ratio` | a number | 2 | config | property |
+| `antialias` | #true or #false | #false | config | property |
+
+### `quality`
+
+Written `quality "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `resolution-scale` | a number | 1 | config | property |
+| `shadow-map-size` | a whole number | 1024 | config | property |
+| `draw-distance` | a number | 80 | config | property |
+
+### `render-settings`
+
+Written `render-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `quality` | the id of a quality | "medium" | config | property |
+| `snap-distance` | a number | 2 | config | property |
+
+### `orbit`
+
+Written `orbit "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `radius` | a number | 3 | config | property |
+| `height` | a number | 1.2 | config | property |
+| `target-height` | a number | 0.6 | config | property |
+| `angle` | an angle in degrees | 0 | config | property |
+| `fov` | a number | 70 | config | property |
+
+### `stress`
+
+Written `stress "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `prefab` | the id of a prefab | "" | config | property |
+| `spacing` | a number | 1 | config | property |
+| `per-row` | a whole number | 40 | config | property |
+
+## Components
+
+### `transform` (Transform)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `position` | 3 numbers | 0 0 0 | state | child node |
+| `rotation` | 3 angles in degrees | 0 0 0 | state | child node |
+| `scale` | 3 numbers | 1 1 1 | state | child node |
+
+### `parent` (Parent)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+
+### `name` (Name)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `value` | text | "" | config | property, or argument 1 |
+
+### `origin` (Origin)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `prefab` | the id of a prefab | "" | config | property |
+| `spawn` | a whole number | -1 | config | property |
+| `seed` | a whole number | 0 | config | property |
+
+### `shape` (Shape)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane" | "box" | config | property, or argument 1 |
+| `size` | 3 numbers | 1 1 1 | config | child node |
+| `color` | a colour written "#rrggbb" | "#a0a0a0" | config | property |
+| `cast-shadow` | #true or #false | #true | config | property |
+| `receive-shadow` | #true or #false | #true | config | property |
+
+### `art-model` (ArtModel)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `model` | the id of a model | "" | config | property, or argument 1 |
+| `scale` | a number | 1 | config | property |
+
+### `art-sprite` (ArtSprite)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `sprite` | the id of a sprite | "" | config | property, or argument 1 |
+| `lit` | #true or #false | #false | config | property |
+| `variant` | a whole number | 0 | config | property |
+
+### `art-surface` (ArtSurface)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `tile` | the id of a sprite | "" | config | property, or argument 1 |
+| `tile-size` | a number | 1 | config | property |
+
+### `animator` (Animator)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `state` | text | "idle" | state | property |
+| `since` | a whole number | 0 | state | property |
+| `rate` | a number | 1 | state | property |
+
+### `light` (Light)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `kind` | one of "point", "spot", "directional" | "point" | config | property, or argument 1 |
+| `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `intensity` | a number | 1 | config | property |
+| `range` | a number | 0 | config | property |
+| `decay` | a number | 2 | config | property |
+| `angle` | an angle in degrees | 30 | config | property |
+| `cast-shadow` | #true or #false | #false | config | property |
+
+### `hidden` (Hidden)
+
+No fields.
+
+### `patrol` (Patrol)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `points` | a list of 3 numbers | (empty) | config | one `point` child node per item |
+| `speed` | a number | 1 | config | property |
+| `wait` | a number | 0 | config | property |
+| `next` | a whole number | 0 | state | property |
+| `wait-left` | a number | 0 | state | property |
+
+## Level blocks
+
+### `environment`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `background` | a colour written "#rrggbb" or #null | #null | config | property |
+| `fog` | a child node or #null | #null | config | child node |
+| `ambient` | a child node or #null | #null | config | child node |
+| `sky` | a child node or #null | #null | config | child node |
+| `sun` | a child node or #null | #null | config | child node |
+
+## Generators
+
+Written `generate "<name>" …` in a level. Phase E7 runs them.
+
+None registered.
+
+## Events
+
+A rule `on "<event>"` may filter on any single-valued field. An entity field is compared with a level name.
+
+### `level-loaded`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `level` | text | "" | config | property |
+
+## Actions
+
+Actions go in the body of an `on` rule. An entity is a level name, or `@field` for an entity field of the event.
+
+### `spawn`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `prefab` | the id of a prefab | "" | config | property, or argument 1 |
+| `name` | text or #null | #null | config | property |
+| `count` | a whole number | 1 | config | property |
+| `anchor` | text or #null | #null | config | property |
+
+### `despawn`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+
+### `set`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+
+### `add`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+
+### `remove`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+| `component` | text | "" | config | property, or argument 2 |
+
+### `emit`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `event` | text | "" | config | property, or argument 1 |
+
+### `after`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seconds` | a number | 0 | config | property, or argument 1 |
+
+### `enable`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `rule` | text | "" | config | property, or argument 1 |
+
+### `disable`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `rule` | text | "" | config | property, or argument 1 |
+
+### `load-level`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `level` | the id of a level | "" | config | property, or argument 1 |

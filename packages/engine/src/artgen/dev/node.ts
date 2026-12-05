@@ -1,0 +1,54 @@
+// art:sync in Node (docs/design/E3-render-and-art.md section 8.2): run artgen's export when the game has artgen's
+// committed install, read the export folder, and write the generated art layer.
+
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { artKdl, type ModelsJson, type PackJson } from './sync.ts';
+
+/** The `art` section of a game's `content.config.ts`. */
+export interface ArtConfig {
+  /** artgen's export folder, relative to the game: where `<pack>/pack.json` and `models/models.json` are. */
+  exportDir?: string;
+  /** The generated layer's folder, relative to the game. Default `art.gen`. List it last in `layers`. */
+  layer?: string;
+}
+
+/** Where a game's export is: artgen's own config when the game has artgen installed, else the art config's folder. */
+export function exportDirOf(gameDir: string, art: ArtConfig): string {
+  const config = path.join(gameDir, 'art/artgen.config.json');
+  if (existsSync(config)) {
+    const packDir = (JSON.parse(readFileSync(config, 'utf8')) as { export?: { packDir?: string } }).export?.packDir;
+    if (packDir !== undefined) return path.resolve(gameDir, packDir);
+  }
+  return path.resolve(gameDir, art.exportDir ?? 'public/assets');
+}
+
+/** Runs `artgen export --models` when the game has artgen's committed install. Returns false when it has none. */
+export function runArtgenExport(gameDir: string): boolean {
+  const cli = path.join(gameDir, 'tools/artgen/artgen.js');
+  if (!existsSync(cli) || !existsSync(path.join(gameDir, 'art/artgen.config.json'))) return false;
+  const run = spawnSync(process.execPath, [cli, 'export', '--models'], { cwd: gameDir, stdio: 'inherit' });
+  if (run.status !== 0) throw new Error(`artgen export failed in ${gameDir} with status ${run.status}`);
+  return true;
+}
+
+/** Reads an export folder: every `<pack>/pack.json`, and `models/models.json` if there is one. */
+export function readExport(dir: string): { packs: PackJson[]; models: ModelsJson | undefined } {
+  if (!existsSync(dir)) throw new Error(`no artgen export at ${dir}`);
+  const packs = readdirSync(dir).sort()
+    .map((name) => path.join(dir, name, 'pack.json'))
+    .filter((file) => existsSync(file))
+    .map((file) => JSON.parse(readFileSync(file, 'utf8')) as PackJson);
+  const modelsFile = path.join(dir, 'models/models.json');
+  const models = existsSync(modelsFile) ? JSON.parse(readFileSync(modelsFile, 'utf8')) as ModelsJson : undefined;
+  return { packs, models };
+}
+
+/** The generated layer's file and text for a game. `root` is where the source path in the header starts. */
+export function artLayerFile(gameDir: string, art: ArtConfig, root: string): { file: string; text: string } {
+  const dir = exportDirOf(gameDir, art);
+  const { packs, models } = readExport(dir);
+  const source = path.relative(root, dir).split(path.sep).join('/');
+  return { file: path.join(gameDir, art.layer ?? 'art.gen', 'art.kdl'), text: artKdl(packs, models, source) };
+}

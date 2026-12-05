@@ -38,6 +38,75 @@ A body of `text "<id>" "<text>"` nodes. `{name}` in a text is filled by the call
 | `kits` | a list of text | (empty) | config | child node |
 | `profile` | one of "smooth", "pixel" | "smooth" | config | property |
 
+### `model`
+
+Written `model "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `file` | text | "" | config | property |
+| `rigged` | #true or #false | #false | config | property |
+| `height` | a number | 1 | config | property |
+| `bounds` | a child node | (see fields) | config | child node |
+| `bounds › min` | 3 numbers | -0.5 0 -0.5 | config | child node |
+| `bounds › max` | 3 numbers | 0.5 1 0.5 | config | child node |
+| `clips` | a list of a child node | (empty) | config | one `clip` child node per item |
+| `clip › state` | text | "" | config | property, or argument 1 |
+| `clip › duration` | a number | 1 | config | property |
+| `clip › loop` | #true or #false | #true | config | property |
+| `lods` | a list of a number | (empty) | config | child node |
+
+### `sprite`
+
+Written `sprite "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pack` | the id of a pack | "" | config | property |
+| `kind` | text | "" | config | property |
+| `states` | a list of text | (empty) | config | child node |
+| `facings` | a whole number | 1 | config | property |
+| `size` | 2 numbers | 32 32 | config | child node |
+| `anchor` | 2 numbers | 16 32 | config | child node |
+
+### `pack`
+
+Written `pack "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pixels-per-metre` | a number | 32 | config | property |
+| `normals` | #true or #false | #false | config | property |
+
+### `display`
+
+Written `display "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `internal-height` | a whole number | 0 | config | property |
+| `max-pixel-ratio` | a number | 2 | config | property |
+| `antialias` | #true or #false | #false | config | property |
+
+### `quality`
+
+Written `quality "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `resolution-scale` | a number | 1 | config | property |
+| `shadow-map-size` | a whole number | 1024 | config | property |
+| `draw-distance` | a number | 80 | config | property |
+
+### `render-settings`
+
+Written `render-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `quality` | the id of a quality | "medium" | config | property |
+| `snap-distance` | a number | 2 | config | property |
+
 ## Components
 
 ### `transform` (Transform)
@@ -68,9 +137,73 @@ A body of `text "<id>" "<text>"` nodes. `{name}` in a text is filled by the call
 | `spawn` | a whole number | -1 | config | property |
 | `seed` | a whole number | 0 | config | property |
 
+### `shape` (Shape)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane" | "box" | config | property, or argument 1 |
+| `size` | 3 numbers | 1 1 1 | config | child node |
+| `color` | a colour written "#rrggbb" | "#a0a0a0" | config | property |
+| `cast-shadow` | #true or #false | #true | config | property |
+| `receive-shadow` | #true or #false | #true | config | property |
+
+### `art-model` (ArtModel)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `model` | the id of a model | "" | config | property, or argument 1 |
+| `scale` | a number | 1 | config | property |
+
+### `art-sprite` (ArtSprite)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `sprite` | the id of a sprite | "" | config | property, or argument 1 |
+| `lit` | #true or #false | #false | config | property |
+| `variant` | a whole number | 0 | config | property |
+
+### `art-surface` (ArtSurface)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `tile` | the id of a sprite | "" | config | property, or argument 1 |
+| `tile-size` | a number | 1 | config | property |
+
+### `animator` (Animator)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `state` | text | "idle" | state | property |
+| `since` | a whole number | 0 | state | property |
+| `rate` | a number | 1 | state | property |
+
+### `light` (Light)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `kind` | one of "point", "spot", "directional" | "point" | config | property, or argument 1 |
+| `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `intensity` | a number | 1 | config | property |
+| `range` | a number | 0 | config | property |
+| `decay` | a number | 2 | config | property |
+| `angle` | an angle in degrees | 30 | config | property |
+| `cast-shadow` | #true or #false | #false | config | property |
+
+### `hidden` (Hidden)
+
+No fields.
+
 ## Level blocks
 
-None registered.
+### `environment`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `background` | a colour written "#rrggbb" or #null | #null | config | property |
+| `fog` | a child node or #null | #null | config | child node |
+| `ambient` | a child node or #null | #null | config | child node |
+| `sky` | a child node or #null | #null | config | child node |
+| `sun` | a child node or #null | #null | config | child node |
 
 ## Generators
 

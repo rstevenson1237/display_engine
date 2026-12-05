@@ -1,6 +1,6 @@
 // The views for `ArtModel` and `ArtSprite` (docs/design/E3-render-and-art.md sections 6 and 8.1).
 
-import { Euler, Object3D, Quaternion, type AnimationMixer } from 'three';
+import { Euler, Object3D, Quaternion, Vector3, type AnimationMixer, type Skeleton, type SkinnedMesh } from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { billboardAngle, riggedModel, type RiggedModel } from 'artgen-runtime/three';
 import { type ArtSprite as RuntimeSprite } from 'artgen-runtime';
@@ -13,11 +13,20 @@ import { type AnyPack, type LoadedModel } from './loaders.ts';
 
 const euler = new Euler(0, 0, 0, 'YXZ');
 const quat = new Quaternion();
+const camAt = new Vector3();
+const nodeAt = new Vector3();
 
 /** The entity's yaw (radians about +y; 0 faces +z), from its root's world rotation. */
 function yawOf(root: Object3D): number {
   root.getWorldQuaternion(quat);
   return euler.setFromQuaternion(quat, 'YXZ').y;
+}
+
+/** Each copy of a skinned model has its own skeletons, and each skeleton its own bone texture once drawn. */
+function disposeSkeletons(root: Object3D): void {
+  const skeletons = new Set<Skeleton>();
+  root.traverse((o) => { if ((o as SkinnedMesh).isSkinnedMesh) skeletons.add((o as SkinnedMesh).skeleton); });
+  for (const s of skeletons) s.dispose();
 }
 
 class PlaceholderPart {
@@ -131,8 +140,12 @@ class ModelView implements View {
       mixer.stopAllAction();
       mixer.uncacheRoot(this.#rig.object);
       this.#rig.object.removeFromParent();
+      disposeSkeletons(this.#rig.object);
     }
-    this.#plain?.removeFromParent();
+    if (this.#plain !== undefined) {
+      this.#plain.removeFromParent();
+      disposeSkeletons(this.#plain);
+    }
     this.#placeholder?.release(this.#store);
     if (this.#handle !== undefined) this.#store.release(this.#handle);
     this.#handle = undefined;
@@ -147,10 +160,12 @@ class SpriteView implements View {
   #sprite: RuntimeSprite<unknown, Object3D> | undefined;
   #placeholder: PlaceholderPart | undefined;
   readonly #clock = new ClipClock();
+  readonly #lit: boolean;
 
   constructor(ctx: ViewContext, e: Entity) {
     this.#store = ctx.assets;
     const data = ctx.world.get(e, ArtSprite)!;
+    this.#lit = data.lit;
     this.#id = data.sprite;
     this.object.name = `sprite ${data.sprite}`;
     const record = ctx.content.has(SpriteKind, data.sprite) ? ctx.content.get(SpriteKind, data.sprite) : undefined;
@@ -190,7 +205,19 @@ class SpriteView implements View {
     const { change, step } = this.#clock.step(state, seconds);
     if (change !== 'same') sprite.play(state, true);
     sprite.update(step * 1000);
-    sprite.face(billboardAngle(yawOf(this.object), this.object, frame.camera));
+    // A billboard never takes its entity's rotation: the heading picks the facing, and the sprite stays upright. Read
+    // the heading from the entity's root, then cancel the root's rotation under the sprite.
+    const root = this.object.parent ?? this.object;
+    const heading = yawOf(root);
+    root.getWorldQuaternion(this.object.quaternion).invert();
+    sprite.face(billboardAngle(heading, this.object, frame.camera));
+    // A lit billboard turns to the camera in its own onBeforeRender, which three.js calls after it has worked out the
+    // frame's matrices, so the turn would show one frame late. Turn it here as well, before the frame is drawn.
+    if (this.#lit) {
+      frame.camera.getWorldPosition(camAt);
+      this.object.getWorldPosition(nodeAt);
+      sprite.node.rotation.y = Math.atan2(camAt.x - nodeAt.x, camAt.z - nodeAt.z);
+    }
   }
 
   /** The facing shown now, such as `sw`. */

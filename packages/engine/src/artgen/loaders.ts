@@ -21,6 +21,7 @@ export interface LoadedModel {
 
 function disposeTree(root: Object3D): void {
   root.traverse((o) => {
+    (o as Object3D & { skeleton?: { dispose(): void } }).skeleton?.dispose();
     const mesh = o as Object3D & { geometry?: { dispose(): void }; material?: unknown };
     mesh.geometry?.dispose();
     const materials = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
