@@ -1,0 +1,33 @@
+// The sandbox's input (docs/design/E4-input-and-cameras.md section 4).
+
+input-context "play" active=#true pointer-lock=#true
+input-context "menu" blocks=#true
+
+action "next-camera" context="play" {
+    keys "KeyC"
+    pad "Y"
+}
+action "shake" context="play" {
+    keys "KeyV"
+}
+action "fire" context="play" {
+    keys "Mouse0"
+    pad "RightBumper"
+}
+action "back" context="menu" {
+    keys "Escape"
+    pad "B"
+}
+axis2 "move" context="play" {
+    keys "KeyW" "KeyS" "KeyA" "KeyD"
+    pad "LeftStick"
+}
+axis2 "look" context="play" mouse="move" {
+    pad "RightStick"
+}
+axis "zoom" context="play" mouse="wheel" scale=0.01 {
+    keys "Equal" "Minus"
+}
+axis "turn" context="play" {
+    keys "KeyQ" "KeyE"
+}

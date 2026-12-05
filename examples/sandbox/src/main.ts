@@ -8,6 +8,8 @@ import { findByName, type CompiledContent, reloadContent } from 'display-engine/
 import { scenePlugin } from 'display-engine/scene';
 import { createEngine, type Engine } from 'display-engine/render';
 import { artgenPlugin, type ModelView, type SpriteView } from 'display-engine/artgen';
+import { inputPlugin } from 'display-engine/input';
+import { controlsPlugin } from './controls.ts';
 import { content } from './content.gen.ts';
 import { game, Orbit, Patrol, Stress } from './sim/game.ts';
 
@@ -20,6 +22,9 @@ interface TestHook {
   loadLevel?(id: string): Promise<void>;
   loseContext?(): void;
   restoreContext?(): Promise<void>;
+  push?(context: string): void;
+  pop?(context: string): void;
+  rebind?(name: string, device: 'keys' | 'pad', slot: number, control: string): void;
   warnings?: string[];
 }
 const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [] };
@@ -50,8 +55,28 @@ function addMovers(engine: Engine, count: number): void {
   }
 }
 
+const input = inputPlugin();
+const controls = controlsPlugin(input);
+
+function cameraInfo(engine: Engine): Record<string, unknown> {
+  const v = engine.view;
+  const r = (n: number): number => Math.round(n * 1000) / 1000;
+  return {
+    active: engine.cameras.active,
+    kind: engine.cameras.kind,
+    yaw: r(engine.cameras.yaw),
+    pitch: r(engine.cameras.pitch),
+    blending: engine.cameras.blending,
+    trauma: r(engine.cameras.trauma),
+    ortho: v === engine.orthoCamera,
+    at: v.position.toArray().map(r),
+  };
+}
+
 function report(engine: Engine): void {
   const world = engine.world;
+  const player = findByName(world, 'player');
+  const playerAt = player === 0 ? undefined : world.get(player, Transform)?.position;
   const warden = findByName(world, 'warden');
   const ghoul = findByName(world, 'ghoul');
   const model = engine.views.viewOf(warden, 'art-model') as ModelView | undefined;
@@ -69,6 +94,15 @@ function report(engine: Engine): void {
       next: world.get(warden, Patrol)?.next ?? null,
     },
     ghoul: sprite === undefined ? null : { facing: sprite.facing },
+    camera: cameraInfo(engine),
+    input: {
+      fired: [...input.fired],
+      contexts: [...input.contexts],
+      move: input.axis2('move'),
+      look: input.axis2('look'),
+      nextCamera: input.bindings('next-camera'),
+    },
+    player: playerAt ? [playerAt.x, playerAt.y, playerAt.z].map((n) => Math.round(n * 1000) / 1000) : null,
   };
 }
 
@@ -76,7 +110,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, game, artgenPlugin()],
+    plugins: [scenePlugin, game, artgenPlugin(), input, controls],
     seed: 1,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -86,9 +120,11 @@ async function start(): Promise<void> {
   placeCamera(engine, orbit);
   await engine.loadLevel(params.get('level') ?? content.game.startLevel ?? 'sandbox');
   if (movers > 0) addMovers(engine, movers);
+  // The camera level drives the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
+  if (engine.level === 'cameras') controls.start();
 
   hook.step = (ticks, alpha = 0) => {
-    placeCamera(engine, orbit);
+    if (engine.cameras.active === null) placeCamera(engine, orbit);
     engine.advance(ticks, alpha);
     report(engine);
   };
@@ -98,6 +134,9 @@ async function start(): Promise<void> {
     engine.advance(0);
     report(engine);
   };
+  hook.push = (c) => input.push(c);
+  hook.pop = (c) => input.pop(c);
+  hook.rebind = (name, device, slot, c) => input.rebind(name, device, slot, c);
   const lose = () => engine.renderer.getContext().getExtension('WEBGL_lose_context');
   const loseExt = lose();
   hook.loseContext = () => { loseExt?.loseContext(); };
