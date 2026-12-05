@@ -7,7 +7,9 @@
   "license": "MIT",
   "exports": {
     "./core": "./src/core/index.ts",
-    "./content": "./src/content/index.ts"
+    "./content": "./src/content/index.ts",
+    "./content/node": "./src/content/node.ts",
+    "./content/vite": "./src/content/vite.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"

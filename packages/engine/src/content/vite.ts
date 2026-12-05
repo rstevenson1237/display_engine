@@ -1,0 +1,65 @@
+// The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the
+// generated files. In development it watches the content folders, recompiles on a change, and sends the compiled
+// content to the page as the custom event `display-engine:content`, which the page applies between ticks with
+// `reloadContent`. A change to game.kdl reloads the page instead.
+
+import path from 'node:path';
+import { type Plugin as VitePlugin } from 'vite';
+import { formatError } from './errors.ts';
+import { type CompiledContent } from './kinds.ts';
+import { compileGame, outputsOf, writeChanged, type ContentConfig } from './node.ts';
+
+/** The custom HMR event that carries newly compiled content to the page. */
+export const CONTENT_EVENT = 'display-engine:content';
+/** The custom HMR event that carries content errors to the page, one formatted line each. */
+export const CONTENT_ERROR_EVENT = 'display-engine:content-error';
+
+export function contentPlugin(config: ContentConfig): VitePlugin {
+  let root = process.cwd();
+  let last: CompiledContent | undefined;
+  const generated = (file: string): boolean => /content\.gen\.(json|ts)$/.test(file) || file.endsWith('content-reference.md');
+
+  const compile = () => {
+    const result = compileGame(root, config);
+    if (result.content !== undefined) writeChanged(outputsOf(root, config, result));
+    return result;
+  };
+
+  return {
+    name: 'display-engine-content',
+    configResolved(resolved) {
+      root = resolved.root;
+    },
+    buildStart() {
+      const result = compile();
+      if (result.content === undefined) this.error(`content has errors:\n${result.errors.map(formatError).join('\n')}`);
+      last = result.content;
+    },
+    configureServer(server) {
+      const dirs = config.layers.map((l) => path.resolve(root, l));
+      server.watcher.add(dirs);
+      const onChange = (file: string): void => {
+        if (!file.endsWith('.kdl') || !dirs.some((d) => file.startsWith(d + path.sep))) return;
+        const result = compile();
+        if (result.content === undefined) {
+          const lines = result.errors.map(formatError);
+          server.config.logger.error(`content has errors:\n${lines.join('\n')}`);
+          server.ws.send({ type: 'custom', event: CONTENT_ERROR_EVENT, data: lines });
+          return;
+        }
+        const gameChanged = last !== undefined && JSON.stringify(last.kinds['game']) !== JSON.stringify(result.content.kinds['game']);
+        last = result.content;
+        if (gameChanged) server.ws.send({ type: 'full-reload' });
+        else server.ws.send({ type: 'custom', event: CONTENT_EVENT, data: result.content });
+      };
+      server.watcher.on('change', onChange);
+      server.watcher.on('add', onChange);
+      server.watcher.on('unlink', onChange);
+    },
+    handleHotUpdate(ctx) {
+      // The plugin sends content itself; the generated files and KDL sources must not trigger Vite's own reload.
+      if (generated(ctx.file) || ctx.file.endsWith('.kdl')) return [];
+      return undefined;
+    },
+  };
+}

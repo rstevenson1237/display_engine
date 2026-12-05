@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "hash": "096931c97908572e",
+  "kinds": {
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "yard",
+        "tickRate": 60,
+        "title": "Content demo"
+      }
+    },
+    "language": {
+      "en": {}
+    },
+    "level": {
+      "yard": {
+        "blocks": {},
+        "generate": [],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "announce",
+                "data": {
+                  "text": "welcome"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "level-loaded",
+            "filters": {},
+            "name": null,
+            "once": false
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  2
+                ]
+              }
+            },
+            "count": 1,
+            "name": "warden",
+            "prefab": "warden"
+          }
+        ]
+      }
+    },
+    "prefab": {
+      "warden": {
+        "children": [],
+        "components": {
+          "Banner": {
+            "text": "warden-name"
+          },
+          "Health": {
+            "hp": 10,
+            "max": 60
+          },
+          "Regen": {
+            "rate": 2
+          }
+        }
+      }
+    }
+  },
+  "text": {
+    "en": {
+      "warden-name": "The warden",
+      "welcome": "The yard is quiet."
+    }
+  }
+}

@@ -22,3 +22,4 @@ export {
   type SourceFile, type ContentLayer, type CompileResult,
 } from './compile.ts';
 export { reloadContent, type ReloadResult } from './reload.ts';
+export { contentReference } from './reference.ts';
