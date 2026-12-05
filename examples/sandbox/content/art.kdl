@@ -1,0 +1,6 @@
+// The pack's scale, and a stand-in model whose file does not exist: the placeholder check draws it.
+pack "main" pixels-per-metre=24 normals=#true
+model "ghost" file="ghost.rigged.glb" rigged=#true height=1.5
+
+orbit "default" radius=3.2 height=1.1 target-height=0.6 angle=0 fov=70
+stress "default" prefab="mover" spacing=0.8 per-row=40

@@ -1,0 +1,11 @@
+// The engine's render settings (docs/design/E3-render-and-art.md section 4.4). A game lists this folder as its
+// first content layer, and replaces a record by writing one of the same kind and id.
+
+display "pixel" internal-height=200 max-pixel-ratio=1 antialias=#false
+display "smooth" internal-height=0 max-pixel-ratio=2 antialias=#true
+
+quality "low" resolution-scale=0.75 shadow-map-size=0 draw-distance=40
+quality "medium" resolution-scale=1 shadow-map-size=1024 draw-distance=80
+quality "high" resolution-scale=1 shadow-map-size=2048 draw-distance=160
+
+render-settings "default" quality="medium" snap-distance=2

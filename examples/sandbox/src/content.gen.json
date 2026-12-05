@@ -1,0 +1,711 @@
+{
+  "format": 1,
+  "hash": "65a4a16bf800d1b1",
+  "kinds": {
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "pixel",
+        "startLevel": "sandbox",
+        "tickRate": 30,
+        "title": "Sandbox"
+      }
+    },
+    "level": {
+      "empty": {
+        "blocks": {},
+        "generate": [],
+        "rules": [],
+        "spawns": []
+      },
+      "missing": {
+        "blocks": {},
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "components": {},
+            "count": 1,
+            "name": "ghost",
+            "prefab": "ghost"
+          }
+        ]
+      },
+      "sandbox": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8425648,
+              "intensity": 0.6
+            },
+            "background": 395020,
+            "fog": {
+              "color": 395020,
+              "far": 9,
+              "near": 2.5
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "floor"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -3
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0.7,
+                  0.9,
+                  1.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "lamp"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -2,
+                  0,
+                  -1.6
+                ],
+                "rotation": [
+                  0,
+                  0.17364817766693033,
+                  0,
+                  0.984807753012208
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crate"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -0.5,
+                  0,
+                  -1.8
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ball"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0.2,
+                  0,
+                  -1.8
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "post"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0.9,
+                  0,
+                  -1.7
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "pill"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  1.6,
+                  0,
+                  -1.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spike"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0.9,
+                  0,
+                  -0.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": "warden",
+            "prefab": "warden"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -0.7,
+                  0,
+                  0.2
+                ],
+                "rotation": [
+                  0,
+                  0.3826834323650898,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "count": 1,
+            "name": "ghoul",
+            "prefab": "ghoul"
+          }
+        ]
+      }
+    },
+    "model": {
+      "ghost": {
+        "bounds": {
+          "max": [
+            0.5,
+            1,
+            0.5
+          ],
+          "min": [
+            -0.5,
+            0,
+            -0.5
+          ]
+        },
+        "clips": [],
+        "file": "ghost.rigged.glb",
+        "height": 1.5,
+        "lods": [],
+        "rigged": true
+      },
+      "warden": {
+        "bounds": {
+          "max": [
+            0.375978,
+            1.621032,
+            0.185351
+          ],
+          "min": [
+            -0.375978,
+            -0.065092,
+            -0.204125
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.5,
+            "loop": true,
+            "state": "walk"
+          },
+          {
+            "duration": 0.5,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.25,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "warden.rigged.glb",
+        "height": 1.686,
+        "lods": [
+          0,
+          6.74,
+          20.23
+        ],
+        "rigged": true
+      }
+    },
+    "orbit": {
+      "default": {
+        "angle": 0,
+        "fov": 70,
+        "height": 1.1,
+        "radius": 3.2,
+        "targetHeight": 0.6
+      }
+    },
+    "pack": {
+      "main": {
+        "normals": true,
+        "pixelsPerMetre": 24
+      }
+    },
+    "prefab": {
+      "ball": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 12599360,
+            "kind": "sphere",
+            "size": [
+              0.4,
+              0.4,
+              0.4
+            ]
+          }
+        }
+      },
+      "crate": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 10119738,
+            "kind": "box",
+            "size": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "floor": {
+        "children": [],
+        "components": {
+          "ArtSurface": {
+            "tile": "linoleum",
+            "tileSize": 0.75
+          },
+          "Shape": {
+            "kind": "plane",
+            "size": [
+              8,
+              0,
+              8
+            ]
+          }
+        }
+      },
+      "ghost": {
+        "children": [],
+        "components": {
+          "ArtModel": {
+            "model": "ghost"
+          }
+        }
+      },
+      "ghoul": {
+        "children": [],
+        "components": {
+          "Animator": {
+            "state": "walk"
+          },
+          "ArtSprite": {
+            "lit": true,
+            "sprite": "ghoul"
+          }
+        }
+      },
+      "lamp": {
+        "children": [],
+        "components": {
+          "Light": {
+            "color": 16763024,
+            "decay": 1.4,
+            "intensity": 2.6,
+            "kind": "point",
+            "range": 6
+          }
+        }
+      },
+      "mover": {
+        "children": [],
+        "components": {
+          "Patrol": {
+            "points": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0.5,
+                0,
+                0
+              ],
+              [
+                0.5,
+                0,
+                0.5
+              ],
+              [
+                0,
+                0,
+                0.5
+              ]
+            ],
+            "speed": 0.8
+          },
+          "Shape": {
+            "color": 7368864,
+            "kind": "box",
+            "size": [
+              0.3,
+              0.3,
+              0.3
+            ]
+          }
+        }
+      },
+      "pill": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 5283920,
+            "kind": "capsule",
+            "size": [
+              0.3,
+              0.7,
+              0.3
+            ]
+          }
+        }
+      },
+      "post": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 4227264,
+            "kind": "cylinder",
+            "size": [
+              0.25,
+              0.8,
+              0.25
+            ]
+          }
+        }
+      },
+      "spike": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 12623936,
+            "kind": "cone",
+            "size": [
+              0.35,
+              0.6,
+              0.35
+            ]
+          }
+        }
+      },
+      "wall": {
+        "children": [],
+        "components": {
+          "ArtSurface": {
+            "tile": "ward-wall",
+            "tileSize": 1
+          },
+          "Shape": {
+            "kind": "box",
+            "size": [
+              8,
+              2,
+              0.2
+            ]
+          }
+        }
+      },
+      "warden": {
+        "children": [],
+        "components": {
+          "Animator": {},
+          "ArtModel": {
+            "model": "warden",
+            "scale": 0.8
+          },
+          "Patrol": {
+            "points": [
+              [
+                0.9,
+                0,
+                -0.6
+              ],
+              [
+                0.9,
+                0,
+                0.9
+              ],
+              [
+                -1.6,
+                0,
+                0.9
+              ],
+              [
+                -1.6,
+                0,
+                -0.6
+              ]
+            ],
+            "speed": 0.9,
+            "wait": 0.6
+          }
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 160,
+        "resolutionScale": 1,
+        "shadowMapSize": 2048
+      },
+      "low": {
+        "drawDistance": 40,
+        "resolutionScale": 0.75,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 80,
+        "resolutionScale": 1,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    },
+    "sprite": {
+      "ghoul": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 8,
+        "kind": "creature",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle",
+          "walk"
+        ]
+      },
+      "iron-bed": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "iv-stand": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "lamp-flicker": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "effect",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "linoleum": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "tile",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "orderly": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "character",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "pill-bottle": {
+        "anchor": [
+          8,
+          15
+        ],
+        "facings": 1,
+        "kind": "ui-icon",
+        "pack": "main",
+        "size": [
+          16,
+          16
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "rat": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "creature",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "ward-wall": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "texture",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "wheelchair": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      }
+    },
+    "stress": {
+      "default": {
+        "perRow": 40,
+        "prefab": "mover",
+        "spacing": 0.8
+      }
+    }
+  },
+  "text": {}
+}

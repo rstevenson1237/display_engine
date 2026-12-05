@@ -1,0 +1,36 @@
+prefab "crate" {
+    shape "box" color="#9a6a3a" {
+        size 0.5 0.5 0.5
+    }
+}
+prefab "ball" {
+    shape "sphere" color="#c04040" {
+        size 0.4 0.4 0.4
+    }
+}
+prefab "post" {
+    shape "cylinder" color="#4080c0" {
+        size 0.25 0.8 0.25
+    }
+}
+prefab "pill" {
+    shape "capsule" color="#50a050" {
+        size 0.3 0.7 0.3
+    }
+}
+prefab "spike" {
+    shape "cone" color="#c0a040" {
+        size 0.35 0.6 0.35
+    }
+}
+prefab "mover" {
+    shape "box" color="#7070a0" {
+        size 0.3 0.3 0.3
+    }
+    patrol speed=0.8 {
+        point 0 0 0
+        point 0.5 0 0
+        point 0.5 0 0.5
+        point 0 0 0.5
+    }
+}

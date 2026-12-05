@@ -9,12 +9,18 @@
     "./core": "./src/core/index.ts",
     "./content": "./src/content/index.ts",
     "./content/node": "./src/content/dev/node.ts",
-    "./content/vite": "./src/content/dev/vite.ts"
+    "./content/vite": "./src/content/dev/vite.ts",
+    "./scene": "./src/scene/index.ts",
+    "./assets": "./src/assets/index.ts",
+    "./render": "./src/render/index.ts",
+    "./artgen": "./src/artgen/index.ts",
+    "./artgen/node": "./src/artgen/dev/node.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"
   },
   "dependencies": {
-    "@bgotink/kdl": "0.4.2"
+    "@bgotink/kdl": "0.4.2",
+    "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.14.0/artgen-runtime-1.5.0.tgz"
   }
 }

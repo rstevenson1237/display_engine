@@ -3,9 +3,16 @@
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { type Plugin } from '../../core/index.ts';
 import { compileContent, contentJson, contentTs, type CompileResult, type ContentLayer } from '../compile.ts';
 import { contentReference } from '../reference.ts';
+
+/**
+ * The engine's own content layer: render settings and other engine tuning numbers in KDL. A game that draws lists it
+ * first: `layers: [ENGINE_CONTENT, 'content']`.
+ */
+export const ENGINE_CONTENT = fileURLToPath(new URL('../../../content', import.meta.url));
 
 /** A game's content set-up: its `content.config.ts` exports one of these as default. */
 export interface ContentConfig {
@@ -17,6 +24,11 @@ export interface ContentConfig {
   plugins: Plugin[];
   /** Where `content.gen.json` and `content.gen.ts` go, relative to the game folder. Default `src`. */
   out?: string;
+  /**
+   * For games with artgen art: where artgen's export is and where `npm run art:sync` writes the generated art layer
+   * (docs/design/E3-render-and-art.md section 8.2). List that layer, `art.gen` by default, last in `layers`.
+   */
+  art?: { exportDir?: string; layer?: string };
 }
 
 /** Type help for `content.config.ts`. */

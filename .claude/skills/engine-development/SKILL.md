@@ -39,12 +39,17 @@ Kits (`kit-common`, `kit-fps`, `kit-tps`, `kit-rts`) are already known to the li
 ## Add an example game
 
 1. Make `examples/<name>/` with `package.json` (name `example-<name>`, private, exact versions), `index.html`,
-   `vite.config.ts`, `tsconfig.json` and `src/main.ts`. Copy `examples/smoke` as a start.
+   `vite.config.ts`, `tsconfig.json`, `content.config.ts` and `src/main.ts`. Copy `examples/sandbox` as a start.
 2. Append `&& tsc -p examples/<name>` to the `check` script in the root `package.json`.
 3. Import the engine by package name (`display-engine/core`), never by relative path. Put simulation code in
    `src/sim/`, where the simulation rules apply.
 4. Set the test hook: `globalThis.__engineTest = { ready, error?, info }` (`tools/harness/hook.ts`). Set `ready`
    once the first frame is drawn, `error` if start-up fails, and put whatever checks need in `info`.
+5. To draw, start the page with `createEngine` (`display-engine/render`) and the plugins `scenePlugin` and
+   `artgenPlugin()`. In `content.config.ts`, list `ENGINE_CONTENT` as the first layer and `art.gen` as the last, and
+   set `art.exportDir`. Put artgen's export (or fixture art with a README naming its source) in `public/assets`, then
+   run `npm run art:sync`. For checks, run the page with `?loop=manual` and step it from the hook, as the sandbox does.
+   See docs/design/E3-render-and-art.md.
 
 ## Add a browser check
 

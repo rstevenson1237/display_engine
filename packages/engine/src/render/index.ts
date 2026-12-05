@@ -1,0 +1,13 @@
+// display-engine/render: the browser host, views, greybox shapes, lights, display profiles, quality, context recovery
+// and debug lines (docs/design/E3-render-and-art.md sections 5 and 6).
+
+export {
+  createEngine, type Engine, type EngineOptions, type EngineStats, type ClientPlugin, type AssetEnv,
+} from './engine.ts';
+export { ViewSet, type View, type ViewType, type ViewContext, type FrameInfo } from './views.ts';
+export { Blender } from './blend.ts';
+export { animationTime, ClipClock } from './anim.ts';
+export { bufferSize, type BufferSize, type DisplaySettings, type QualitySettings } from './display.ts';
+export { buildGeometry, geometryKey, greyboxLoaders, shapeView } from './greybox.ts';
+export { lightView, EnvironmentView, type ShadowSwitch } from './lights.ts';
+export { DebugLines } from './debug.ts';

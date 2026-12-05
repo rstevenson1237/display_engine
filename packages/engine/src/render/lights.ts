@@ -1,0 +1,188 @@
+// Lights and the level's environment (docs/design/E3-render-and-art.md sections 4.1 and 4.3).
+
+import {
+  AmbientLight, BackSide, Color, DirectionalLight, Fog, Mesh, Object3D, PointLight, ShaderMaterial, SphereGeometry,
+  SpotLight, Vector3, type Camera, type Scene,
+} from 'three';
+import { loadData, type DataOf, type Entity } from '../core/index.ts';
+import { type Content, type Partial } from '../content/index.ts';
+import { Environment, Light } from '../scene/index.ts';
+import { type View, type ViewContext, type ViewType } from './views.ts';
+
+/** Whether lights may cast shadows now: set by the quality. */
+export interface ShadowSwitch {
+  shadows: boolean;
+  shadowMapSize: number;
+}
+
+class LightView implements View {
+  readonly object = new Object3D();
+  #kind = '';
+  #light: PointLight | SpotLight | DirectionalLight | undefined;
+  readonly #target = new Object3D();
+  readonly #shadows: ShadowSwitch;
+
+  constructor(shadows: ShadowSwitch) {
+    this.#shadows = shadows;
+    this.object.name = 'light';
+    this.#target.position.set(0, 0, 1);
+    this.object.add(this.#target);
+  }
+
+  update(ctx: ViewContext, e: Entity): void {
+    const data = ctx.world.get(e, Light)!;
+    if (data.kind !== this.#kind) {
+      this.#drop();
+      this.#kind = data.kind;
+      const light = data.kind === 'point' ? new PointLight()
+        : data.kind === 'spot' ? new SpotLight() : new DirectionalLight();
+      if (light instanceof SpotLight || light instanceof DirectionalLight) light.target = this.#target;
+      this.#light = light;
+      this.object.add(light);
+    }
+    const light = this.#light!;
+    light.color.setHex(data.color);
+    light.intensity = data.intensity;
+    if (light instanceof PointLight || light instanceof SpotLight) {
+      light.distance = data.range;
+      light.decay = data.decay;
+    }
+    if (light instanceof SpotLight) light.angle = data.angle;
+    const cast = data.castShadow && this.#shadows.shadows;
+    light.castShadow = cast;
+    if (cast && light.shadow.mapSize.x !== this.#shadows.shadowMapSize) {
+      light.shadow.mapSize.set(this.#shadows.shadowMapSize, this.#shadows.shadowMapSize);
+      light.shadow.map?.dispose();
+      light.shadow.map = null;
+    }
+  }
+
+  #drop(): void {
+    if (this.#light === undefined) return;
+    this.object.remove(this.#light);
+    this.#light.shadow.map?.dispose();
+    this.#light.dispose();
+    this.#light = undefined;
+  }
+
+  dispose(): void {
+    this.#drop();
+  }
+}
+
+/** The view for `Light`. */
+export function lightView(shadows: ShadowSwitch): ViewType {
+  return { name: 'light', needs: [Light], create: () => new LightView(shadows) };
+}
+
+type EnvironmentData = DataOf<typeof Environment.schema>;
+
+const SKY_VERTEX = /* glsl */ `
+varying vec3 vDir;
+void main() {
+  vDir = normalize(position);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+const SKY_FRAGMENT = /* glsl */ `
+uniform vec3 top;
+uniform vec3 bottom;
+varying vec3 vDir;
+void main() {
+  gl_FragColor = vec4(mix(bottom, top, clamp(vDir.y * 0.5 + 0.5, 0.0, 1.0)), 1.0);
+  #include <colorspace_fragment>
+}`;
+
+/** The current level's look on a scene: background, fog, ambient light, sky dome and sun. */
+export class EnvironmentView {
+  readonly #scene: Scene;
+  readonly #ambient = new AmbientLight(0xffffff, 0.2);
+  readonly #sun = new DirectionalLight();
+  readonly #sky: Mesh<SphereGeometry, ShaderMaterial>;
+  readonly #sunDirection = new Vector3(0, -1, 0);
+  #key = '';
+  /** The far limit fog and the sky dome stay inside, in metres. */
+  drawDistance = 80;
+
+  constructor(scene: Scene) {
+    this.#scene = scene;
+    this.#sky = new Mesh(new SphereGeometry(1, 24, 12), new ShaderMaterial({
+      uniforms: { top: { value: new Color() }, bottom: { value: new Color() } },
+      vertexShader: SKY_VERTEX,
+      fragmentShader: SKY_FRAGMENT,
+      side: BackSide,
+      depthWrite: false,
+      fog: false,
+    }));
+    this.#sky.name = 'sky';
+    this.#sky.renderOrder = -1;
+    this.#sky.frustumCulled = false;
+    this.#sun.name = 'sun';
+    this.#sun.position.set(0, 0, 0);
+    this.#ambient.name = 'ambient';
+    scene.add(this.#ambient);
+  }
+
+  /** Applies the level's environment block when the level or the content changed. */
+  update(content: Content, level: string, shadows: ShadowSwitch, camera: Camera): void {
+    const key = `${content.hash}|${level}|${shadows.shadows}|${shadows.shadowMapSize}|${this.drawDistance}`;
+    if (key !== this.#key) {
+      this.#key = key;
+      const record = level === '' ? undefined : content.level(level)?.blocks['environment'];
+      this.#apply(loadData(Environment.schema, (record ?? {}) as Partial, 'environment'), shadows);
+    }
+    if (this.#sky.parent !== null) {
+      this.#sky.position.copy(camera.position);
+      this.#sky.scale.setScalar(this.drawDistance * 0.9);
+    }
+    if (this.#sun.parent !== null) {
+      // Keep the sun's shadow box around the camera.
+      this.#sun.target.position.copy(camera.position);
+      this.#sun.position.copy(camera.position).sub(this.#sunDirection.clone().multiplyScalar(20));
+      this.#sun.target.updateMatrixWorld();
+    }
+  }
+
+  #apply(env: EnvironmentData, shadows: ShadowSwitch): void {
+    const scene = this.#scene;
+    scene.background = env.background === null ? new Color(0x000000) : new Color(env.background);
+    scene.fog = env.fog === null ? null : new Fog(env.fog.color, env.fog.near, Math.min(env.fog.far, this.drawDistance));
+    this.#ambient.color.setHex(env.ambient?.color ?? 0xffffff);
+    this.#ambient.intensity = env.ambient?.intensity ?? 0.2;
+    if (env.sky === null) {
+      scene.remove(this.#sky);
+    } else {
+      this.#sky.material.uniforms['top']!.value.setHex(env.sky.top);
+      this.#sky.material.uniforms['bottom']!.value.setHex(env.sky.bottom);
+      scene.add(this.#sky);
+    }
+    if (env.sun === null) {
+      scene.remove(this.#sun, this.#sun.target);
+    } else {
+      this.#sun.color.setHex(env.sun.color);
+      this.#sun.intensity = env.sun.intensity;
+      this.#sunDirection.copy(env.sun.direction).normalize();
+      this.#sun.castShadow = shadows.shadows;
+      if (shadows.shadows) {
+        this.#sun.shadow.mapSize.set(shadows.shadowMapSize, shadows.shadowMapSize);
+        this.#sun.shadow.map?.dispose();
+        this.#sun.shadow.map = null;
+        const cam = this.#sun.shadow.camera;
+        cam.left = cam.bottom = -15;
+        cam.right = cam.top = 15;
+        cam.near = 0.5;
+        cam.far = 60;
+        cam.updateProjectionMatrix();
+      }
+      scene.add(this.#sun, this.#sun.target);
+    }
+  }
+
+  dispose(): void {
+    this.#scene.remove(this.#ambient, this.#sun, this.#sun.target, this.#sky);
+    this.#sky.geometry.dispose();
+    this.#sky.material.dispose();
+    this.#sun.shadow.map?.dispose();
+    this.#sun.dispose();
+    this.#ambient.dispose();
+  }
+}
