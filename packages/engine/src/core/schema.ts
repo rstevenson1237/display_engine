@@ -31,6 +31,8 @@ export interface FieldInfo {
   each?: string;
   /** For `struct`: the fields of the struct. */
   fields?: Schema;
+  /** For `struct`: fields that may be written as arguments of the struct's node, in order. */
+  args?: readonly string[];
 }
 
 /** One field of a schema. Build fields with `t`; do not construct this class directly. */
@@ -281,8 +283,11 @@ export const t = {
     return new Field<T[]>('list', options.value ?? [], listCodec(item), info);
   },
   /** A plain object with its own fields. */
-  struct: <S extends Schema>(fields: S) =>
-    new Field<DataOf<S>>('struct', createData(fields), structCodec(fields), { fields }),
+  struct: <S extends Schema>(fields: S, options: { args?: string[] } = {}) => {
+    const args = options.args ?? [];
+    checkArgs('struct', fields, args);
+    return new Field<DataOf<S>>('struct', createData(fields), structCodec(fields), { fields, args });
+  },
   /** A value or null. */
   maybe: <T>(item: Field<T>, value: T | null = null) =>
     new Field<T | null>('maybe', value, maybeCodec(item), { item: item as Field<unknown> }),
@@ -399,6 +404,38 @@ export function defineKind<S extends Schema>(name: string, schema: S, options: {
   const args = options.args ?? [];
   checkArgs(`kind ${name}`, schema, args);
   return { type: 'kind', name, schema, args };
+}
+
+/** A settings block in a level file, such as `environment`. At most one of each per level. */
+export interface LevelBlock<S extends Schema = Schema> {
+  readonly type: 'level-block';
+  readonly name: string;
+  readonly schema: S;
+  readonly args: readonly string[];
+}
+
+/** Defines a level settings block: `defineLevelBlock('environment', { fog: t.struct({...}) })`. */
+export function defineLevelBlock<S extends Schema>(name: string, schema: S, options: { args?: string[] } = {}):
+LevelBlock<S> {
+  const args = options.args ?? [];
+  checkArgs(`level block ${name}`, schema, args);
+  return { type: 'level-block', name, schema, args };
+}
+
+/** A generator's settings, as a level's `generate "<name>"` node writes them. E2 checks them; E7 runs generators. */
+export interface Generator<S extends Schema = Schema> {
+  readonly type: 'generator';
+  readonly name: string;
+  readonly schema: S;
+  readonly args: readonly string[];
+}
+
+/** Registers a generator's settings schema: `defineGenerator('dungeon', { seed: t.int(), rooms: t.int(8) })`. */
+export function defineGenerator<S extends Schema>(name: string, schema: S, options: { args?: string[] } = {}):
+Generator<S> {
+  const args = options.args ?? [];
+  checkArgs(`generator ${name}`, schema, args);
+  return { type: 'generator', name, schema, args };
 }
 
 /** A `CamelCase` name in kebab case, as KDL writes it: `CharacterBody` is `character-body`, `stepHeight` is `step-height`. */

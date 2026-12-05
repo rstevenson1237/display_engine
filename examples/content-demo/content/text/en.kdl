@@ -1,0 +1,4 @@
+language "en" {
+    text "warden-name" "The warden"
+    text "welcome" "The yard is quiet."
+}

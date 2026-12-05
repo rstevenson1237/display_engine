@@ -141,6 +141,9 @@ type Op =
   | { readonly kind: 'remove'; readonly entity: Entity; readonly store: Store }
   | { readonly kind: 'despawn'; readonly entity: Entity };
 
+/** Creates an entity from a prefab. The content module installs one; see `world.instantiate`. */
+export type Instantiator = (world: World, prefab: string, overrides: readonly ComponentInit<any>[]) => Entity;
+
 /** What the sim hands the world when it is made. */
 export interface WorldSetup {
   components: readonly Component[];
@@ -169,6 +172,7 @@ export class World {
   readonly #queue: Op[] = [];
   #system: string | undefined;
   #locked: string | undefined;
+  #instantiator: Instantiator | undefined;
 
   constructor(setup: WorldSetup) {
     this.dt = setup.dt;
@@ -189,6 +193,36 @@ export class World {
     const entity = this.entitiesAlloc.allocate();
     this.#apply({ kind: 'spawn', entity, parts });
     return entity;
+  }
+
+  /**
+   * Creates an entity from a prefab in the loaded content, with code overrides applied last (data contract 5.3).
+   * Queued inside a system like `spawn`. Children named in the prefab are created with it.
+   */
+  instantiate(prefab: string, ...overrides: ComponentInit<any>[]): Entity {
+    this.#checkUnlocked('instantiate');
+    if (this.#instantiator === undefined) {
+      throw new Error(`cannot instantiate "${prefab}": the sim has no content. Pass content to createSim`);
+    }
+    return this.#instantiator(this, prefab, overrides);
+  }
+
+  /** @internal The content module calls this once, at start-up. */
+  setInstantiator(fn: Instantiator): void {
+    this.#instantiator = fn;
+  }
+
+  /** @internal Allocates an id with no components, so names can point at it before it is filled. */
+  reserve(): Entity {
+    this.#checkUnlocked('spawn');
+    return this.entitiesAlloc.allocate();
+  }
+
+  /** @internal Attaches the components of a reserved entity, as `spawn` would. Queued inside a system. */
+  spawnInto(entity: Entity, parts: readonly SpawnPart[]): void {
+    this.#checkUnlocked('spawn');
+    for (const p of parts) this.#store(p.type === 'component' ? p : p.component);
+    this.#apply({ kind: 'spawn', entity, parts });
   }
 
   /** Attaches a component, replacing it if the entity has it. */

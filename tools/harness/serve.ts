@@ -4,7 +4,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, preview, type PreviewServer } from 'vite';
+import { build, createServer, preview, type PreviewServer } from 'vite';
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -41,4 +41,24 @@ export async function serveExample(name: string, opts: { build?: boolean } = {})
     url,
     close: () => new Promise<void>((resolve, reject) => server.httpServer.close((e) => (e ? reject(e) : resolve()))),
   };
+}
+
+/**
+ * Serves an example with Vite's development server, for checks that need development features such as content
+ * reload. Plugins in the example's vite.config.ts run as they do for `npm run dev`.
+ */
+export async function serveExampleDev(name: string): Promise<ServedExample> {
+  if (!listExamples().includes(name)) {
+    throw new Error(`No example called "${name}". Examples: ${listExamples().join(', ')}`);
+  }
+  const root = path.join(repoRoot, 'examples', name);
+  const server = await createServer({
+    root,
+    logLevel: 'warn',
+    server: { port: 0, host: '127.0.0.1', strictPort: false, open: false },
+  });
+  await server.listen();
+  const url = server.resolvedUrls?.local[0];
+  if (!url) throw new Error(`The development server for "${name}" did not report a URL`);
+  return { name, url, close: () => server.close() };
 }

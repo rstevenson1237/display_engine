@@ -1,0 +1,78 @@
+// Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and
+// `content:build` (cli.ts) and the Vite plugin (vite.ts). Not for the browser.
+
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { type Plugin } from '../../core/index.ts';
+import { compileContent, contentJson, contentTs, type CompileResult, type ContentLayer } from '../compile.ts';
+import { contentReference } from '../reference.ts';
+
+/** A game's content set-up: its `content.config.ts` exports one of these as default. */
+export interface ContentConfig {
+  /** The game's name, for the generated reference. */
+  title: string;
+  /** Content folders in layer order, relative to the game folder: engine, kits, then the game's own. */
+  layers: string[];
+  /** The game's plugins: every component, kind, event, action, block and generator its content may name. */
+  plugins: Plugin[];
+  /** Where `content.gen.json` and `content.gen.ts` go, relative to the game folder. Default `src`. */
+  out?: string;
+}
+
+/** Type help for `content.config.ts`. */
+export function defineContentConfig(config: ContentConfig): ContentConfig {
+  return config;
+}
+
+function kdlFiles(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).sort().flatMap((name) => {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) return kdlFiles(full);
+    return name.endsWith('.kdl') ? [full] : [];
+  });
+}
+
+/** Reads every `.kdl` file of each layer folder, naming files relative to `base`. */
+export function readLayers(gameDir: string, layers: readonly string[], base = gameDir): ContentLayer[] {
+  return layers.map((layer) => ({
+    name: layer,
+    files: kdlFiles(path.resolve(gameDir, layer)).map((full) => ({
+      path: path.relative(base, full).split(path.sep).join('/'),
+      text: readFileSync(full, 'utf8'),
+    })),
+  }));
+}
+
+/** The files a successful compile produces, by path. */
+export function outputsOf(gameDir: string, config: ContentConfig, result: CompileResult): Map<string, string> {
+  const out = new Map<string, string>();
+  if (result.content === undefined) return out;
+  const dir = path.resolve(gameDir, config.out ?? 'src');
+  out.set(path.join(dir, 'content.gen.json'), contentJson(result.content));
+  out.set(path.join(dir, 'content.gen.ts'), contentTs(result.content));
+  out.set(path.join(gameDir, 'content-reference.md'),
+    contentReference(result.registry, config.title).replace('(design/E1-E2-data-contract.md)', '(../../docs/design/E1-E2-data-contract.md)'));
+  return out;
+}
+
+/** Compiles a game's content. `base` is where error paths start. */
+export function compileGame(gameDir: string, config: ContentConfig, base = gameDir): CompileResult {
+  return compileContent(readLayers(gameDir, config.layers, base), config.plugins);
+}
+
+/** Writes the files that differ from what is on disk. Returns the paths written. */
+export function writeChanged(files: ReadonlyMap<string, string>): string[] {
+  const written: string[] = [];
+  for (const [file, text] of files) {
+    if (existsSync(file) && readFileSync(file, 'utf8') === text) continue;
+    writeFileSync(file, text);
+    written.push(file);
+  }
+  return written;
+}
+
+/** The files whose content on disk differs from `files`. */
+export function staleFiles(files: ReadonlyMap<string, string>): string[] {
+  return [...files].filter(([file, text]) => !existsSync(file) || readFileSync(file, 'utf8') !== text).map(([f]) => f);
+}

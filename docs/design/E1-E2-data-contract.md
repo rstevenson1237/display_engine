@@ -2,7 +2,7 @@
 
 - **Purpose:** Build the engine core (E1) and the KDL content module (E2) against one fixed contract for how game data is defined, stored, written in content files, and saved.
 - **For:** The Sonnet or Opus sessions that build E1 and E2, and later sessions that add modules on top.
-- **Version:** 1, 2026-11-15. Status: E1 built 2026-12-05 (section 9). E2 not built.
+- **Version:** 1, 2026-11-15. Status: E1 built 2026-12-05 (section 9). E2 built 2026-12-05 (section 10).
 - **Instead of this:** For why the engine is shaped this way, read [the engine plan](../PLAN.md). For the artgen generation interface, read [the artgen generation design](A1-A3-artgen-generation.md).
 
 ## Contents
@@ -16,6 +16,7 @@
 - [7. Tests that define done](#7-tests-that-define-done)
 - [8. Left open for the build sessions](#8-left-open-for-the-build-sessions)
 - [9. E1: what was built](#9-e1-what-was-built)
+- [10. E2: what was built](#10-e2-what-was-built)
 
 ## 1. Summary
 
@@ -730,4 +731,96 @@ These settle points the note left loose. None changes the contract.
   entities on each despawn. A child index can replace it if profiling asks for one.
 - A failed system leaves the changes it queued in the queue. The sim is not meant to continue after a system throws.
 - A generation wraps after 4,096 reuses of one index, as section 4.1 allows, so a very old stale id could match again.
+
+## 10. E2: what was built
+
+### 10.1. What was built
+
+The content module, `display-engine/content`, in the files section 6 lists, plus `world.instantiate` and the four core
+kinds that E1 left for this phase.
+
+| Part | File |
+|---|---|
+| Error codes, `file:line:column CODE message`, the nearest name within three edits, the 50-error cap | `errors.ts` |
+| The rules in 5.2 for every kind, component, struct, block, generator and action; entity names kept until spawn | `decode.ts` |
+| `prefab`, `level`, `language` and `game`, and the shapes `content.gen.json` holds | `kinds.ts` |
+| Prefab bodies (`use`, `without`, `child`), flattening, cycle reports | `prefab.ts` |
+| `spawn` nodes, the saved `LevelState` resource, `loadLevel`, the `level-loaded` event | `level.ts` |
+| `on` rules, filters, `@field`, the core actions, `defineAction`, the `rules` and `level-change` systems | `rules.ts` |
+| The six steps in 5.6, layers, the typed-id file | `compile.ts` |
+| The run-time store (`get`, `ids`, `text`, `game`), `instantiatePrefab` | `store.ts` |
+| The table in 5.8 | `reload.ts` |
+| The content module's plugin and `loadContent` | `plugin.ts` |
+| The generated content reference | `reference.ts` |
+| Reading folders and writing generated files in Node; `content:check` and `content:build`; the Vite plugin | `dev/node.ts`, `dev/cli.ts`, `dev/vite.ts` |
+
+Around the module:
+
+- `examples/content-demo`: a prefab, a level with a rule, texts and `game.kdl`, compiled by the Vite plugin. Its
+  `content.config.ts` names the game's content folders and plugins; `npm run content:check` finds every example that
+  has one.
+- `tests/accept/content-reload.spec.ts` (`npm run accept:content-reload`): serves the demo with Vite's development
+  server, edits the warden prefab, and sees the live entity's `max` and `rate` change with no page reload while its
+  regenerated `hp` (a state field) is kept. `tools/harness/serve.ts` gained `serveExampleDev`.
+- `docs/content-reference.md` for the engine's own schemas, and `examples/content-demo/content-reference.md` for the
+  demo. `content:check` fails when either, or a game's generated files, are out of date.
+- `npm run session -- content` and `content:check` in `session checks` and in CI.
+
+All fourteen tests in 7.2 pass: 1 to 12 and 14 in `packages/engine/src/content/*.test.ts`, 13 in the browser check.
+Test 3 has 28 broken files, which raise every code in 5.7.
+
+### 10.2. Where it differs from the design
+
+These settle points the note left loose. None changes the contract.
+
+- **`world.instantiate` lives in the core and calls back into content.** The content module's plugin installs it at
+  start-up. Without content it throws and says to pass content to `createSim`. The core also gained two internal
+  methods, `reserve` (an id with no components yet) and `spawnInto`, so a prefab's children and a level's named
+  spawns can name each other whatever their order.
+- **Content brings its plugin.** `ContentSource` has an optional `plugins` list that `createSim` installs right after
+  the core plugin, and `loadContent(json)` returns a `Content` that carries the content module's plugin. A game
+  passes content once: `createSim({ content, plugins })`. The sim reads the content hash at each snapshot, because
+  reload replaces it.
+- **New define functions in the core.** `defineLevelBlock` and `defineGenerator`, and matching `levelBlocks` and
+  `generators` lists on `Plugin`. `t.struct(fields, { args })` lets a struct's node take arguments, as
+  `fog "#06070c" near=2.5 far=9` needs. The core `Action` type gained `args` and `run`; `defineAction` is in
+  `display-engine/content`.
+- **Single values are properties only.** Writing one as a child node (`health { hp 3 }`) is `E-TYPE` with a message
+  that says to write a property. A single value written as a child node would be a second way to write it.
+- **A list of scalars is one child node with all the values** (`key "Mouse0"` is a list of one), and a list of
+  structs or vectors is one child node per item.
+- **Errors come out sorted** by file, line and column, so one run's report reads in file order.
+- **`game` is optional.** Without one, every game setting takes its default. Its fields are `title`, `start-level`,
+  `tick-rate`, `language`, `kits` and `profile`. It is stored under the id `""`.
+- **Where the compiled content puts things.** Levels compile to blocks, generator requests, spawns (with `at` and
+  `facing` folded into `Transform`) and rules. Texts go under `text`; each `language` record compiles to `{}`.
+- **Children are not given `Origin`.** Only the prefab's root entity carries it.
+- **Text references** (`t.ref('text')`) are checked against the default language's ids, not a kind.
+- **`enable` and `disable` must name a rule of the same level**, or the file fails with `E-MISSING-REF`. An `@field`
+  in an action that names no entity field of the rule's event fails with `E-FILTER`.
+- **Rules run in file order**, and each rule sees its event's matching events in the order they were raised. An
+  `after <s>` timer runs in the `rules` stage of the tick `round(s / dt)` ticks later.
+- **Loading a level despawns every entity that has `Origin`**, then spawns the level. `load-level` takes effect in a
+  system, `level-change`, at the end of the same `rules` stage.
+- **Reload compares built data.** An entity is updated when its prefab's flattened data, with its spawn overrides,
+  changed. Config fields are all rewritten from the new data, except structs, lists and optionals that hold an entity.
+  A change to `game.kdl` is reported to the caller as `needsPageReload`, and the Vite plugin sends a full reload.
+  `Content.reloads` counts reloads; the command recording itself does not say so.
+- **The Node and Vite entry points sit in `content/dev/`**, a client-layer area outside the simulation rules,
+  because they read files and set timers. They are exported as `display-engine/content/node` and
+  `display-engine/content/vite`. `docs/content-reference.md` is written by `npm run content:build`.
+- **The Vite plugin waits 80 ms after a change before compiling**, because saving a file can fire an event while it
+  is still empty.
+- **The parser is `@bgotink/kdl` 0.4.2**, the one section 2 tested, added to the engine package.
+
+### 10.3. What was not done
+
+- No engine or kit content layer exists yet: the demo has only its own layer. Layering is tested with layers made in
+  tests.
+- `generate` requests are checked and stored but not run (E7). Anchors are an empty, unsaved `LevelAnchors`
+  resource; a spawn at an anchor warns and uses the level origin until E12.
+- Reload does not touch a prefab's children. Changing a child's data takes effect on new entities.
+- A `spawn` with both `name` and `count` above 1 gives every entity the same name; nothing warns about it.
+- Level-name lookups scan the `Name` store each time. A name index can replace it if profiling asks for one.
+- Content errors show in the terminal and the page's console, not in an overlay. The 2D layer (E8) can show them.
 

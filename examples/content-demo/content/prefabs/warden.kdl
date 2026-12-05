@@ -1,0 +1,6 @@
+// The browser check edits `max` below and expects the live warden to change without a page reload.
+prefab "warden" {
+    health hp=10 max=60
+    regen rate=2
+    banner "warden-name"
+}

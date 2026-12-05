@@ -12,10 +12,13 @@
     "examples/*"
   ],
   "scripts": {
-    "check": "tsc -p packages/engine && tsc -p examples/smoke && tsc -p tools && tsc -p tests",
+    "check": "tsc -p packages/engine && tsc -p examples/smoke && tsc -p examples/content-demo && tsc -p tools && tsc -p tests",
     "test": "vitest run",
+    "content:check": "node packages/engine/src/content/dev/cli.ts check",
+    "content:build": "node packages/engine/src/content/dev/cli.ts build",
     "lint:boundaries": "node tools/boundaries/cli.ts",
     "accept:smoke": "playwright test --trace off tests/accept/smoke.spec.ts",
+    "accept:content-reload": "playwright test --trace off tests/accept/content-reload.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts"
   },

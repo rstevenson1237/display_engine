@@ -22,6 +22,9 @@ export interface Area {
 export const ENGINE_AREAS: Record<string, Area> = {
   'core/': { layer: 'core', sim: true },
   'content/': { layer: 'core', sim: true },
+  // The content compiler's Node and Vite entry points: they read files and watch folders, so the simulation rules
+  // do not apply. Nothing in the sim imports them.
+  'content/dev/': { layer: 'client', sim: false },
   'physics/': { layer: 'simulation', sim: true },
   'nav/': { layer: 'simulation', sim: true },
   'ai/': { layer: 'simulation', sim: true },
