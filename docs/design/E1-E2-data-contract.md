@@ -2,7 +2,7 @@
 
 - **Purpose:** Build the engine core (E1) and the KDL content module (E2) against one fixed contract for how game data is defined, stored, written in content files, and saved.
 - **For:** The Sonnet or Opus sessions that build E1 and E2, and later sessions that add modules on top.
-- **Version:** 1, 2026-11-15. Status: design, not built.
+- **Version:** 1, 2026-11-15. Status: E1 built 2026-12-05 (section 9). E2 not built.
 - **Instead of this:** For why the engine is shaped this way, read [the engine plan](../PLAN.md). For the artgen generation interface, read [the artgen generation design](A1-A3-artgen-generation.md).
 
 ## Contents
@@ -15,6 +15,7 @@
 - [6. Files to create](#6-files-to-create)
 - [7. Tests that define done](#7-tests-that-define-done)
 - [8. Left open for the build sessions](#8-left-open-for-the-build-sessions)
+- [9. E1: what was built](#9-e1-what-was-built)
 
 ## 1. Summary
 
@@ -671,3 +672,62 @@ These are yours to decide. None of them changes the contract.
 
 Decided against, so do not add them: change tracking on fields, map and union value types, more than one way to
 write a value in KDL, expressions in rules, and patching part of a record from a later layer.
+
+## 9. E1: what was built
+
+### 9.1. What was built
+
+The core module, `display-engine/core`, in the files section 6 lists, each with a test file beside it.
+
+| Part | File |
+|---|---|
+| The fifteen value types, `.state()`, defaults, deep copies, save and load, and the five define functions | `schema.ts` |
+| Ids with a 20-bit index and a 12-bit generation, the free list, save and load | `entity.ts` |
+| Component stores, cached queries in ascending index order, queued changes inside systems, add and remove hooks, parent cascade on despawn, resources | `world.ts` |
+| The seven tick stages and six frame stages, `after` and `before`, order checks | `schedule.ts` |
+| Events with a read position per system, kept for two ticks, and listeners after each tick | `events.ts` |
+| Commands delivered next tick, ordered by player then send order, and the recording | `commands.ts` |
+| sfc32 seeded by splitmix32, a stream per system and named streams, `hash32`, `seedFor` | `random.ts` |
+| The snapshot in 4.9, restore, canonical JSON, FNV-1a 64-bit state hash | `snapshot.ts` |
+| `Transform`, `Parent`, `Name`, `Origin`, `worldTransform` | `components.ts` |
+| The `Plugin` type and the name and `requires` checks | `plugin.ts` |
+| `createSim` | `sim.ts` |
+
+All fourteen tests in 7.1 pass. Test 13 is the boundary lint test that E0 wrote (`tools/boundaries/lint.test.ts`),
+because the E0 lint already enforces section 4.11. On a 4-core cloud container the speed test (20 systems, each
+looping over a two-component query that matches about 4,400 of 10,000 entities) takes a median of 0.12 ms a tick.
+
+### 9.2. Where it differs from the design
+
+These settle points the note left loose. None changes the contract.
+
+- **When a command arrives.** A command is delivered in the first tick that starts after it is sent. Sent during
+  tick N, it arrives in N + 1. Sent between ticks, it arrives in the next tick.
+- **How long an event is kept.** In the tick it was raised and the next one, then dropped at the end of that tick.
+- **Random streams.** A system's stream is named `system:<name>`. `world.random()` outside a system draws from the
+  stream `world`.
+- **Builder defaults are in memory units.** `t.angle(x)` and `t.rot(x, y, z)` take radians. `t.rot` applies its
+  angles y, then x, then z. A list's default is `t.list(item, { value: [...] })`.
+- **Resources not saved.** `defineResource(name, () => value)` makes a resource that is rebuilt at start-up and never
+  saved, for things like caches. A resource with a schema is saved, and restore loads it into the existing object,
+  so systems that hold it stay valid.
+- **Replacing a component** with `add` calls the remove hook for the old data, then the add hook for the new.
+- **`spawn` takes a bare component** for its defaults, as well as `Component.with({...})`.
+- **Additions to `Sim`.** `recording()`, `replay(records)` (queues recorded commands for their ticks) and
+  `runFrameStage(stage, dt)` for the E3 browser host.
+- **Locking.** Listeners and frame stages run with the world locked: `spawn`, `add`, `remove`, `despawn` and `emit`
+  throw there. Field writes cannot be caught.
+- **Ordering by name across stages is an error**, not ignored. The message says to order by stage.
+- **`worldTransform` returns a three.js `Matrix4`** and has no cache.
+- **`Action` in the core is only a name and a schema**, so plugins can list actions. E2 gives actions behaviour.
+- **Query iteration reuses one result object.** It made for-of five times faster. Spreading and for-of are safe.
+
+### 9.3. What was not done
+
+- `world.instantiate`, filling `Origin`, and the four core kinds (`prefab`, `level`, `language`, `game`). They need
+  the content store, so E2 adds them.
+- Despawn finds children by scanning the `Parent` store. That costs time in proportion to the number of parented
+  entities on each despawn. A child index can replace it if profiling asks for one.
+- A failed system leaves the changes it queued in the queue. The sim is not meant to continue after a system throws.
+- A generation wraps after 4,096 reuses of one index, as section 4.1 allows, so a very old stale id could match again.
+
