@@ -6,9 +6,13 @@
   "description": "A reusable three.js game engine: a browser-free core, optional client modules and genre kits.",
   "license": "MIT",
   "exports": {
-    "./core": "./src/core/index.ts"
+    "./core": "./src/core/index.ts",
+    "./content": "./src/content/index.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"
+  },
+  "dependencies": {
+    "@bgotink/kdl": "0.4.2"
   }
 }

@@ -13,6 +13,8 @@ import { World } from './world.ts';
 export interface ContentSource {
   /** The hash of the compiled content. A snapshot only restores into a sim with the same hash. */
   readonly hash: string;
+  /** Plugins the content brings, such as the content module's own. Installed just after the core plugin. */
+  readonly plugins?: readonly Plugin[];
 }
 
 export interface SimOptions {
@@ -61,10 +63,11 @@ export const corePlugin: Plugin = { name: 'core', components: CORE_COMPONENTS };
 export function createSim(options: SimOptions = {}): Sim {
   const tickRate = options.tickRate ?? 60;
   if (!(tickRate > 0)) throw new Error(`tickRate must be above 0, not ${tickRate}`);
-  const plugins = [corePlugin, ...(options.plugins ?? [])];
+  const plugins = [corePlugin, ...(options.content?.plugins ?? []), ...(options.plugins ?? [])];
   const registry = registerPlugins(plugins);
   const order = orderSystems(registry.systems, registry.ownerOf);
-  const contentHash = options.content?.hash ?? '';
+  // Read each time: reload during development replaces the content and its hash.
+  const contentHashNow = (): string => options.content?.hash ?? '';
   const world = new World({
     components: registry.components,
     resources: registry.resources,
@@ -134,7 +137,7 @@ export function createSim(options: SimOptions = {}): Sim {
 
     snapshot() {
       if (inTick) throw new Error('sim.snapshot is only possible between ticks');
-      const snap = saveWorld(world, registry, contentHash);
+      const snap = saveWorld(world, registry, contentHashNow());
       for (const p of plugins) if (p.save !== undefined) snap.plugins[p.name] = p.save(sim);
       return snap;
     },
@@ -144,6 +147,7 @@ export function createSim(options: SimOptions = {}): Sim {
       if (snapshot.format !== SNAPSHOT_FORMAT) {
         throw new Error(`cannot restore: snapshot format ${snapshot.format}, this engine reads ${SNAPSHOT_FORMAT}`);
       }
+      const contentHash = contentHashNow();
       if (snapshot.content !== contentHash) {
         throw new Error(`cannot restore: the snapshot was made with content ${snapshot.content || '(none)'}, `
           + `this sim runs ${contentHash || '(none)'}`);
