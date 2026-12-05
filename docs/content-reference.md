@@ -107,6 +107,209 @@ Written `render-settings "<id>"`.
 | `quality` | the id of a quality | "medium" | config | property |
 | `snap-distance` | a number | 2 | config | property |
 
+### `first-person-camera`
+
+Written `first-person-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `eye-height` | a number | 1.6 | config | property |
+| `pitch-min` | an angle in degrees | -85 | config | property |
+| `pitch-max` | an angle in degrees | 85 | config | property |
+
+### `third-person-camera`
+
+Written `third-person-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `height` | a number | 1.5 | config | property |
+| `distance` | a number | 4 | config | property |
+| `min-distance` | a number | 1.5 | config | property |
+| `max-distance` | a number | 8 | config | property |
+| `shoulder` | a number | 0 | config | property |
+| `pitch` | an angle in degrees | 15 | config | property |
+| `pitch-min` | an angle in degrees | -30 | config | property |
+| `pitch-max` | an angle in degrees | 70 | config | property |
+| `lag` | a number | 0 | config | property |
+
+### `strategy-camera`
+
+Written `strategy-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 50 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `distance` | a number | 20 | config | property |
+| `min-distance` | a number | 8 | config | property |
+| `max-distance` | a number | 50 | config | property |
+| `pitch` | an angle in degrees | 55 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+| `bounds-min` | 2 numbers | 0 0 | config | child node |
+| `bounds-max` | 2 numbers | 0 0 | config | child node |
+
+### `top-down-camera`
+
+Written `top-down-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `height` | a number | 15 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+
+### `isometric-camera`
+
+Written `isometric-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 45 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `pitch` | an angle in degrees | 35.264 | config | property |
+| `distance` | a number | 30 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+
+### `free-camera`
+
+Written `free-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `speed` | a number | 6 | config | property |
+| `start` | 3 numbers | 0 2 5 | config | child node |
+| `pitch` | an angle in degrees | 0 | config | property |
+| `pitch-min` | an angle in degrees | -89 | config | property |
+| `pitch-max` | an angle in degrees | 89 | config | property |
+
+### `camera-settings`
+
+Written `camera-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `blend` | a number | 0.5 | config | property |
+| `shake-angle` | an angle in degrees | 4 | config | property |
+| `shake-offset` | a number | 0.08 | config | property |
+| `shake-frequency` | a number | 12 | config | property |
+| `shake-decay` | a number | 1.5 | config | property |
+
+### `camera-shake`
+
+Written `camera-shake "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `trauma` | a number | 0.4 | config | property |
+
+### `input-context`
+
+Written `input-context "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `active` | #true or #false | #false | config | property |
+| `blocks` | #true or #false | #false | config | property |
+| `pointer-lock` | #true or #false | #false | config | property |
+
+### `action`
+
+Written `action "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `context` | the id of a input-context | "play" | config | property |
+| `keys` | a list of one of "Space", "KeyA", "KeyB", "KeyC", "KeyD", "KeyE", "KeyF", "KeyG", "KeyH", "KeyI", "KeyJ", "KeyK", "KeyL", "KeyM", "KeyN", "KeyO", "KeyP", "KeyQ", "KeyR", "KeyS", "KeyT", "KeyU", "KeyV", "KeyW", "KeyX", "KeyY", "KeyZ", "Digit0", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Enter", "Escape", "Tab", "Backspace", "Delete", "Insert", "Home", "End", "PageUp", "PageDown", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight", "ControlLeft", "ControlRight", "AltLeft", "AltRight", "MetaLeft", "MetaRight", "CapsLock", "Backquote", "Minus", "Equal", "BracketLeft", "BracketRight", "Backslash", "Semicolon", "Quote", "Comma", "Period", "Slash", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadSubtract", "NumpadMultiply", "NumpadDivide", "NumpadDecimal", "NumpadEnter", "Mouse0", "Mouse1", "Mouse2" | (empty) | config | child node |
+| `pad` | a list of one of "A", "B", "X", "Y", "LeftBumper", "RightBumper", "LeftTrigger", "RightTrigger", "Select", "Start", "LeftStickPress", "RightStickPress", "DPadUp", "DPadDown", "DPadLeft", "DPadRight", "Home" | (empty) | config | child node |
+
+### `axis`
+
+Written `axis "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `context` | the id of a input-context | "play" | config | property |
+| `keys` | a list of one of "Space", "KeyA", "KeyB", "KeyC", "KeyD", "KeyE", "KeyF", "KeyG", "KeyH", "KeyI", "KeyJ", "KeyK", "KeyL", "KeyM", "KeyN", "KeyO", "KeyP", "KeyQ", "KeyR", "KeyS", "KeyT", "KeyU", "KeyV", "KeyW", "KeyX", "KeyY", "KeyZ", "Digit0", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Enter", "Escape", "Tab", "Backspace", "Delete", "Insert", "Home", "End", "PageUp", "PageDown", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight", "ControlLeft", "ControlRight", "AltLeft", "AltRight", "MetaLeft", "MetaRight", "CapsLock", "Backquote", "Minus", "Equal", "BracketLeft", "BracketRight", "Backslash", "Semicolon", "Quote", "Comma", "Period", "Slash", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadSubtract", "NumpadMultiply", "NumpadDivide", "NumpadDecimal", "NumpadEnter", "Mouse0", "Mouse1", "Mouse2" | (empty) | config | child node |
+| `pad` | a list of one of "LeftStickX", "LeftStickY", "RightStickX", "RightStickY", "LeftTrigger", "RightTrigger" | (empty) | config | child node |
+| `mouse` | one of "none", "wheel", "x", "y" | "none" | config | property |
+| `scale` | a number | 1 | config | property |
+| `deadzone` | a number | 0.15 | config | property |
+
+### `axis2`
+
+Written `axis2 "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `context` | the id of a input-context | "play" | config | property |
+| `keys` | a list of one of "Space", "KeyA", "KeyB", "KeyC", "KeyD", "KeyE", "KeyF", "KeyG", "KeyH", "KeyI", "KeyJ", "KeyK", "KeyL", "KeyM", "KeyN", "KeyO", "KeyP", "KeyQ", "KeyR", "KeyS", "KeyT", "KeyU", "KeyV", "KeyW", "KeyX", "KeyY", "KeyZ", "Digit0", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Enter", "Escape", "Tab", "Backspace", "Delete", "Insert", "Home", "End", "PageUp", "PageDown", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight", "ControlLeft", "ControlRight", "AltLeft", "AltRight", "MetaLeft", "MetaRight", "CapsLock", "Backquote", "Minus", "Equal", "BracketLeft", "BracketRight", "Backslash", "Semicolon", "Quote", "Comma", "Period", "Slash", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "NumpadAdd", "NumpadSubtract", "NumpadMultiply", "NumpadDivide", "NumpadDecimal", "NumpadEnter", "Mouse0", "Mouse1", "Mouse2" | (empty) | config | child node |
+| `pad` | a list of one of "LeftStick", "RightStick", "DPad" | (empty) | config | child node |
+| `mouse` | one of "none", "move" | "none" | config | property |
+| `scale` | a number | 1 | config | property |
+| `deadzone` | a number | 0.15 | config | property |
+
 ## Components
 
 ### `transform` (Transform)

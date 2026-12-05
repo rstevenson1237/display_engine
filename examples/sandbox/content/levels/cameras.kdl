@@ -1,0 +1,35 @@
+// The camera level (docs/design/E4-input-and-cameras.md section 4): the room, the greybox shapes and a player pill
+// that walks with `move`, relative to the camera.
+level "cameras" {
+    environment background="#06070c" {
+        fog "#06070c" near=10 far=24
+        ambient "#8090b0" intensity=0.8
+        sun "#fff0d0" intensity=0.8 {
+            direction -0.4 -1 -0.3
+        }
+    }
+    spawn "floor"
+    spawn "wall" {
+        at 0 0 -3
+    }
+    spawn "crate" {
+        at -2 0 -1.6
+        facing 20
+    }
+    spawn "ball" {
+        at -0.5 0 -1.8
+    }
+    spawn "post" {
+        at 0.2 0 -1.8
+    }
+    spawn "spike" {
+        at 1.6 0 -1.6
+    }
+    spawn "warden" name="warden" {
+        at 0.9 0 -0.6
+    }
+    spawn "player" name="player" {
+        at 0 0 1
+        facing 180
+    }
+}

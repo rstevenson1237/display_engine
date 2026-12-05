@@ -51,6 +51,15 @@ Kits (`kit-common`, `kit-fps`, `kit-tps`, `kit-rts`) are already known to the li
    run `npm run art:sync`. For checks, run the page with `?loop=manual` and step it from the hook, as the sandbox does.
    See docs/design/E3-render-and-art.md.
 
+## Read input and move cameras
+
+From E4 (docs/design/E4-input-and-cameras.md). Write actions and axes in the game's `input.kdl` and list
+`inputContent` (`display-engine/input`) in `content.config.ts`. In the page, list `inputPlugin()` before any plugin that
+reads it. Game code turns input into commands in a client plugin's `client(engine).frameStart`, before the frame's
+ticks; it never changes the world itself. Camera rigs are KDL records (`third-person-camera "follow" look="look"`) that
+`engine.cameras.use(id, { target })` makes active; until then the game places `engine.camera` itself. Send
+`engine.cameras.yaw` in commands for camera-relative movement. The sandbox's `cameras` level shows all of it.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

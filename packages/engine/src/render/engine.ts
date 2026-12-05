@@ -1,8 +1,10 @@
 // createEngine: the browser host (docs/design/E3-render-and-art.md section 5, data contract 4.10). It owns a sim, turns
 // real time into fixed ticks, and after each frame's ticks makes the three.js scene match the world through views.
 
-import { PerspectiveCamera, Scene, WebGLRenderer, type Material, type Mesh } from 'three';
-import { createSim, type Entity, type FrameStage, type Plugin, type Sim, type World } from '../core/index.ts';
+import {
+  Object3D, OrthographicCamera, PerspectiveCamera, Scene, WebGLRenderer, type Camera, type Material, type Mesh,
+} from 'three';
+import { createSim, Transform, type Entity, type FrameStage, type Plugin, type Sim, type World } from '../core/index.ts';
 import {
   loadLevel as simLoadLevel, LevelState, type ComponentsRecord, type Content, type PrefabRecord,
 } from '../content/index.ts';
@@ -13,6 +15,8 @@ import { DebugLines } from './debug.ts';
 import { bufferSize, type DisplaySettings, type QualitySettings } from './display.ts';
 import { greyboxLoaders, shapeView } from './greybox.ts';
 import { EnvironmentView, lightView, type ShadowSwitch } from './lights.ts';
+import { CameraDirector, type ControlSource } from './rigs/director.ts';
+import { type CameraPose, type TargetPose } from './rigs/rigs.ts';
 import { ViewSet, type FrameInfo, type ViewContext, type ViewType } from './views.ts';
 
 /** What a client plugin's asset loaders may use. */
@@ -26,6 +30,17 @@ export interface AssetEnv {
 export interface ClientPlugin extends Plugin {
   views?: readonly ViewType[];
   assets?(env: AssetEnv): Record<string, Loader>;
+  /** Joins the frame: called once the engine is made, in plugin order (E4 design note 1). */
+  client?(engine: Engine): ClientPart;
+}
+
+/** A client plugin's part in the frame. */
+export interface ClientPart {
+  /** Before the frame's ticks, with the frame time in seconds: read devices, send commands. */
+  frameStart?(dt: number): void;
+  /** Named input for camera rigs. The first part that has one provides it. */
+  readonly controls?: ControlSource;
+  dispose?(): void;
 }
 
 export interface EngineOptions {
@@ -63,8 +78,16 @@ export interface Engine {
   readonly renderer: WebGLRenderer;
   readonly scene: Scene;
   readonly canvas: HTMLCanvasElement;
-  /** The camera. Phase E4 drives it with rigs; until then, move it yourself. */
+  /** The perspective camera. While no rig is active the game moves it itself. */
   readonly camera: PerspectiveCamera;
+  /** The orthographic camera that rigs with a view height use. */
+  readonly orthoCamera: OrthographicCamera;
+  /** The camera drawn in the last frame: `camera`, or `orthoCamera` for an orthographic rig. */
+  readonly view: Camera;
+  /** The camera rigs (E4 design note 3.3). */
+  readonly cameras: CameraDirector;
+  /** Named input from the first client part that provides it, such as the input plugin's. */
+  readonly controls: ControlSource | undefined;
   readonly assets: AssetStore;
   readonly views: ViewSet;
   readonly debug: DebugLines;
@@ -100,6 +123,12 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   if (display.internalHeight > 0) canvas.style.imageRendering = 'pixelated';
   const scene = new Scene();
   const camera = new PerspectiveCamera(70, 1, 0.05, 80);
+  const orthoCamera = new OrthographicCamera(-1, 1, 1, -1, 0.05, 80);
+  let view: PerspectiveCamera | OrthographicCamera = camera;
+  const cameras = new CameraDirector(content);
+  const parts: ClientPart[] = [];
+  let controls: ControlSource | undefined;
+  const targetObject = new Object3D();
 
   const assets = new AssetStore({ warn: warnSink });
   registerPlaceholder(assets);
@@ -139,6 +168,46 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     renderer.setSize(size.width, size.height, false);
     camera.aspect = Math.max(1, w) / Math.max(1, h);
     camera.updateProjectionMatrix();
+    fitOrtho();
+  };
+
+  /** Sizes the orthographic camera to its view height and the canvas's aspect ratio. */
+  const fitOrtho = (): void => {
+    const half = Math.max(orthoCamera.top, 0.01);
+    const aspect = Math.max(1, cssSize[0]!) / Math.max(1, cssSize[1]!);
+    orthoCamera.left = -half * aspect;
+    orthoCamera.right = half * aspect;
+    orthoCamera.bottom = -half;
+    orthoCamera.updateProjectionMatrix();
+  };
+
+  /** Where a rig's target is this frame: the tick blend, as its view is placed. */
+  let frameAlpha = 0;
+  const targetPose = (e: Entity): TargetPose | undefined => {
+    if (!world.isAlive(e) || !world.has(e, Transform)) return undefined;
+    blender.place(world, e, targetObject, frameAlpha);
+    return { position: targetObject.position, rotation: targetObject.quaternion };
+  };
+
+  /** Puts a rig's pose on the camera it needs, and makes that camera the one drawn. */
+  const applyPose = (p: CameraPose): void => {
+    if (p.viewHeight > 0) {
+      view = orthoCamera;
+      if (orthoCamera.top !== p.viewHeight / 2 || orthoCamera.near !== p.near) {
+        orthoCamera.top = p.viewHeight / 2;
+        orthoCamera.near = p.near;
+        fitOrtho();
+      }
+    } else {
+      view = camera;
+      if (camera.fov !== p.fov || camera.near !== p.near) {
+        camera.fov = p.fov;
+        camera.near = p.near;
+        camera.updateProjectionMatrix();
+      }
+    }
+    view.position.copy(p.position);
+    view.quaternion.copy(p.rotation);
   };
 
   const applyQuality = (): void => {
@@ -154,6 +223,8 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     shadows.shadowMapSize = quality.shadowMapSize;
     camera.far = quality.drawDistance;
     camera.updateProjectionMatrix();
+    orthoCamera.far = quality.drawDistance;
+    orthoCamera.updateProjectionMatrix();
     environment.drawDistance = quality.drawDistance;
     resize(true);
   };
@@ -222,10 +293,14 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     resize();
     stage('input', frameDt);
     stage('update', frameDt);
+    frameAlpha = alpha;
+    const rigPose = cameras.update(frameDt, controls, targetPose);
+    if (rigPose === undefined) view = camera;
+    else applyPose(rigPose);
     stage('camera', frameDt);
-    camera.updateMatrixWorld();
-    const frame: FrameInfo = { tick: world.tick, alpha, dt: world.dt, camera };
-    environment.update(content, level, shadows, camera);
+    view.updateMatrixWorld();
+    const frame: FrameInfo = { tick: world.tick, alpha, dt: world.dt, camera: view };
+    environment.update(content, level, shadows, view);
     world.locked('drawing', () => {
       views.sync(frame, (e: Entity, root) => blender.place(world, e, root, alpha));
     });
@@ -233,10 +308,14 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     stage('sync', frameDt);
     stage('render', frameDt);
     debug.flush();
-    if (!lost) renderer.render(scene, camera);
+    if (!lost) renderer.render(scene, view);
     debug.clear();
     stage('ui', frameDt);
     timings.draw = performance.now() - start;
+  };
+
+  const frameStart = (dt: number): void => {
+    for (const part of parts) part.frameStart?.(dt);
   };
 
   const loop = (now: number): void => {
@@ -251,12 +330,15 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       n += 1;
     }
     if (n === MAX_TICKS_PER_FRAME) accumulator = Math.min(accumulator, world.dt);
+    frameStart(seconds);
     runTicks(n);
     drawFrame(accumulator / world.dt, seconds);
   };
 
   const engine: Engine = {
-    sim, world, content, renderer, scene, canvas, camera, assets, views, debug, timings,
+    sim, world, content, renderer, scene, canvas, camera, orthoCamera, cameras, assets, views, debug, timings,
+    get view() { return view; },
+    get controls() { return controls; },
     get level() { return level; },
     get quality() { return qualityId; },
 
@@ -271,6 +353,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     },
 
     advance(ticks, alpha = 0) {
+      frameStart(ticks * world.dt);
       runTicks(ticks);
       drawFrame(alpha, ticks * world.dt);
     },
@@ -302,6 +385,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       cancelAnimationFrame(rafId);
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
+      for (const part of parts) part.dispose?.();
       views.dispose();
       levelGroup?.release();
       environment.dispose();
@@ -311,6 +395,12 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     },
   };
 
+  for (const p of plugins as ClientPlugin[]) {
+    const part = p.client?.(engine);
+    if (part === undefined) continue;
+    parts.push(part);
+    controls ??= part.controls;
+  }
   applyQuality();
   if ((options.loop ?? 'auto') === 'auto') rafId = requestAnimationFrame(loop);
   return engine;
