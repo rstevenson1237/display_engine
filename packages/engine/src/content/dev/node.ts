@@ -3,9 +3,9 @@
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { type Plugin } from '../core/index.ts';
-import { compileContent, contentJson, contentTs, type CompileResult, type ContentLayer } from './compile.ts';
-import { contentReference } from './reference.ts';
+import { type Plugin } from '../../core/index.ts';
+import { compileContent, contentJson, contentTs, type CompileResult, type ContentLayer } from '../compile.ts';
+import { contentReference } from '../reference.ts';
 
 /** A game's content set-up: its `content.config.ts` exports one of these as default. */
 export interface ContentConfig {

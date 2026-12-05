@@ -6,7 +6,8 @@ export type Command =
   | { name: 'help' }
   | { name: 'examples' }
   | { name: 'screenshot'; example: string; out: string; width: number; height: number; build: boolean }
-  | { name: 'checks'; skipAccept: boolean };
+  | { name: 'checks'; skipAccept: boolean }
+  | { name: 'content'; build: boolean };
 
 export const USAGE = `Usage: npm run session -- <command> [options]
 
@@ -18,6 +19,8 @@ Commands:
       --width <px>             Page width (default 960).
       --height <px>            Page height (default 600).
       --no-build               Serve the last build instead of building again.
+  content                      Check every game's KDL content and print each error as file:line:column CODE message.
+      --build                  Also write the generated files and content references.
   checks                       Run every check a phase must pass, in order, and print one line per check.
       --skip-accept            Leave out the browser checks.
   help                         Show this text.
@@ -37,6 +40,7 @@ export function parseCommand(argv: string[]): Command {
         height: { type: 'string' },
         'no-build': { type: 'boolean', default: false },
         'skip-accept': { type: 'boolean', default: false },
+        build: { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
       },
     });
@@ -66,6 +70,9 @@ export function parseCommand(argv: string[]): Command {
     case 'checks':
       expectArgs(name, rest, 0);
       return { name, skipAccept: values['skip-accept'] };
+    case 'content':
+      expectArgs(name, rest, 0);
+      return { name, build: values.build };
     default:
       throw new UsageError(`Unknown command "${name}". Run "npm run session -- help" for the list.`);
   }

@@ -10,10 +10,10 @@
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { compileRegistry } from './compile.ts';
-import { formatError, formatWarning } from './errors.ts';
+import { compileRegistry } from '../compile.ts';
+import { formatError, formatWarning } from '../errors.ts';
 import { compileGame, outputsOf, staleFiles, writeChanged, type ContentConfig } from './node.ts';
-import { contentReference } from './reference.ts';
+import { contentReference } from '../reference.ts';
 
 const root = process.cwd();
 const command = process.argv[2] ?? 'check';

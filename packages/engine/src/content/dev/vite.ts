@@ -5,8 +5,8 @@
 
 import path from 'node:path';
 import { type Plugin as VitePlugin } from 'vite';
-import { formatError } from './errors.ts';
-import { type CompiledContent } from './kinds.ts';
+import { formatError } from '../errors.ts';
+import { type CompiledContent } from '../kinds.ts';
 import { compileGame, outputsOf, writeChanged, type ContentConfig } from './node.ts';
 
 /** The custom HMR event that carries newly compiled content to the page. */
@@ -38,8 +38,15 @@ export function contentPlugin(config: ContentConfig): VitePlugin {
     configureServer(server) {
       const dirs = config.layers.map((l) => path.resolve(root, l));
       server.watcher.add(dirs);
+      // Saving a file can fire more than one event, the first while the file is still empty, so wait for quiet.
+      let timer: ReturnType<typeof setTimeout> | undefined;
       const onChange = (file: string): void => {
         if (!file.endsWith('.kdl') || !dirs.some((d) => file.startsWith(d + path.sep))) return;
+        if (timer !== undefined) clearTimeout(timer);
+        timer = setTimeout(recompile, 80);
+      };
+      const recompile = (): void => {
+        timer = undefined;
         const result = compile();
         if (result.content === undefined) {
           const lines = result.errors.map(formatError);

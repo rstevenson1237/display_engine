@@ -1,5 +1,5 @@
 // The session tool: commands that let a Claude session check the engine and its games without a person watching.
-// docs/PLAN.md section 9.1 lists where it grows: content checks (E2), running a level for some ticks, replays (E15)
+// docs/PLAN.md section 9.1 lists where it grows: content checks (E2, `content`), running a level for some ticks, replays (E15)
 // and the benchmark (E16).
 //
 //   npm run session -- help
@@ -25,6 +25,8 @@ async function run(cmd: Command): Promise<number> {
       return screenshot(cmd);
     case 'checks':
       return checks(cmd.skipAccept);
+    case 'content':
+      return spawnSync('npm', ['run', '--silent', cmd.build ? 'content:build' : 'content:check'], { cwd: repoRoot, stdio: 'inherit' }).status ?? 1;
   }
 }
 
@@ -47,7 +49,7 @@ async function screenshot(cmd: Extract<Command, { name: 'screenshot' }>): Promis
 }
 
 function checks(skipAccept: boolean): number {
-  const scripts = ['check', 'test', 'lint:boundaries'];
+  const scripts = ['check', 'test', 'content:check', 'lint:boundaries'];
   if (!skipAccept) {
     const specs = readdirSync(path.join(repoRoot, 'tests/accept')).filter((f) => f.endsWith('.spec.ts'));
     scripts.push(...specs.map((f) => `accept:${f.replace(/\.spec\.ts$/, '')}`));
