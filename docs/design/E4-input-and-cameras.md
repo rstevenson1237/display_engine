@@ -4,7 +4,7 @@
   pointer lock) and the camera rigs with shake and blending between rigs.
 - **For:** The session that builds E4, and the kits that read input and drive cameras (E5 camera collision, E11, E13,
   E14).
-- **Version:** 1, 2026-12-05. Status: being built.
+- **Version:** 1, 2026-12-05. Status: built 2026-12-05 (sections 7 to 9).
 - **Read first:** [the plan](../PLAN.md) sections 5.2, 5.4 and phase E4, and [the E3 design](E3-render-and-art.md)
   sections 3, 5 and 6. The plan marks E4 as a Sonnet phase, so this is the short note that 11.1 asks for. It changes
   neither earlier note.
@@ -238,3 +238,55 @@ In the browser (`npm run accept:cameras`):
 3. **Switching.** `KeyC` steps through all six rigs in order, each pose differs from the last, and the blend finishes
    after `blend` seconds of steps. A stored picture of the isometric rig.
 4. **Rebinding.** Rebinding `next-camera` to `KeyX` makes `KeyX` switch rig and `KeyC` not, and survives a page reload.
+
+## 7. What was built
+
+| Part | Where |
+|---|---|
+| Control names: keyboard codes, mouse buttons, the standard gamepad mapping | `packages/engine/src/input/controls.ts` |
+| The input kinds (`input-context`, `action`, `axis`, `axis2`) and `inputContent` for content configs | `input/kinds.ts` |
+| Device state with per-frame press counts, mouse and wheel movement, pads, release on focus loss | `input/devices.ts` |
+| The binding map: contexts with blocking, held, pressed and released actions, axes with deadzones, rebinding | `input/bindings.ts` |
+| Saving rebinding as differences, in `localStorage` or memory | `input/store.ts` |
+| Browser listeners, pad polling, pointer lock, `capture` | `input/browser.ts` |
+| `inputPlugin()`, which game code reads input from | `input/plugin.ts` |
+| The rig kinds, `camera-settings` and `camera-shake` | `packages/engine/src/scene/cameras.ts`, `packages/engine/content/camera.kdl` |
+| The six rigs, `blendPose` | `render/rigs/rigs.ts` |
+| Trauma shake | `render/rigs/shake.ts` |
+| `engine.cameras`, the orthographic camera, `engine.view`, the client hook (`client`, `frameStart`, `controls`) | `render/rigs/director.ts`, `render/engine.ts` |
+| The sandbox's `cameras` level: a player that walks by command, six rigs on `KeyC`, shake on `KeyV` | `examples/sandbox/` |
+| Six browser checks | `tests/accept/cameras.spec.ts` (`npm run accept:cameras`) |
+
+All of section 6 passes. In Node: tests 1 to 3 in `input/input.test.ts`, 4 to 6 and the director in
+`render/rigs/rigs.test.ts`, and the walk command's repeatable hash in `examples/sandbox/src/game.test.ts`. In headless
+Chromium: actions from keys and a mouse button with the player walking forward from the camera, contexts, mouse
+look, all six rigs in order with their blends and a stored isometric picture, shake, and rebinding that survives a
+reload. E3's sandbox pictures did not change.
+
+## 8. Where it differs from the design
+
+- **Zoom has one direction.** A positive zoom moves the camera farther out, so the wheel turned toward the player
+  zooms out, and a key pair is written in, out (`keys "Equal" "Minus"`). `zoom-step` is metres per unit of mouse
+  delta and per second at a full key or trigger.
+- **The top-down and isometric rigs have `pan-speed`**, as the strategy rig does, for when they have no target. The
+  free rig has a starting `pitch`. A first-person rig always starts level.
+- **The rig runs just before the `camera` frame stage**, not after it, so frame systems in that stage see the pose
+  that will be drawn.
+- **The content reference lists every control name** in the `keys` rows, because the list is a `oneOf`. It is long,
+  but it is what lets the content check catch a misspelt key with a suggestion.
+- **The engine-wide content reference now includes the input kinds**, beside the scene kinds.
+- **The sandbox's controls skip walking under the free and strategy rigs**, which use `move` themselves.
+
+## 9. What was not done
+
+- Camera collision: E5 sets `engine.cameras.probe`. Until then the third-person arm keeps its length.
+- Player settings for input: sensitivity, inverted look, hold or toggle for held actions, and a screen for
+  rebinding. They belong with the settings store in E8; `rebind`, `capture` and `shakeScale` are ready for it.
+- Gamepads and pointer lock are not exercised in the browser checks: headless Chromium has no pad, and pointer lock
+  needs a real user gesture. The pad maths is covered in Node; pointer lock was written to the browser's API.
+- Touch controls, which the plan leaves for a later device module.
+- Turning the isometric rig in 90 degree steps. Its `turn` axis turns it smoothly.
+- The E2 gap stays: content reload does not touch a prefab's child entities. It is content work, not E4's.
+- The ideas from the Pelagos review fall outside E4: a shader warm-up behind a progress screen belongs with level
+  loading (E3's `loadLevel` progress) and the 2D layer (E8), seeded worlds with E7 and E12, and a performance
+  overlay with the debug module (the host already reports `timings`).
