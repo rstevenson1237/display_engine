@@ -1,0 +1,671 @@
+{
+  "format": 1,
+  "hash": "7ac8c4728182f0fb",
+  "kinds": {
+    "action": {
+      "jump": {
+        "context": "play",
+        "keys": [
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      }
+    },
+    "axis": {
+      "zoom": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "Equal",
+          "Minus"
+        ],
+        "mouse": "wheel",
+        "pad": [],
+        "scale": 0.01
+      }
+    },
+    "axis2": {
+      "look": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [],
+        "mouse": "move",
+        "pad": [
+          "RightStick"
+        ],
+        "scale": 1
+      },
+      "move": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyW",
+          "KeyS",
+          "KeyA",
+          "KeyD"
+        ],
+        "mouse": "none",
+        "pad": [
+          "LeftStick"
+        ],
+        "scale": 1
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "course",
+        "tickRate": 30,
+        "title": "Third-person slice"
+      }
+    },
+    "input-context": {
+      "play": {
+        "active": true,
+        "blocks": false,
+        "pointerLock": true
+      }
+    },
+    "level": {
+      "course": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8425648,
+              "intensity": 1.4
+            },
+            "background": 724244,
+            "fog": {
+              "color": 724244,
+              "far": 55,
+              "near": 25
+            },
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.3,
+                -1,
+                -0.4
+              ],
+              "intensity": 1
+            }
+          }
+        },
+        "generate": [],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "set",
+                "data": {
+                  "components": {
+                    "Shape": {
+                      "color": 4251776
+                    }
+                  },
+                  "entity": "@checkpoint"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "checkpoint-passed",
+            "filters": {},
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "spawn",
+                "data": {
+                  "spawn": {
+                    "anchor": null,
+                    "components": {
+                      "Transform": {
+                        "position": [
+                          8,
+                          0,
+                          8
+                        ]
+                      }
+                    },
+                    "count": 1,
+                    "name": "beacon",
+                    "prefab": "beacon"
+                  }
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "finished",
+            "filters": {},
+            "name": null,
+            "once": true
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": null,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "ground"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -15
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "edge"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  15
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "edge"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -15,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "edge"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  15,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "edge"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -6,
+                  5,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "lamp"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  6,
+                  5,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "lamp"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  8
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -4,
+                  0,
+                  -2.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "pillar"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -6,
+                  0,
+                  -5.25
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "pillar"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -7
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  9,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hurdle"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Checkpoint": {
+                "order": 1
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  3
+                ]
+              }
+            },
+            "count": 1,
+            "name": "pad-1",
+            "prefab": "pad"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Checkpoint": {
+                "order": 2
+              },
+              "Transform": {
+                "position": [
+                  -8,
+                  0,
+                  -8
+                ]
+              }
+            },
+            "count": 1,
+            "name": "pad-2",
+            "prefab": "pad"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Checkpoint": {
+                "order": 3
+              },
+              "Transform": {
+                "position": [
+                  8,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": "pad-3",
+            "prefab": "pad"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Checkpoint": {
+                "order": 4
+              },
+              "Transform": {
+                "position": [
+                  8,
+                  0,
+                  8
+                ]
+              }
+            },
+            "count": 1,
+            "name": "pad-4",
+            "prefab": "pad"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  12
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "runner"
+          }
+        ]
+      }
+    },
+    "prefab": {
+      "beacon": {
+        "children": [],
+        "components": {
+          "Light": {
+            "color": 6356880,
+            "decay": 1.2,
+            "intensity": 4,
+            "kind": "point",
+            "range": 10
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 4251776,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              4,
+              0.6
+            ]
+          }
+        }
+      },
+      "edge": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 5923440,
+            "kind": "box",
+            "size": [
+              30,
+              3,
+              0.5
+            ]
+          }
+        }
+      },
+      "ground": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 3949648,
+            "kind": "plane",
+            "size": [
+              30,
+              0,
+              30
+            ]
+          }
+        }
+      },
+      "hurdle": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 11569216,
+            "kind": "box",
+            "size": [
+              12,
+              0.45,
+              0.4
+            ]
+          }
+        }
+      },
+      "lamp": {
+        "children": [],
+        "components": {
+          "Light": {
+            "color": 16767144,
+            "decay": 1.2,
+            "intensity": 8,
+            "kind": "point",
+            "range": 20
+          }
+        }
+      },
+      "pad": {
+        "children": [],
+        "components": {
+          "Checkpoint": {},
+          "Collider": {
+            "sensor": true
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 4219088,
+            "kind": "box",
+            "size": [
+              2,
+              0.05,
+              2
+            ]
+          }
+        }
+      },
+      "pillar": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 9206378,
+            "kind": "cylinder",
+            "size": [
+              1,
+              2.4,
+              1
+            ]
+          }
+        }
+      },
+      "runner": {
+        "children": [],
+        "components": {
+          "CharacterBody": {
+            "airControl": 0.6,
+            "gravityScale": 1.6,
+            "height": 1.6,
+            "jumpSpeed": 5.5,
+            "radius": 0.3
+          },
+          "Runner": {
+            "speed": 5
+          },
+          "Shape": {
+            "color": 14737648,
+            "kind": "capsule",
+            "size": [
+              0.6,
+              1.6,
+              0.6
+            ]
+          }
+        }
+      },
+      "wall": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 8028044,
+            "kind": "box",
+            "size": [
+              10,
+              1.6,
+              0.5
+            ]
+          }
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 160,
+        "resolutionScale": 1,
+        "shadowMapSize": 2048
+      },
+      "low": {
+        "drawDistance": 40,
+        "resolutionScale": 0.75,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 80,
+        "resolutionScale": 1,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    },
+    "third-person-camera": {
+      "orbit": {
+        "distance": 6,
+        "fov": 70,
+        "height": 1.4,
+        "lag": 0.15,
+        "look": "look",
+        "lookSpeed": 0.003490658503988659,
+        "maxDistance": 10,
+        "minDistance": 3,
+        "move": "",
+        "near": 0.05,
+        "pitch": 0.4363323129985824,
+        "pitchMax": 1.2217304763960306,
+        "pitchMin": -0.5235987755982988,
+        "probeRadius": 0.2,
+        "probeReturn": 0.3,
+        "shoulder": 0,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "zoom",
+        "zoomStep": 1
+      }
+    }
+  },
+  "text": {}
+}

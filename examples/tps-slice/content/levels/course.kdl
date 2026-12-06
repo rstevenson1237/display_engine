@@ -1,0 +1,79 @@
+// The third-person course (docs/design/E6-greybox-slices.md): four pads, crossed in order, each with something in the
+// way. A wall stands between the start and pad 1, two pillars on the line to pad 2, a long wall across the way to
+// pad 3, and a hurdle to jump before pad 4. A crossed pad turns green; after the last a beacon rises on it.
+level "course" {
+    environment background="#0b0d14" {
+        fog "#0b0d14" near=25 far=55
+        ambient "#8090b0" intensity=1.4
+        sun "#fff0d0" intensity=1 {
+            direction -0.3 -1 -0.4
+        }
+    }
+    spawn "ground"
+    spawn "edge" {
+        at 0 0 -15
+    }
+    spawn "edge" {
+        at 0 0 15
+    }
+    spawn "edge" {
+        at -15 0 0
+        facing 90
+    }
+    spawn "edge" {
+        at 15 0 0
+        facing 90
+    }
+    spawn "lamp" {
+        at -6 5 0
+    }
+    spawn "lamp" {
+        at 6 5 0
+    }
+    spawn "wall" {
+        at 0 0 8
+    }
+    spawn "pillar" {
+        at -4 0 -2.5
+    }
+    spawn "pillar" {
+        at -6 0 -5.25
+    }
+    spawn "wall" {
+        at 0 0 -7
+        facing 90
+    }
+    spawn "hurdle" {
+        at 9 0 0
+    }
+    spawn "pad" name="pad-1" {
+        at 0 0 3
+        checkpoint order=1
+    }
+    spawn "pad" name="pad-2" {
+        at -8 0 -8
+        checkpoint order=2
+    }
+    spawn "pad" name="pad-3" {
+        at 8 0 -10
+        checkpoint order=3
+    }
+    spawn "pad" name="pad-4" {
+        at 8 0 8
+        checkpoint order=4
+    }
+    spawn "runner" name="player" {
+        at 0 0 12
+        facing 180
+    }
+    on "checkpoint-passed" {
+        set "@checkpoint" {
+            shape color="#40e080"
+        }
+    }
+    on "finished" once=#true {
+        spawn "beacon" name="beacon" {
+            at 8 0 8
+        }
+    }
+}

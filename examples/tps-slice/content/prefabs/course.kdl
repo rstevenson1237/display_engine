@@ -1,0 +1,55 @@
+// The course's things. A `collider` with no shape takes the entity's greybox shape.
+prefab "ground" {
+    shape "plane" color="#3c4450" {
+        size 30 0 30
+    }
+    collider
+}
+prefab "edge" {
+    shape "box" color="#5a6270" {
+        size 30 3 0.5
+    }
+    collider
+}
+prefab "wall" {
+    shape "box" color="#7a7f8c" {
+        size 10 1.6 0.5
+    }
+    collider
+}
+prefab "pillar" {
+    shape "cylinder" color="#8c7a6a" {
+        size 1 2.4 1
+    }
+    collider
+}
+// Higher than a step (0.3 m) and lower than a jump.
+prefab "hurdle" {
+    shape "box" color="#b08840" {
+        size 12 0.45 0.4
+    }
+    collider
+}
+prefab "lamp" {
+    light "point" color="#ffd8a8" intensity=8 range=20 decay=1.2
+}
+prefab "pad" {
+    shape "box" color="#4060d0" cast-shadow=#false {
+        size 2 0.05 2
+    }
+    collider sensor=#true
+    checkpoint
+}
+prefab "runner" {
+    shape "capsule" color="#e0e0f0" {
+        size 0.6 1.6 0.6
+    }
+    character-body radius=0.3 height=1.6 jump-speed=5.5 gravity-scale=1.6 air-control=0.6
+    runner speed=5
+}
+prefab "beacon" {
+    shape "cylinder" color="#40e080" cast-shadow=#false {
+        size 0.6 4 0.6
+    }
+    light "point" color="#60ff90" intensity=4 range=10 decay=1.2
+}

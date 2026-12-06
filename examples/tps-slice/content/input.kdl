@@ -1,0 +1,18 @@
+// The third-person slice's input: run relative to the camera, jump, orbit and zoom the camera with the mouse.
+
+input-context "play" active=#true pointer-lock=#true
+
+action "jump" context="play" {
+    keys "Space"
+    pad "A"
+}
+axis2 "move" context="play" {
+    keys "KeyW" "KeyS" "KeyA" "KeyD"
+    pad "LeftStick"
+}
+axis2 "look" context="play" mouse="move" {
+    pad "RightStick"
+}
+axis "zoom" context="play" mouse="wheel" scale=0.01 {
+    keys "Equal" "Minus"
+}
