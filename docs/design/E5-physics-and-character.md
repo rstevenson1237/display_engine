@@ -4,7 +4,7 @@
   casts, events, layers, debug drawing, state save) and the character body. The third-person rig gains camera collision.
 - **For:** The session that builds E5, and the phases that move things through walls and floors: E6's slices, the
   kits (E11, E13, E14) and navigation (E10).
-- **Version:** 1, 2026-12-06.
+- **Version:** 1, 2026-12-06. Status: built 2026-12-06 (sections 9 to 11).
 - **Read first:** [the plan](../PLAN.md) sections 5.2, 5.4 and phase E5, [the data contract](E1-E2-data-contract.md)
   sections 4 and 5, and [the E4 design](E4-input-and-cameras.md) section 3. The plan marks the character body as
   Opus work; this note is its design. It changes no earlier note.
@@ -227,3 +227,55 @@ In the browser (`npm run accept:physics`):
    the room.
 3. **Trigger.** Walking onto the pad counts one trigger.
 4. A stored picture of the room after the crates settle.
+
+## 9. What was built
+
+| Part | Where |
+|---|---|
+| Loading Rapier's deterministic build (0.21.0) | `packages/engine/src/physics/rapier.ts` |
+| `rigid-body`, `collider`, `character-body` | `physics/components.ts` |
+| `physics-settings`, `physics-layer`, the `collision`, `trigger` and `landed` events, `physicsContent` | `physics/kinds.ts` |
+| Layer bits and interaction groups | `physics/layers.ts` |
+| `PhysicsWorld`: rebuild, push, step, pull, events, characters, casts, the camera probe, debug lines, save and restore | `physics/world.ts` |
+| The character body's mover | `physics/character.ts` |
+| `physicsPlugin()`, `physicsOf()`, the client half that sets the camera probe and the line sink | `physics/plugin.ts` |
+| The probe radius and the arm that eases back out (`probe-radius`, `probe-return`) | `render/rigs/rigs.ts`, `scene/cameras.ts` |
+| The sandbox's `room` level, the `hero`, a `jump` command and action, `KeyB` for debug lines | `examples/sandbox/` |
+| Five browser checks | `tests/accept/physics.spec.ts` (`npm run accept:physics`) |
+
+All of section 8 passes. In Node: tests 1 to 8 in `physics/physics.test.ts` (the budget test runs 200 boxes and 10
+characters well under 4 ms a tick), test 9 in `render/rigs/rigs.test.ts`, and the room settling with its player
+grounded in `examples/sandbox/src/room.test.ts`. In headless Chromium: the crates settle and a stored picture of the
+room matches; holding `KeyW` crosses the pad (one trigger), climbs the stairs to 0.6 m and stops at the far wall; the
+ledge stops the player and the 25 degree ramp does not; the 50 degree ramp stops it; with its back to a wall the
+camera's arm shortens and the camera stays in the room. E3's and E4's pictures did not change.
+
+## 10. Where it differs from the design
+
+- **`ignores` is a child node.** A list field is written `physics-layer "debris" { ignores "player" "debris" }`, as
+  every list in the content is; section 2.2 now shows it so.
+- **A fixed collider needs no `Transform`.** A level spawn with no `at` has none, so a fixed collider without one
+  sits at the origin, as its shape is drawn. A dynamic or kinematic body or a character without one is not made.
+- **Edges count as ground only from below.** An edge under a steep cast normal is walkable only when it touches the
+  bottom half-sphere of the capsule and the surface beyond is no more than the radius above the feet. Without that, a
+  character that had walked off a ledge hung on its side face. A character rolls off an edge over at most its radius.
+- **Dropping onto ground can lift.** The drop onto walkable ground may raise the capsule by up to `skin`, so a
+  character that ends a step-up nearer a floor than `skin` is put back on top of it instead of floating inside it.
+- **The physics world exposes `raw`**, Rapier's world, for what the module does not wrap yet. It is replaced on restore.
+- **The sandbox room's player starts at z = 1.5**, not against the back wall, so the camera has room behind it, and
+  `KeyB` turns debug lines on. The browser checks split the ledge and the steep ramp into two tests.
+- **The engine-wide content reference lists the physics kinds and components**, beside scene and input.
+
+## 11. What was not done
+
+- Moving platforms that carry a character, crouching, and pushing a character out of a body that moved into it
+  (section 4). Kinematic bodies push dynamic ones, but not characters.
+- Joints, more than one collider per body (a child entity's collider makes its own body rather than joining its
+  parent's), triangle meshes and height fields. E12's levels from maps will want the last two.
+- A change to `Transform.scale` or to a collider's fields after its body is made does nothing until the component is
+  removed and added again.
+- Content reload does not reapply `physics-settings` or `physics-layer`; a page reload does.
+- Debug lines are not exercised in the browser checks: they draw through `engine.debug`, which E3 checks, and Rapier's
+  line buffers. `KeyB` in the room shows them.
+- Character feel (speeds, jump height, gravity scale, air control) is tuned only as far as the tests need. It is
+  Robert's to tune in the sandbox, as the plan's risk table says.

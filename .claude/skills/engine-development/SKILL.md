@@ -60,6 +60,15 @@ ticks; it never changes the world itself. Camera rigs are KDL records (`third-pe
 `engine.cameras.use(id, { target })` makes active; until then the game places `engine.camera` itself. Send
 `engine.cameras.yaw` in commands for camera-relative movement. The sandbox's `cameras` level shows all of it.
 
+## Physics and characters
+
+From E5 (docs/design/E5-physics-and-character.md). Content configs list `physicsContent` (`display-engine/physics`);
+the sim and the page take `await physicsPlugin()`, which loads Rapier first. A `collider` with no shape takes the
+entity's `shape`; without a `rigid-body` it is fixed. Game systems move a `character-body` by setting its `move` and
+`jump` in the `step` stage, never its `Transform`. Casts go through `physicsOf(world)` (`ray`, `sphereCast`,
+`overlapSphere`). The physics plugin sets `engine.cameras.probe` itself. Leak checks read `physicsOf(world).bodies`.
+The sandbox's `room` level shows all of it.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the
