@@ -60,7 +60,9 @@ physics-settings "default" skin=0.02 solver-iterations=4 {
     gravity 0 -9.81 0
 }
 physics-layer "player"
-physics-layer "debris" ignores="player" "debris"
+physics-layer "debris" {
+    ignores "player" "debris"
+}
 ```
 
 | Kind | Fields |
