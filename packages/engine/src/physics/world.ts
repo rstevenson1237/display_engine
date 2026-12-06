@@ -72,6 +72,7 @@ interface Rec {
 
 const IDENTITY = { x: 0, y: 0, z: 0, w: 1 };
 const DOWN = { x: 0, y: -1, z: 0 };
+const NO_TRANSFORM = { position: new Vector3(), rotation: new Quaternion(), scale: new Vector3(1, 1, 1) } as const;
 
 /** One sim's physics. Find it with `physicsOf(world)`. */
 export class PhysicsWorld {
@@ -186,12 +187,14 @@ export class PhysicsWorld {
   #build(e: Entity): void {
     const world = this.#world;
     if (!world.isAlive(e)) return;
-    const tr = world.get(e, Transform);
-    if (tr === undefined) return;
     const R = this.#R;
     const character = world.get(e, CharacterBody);
     const collider = world.get(e, Collider);
     const rb = world.get(e, RigidBody);
+    // Something that moves needs a Transform to move; a fixed collider without one sits at the origin.
+    const tr = world.get(e, Transform) ?? (character === undefined && (rb === undefined || rb.type === 'fixed')
+      ? NO_TRANSFORM : undefined);
+    if (tr === undefined) return;
 
     if (character !== undefined) {
       if ((collider !== undefined || rb !== undefined) && !this.#warned.has(e)) {

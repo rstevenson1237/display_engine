@@ -2,11 +2,12 @@
 import { defineContentConfig, ENGINE_CONTENT } from 'display-engine/content/node';
 import { scenePlugin } from 'display-engine/scene';
 import { inputContent } from 'display-engine/input';
+import { physicsContent } from 'display-engine/physics';
 import { game } from './src/sim/game.ts';
 
 export default defineContentConfig({
   title: 'sandbox',
   layers: [ENGINE_CONTENT, 'content', 'art.gen'],
-  plugins: [scenePlugin, inputContent, game],
+  plugins: [scenePlugin, physicsContent, inputContent, game],
   art: { exportDir: 'public/assets' },
 });

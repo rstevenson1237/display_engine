@@ -8,7 +8,9 @@ export const content = loadContent(data as CompiledContent);
 export const Actions = {
   "back": "back",
   "fire": "fire",
+  "jump": "jump",
   "next-camera": "next-camera",
+  "physics-debug": "physics-debug",
   "shake": "shake",
 } as const;
 export type ActionId = keyof typeof Actions;
@@ -72,6 +74,7 @@ export const Levels = {
   "cameras": "cameras",
   "empty": "empty",
   "missing": "missing",
+  "room": "room",
   "sandbox": "sandbox",
 } as const;
 export type LevelId = keyof typeof Levels;
@@ -94,16 +97,24 @@ export type PackId = keyof typeof Packs;
 
 export const Prefabs = {
   "ball": "ball",
+  "block": "block",
   "crate": "crate",
+  "crate-body": "crate-body",
   "floor": "floor",
   "ghost": "ghost",
   "ghoul": "ghoul",
+  "hero": "hero",
   "lamp": "lamp",
   "mover": "mover",
+  "pad": "pad",
   "pill": "pill",
   "player": "player",
   "post": "post",
+  "ramp": "ramp",
+  "room-floor": "room-floor",
+  "room-wall": "room-wall",
   "spike": "spike",
+  "steep-ramp": "steep-ramp",
   "wall": "wall",
   "warden": "warden",
 } as const;

@@ -42,6 +42,10 @@ export const ThirdPersonCameraKind = defineKind('third-person-camera', {
   pitchMax: t.angle(deg(70)),
   /** Seconds for the pivot to close most of the gap to the target; 0 follows exactly. */
   lag: t.num(0),
+  /** The radius of the ball that camera collision casts, in metres. */
+  probeRadius: t.num(0.2),
+  /** Seconds for the arm to ease most of the way back out once nothing is in the way; 0 jumps back. */
+  probeReturn: t.num(0.3),
 });
 
 export const StrategyCameraKind = defineKind('strategy-camera', {

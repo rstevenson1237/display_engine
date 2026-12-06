@@ -3,10 +3,12 @@ import { Vector3 } from 'three';
 import { createSim, Transform } from 'display-engine/core';
 import { findByName, loadLevel } from 'display-engine/content';
 import { Animator, scenePlugin } from 'display-engine/scene';
+import { physicsPlugin } from 'display-engine/physics';
 import { content } from './content.gen.ts';
 import { game, Patrol, Stress, Walk } from './sim/game.ts';
 
-const make = () => createSim({ content, plugins: [scenePlugin, game], seed: 1, tickRate: content.game.tickRate });
+const physics = await physicsPlugin();
+const make = () => createSim({ content, plugins: [scenePlugin, physics, game], seed: 1, tickRate: content.game.tickRate });
 
 describe('the sandbox sim', () => {
   it('walks the player only by walk commands, and the same commands give the same state hash', () => {

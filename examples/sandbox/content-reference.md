@@ -154,6 +154,8 @@ Written `third-person-camera "<id>"`.
 | `pitch-min` | an angle in degrees | -30 | config | property |
 | `pitch-max` | an angle in degrees | 70 | config | property |
 | `lag` | a number | 0 | config | property |
+| `probe-radius` | a number | 0.2 | config | property |
+| `probe-return` | a number | 0.3 | config | property |
 
 ### `strategy-camera`
 
@@ -263,6 +265,24 @@ Written `camera-shake "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `trauma` | a number | 0.4 | config | property |
+
+### `physics-settings`
+
+Written `physics-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `gravity` | 3 numbers | 0 -9.81 0 | config | child node |
+| `skin` | a number | 0.02 | config | property |
+| `solver-iterations` | a whole number | 4 | config | property |
+
+### `physics-layer`
+
+Written `physics-layer "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `ignores` | a list of the id of a physics-layer | (empty) | config | child node |
 
 ### `input-context`
 
@@ -426,6 +446,53 @@ Written `camera-cycle "<id>"`.
 
 No fields.
 
+### `rigid-body` (RigidBody)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `type` | one of "dynamic", "kinematic", "fixed" | "dynamic" | config | property, or argument 1 |
+| `mass` | a number | 0 | config | property |
+| `gravity-scale` | a number | 1 | config | property |
+| `linear-damping` | a number | 0 | config | property |
+| `angular-damping` | a number | 0.05 | config | property |
+| `ccd` | #true or #false | #false | config | property |
+| `lock-rotation` | #true or #false | #false | config | property |
+| `can-sleep` | #true or #false | #true | config | property |
+| `velocity` | 3 numbers | 0 0 0 | state | child node |
+| `spin` | 3 numbers | 0 0 0 | state | child node |
+
+### `collider` (Collider)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `shape` | one of "auto", "box", "sphere", "capsule", "cylinder", "cone" | "auto" | config | property, or argument 1 |
+| `size` | 3 numbers | 1 1 1 | config | child node |
+| `offset` | 3 numbers | 0 0 0 | config | child node |
+| `layer` | the id of a physics-layer | "" | config | property |
+| `sensor` | #true or #false | #false | config | property |
+| `friction` | a number | 0.5 | config | property |
+| `restitution` | a number | 0 | config | property |
+| `density` | a number | 1 | config | property |
+| `events` | #true or #false | #false | config | property |
+
+### `character-body` (CharacterBody)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `radius` | a number | 0.3 | config | property |
+| `height` | a number | 1.8 | config | property |
+| `step-height` | a number | 0.3 | config | property |
+| `max-slope` | an angle in degrees | 45 | config | property |
+| `jump-speed` | a number | 5 | config | property |
+| `gravity-scale` | a number | 1 | config | property |
+| `air-control` | a number | 1 | config | property |
+| `push` | a number | 0 | config | property |
+| `layer` | the id of a physics-layer | "" | config | property |
+| `move` | 3 numbers | 0 0 0 | state | child node |
+| `jump` | #true or #false | #false | state | property |
+| `velocity` | 3 numbers | 0 0 0 | state | child node |
+| `grounded` | #true or #false | #false | state | property |
+
 ### `patrol` (Patrol)
 
 | Name | Type | Default | Kind | Written as |
@@ -472,6 +539,29 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `level` | text | "" | config | property |
+
+### `collision`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `a` | an entity's name | (none) | state | property |
+| `b` | an entity's name | (none) | state | property |
+| `started` | #true or #false | #false | config | property |
+
+### `trigger`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `sensor` | an entity's name | (none) | state | property |
+| `other` | an entity's name | (none) | state | property |
+| `entered` | #true or #false | #false | config | property |
+
+### `landed`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property |
+| `speed` | a number | 0 | config | property |
 
 ## Actions
 
