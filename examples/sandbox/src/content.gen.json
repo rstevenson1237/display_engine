@@ -1,7 +1,123 @@
 {
   "format": 1,
-  "hash": "65a4a16bf800d1b1",
+  "hash": "a707b5ee6eae4a71",
   "kinds": {
+    "action": {
+      "back": {
+        "context": "menu",
+        "keys": [
+          "Escape"
+        ],
+        "pad": [
+          "B"
+        ]
+      },
+      "fire": {
+        "context": "play",
+        "keys": [
+          "Mouse0"
+        ],
+        "pad": [
+          "RightBumper"
+        ]
+      },
+      "next-camera": {
+        "context": "play",
+        "keys": [
+          "KeyC"
+        ],
+        "pad": [
+          "Y"
+        ]
+      },
+      "shake": {
+        "context": "play",
+        "keys": [
+          "KeyV"
+        ],
+        "pad": []
+      }
+    },
+    "axis": {
+      "turn": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyQ",
+          "KeyE"
+        ],
+        "mouse": "none",
+        "pad": [],
+        "scale": 1
+      },
+      "zoom": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "Equal",
+          "Minus"
+        ],
+        "mouse": "wheel",
+        "pad": [],
+        "scale": 0.01
+      }
+    },
+    "axis2": {
+      "look": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [],
+        "mouse": "move",
+        "pad": [
+          "RightStick"
+        ],
+        "scale": 1
+      },
+      "move": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyW",
+          "KeyS",
+          "KeyA",
+          "KeyD"
+        ],
+        "mouse": "none",
+        "pad": [
+          "LeftStick"
+        ],
+        "scale": 1
+      }
+    },
+    "camera-cycle": {
+      "default": {
+        "rigs": [
+          "follow",
+          "eyes",
+          "overview",
+          "iso",
+          "above",
+          "fly"
+        ]
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
     "display": {
       "pixel": {
         "antialias": false,
@@ -14,6 +130,48 @@
         "maxPixelRatio": 2
       }
     },
+    "first-person-camera": {
+      "eyes": {
+        "eyeHeight": 0.6,
+        "fov": 70,
+        "look": "look",
+        "lookSpeed": 0.003490658503988659,
+        "move": "",
+        "near": 0.05,
+        "pitchMax": 1.4835298641951802,
+        "pitchMin": -1.4835298641951802,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "",
+        "zoomStep": 1
+      }
+    },
+    "free-camera": {
+      "fly": {
+        "fov": 70,
+        "look": "look",
+        "lookSpeed": 0.003490658503988659,
+        "move": "move",
+        "near": 0.05,
+        "pitch": -0.3490658503988659,
+        "pitchMax": 1.5533430342749535,
+        "pitchMin": -1.5533430342749535,
+        "speed": 3,
+        "start": [
+          0,
+          2.5,
+          5
+        ],
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "",
+        "zoomStep": 1
+      }
+    },
     "game": {
       "": {
         "kits": [],
@@ -24,7 +182,190 @@
         "title": "Sandbox"
       }
     },
+    "input-context": {
+      "menu": {
+        "active": false,
+        "blocks": true,
+        "pointerLock": false
+      },
+      "play": {
+        "active": true,
+        "blocks": false,
+        "pointerLock": true
+      }
+    },
+    "isometric-camera": {
+      "iso": {
+        "distance": 12,
+        "fov": 70,
+        "look": "",
+        "lookSpeed": 0.003490658503988659,
+        "move": "",
+        "near": 0.05,
+        "panSpeed": 1,
+        "pitch": 0.6154729074232804,
+        "turn": "turn",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 7,
+        "yaw": 0.7853981633974483,
+        "zoom": "zoom",
+        "zoomStep": 1
+      }
+    },
     "level": {
+      "cameras": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8425648,
+              "intensity": 0.8
+            },
+            "background": 395020,
+            "fog": {
+              "color": 395020,
+              "far": 24,
+              "near": 10
+            },
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.4,
+                -1,
+                -0.3
+              ],
+              "intensity": 0.8
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "floor"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -3
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -2,
+                  0,
+                  -1.6
+                ],
+                "rotation": [
+                  0,
+                  0.17364817766693033,
+                  0,
+                  0.984807753012208
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crate"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -0.5,
+                  0,
+                  -1.8
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ball"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0.2,
+                  0,
+                  -1.8
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "post"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  1.6,
+                  0,
+                  -1.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spike"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0.9,
+                  0,
+                  -0.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": "warden",
+            "prefab": "warden"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  1
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "player"
+          }
+        ]
+      },
       "empty": {
         "blocks": {},
         "generate": [],
@@ -431,6 +772,23 @@
           }
         }
       },
+      "player": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 14737648,
+            "kind": "capsule",
+            "size": [
+              0.35,
+              0.9,
+              0.35
+            ]
+          },
+          "Walker": {
+            "speed": 2
+          }
+        }
+      },
       "post": {
         "children": [],
         "components": {
@@ -699,11 +1057,80 @@
         ]
       }
     },
+    "strategy-camera": {
+      "overview": {
+        "boundsMax": [
+          4,
+          4
+        ],
+        "boundsMin": [
+          -4,
+          -4
+        ],
+        "distance": 9,
+        "fov": 50,
+        "look": "",
+        "lookSpeed": 0.003490658503988659,
+        "maxDistance": 14,
+        "minDistance": 4,
+        "move": "move",
+        "near": 0.05,
+        "panSpeed": 1,
+        "pitch": 0.9599310885968813,
+        "turn": "turn",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "zoom",
+        "zoomStep": 1
+      }
+    },
     "stress": {
       "default": {
         "perRow": 40,
         "prefab": "mover",
         "spacing": 0.8
+      }
+    },
+    "third-person-camera": {
+      "follow": {
+        "distance": 3.2,
+        "fov": 70,
+        "height": 1,
+        "lag": 0,
+        "look": "look",
+        "lookSpeed": 0.003490658503988659,
+        "maxDistance": 6,
+        "minDistance": 1.5,
+        "move": "",
+        "near": 0.05,
+        "pitch": 0.3490658503988659,
+        "pitchMax": 1.2217304763960306,
+        "pitchMin": -0.5235987755982988,
+        "shoulder": 0,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "zoom",
+        "zoomStep": 1
+      }
+    },
+    "top-down-camera": {
+      "above": {
+        "fov": 70,
+        "height": 9,
+        "look": "",
+        "lookSpeed": 0.003490658503988659,
+        "move": "",
+        "near": 0.05,
+        "panSpeed": 1,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 8,
+        "yaw": 0,
+        "zoom": "zoom",
+        "zoomStep": 1
       }
     }
   },

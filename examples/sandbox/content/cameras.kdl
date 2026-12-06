@@ -1,0 +1,17 @@
+// The sandbox's camera rigs. `next-camera` steps through them in the order the cycle lists.
+
+third-person-camera "follow" look="look" zoom="zoom" distance=3.2 height=1 pitch=20 min-distance=1.5 max-distance=6
+first-person-camera "eyes" look="look" eye-height=0.6
+strategy-camera "overview" move="move" zoom="zoom" turn="turn" distance=9 min-distance=4 max-distance=14 pitch=55 {
+    bounds-min -4 -4
+    bounds-max 4 4
+}
+isometric-camera "iso" zoom="zoom" turn="turn" view-height=7 distance=12
+top-down-camera "above" zoom="zoom" height=9 view-height=8
+free-camera "fly" look="look" move="move" speed=3 pitch=-20 {
+    start 0 2.5 5
+}
+
+camera-cycle "default" {
+    rigs "follow" "eyes" "overview" "iso" "above" "fly"
+}

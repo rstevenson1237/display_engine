@@ -6,4 +6,8 @@ export {
 export {
   ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind, Environment, SCENE_KINDS,
 } from './kinds.ts';
+export {
+  FirstPersonCameraKind, ThirdPersonCameraKind, StrategyCameraKind, TopDownCameraKind, IsometricCameraKind, FreeCameraKind,
+  CameraSettingsKind, CameraShakeKind, RIG_KINDS, CAMERA_KINDS, type RigKind,
+} from './cameras.ts';
 export { scenePlugin } from './plugin.ts';

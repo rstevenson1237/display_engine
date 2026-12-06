@@ -5,13 +5,71 @@ import data from './content.gen.json' with { type: 'json' };
 
 export const content = loadContent(data as CompiledContent);
 
+export const Actions = {
+  "back": "back",
+  "fire": "fire",
+  "next-camera": "next-camera",
+  "shake": "shake",
+} as const;
+export type ActionId = keyof typeof Actions;
+
+export const Axiss = {
+  "turn": "turn",
+  "zoom": "zoom",
+} as const;
+export type AxisId = keyof typeof Axiss;
+
+export const Axis2s = {
+  "look": "look",
+  "move": "move",
+} as const;
+export type Axis2Id = keyof typeof Axis2s;
+
+export const CameraCycles = {
+  "default": "default",
+} as const;
+export type CameraCycleId = keyof typeof CameraCycles;
+
+export const CameraSettingss = {
+  "default": "default",
+} as const;
+export type CameraSettingsId = keyof typeof CameraSettingss;
+
+export const CameraShakes = {
+  "heavy": "heavy",
+  "light": "light",
+} as const;
+export type CameraShakeId = keyof typeof CameraShakes;
+
 export const Displays = {
   "pixel": "pixel",
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
 
+export const FirstPersonCameras = {
+  "eyes": "eyes",
+} as const;
+export type FirstPersonCameraId = keyof typeof FirstPersonCameras;
+
+export const FreeCameras = {
+  "fly": "fly",
+} as const;
+export type FreeCameraId = keyof typeof FreeCameras;
+
+export const InputContexts = {
+  "menu": "menu",
+  "play": "play",
+} as const;
+export type InputContextId = keyof typeof InputContexts;
+
+export const IsometricCameras = {
+  "iso": "iso",
+} as const;
+export type IsometricCameraId = keyof typeof IsometricCameras;
+
 export const Levels = {
+  "cameras": "cameras",
   "empty": "empty",
   "missing": "missing",
   "sandbox": "sandbox",
@@ -43,6 +101,7 @@ export const Prefabs = {
   "lamp": "lamp",
   "mover": "mover",
   "pill": "pill",
+  "player": "player",
   "post": "post",
   "spike": "spike",
   "wall": "wall",
@@ -76,10 +135,25 @@ export const Sprites = {
 } as const;
 export type SpriteId = keyof typeof Sprites;
 
+export const StrategyCameras = {
+  "overview": "overview",
+} as const;
+export type StrategyCameraId = keyof typeof StrategyCameras;
+
 export const Stresss = {
   "default": "default",
 } as const;
 export type StressId = keyof typeof Stresss;
+
+export const ThirdPersonCameras = {
+  "follow": "follow",
+} as const;
+export type ThirdPersonCameraId = keyof typeof ThirdPersonCameras;
+
+export const TopDownCameras = {
+  "above": "above",
+} as const;
+export type TopDownCameraId = keyof typeof TopDownCameras;
 
 export const Texts = {
 } as const;

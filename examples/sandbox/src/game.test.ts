@@ -4,11 +4,32 @@ import { createSim, Transform } from 'display-engine/core';
 import { findByName, loadLevel } from 'display-engine/content';
 import { Animator, scenePlugin } from 'display-engine/scene';
 import { content } from './content.gen.ts';
-import { game, Patrol, Stress } from './sim/game.ts';
+import { game, Patrol, Stress, Walk } from './sim/game.ts';
 
 const make = () => createSim({ content, plugins: [scenePlugin, game], seed: 1, tickRate: content.game.tickRate });
 
 describe('the sandbox sim', () => {
+  it('walks the player only by walk commands, and the same commands give the same state hash', () => {
+    const run = () => {
+      const sim = make();
+      loadLevel(sim.world, 'cameras');
+      const player = findByName(sim.world, 'player');
+      const start = sim.world.get(player, Transform)!.position.clone();
+      sim.send(Walk, { x: 0, z: -1 });
+      sim.tick(30);
+      sim.send(Walk, { x: 3, z: 4 });
+      sim.tick(15);
+      sim.send(Walk, { x: 0, z: 0 });
+      sim.tick(10);
+      return { sim, moved: sim.world.get(player, Transform)!.position.clone().sub(start) };
+    };
+    const a = run();
+    // 1 s north at 2 m/s, then half a second along (0.6, 0.8), then still.
+    expect(a.moved.x).toBeCloseTo(0.6);
+    expect(a.moved.z).toBeCloseTo(-2 + 0.8);
+    expect(run().sim.hash()).toBe(a.sim.hash());
+  });
+
   it('walks the warden along its patrol, facing the way it goes, and waits at each point', () => {
     const sim = make();
     loadLevel(sim.world, 'sandbox');

@@ -15,3 +15,9 @@ prefab "ghoul" {
 prefab "ghost" {
     art-model "ghost"
 }
+prefab "player" {
+    shape "capsule" color="#e0e0f0" {
+        size 0.35 0.9 0.35
+    }
+    walker speed=2
+}

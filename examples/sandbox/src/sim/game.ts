@@ -1,7 +1,7 @@
 // The sandbox's rules: entities walk a patrol path. Every number lives in content/.
 
 import { Vector3 } from 'three';
-import { defineComponent, defineKind, defineSystem, t, Transform, type Plugin } from 'display-engine/core';
+import { defineCommand, defineComponent, defineKind, defineSystem, t, Transform, type Plugin } from 'display-engine/core';
 import { setAnimation } from 'display-engine/scene';
 
 /** Walk to each point in turn at `speed` metres a second, waiting `wait` seconds at each. */
@@ -27,6 +27,22 @@ export const Stress = defineKind('stress', {
   prefab: t.ref('prefab'),
   spacing: t.num(1),
   perRow: t.int(40),
+});
+
+/** Walks the way its player's last `walk` command said, at `speed` metres a second. */
+export const Walker = defineComponent('Walker', {
+  speed: t.num(1),
+  player: t.int(0),
+  dirX: t.num(0).state(),
+  dirZ: t.num(0).state(),
+});
+
+/** A player's walking direction on the ground, length at most 1. The page sends it when the direction changes. */
+export const Walk = defineCommand('walk', { x: t.num(0), z: t.num(0) });
+
+/** The rigs that the camera key steps through, in order (E4 design note 4). */
+export const CameraCycle = defineKind('camera-cycle', {
+  rigs: t.list(t.str()),
 });
 
 const toward = new Vector3();
@@ -62,10 +78,34 @@ export const patrolSystem = defineSystem({
   },
 });
 
+export const walkSystem = defineSystem({
+  name: 'walk',
+  stage: 'step',
+  run(world, dt) {
+    const walks = world.commands(Walk);
+    for (const e of world.query(Walker, Transform)) {
+      const w = world.get(e, Walker)!;
+      for (const c of walks) {
+        if (c.player !== w.player) continue;
+        const length = Math.hypot(c.data.x, c.data.z);
+        const k = length > 1 ? 1 / length : 1;
+        w.dirX = c.data.x * k;
+        w.dirZ = c.data.z * k;
+      }
+      if (w.dirX === 0 && w.dirZ === 0) continue;
+      const tr = world.get(e, Transform)!;
+      tr.position.x += w.dirX * w.speed * dt;
+      tr.position.z += w.dirZ * w.speed * dt;
+      tr.rotation.setFromAxisAngle(UP, Math.atan2(w.dirX, w.dirZ));
+    }
+  },
+});
+
 export const game: Plugin = {
   name: 'sandbox',
   requires: ['scene'],
-  components: [Patrol],
-  kinds: [Orbit, Stress],
-  systems: [patrolSystem],
+  components: [Patrol, Walker],
+  commands: [Walk],
+  kinds: [Orbit, Stress, CameraCycle],
+  systems: [patrolSystem, walkSystem],
 };

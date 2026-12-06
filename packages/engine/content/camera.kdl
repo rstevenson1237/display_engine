@@ -1,0 +1,7 @@
+// The engine's camera settings (docs/design/E4-input-and-cameras.md section 3.1). A game replaces a record by writing
+// one of the same kind and id.
+
+camera-settings "default" blend=0.5 shake-angle=4 shake-offset=0.08 shake-frequency=12 shake-decay=1.5
+
+camera-shake "light" trauma=0.25
+camera-shake "heavy" trauma=0.6

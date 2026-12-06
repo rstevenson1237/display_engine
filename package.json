@@ -21,6 +21,7 @@
     "accept:smoke": "playwright test --trace off tests/accept/smoke.spec.ts",
     "accept:content-reload": "playwright test --trace off tests/accept/content-reload.spec.ts",
     "accept:sandbox": "playwright test --trace off tests/accept/sandbox.spec.ts",
+    "accept:cameras": "playwright test --trace off tests/accept/cameras.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts"
   },
