@@ -1,0 +1,57 @@
+// The range's things. A `collider` with no shape takes the entity's greybox shape.
+prefab "floor" {
+    shape "plane" color="#3a3f4a" {
+        size 24 0 36
+    }
+    collider
+}
+prefab "wall" {
+    shape "box" color="#59606e" {
+        size 24 3 0.4
+    }
+    collider
+}
+prefab "side-wall" {
+    shape "box" color="#59606e" {
+        size 36 3 0.4
+    }
+    collider
+}
+prefab "cover" {
+    shape "box" color="#6e6658" {
+        size 3 1.2 0.6
+    }
+    collider
+}
+prefab "lamp" {
+    light "point" color="#ffd8a8" intensity=8 range=20 decay=1.2
+}
+prefab "target" {
+    shape "box" color="#d04040" {
+        size 0.8 0.8 0.2
+    }
+    collider
+    target hits=1
+}
+prefab "tough-target" {
+    shape "box" color="#d08a20" {
+        size 1 1 0.3
+    }
+    collider
+    target hits=3
+}
+prefab "player" {
+    shape "capsule" color="#e0e0f0" {
+        size 0.6 1.7 0.6
+    }
+    character-body radius=0.3 height=1.7 jump-speed=5 gravity-scale=1.6
+    walker speed=4
+    shooter eye-height=1.5 range=14 cooldown=0.25
+}
+// Shown when the range is cleared.
+prefab "beacon" {
+    shape "cylinder" color="#40e080" cast-shadow=#false {
+        size 0.6 4 0.6
+    }
+    light "point" color="#60ff90" intensity=4 range=10 decay=1.2
+}

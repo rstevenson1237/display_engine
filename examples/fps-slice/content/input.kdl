@@ -1,0 +1,15 @@
+// The first-person slice's input: walk, look with the mouse, fire.
+
+input-context "play" active=#true pointer-lock=#true
+
+action "fire" context="play" {
+    keys "Mouse0" "KeyF"
+    pad "RightBumper"
+}
+axis2 "move" context="play" {
+    keys "KeyW" "KeyS" "KeyA" "KeyD"
+    pad "LeftStick"
+}
+axis2 "look" context="play" mouse="move" {
+    pad "RightStick"
+}
