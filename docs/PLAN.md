@@ -472,7 +472,7 @@ After E11, phases E12 to E17 can be reordered to suit the first real game. For e
 game repo early.
 
 **Design notes already written.** [The data contract](design/E1-E2-data-contract.md) is the design for E1 and E2, so
-those phases start at the build step. [The E3 design](design/E3-render-and-art.md) specifies the render, assets and artgen modules. [The E4 design](design/E4-input-and-cameras.md) specifies the input module and the camera rigs. [The artgen generation design](design/A1-A3-artgen-generation.md) specifies
+those phases start at the build step. [The E3 design](design/E3-render-and-art.md) specifies the render, assets and artgen modules. [The E4 design](design/E4-input-and-cameras.md) specifies the input module and the camera rigs. [The E5 design](design/E5-physics-and-character.md) specifies the physics module and the character body. [The artgen generation design](design/A1-A3-artgen-generation.md) specifies
 artgen packages A1 to A3 and the artgen part of E7. [The artgen 3D breadth design](design/A4-A6-artgen-3d-breadth.md) specifies packages A4 to
 A6 and what E7, E12 and E14 use from them. [The image_tools handoff](handoff/image_tools-artgen-A1-A6.md) joins both
 artgen designs and the engine-facing contract into one document for the `image_tools` project.

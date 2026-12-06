@@ -79,6 +79,26 @@ describe('rigs (test 4)', () => {
     expect(run('third-person', s, zoomIn, target()).state.distance).toBe(s.minDistance);
   });
 
+  it('the probe shortens the arm at once and lets it back out over probe-return, with its radius', () => {
+    const s = settingsOf('third-person', { distance: 4, height: 1.5, pitch: 0, shoulder: 0, probeRadius: 0.3, probeReturn: 0.3 });
+    const state = startRig('third-person', s, target());
+    const out = pose();
+    let clear = 1.5;
+    const radii: (number | undefined)[] = [];
+    const probe = (_a: Vector3, _b: Vector3, r?: number): number => { radii.push(r); return clear; };
+    stepRig('third-person', state, s, noInput(), target(), 1 / 30, out, probe);
+    expect(state.arm).toBeCloseTo(1.5);
+    expect(out.position.z).toBeCloseTo(-1.5);
+    expect(radii[0]).toBe(0.3);
+    clear = 10;
+    stepRig('third-person', state, s, noInput(), target(), 1 / 30, out, probe);
+    expect(state.arm).toBeGreaterThan(1.5);
+    expect(state.arm).toBeLessThan(4);
+    for (let i = 0; i < 30; i++) stepRig('third-person', state, s, noInput(), target(), 1 / 30, out, probe);
+    expect(state.arm).toBeCloseTo(4, 1);
+    expect(out.position.z).toBeCloseTo(-4, 1);
+  });
+
   it('third-person lag closes the gap over time, not at once', () => {
     const s = settingsOf('third-person', { lag: 0.5 });
     const state = startRig('third-person', s, target());

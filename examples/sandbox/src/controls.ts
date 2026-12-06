@@ -5,7 +5,8 @@ import { Vector3 } from 'three';
 import { findByName } from 'display-engine/content';
 import { forwardOf, rightOf, type ClientPlugin, type Engine } from 'display-engine/render';
 import { type InputPlugin } from 'display-engine/input';
-import { CameraCycle, Walk } from './sim/game.ts';
+import { physicsOf } from 'display-engine/physics';
+import { CameraCycle, Jump, Walk } from './sim/game.ts';
 
 export interface Controls extends ClientPlugin {
   /** Makes the first rig of the cycle active, following the player. */
@@ -40,6 +41,8 @@ export function controlsPlugin(input: InputPlugin): Controls {
         frameStart() {
           if (input.justPressed('next-camera') && index >= 0) use(index + 1);
           if (input.justPressed('shake')) e.cameras.shake('heavy');
+          if (input.justPressed('jump')) e.sim.send(Jump, {});
+          if (input.justPressed('physics-debug')) physicsOf(e.world).debug = !physicsOf(e.world).debug;
           // The free and strategy rigs use `move` themselves; the player walks only under the others.
           const kind = e.cameras.kind;
           const m = kind === 'free' || kind === 'strategy' ? { x: 0, y: 0 } : input.axis2('move');

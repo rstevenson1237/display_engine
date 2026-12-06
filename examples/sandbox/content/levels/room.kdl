@@ -1,0 +1,89 @@
+// The physics room (docs/design/E5-physics-and-character.md section 6): walls, stairs, a walkable and a steep ramp, a
+// ledge too high to step, a stack of crates and a sensor pad. The player walks with `move`, relative to the camera,
+// and jumps with `jump`.
+level "room" {
+    environment background="#06070c" {
+        fog "#06070c" near=12 far=30
+        ambient "#8090b0" intensity=0.8
+        sun "#fff0d0" intensity=0.9 {
+            direction -0.4 -1 -0.3
+        }
+    }
+    spawn "room-floor"
+    spawn "room-wall" {
+        at 0 0 -6
+    }
+    spawn "room-wall" {
+        at 0 0 6
+    }
+    spawn "room-wall" {
+        at -6 0 0
+        facing 90
+    }
+    spawn "room-wall" {
+        at 6 0 0
+        facing 90
+    }
+    spawn "lamp" {
+        at 0 2.2 0
+    }
+    // Three steps of 0.2 m up to a platform, ahead of the player.
+    spawn "block" {
+        at 0 0 -1.2
+        shape {
+            size 1.6 0.2 0.4
+        }
+    }
+    spawn "block" {
+        at 0 0 -1.6
+        shape {
+            size 1.6 0.4 0.4
+        }
+    }
+    spawn "block" {
+        at 0 0 -2.4
+        shape {
+            size 1.6 0.6 1.2
+        }
+    }
+    // A 0.45 m ledge to the player's left: higher than a step.
+    spawn "block" {
+        at -3.5 0 1.5
+        shape {
+            size 2 0.45 2
+        }
+    }
+    // A 25 degree ramp to the player's right, rising along +x from x = 2.
+    spawn "ramp" {
+        at 3.897 0.664 1.5
+        transform {
+            rotation 0 0 25
+        }
+    }
+    // A 50 degree ramp behind the player, rising along +z from z = 4.5: too steep to walk.
+    spawn "steep-ramp" {
+        at 0 0.637 5.296
+        transform {
+            rotation -50 0 0
+        }
+    }
+    spawn "pad" name="pad" {
+        at 0 0 0.6
+    }
+    spawn "crate-body" name="crate-1" {
+        at 2.5 0 -2.5
+    }
+    spawn "crate-body" name="crate-2" {
+        at 2.5 0.51 -2.5
+    }
+    spawn "crate-body" name="crate-3" {
+        at 2.5 1.02 -2.5
+    }
+    spawn "crate-body" name="crate-4" {
+        at 2.5 1.53 -2.5
+    }
+    spawn "hero" name="player" {
+        at 0 0 1.5
+        facing 180
+    }
+}

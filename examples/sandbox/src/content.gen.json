@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "a707b5ee6eae4a71",
+  "hash": "a83d6f1651bf1e2e",
   "kinds": {
     "action": {
       "back": {
@@ -21,6 +21,15 @@
           "RightBumper"
         ]
       },
+      "jump": {
+        "context": "play",
+        "keys": [
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      },
       "next-camera": {
         "context": "play",
         "keys": [
@@ -29,6 +38,13 @@
         "pad": [
           "Y"
         ]
+      },
+      "physics-debug": {
+        "context": "play",
+        "keys": [
+          "KeyB"
+        ],
+        "pad": []
       },
       "shake": {
         "context": "play",
@@ -386,6 +402,355 @@
           }
         ]
       },
+      "room": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8425648,
+              "intensity": 0.8
+            },
+            "background": 395020,
+            "fog": {
+              "color": 395020,
+              "far": 30,
+              "near": 12
+            },
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.4,
+                -1,
+                -0.3
+              ],
+              "intensity": 0.9
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "room-floor"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  -6,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  6,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  2.2,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "lamp"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Shape": {
+                "size": [
+                  1.6,
+                  0.2,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -1.2
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "block"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Shape": {
+                "size": [
+                  1.6,
+                  0.4,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -1.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "block"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Shape": {
+                "size": [
+                  1.6,
+                  0.6,
+                  1.2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -2.4
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "block"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Shape": {
+                "size": [
+                  2,
+                  0.45,
+                  2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3.5,
+                  0,
+                  1.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "block"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  3.897,
+                  0.664,
+                  1.5
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0.21643961393810288,
+                  0.9762960071199334
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ramp"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0.637,
+                  5.296
+                ],
+                "rotation": [
+                  -0.42261826174069944,
+                  0,
+                  0,
+                  0.9063077870366499
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "steep-ramp"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": "pad",
+            "prefab": "pad"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  2.5,
+                  0,
+                  -2.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": "crate-1",
+            "prefab": "crate-body"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  2.5,
+                  0.51,
+                  -2.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": "crate-2",
+            "prefab": "crate-body"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  2.5,
+                  1.02,
+                  -2.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": "crate-3",
+            "prefab": "crate-body"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  2.5,
+                  1.53,
+                  -2.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": "crate-4",
+            "prefab": "crate-body"
+          },
+          {
+            "anchor": null,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  1.5
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "hero"
+          }
+        ]
+      },
       "sandbox": {
         "blocks": {
           "environment": {
@@ -656,9 +1021,39 @@
           }
         }
       },
+      "block": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 9079446,
+            "kind": "box"
+          }
+        }
+      },
       "crate": {
         "children": [],
         "components": {
+          "Shape": {
+            "color": 10119738,
+            "kind": "box",
+            "size": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "crate-body": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "friction": 0.7
+          },
+          "RigidBody": {
+            "type": "dynamic"
+          },
           "Shape": {
             "color": 10119738,
             "kind": "box",
@@ -704,6 +1099,30 @@
           "ArtSprite": {
             "lit": true,
             "sprite": "ghoul"
+          }
+        }
+      },
+      "hero": {
+        "children": [],
+        "components": {
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 1.6,
+            "jumpSpeed": 5.5,
+            "push": 40,
+            "radius": 0.3
+          },
+          "Shape": {
+            "color": 14737648,
+            "kind": "capsule",
+            "size": [
+              0.6,
+              1.6,
+              0.6
+            ]
+          },
+          "Walker": {
+            "speed": 3
           }
         }
       },
@@ -758,6 +1177,24 @@
           }
         }
       },
+      "pad": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "sensor": true
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 4243584,
+            "kind": "box",
+            "size": [
+              1.2,
+              0.04,
+              0.8
+            ]
+          }
+        }
+      },
       "pill": {
         "children": [],
         "components": {
@@ -803,6 +1240,57 @@
           }
         }
       },
+      "ramp": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 7381104,
+            "kind": "box",
+            "size": [
+              4,
+              0.2,
+              1.6
+            ]
+          }
+        }
+      },
+      "room-floor": {
+        "children": [],
+        "components": {
+          "ArtSurface": {
+            "tile": "linoleum",
+            "tileSize": 0.75
+          },
+          "Collider": {},
+          "Shape": {
+            "kind": "plane",
+            "size": [
+              12,
+              0,
+              12
+            ]
+          }
+        }
+      },
+      "room-wall": {
+        "children": [],
+        "components": {
+          "ArtSurface": {
+            "tile": "ward-wall",
+            "tileSize": 1
+          },
+          "Collider": {},
+          "Shape": {
+            "kind": "box",
+            "size": [
+              12,
+              2.5,
+              0.3
+            ]
+          }
+        }
+      },
       "spike": {
         "children": [],
         "components": {
@@ -813,6 +1301,21 @@
               0.35,
               0.6,
               0.35
+            ]
+          }
+        }
+      },
+      "steep-ramp": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 10514544,
+            "kind": "box",
+            "size": [
+              1.6,
+              0.2,
+              2
             ]
           }
         }
@@ -1107,6 +1610,8 @@
         "pitch": 0.3490658503988659,
         "pitchMax": 1.2217304763960306,
         "pitchMin": -0.5235987755982988,
+        "probeRadius": 0.2,
+        "probeReturn": 0.3,
         "shoulder": 0,
         "turn": "",
         "turnRate": 2.0943951023931953,

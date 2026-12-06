@@ -9,6 +9,7 @@ import { scenePlugin } from 'display-engine/scene';
 import { createEngine, type Engine } from 'display-engine/render';
 import { artgenPlugin, type ModelView, type SpriteView } from 'display-engine/artgen';
 import { inputPlugin } from 'display-engine/input';
+import { CharacterBody, physicsOf, physicsPlugin, Trigger } from 'display-engine/physics';
 import { controlsPlugin } from './controls.ts';
 import { content } from './content.gen.ts';
 import { game, Orbit, Patrol, Stress } from './sim/game.ts';
@@ -73,6 +74,29 @@ function cameraInfo(engine: Engine): Record<string, unknown> {
   };
 }
 
+/** The physics room's state for checks (E5 design note 6). */
+let triggers = 0;
+function roomInfo(engine: Engine): Record<string, unknown> | null {
+  if (engine.level !== 'room') return null;
+  const world = engine.world;
+  const r = (n: number): number => Math.round(n * 1000) / 1000;
+  const player = findByName(world, 'player');
+  const body = world.get(player, CharacterBody);
+  const crates = ['crate-1', 'crate-2', 'crate-3', 'crate-4'].map((n) => {
+    const p = world.get(findByName(world, n), Transform)?.position;
+    return p ? [r(p.x), r(p.y), r(p.z)] : null;
+  });
+  const state = engine.cameras.state as { arm?: number; distance?: number } | undefined;
+  return {
+    grounded: body?.grounded ?? null,
+    crates,
+    triggers,
+    bodies: physicsOf(world).bodies,
+    arm: state?.arm === undefined ? null : r(state.arm),
+    distance: state?.distance === undefined ? null : r(state.distance),
+  };
+}
+
 function report(engine: Engine): void {
   const world = engine.world;
   const player = findByName(world, 'player');
@@ -103,14 +127,16 @@ function report(engine: Engine): void {
       nextCamera: input.bindings('next-camera'),
     },
     player: playerAt ? [playerAt.x, playerAt.y, playerAt.z].map((n) => Math.round(n * 1000) / 1000) : null,
+    room: roomInfo(engine),
   };
 }
 
 async function start(): Promise<void> {
+  const physics = await physicsPlugin();
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, game, artgenPlugin(), input, controls],
+    plugins: [scenePlugin, physics, game, artgenPlugin(), input, controls],
     seed: 1,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -120,8 +146,9 @@ async function start(): Promise<void> {
   placeCamera(engine, orbit);
   await engine.loadLevel(params.get('level') ?? content.game.startLevel ?? 'sandbox');
   if (movers > 0) addMovers(engine, movers);
-  // The camera level drives the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
-  if (engine.level === 'cameras') controls.start();
+  // The camera and room levels drive the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
+  if (engine.level === 'cameras' || engine.level === 'room') controls.start();
+  engine.sim.on(Trigger, (e) => { if (e.entered) triggers++; });
 
   hook.step = (ticks, alpha = 0) => {
     if (engine.cameras.active === null) placeCamera(engine, orbit);

@@ -10,6 +10,13 @@ action "next-camera" context="play" {
 action "shake" context="play" {
     keys "KeyV"
 }
+action "jump" context="play" {
+    keys "Space"
+    pad "A"
+}
+action "physics-debug" context="play" {
+    keys "KeyB"
+}
 action "fire" context="play" {
     keys "Mouse0"
     pad "RightBumper"

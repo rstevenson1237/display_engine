@@ -15,13 +15,15 @@
     "./render": "./src/render/index.ts",
     "./artgen": "./src/artgen/index.ts",
     "./artgen/node": "./src/artgen/dev/node.ts",
-    "./input": "./src/input/index.ts"
+    "./input": "./src/input/index.ts",
+    "./physics": "./src/physics/index.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"
   },
   "dependencies": {
     "@bgotink/kdl": "0.4.2",
+    "@dimforge/rapier3d-deterministic-compat": "0.21.0",
     "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.14.0/artgen-runtime-1.5.0.tgz"
   }
 }

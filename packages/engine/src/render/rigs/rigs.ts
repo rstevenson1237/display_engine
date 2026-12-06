@@ -36,8 +36,11 @@ export interface RigInput {
   turn: { value: number; delta: number };
 }
 
-/** Returns how far the camera may go from `from` toward `to` before something is in the way. E5 supplies one. */
-export type Probe = (from: Vector3, to: Vector3) => number;
+/**
+ * Returns how far a ball of `radius` may go from `from` toward `to` before something is in the way. The physics
+ * plugin supplies one (E5 design note 5).
+ */
+export type Probe = (from: Vector3, to: Vector3, radius?: number) => number;
 
 export interface RigState {
   yaw: number;
@@ -50,6 +53,8 @@ export interface RigState {
   focus: Vector3;
   /** The camera's own position, for rigs that keep one. */
   position: Vector3;
+  /** The third-person arm length the probe leaves clear: it shortens at once and eases back out. */
+  arm: number;
 }
 
 export const pose = (): CameraPose => ({
@@ -98,7 +103,9 @@ export function startRig(kind: RigKind, settings: RigSettings, target?: TargetPo
     viewHeight: settings.viewHeight,
     focus: target ? target.position.clone() : new Vector3(),
     position: kind === 'free' ? (settings as RigSettings<'free'>).start.clone() : new Vector3(),
+    arm: 0,
   };
+  state.arm = state.distance;
   if ((kind === 'first-person' || kind === 'third-person') && target) state.yaw = headingOf(target.rotation) + settings.yaw;
   if (kind === 'first-person') state.pitch = 0;
   return state;
@@ -164,8 +171,12 @@ export function stepRig(kind: RigKind, state: RigState, settings: RigSettings, i
         .addScaledVector(rightOf(state.yaw, scratch), s.shoulder);
       orbit(out, pivot, state.yaw, state.pitch, state.distance);
       if (probe) {
-        const clear = probe(pivot, out.position);
-        if (clear < state.distance) orbit(out, pivot, state.yaw, state.pitch, Math.max(0, clear));
+        const clear = Math.min(state.distance, Math.max(0, probe(pivot, out.position, s.probeRadius)));
+        if (clear < state.arm || s.probeReturn <= 0) state.arm = clear;
+        else state.arm += (clear - state.arm) * (1 - Math.exp((-3 * dt) / s.probeReturn));
+        if (state.arm < state.distance) orbit(out, pivot, state.yaw, state.pitch, state.arm);
+      } else {
+        state.arm = state.distance;
       }
       break;
     }

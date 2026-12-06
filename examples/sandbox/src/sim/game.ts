@@ -3,6 +3,7 @@
 import { Vector3 } from 'three';
 import { defineCommand, defineComponent, defineKind, defineSystem, t, Transform, type Plugin } from 'display-engine/core';
 import { setAnimation } from 'display-engine/scene';
+import { CharacterBody } from 'display-engine/physics';
 
 /** Walk to each point in turn at `speed` metres a second, waiting `wait` seconds at each. */
 export const Patrol = defineComponent('Patrol', {
@@ -39,6 +40,9 @@ export const Walker = defineComponent('Walker', {
 
 /** A player's walking direction on the ground, length at most 1. The page sends it when the direction changes. */
 export const Walk = defineCommand('walk', { x: t.num(0), z: t.num(0) });
+
+/** A player's jump. Only a walker with a character body jumps (E5 design note 6). */
+export const Jump = defineCommand('jump', {});
 
 /** The rigs that the camera key steps through, in order (E4 design note 4). */
 export const CameraCycle = defineKind('camera-cycle', {
@@ -92,20 +96,38 @@ export const walkSystem = defineSystem({
         w.dirX = c.data.x * k;
         w.dirZ = c.data.z * k;
       }
+      // A walker with a character body asks the physics mover to walk; the mover handles walls, steps and slopes.
+      const body = world.get(e, CharacterBody);
+      if (body !== undefined) body.move.set(w.dirX * w.speed, 0, w.dirZ * w.speed);
       if (w.dirX === 0 && w.dirZ === 0) continue;
       const tr = world.get(e, Transform)!;
-      tr.position.x += w.dirX * w.speed * dt;
-      tr.position.z += w.dirZ * w.speed * dt;
+      if (body === undefined) {
+        tr.position.x += w.dirX * w.speed * dt;
+        tr.position.z += w.dirZ * w.speed * dt;
+      }
       tr.rotation.setFromAxisAngle(UP, Math.atan2(w.dirX, w.dirZ));
+    }
+  },
+});
+
+export const jumpSystem = defineSystem({
+  name: 'jump',
+  stage: 'step',
+  run(world) {
+    const jumps = world.commands(Jump);
+    if (jumps.length === 0) return;
+    for (const e of world.query(Walker, CharacterBody)) {
+      const w = world.get(e, Walker)!;
+      if (jumps.some((c) => c.player === w.player)) world.get(e, CharacterBody)!.jump = true;
     }
   },
 });
 
 export const game: Plugin = {
   name: 'sandbox',
-  requires: ['scene'],
+  requires: ['scene', 'physics'],
   components: [Patrol, Walker],
-  commands: [Walk],
+  commands: [Walk, Jump],
   kinds: [Orbit, Stress, CameraCycle],
-  systems: [patrolSystem, walkSystem],
+  systems: [patrolSystem, walkSystem, jumpSystem],
 };
