@@ -79,6 +79,17 @@ plays it in Node with the commands the page sends and checks the state hash repe
 the other way, `engine.screenPoint(p)`. `engine.loadLevel()` with no id loads the start level. Name content ids in
 code through the lists in `content.gen.ts` (`ThirdPersonCameras.orbit`), so a wrong id fails `npm run check`.
 
+## Generate worlds at load time
+
+From E7 (docs/design/E7-generation.md). A level's `generate "terrain"`, `"scatter"` or `"dungeon"` node is run when
+the level loads: content configs and Node tests list `procgenContent` (`display-engine/procgen/gen`), the page lists
+`procgenPlugin()` (`display-engine/procgen`), which makes results in workers and caches them before the sim loads the
+level. Write `seed=` to fix a world; leave it out to take it from the game seed. A new generator is
+`defineGenerator(name, schema, { version, generate, place, publish })` in a `sim/` folder: `generate` is pure and
+returns plain data and typed arrays; `place` makes entities; `publish` fills unsaved things such as `LevelAnchors`.
+Bump `version` when its output changes. A game with its own generators gives `procgenPlugin({ worker })` an entry
+that calls `serveGenerators` from `display-engine/procgen/serve`. `heightAt(world, x, z)` reads generated terrain.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

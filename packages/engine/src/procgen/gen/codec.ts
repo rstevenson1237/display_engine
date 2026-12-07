@@ -75,3 +75,15 @@ export function decodeResult(buffer: ArrayBuffer): unknown {
   };
   return walk(header);
 }
+
+/** A 64-bit FNV-1a hash of bytes, as 16 hexadecimal digits: how checks compare encodings made in different places. */
+export function hashBytes(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  // Two 32-bit lanes stand in for the 64-bit hash, which would need BigInt.
+  let a = 0x811c9dc5, b = 0xcbf29ce4;
+  for (let i = 0; i < bytes.length; i++) {
+    a = Math.imul(a ^ bytes[i]!, 0x01000193);
+    b = Math.imul(b ^ bytes[i]!, 0x01000193) ^ (a >>> 7);
+  }
+  return (a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0');
+}

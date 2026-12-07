@@ -1,0 +1,49 @@
+// Generated at load time (docs/design/E7-generation.md section 6): hills from a seed, rocks and trees scattered on
+// them, and a sky with a horizon and a sun. Nothing here is a file of heights or positions.
+level "outdoors" {
+    environment background="#c9dcef" {
+        fog "#c9dcef" near=40 far=75
+        ambient "#b0c0d8" intensity=0.9
+        sky top="#3a6ea5" horizon="#c9dcef" bottom="#55606a" sun-size=5
+        sun "#fff4e0" intensity=1.4 {
+            direction 0.6 -0.12 0.8
+        }
+    }
+    generate "terrain" seed=3 size=64 cells=64 height=5 feature=20 octaves=4 roughness=0.5 flat=6 {
+        colors low="#4b6b3a" high="#a39a74"
+    }
+    generate "scatter" prefab="rock" seed=4 density=1.5 spacing=2.5 radius=30 clear=6 max-slope=30
+    generate "scatter" prefab="tree" seed=5 density=1 spacing=3 radius=30 clear=8 max-slope=25
+}
+
+// The same, larger and denser: the browser check that generation keeps every frame under 50 ms loads it with an
+// empty cache. Its seeds come from the game seed.
+level "outdoors-large" {
+    environment background="#c9dcef" {
+        ambient "#b0c0d8" intensity=0.9
+        sky top="#3a6ea5" horizon="#c9dcef" bottom="#55606a" sun-size=5
+        sun "#fff4e0" intensity=1.4 {
+            direction -0.5 -0.45 -0.6
+        }
+    }
+    generate "terrain" size=160 cells=192 height=12 feature=40 octaves=5 flat=8
+    generate "terrain" size=160 cells=192 height=6 feature=16 octaves=5 {
+        at 160 -2 0
+    }
+    generate "scatter" prefab="rock" density=1 spacing=2 radius=70 clear=8 max-slope=30
+    generate "scatter" prefab="tree" density=1 spacing=3 radius=70 clear=10 max-slope=25
+}
+
+// A night sky over the same hills: stars from a seed.
+level "night" {
+    environment background="#05070d" {
+        ambient "#30405a" intensity=0.5
+        sky top="#05070d" horizon="#1a2438" bottom="#0a0c10" stars=0.6 seed=7
+        sun "#c0d0ff" intensity=0.3 {
+            direction 0.3 -0.6 0.5
+        }
+    }
+    generate "terrain" seed=3 size=64 cells=64 height=5 feature=20 flat=6 {
+        colors low="#1f2a22" high="#3a3c40"
+    }
+}

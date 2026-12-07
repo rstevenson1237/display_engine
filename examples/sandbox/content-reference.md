@@ -493,6 +493,28 @@ No fields.
 | `velocity` | 3 numbers | 0 0 0 | state | child node |
 | `grounded` | #true or #false | #false | state | property |
 
+### `terrain` (Terrain)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `key` | text | "" | config | property |
+| `size` | a number | 64 | config | property |
+| `cells` | a whole number | 64 | config | property |
+| `low` | a colour written "#rrggbb" | "#4b6b3a" | config | property |
+| `high` | a colour written "#rrggbb" | "#9a8f6a" | config | property |
+
+### `dungeon-map` (DungeonMap)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `key` | text | "" | config | property |
+| `cols` | a whole number | 40 | config | property |
+| `rows` | a whole number | 30 | config | property |
+| `cell` | a number | 2 | config | property |
+| `wall-height` | a number | 3 | config | property |
+| `floor` | a colour written "#rrggbb" | "#6d6a64" | config | property |
+| `wall` | a colour written "#rrggbb" | "#3b3936" | config | property |
+
 ### `patrol` (Patrol)
 
 | Name | Type | Default | Kind | Written as |
@@ -528,7 +550,59 @@ No fields.
 
 Written `generate "<name>" …` in a level. Phase E7 runs them.
 
-None registered.
+### `terrain`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seed` | a whole number or #null | #null | config | property |
+| `size` | a number | 64 | config | property |
+| `cells` | a whole number | 64 | config | property |
+| `height` | a number | 6 | config | property |
+| `feature` | a number | 24 | config | property |
+| `octaves` | a whole number | 4 | config | property |
+| `roughness` | a number | 0.5 | config | property |
+| `flat` | a number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `colors` | a child node | (see fields) | config | child node |
+| `colors › low` | a colour written "#rrggbb" | "#4b6b3a" | config | property |
+| `colors › high` | a colour written "#rrggbb" | "#9a8f6a" | config | property |
+
+### `scatter`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seed` | a whole number or #null | #null | config | property |
+| `prefab` | the id of a prefab | "" | config | property |
+| `density` | a number | 1 | config | property |
+| `spacing` | a number | 2 | config | property |
+| `radius` | a number | 20 | config | property |
+| `clear` | a number | 0 | config | property |
+| `max-slope` | an angle in degrees | 90 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `turn` | #true or #false | #true | config | property |
+
+### `dungeon`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seed` | a whole number or #null | #null | config | property |
+| `cols` | a whole number | 40 | config | property |
+| `rows` | a whole number | 30 | config | property |
+| `rooms` | a whole number | 8 | config | property |
+| `min-size` | a whole number | 3 | config | property |
+| `max-size` | a whole number | 8 | config | property |
+| `caves` | a number | 0.15 | config | property |
+| `round` | a number | 0.1 | config | property |
+| `loops` | a number | 0.25 | config | property |
+| `doors` | a number | 0.6 | config | property |
+| `corridor-width` | a whole number | 1 | config | property |
+| `spacing` | a whole number | 2 | config | property |
+| `cell` | a number | 2 | config | property |
+| `wall-height` | a number | 3 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `colors` | a child node | (see fields) | config | child node |
+| `colors › floor` | a colour written "#rrggbb" | "#6d6a64" | config | property |
+| `colors › wall` | a colour written "#rrggbb" | "#3b3936" | config | property |
 
 ## Events
 

@@ -4,12 +4,13 @@
 
 import { Vector3 } from 'three';
 import { ENGINE_VERSION, Transform } from 'display-engine/core';
-import { findByName, type CompiledContent, reloadContent } from 'display-engine/content';
+import { findByName, Generated, LevelAnchors, type CompiledContent, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { createEngine, type Engine } from 'display-engine/render';
 import { artgenPlugin, type ModelView, type SpriteView } from 'display-engine/artgen';
 import { inputPlugin } from 'display-engine/input';
 import { CharacterBody, physicsOf, physicsPlugin, Trigger } from 'display-engine/physics';
+import { hashBytes, encodeResult, procgenPlugin } from 'display-engine/procgen';
 import { controlsPlugin } from './controls.ts';
 import { content } from './content.gen.ts';
 import { game, Orbit, Patrol, Stress } from './sim/game.ts';
@@ -21,6 +22,8 @@ interface TestHook {
   step?(ticks: number, alpha?: number): void;
   orbit?(degrees: number): void;
   loadLevel?(id: string): Promise<void>;
+  /** Generates a level's results without loading it (E7's frame-time check). */
+  prepare?(id: string): Promise<void>;
   loseContext?(): void;
   restoreContext?(): Promise<void>;
   push?(context: string): void;
@@ -36,7 +39,8 @@ const manual = params.get('loop') === 'manual';
 const movers = Number(params.get('movers') ?? 0);
 
 function placeCamera(engine: Engine, extra: number): void {
-  const o = content.get(Orbit, 'default');
+  // A level with an orbit record of its own uses it: the generated levels are larger than the default view (E7).
+  const o = content.get(Orbit, content.has(Orbit, engine.level) ? engine.level : 'default');
   const a = o.angle + extra;
   engine.camera.fov = o.fov;
   engine.camera.position.set(Math.sin(a) * o.radius, o.height, Math.cos(a) * o.radius);
@@ -57,6 +61,18 @@ function addMovers(engine: Engine, count: number): void {
 }
 
 const input = inputPlugin();
+const procgen = procgenPlugin();
+/** The progress reports of the last `hook.loadLevel`: generated results first, then assets. */
+let loadProgress: [number, number][] = [];
+
+/** What the generated levels made, for the E7 checks: counts, and a hash of each result's encoding by key. */
+function procgenInfo(engine: Engine): Record<string, unknown> {
+  const results: Record<string, string> = {};
+  for (const [key, value] of engine.world.resource(Generated)) results[key] = hashBytes(encodeResult(value));
+  const anchors: Record<string, number[]> = {};
+  for (const [name, at] of engine.world.resource(LevelAnchors)) anchors[name] = at.toArray();
+  return { stats: procgen.last?.stats() ?? null, results, anchors, progress: loadProgress };
+}
 const controls = controlsPlugin(input);
 
 function cameraInfo(engine: Engine): Record<string, unknown> {
@@ -128,6 +144,7 @@ function report(engine: Engine): void {
     },
     player: playerAt ? [playerAt.x, playerAt.y, playerAt.z].map((n) => Math.round(n * 1000) / 1000) : null,
     room: roomInfo(engine),
+    procgen: procgenInfo(engine),
   };
 }
 
@@ -136,7 +153,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, game, artgenPlugin(), input, controls],
+    plugins: [scenePlugin, physics, procgen, game, artgenPlugin(), input, controls],
     seed: 1,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -145,6 +162,7 @@ async function start(): Promise<void> {
   let orbit = 0;
   placeCamera(engine, orbit);
   await engine.loadLevel(params.get('level') ?? undefined);
+  placeCamera(engine, orbit);
   if (movers > 0) addMovers(engine, movers);
   // The camera and room levels drive the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
   if (engine.level === 'cameras' || engine.level === 'room') controls.start();
@@ -157,8 +175,14 @@ async function start(): Promise<void> {
   };
   hook.orbit = (degrees) => { orbit = (degrees * Math.PI) / 180; };
   hook.loadLevel = async (id) => {
-    await engine.loadLevel(id);
+    loadProgress = [];
+    await engine.loadLevel(id, (done, total) => loadProgress.push([done, total]));
+    if (engine.cameras.active === null) placeCamera(engine, orbit);
     engine.advance(0);
+    report(engine);
+  };
+  hook.prepare = async (id) => {
+    await procgen.last!.prepare(id);
     report(engine);
   };
   hook.push = (c) => input.push(c);

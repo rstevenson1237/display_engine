@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "0d54e6f87d209598",
+  "hash": "90fd0ba5501a92c9",
   "kinds": {
     "action": {
       "back": {
@@ -398,6 +398,118 @@
           }
         ]
       },
+      "dungeon": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 10526896,
+              "intensity": 0.9
+            },
+            "background": 1052692,
+            "sun": {
+              "color": 16777215,
+              "direction": [
+                -0.3,
+                -1,
+                -0.2
+              ],
+              "intensity": 0.8
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "dungeon",
+            "settings": {
+              "cell": 2,
+              "colors": {
+                "floor": 6117972,
+                "wall": 10260604
+              },
+              "cols": 40,
+              "rooms": 8,
+              "rows": 30,
+              "seed": 7,
+              "wallHeight": 2
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": "room-1",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "anchor-marker",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-2",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "anchor-marker",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-3",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "anchor-marker",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-4",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "anchor-marker",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-5",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "anchor-marker",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-6",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "anchor-marker",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-7",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "anchor-marker",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-8",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "anchor-marker",
+            "spacing": 0
+          }
+        ]
+      },
       "empty": {
         "blocks": {},
         "generate": [],
@@ -419,6 +531,206 @@
             "spacing": 0
           }
         ]
+      },
+      "night": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 3162202,
+              "intensity": 0.5
+            },
+            "background": 329485,
+            "sky": {
+              "bottom": 658448,
+              "horizon": 1713208,
+              "seed": 7,
+              "stars": 0.6,
+              "top": 329485
+            },
+            "sun": {
+              "color": 12636415,
+              "direction": [
+                0.3,
+                -0.6,
+                0.5
+              ],
+              "intensity": 0.3
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "terrain",
+            "settings": {
+              "cells": 64,
+              "colors": {
+                "high": 3816512,
+                "low": 2042402
+              },
+              "feature": 20,
+              "flat": 6,
+              "height": 5,
+              "seed": 3,
+              "size": 64
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": []
+      },
+      "outdoors": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11583704,
+              "intensity": 0.9
+            },
+            "background": 13229295,
+            "fog": {
+              "color": 13229295,
+              "far": 75,
+              "near": 40
+            },
+            "sky": {
+              "bottom": 5595242,
+              "horizon": 13229295,
+              "sunSize": 0.08726646259971647,
+              "top": 3829413
+            },
+            "sun": {
+              "color": 16774368,
+              "direction": [
+                0.6,
+                -0.12,
+                0.8
+              ],
+              "intensity": 1.4
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "terrain",
+            "settings": {
+              "cells": 64,
+              "colors": {
+                "high": 10721908,
+                "low": 4942650
+              },
+              "feature": 20,
+              "flat": 6,
+              "height": 5,
+              "octaves": 4,
+              "roughness": 0.5,
+              "seed": 3,
+              "size": 64
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "clear": 6,
+              "density": 1.5,
+              "maxSlope": 0.5235987755982988,
+              "prefab": "rock",
+              "radius": 30,
+              "seed": 4,
+              "spacing": 2.5
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "clear": 8,
+              "density": 1,
+              "maxSlope": 0.4363323129985824,
+              "prefab": "tree",
+              "radius": 30,
+              "seed": 5,
+              "spacing": 3
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": []
+      },
+      "outdoors-large": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11583704,
+              "intensity": 0.9
+            },
+            "background": 13229295,
+            "sky": {
+              "bottom": 5595242,
+              "horizon": 13229295,
+              "sunSize": 0.08726646259971647,
+              "top": 3829413
+            },
+            "sun": {
+              "color": 16774368,
+              "direction": [
+                -0.5,
+                -0.45,
+                -0.6
+              ],
+              "intensity": 1.4
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "terrain",
+            "settings": {
+              "cells": 192,
+              "feature": 40,
+              "flat": 8,
+              "height": 12,
+              "octaves": 5,
+              "size": 160
+            }
+          },
+          {
+            "generator": "terrain",
+            "settings": {
+              "at": [
+                160,
+                -2,
+                0
+              ],
+              "cells": 192,
+              "feature": 16,
+              "height": 6,
+              "octaves": 5,
+              "size": 160
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "clear": 8,
+              "density": 1,
+              "maxSlope": 0.5235987755982988,
+              "prefab": "rock",
+              "radius": 70,
+              "spacing": 2
+            }
+          },
+          {
+            "generator": "scatter",
+            "settings": {
+              "clear": 10,
+              "density": 1,
+              "maxSlope": 0.4363323129985824,
+              "prefab": "tree",
+              "radius": 70,
+              "spacing": 3
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": []
       },
       "room": {
         "blocks": {
@@ -1072,6 +1384,34 @@
         "height": 1.1,
         "radius": 3.2,
         "targetHeight": 0.6
+      },
+      "dungeon": {
+        "angle": 0,
+        "fov": 60,
+        "height": 62,
+        "radius": 0.5,
+        "targetHeight": 0
+      },
+      "night": {
+        "angle": 0.6108652381980153,
+        "fov": 60,
+        "height": 10,
+        "radius": 34,
+        "targetHeight": 6
+      },
+      "outdoors": {
+        "angle": 0.6108652381980153,
+        "fov": 60,
+        "height": 16,
+        "radius": 34,
+        "targetHeight": 2
+      },
+      "outdoors-large": {
+        "angle": 0.6108652381980153,
+        "fov": 60,
+        "height": 30,
+        "radius": 60,
+        "targetHeight": 4
       }
     },
     "pack": {
@@ -1081,6 +1421,20 @@
       }
     },
     "prefab": {
+      "anchor-marker": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 15249456,
+            "kind": "capsule",
+            "size": [
+              1.4,
+              1.8,
+              1.4
+            ]
+          }
+        }
+      },
       "ball": {
         "children": [],
         "components": {
@@ -1329,6 +1683,20 @@
           }
         }
       },
+      "rock": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 9078144,
+            "kind": "sphere",
+            "size": [
+              0.9,
+              0.6,
+              0.9
+            ]
+          }
+        }
+      },
       "room-floor": {
         "children": [],
         "components": {
@@ -1390,6 +1758,20 @@
               1.6,
               0.2,
               2
+            ]
+          }
+        }
+      },
+      "tree": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 3103274,
+            "kind": "cone",
+            "size": [
+              1.4,
+              2.6,
+              1.4
             ]
           }
         }

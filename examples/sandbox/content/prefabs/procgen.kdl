@@ -1,0 +1,17 @@
+// Props for the generated levels (docs/design/E7-generation.md section 6): scatter places rocks and trees on the
+// terrain, and markers stand at the dungeon's anchors.
+prefab "rock" {
+    shape "sphere" color="#8a8580" {
+        size 0.9 0.6 0.9
+    }
+}
+prefab "tree" {
+    shape "cone" color="#2f5a2a" {
+        size 1.4 2.6 1.4
+    }
+}
+prefab "anchor-marker" {
+    shape "capsule" color="#e8b030" {
+        size 1.4 1.8 1.4
+    }
+}

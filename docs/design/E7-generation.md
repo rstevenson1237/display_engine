@@ -5,7 +5,7 @@
   for terrain, scatter and sky, with dungeons from `artgen-mapgen`.
 - **For:** The session that builds E7, and the phases that use generated worlds: E10 (paths across terrain), E12
   (levels from dungeon and terrain maps) and E14 (strategy maps).
-- **Version:** 1, 2026-12-07. Status: designed.
+- **Version:** 1, 2026-12-07. Status: built 2026-12-07 (sections 10 to 12).
 - **Read first:** [the plan](../PLAN.md) section 7 and phase E7, [the data contract](E1-E2-data-contract.md) sections
   4.7 and 5.4, and [the artgen generation design](A1-A3-artgen-generation.md) section 7. This note changes the data
   contract in one place: `defineGenerator` gains the functions that run a generator (section 3.1).
@@ -261,3 +261,61 @@ Unchanged from [the artgen generation design](A1-A3-artgen-generation.md) sectio
   (or arrays, with A6). The cache already stores bytes by key.
 - The model view takes a generated model from the store when there is one, and the greybox shape until then.
 - Accept: the artgen note's section 7.4.
+
+## 10. What was built
+
+- **Running generators in the sim.** `defineGenerator` takes `version`, `generate`, `place` and `publish`.
+  `content/generate.ts` has `Generated`, `GenerateStats`, `levelRequests`, `requestKey`, `resultOf`,
+  `runLevelGenerators` and `republishLevel`. `loadLevel` clears the anchors and runs the level's generators before
+  its spawns. A generator that throws is skipped with a warning and the level still loads.
+- **`display-engine/procgen/gen`** (simulation): value noise and fBm on `Math.imul` hashes; the codec and
+  `hashBytes`; the `terrain`, `scatter` and `dungeon` generators with the `Terrain` and `DungeonMap` components;
+  `heightAt`, `sampleTerrain`, `terrainHeights`; `procgenContent`. The dungeon runs `artgen-mapgen` 0.14.0 from the
+  `artgen-v0.14.0` release and publishes `room-1` to `room-N` and `entrance`.
+- **Physics.** An entity with `terrain` gets a fixed heightfield collider. A ray down meets it within 2 cm of
+  `heightAt`, and a character body stands on it.
+- **`display-engine/procgen`** (client): `GenCache` (memory, then Cache Storage, 200 MB, oldest used out first),
+  `WorkerPool` (one fewer than the cores, 1 to 4, identical keys shared, a failed worker retired), `serveGenerators`
+  and the default worker entry, the terrain and dungeon views, and `procgenPlugin()`. `ClientPart.prepareLevel` lets
+  `engine.loadLevel` wait for results; progress counts results, then assets.
+- **The sky** gains `horizon`, `sun-size`, `stars` and `seed`, drawn in the sky shader every frame.
+- **The sandbox** gains the levels `outdoors`, `outdoors-large`, `night` and `dungeon`, orbit records named for them,
+  and `hook.prepare`. `tests/accept/procgen.spec.ts` has seven checks: three stored pictures; the dungeon, terrain and
+  scatter from the browser's workers equal Node's byte for byte; a reload reads all three results from the cache;
+  no long task while `outdoors-large` generates; and leaving the levels frees their meshes and results.
+- **Measured** (this container, SwiftShader): `outdoors-large` (two 192-cell terrains and two scatters over a 70 m
+  radius) generates in about 55 ms of wall time in workers, with 0.4 ms of page time and no long task. Loading it in
+  the sim with its results stored takes 3 to 6 ms in Node; without them, 42 ms.
+
+## 11. Where it differs from the design
+
+- **A `restored` hook instead of the content plugin's `load`.** `load` runs only for a plugin that saved something,
+  and the content plugin saves nothing. `Plugin` gained `restored(sim)`, which runs after every plugin's `load`.
+- **A `Grounds` resource.** Inside a tick, `place` only queues new entities, so the scatter placed in the same load
+  could not find the terrain entity. The terrain's `publish` records where each terrain stands, and `heightAt` reads
+  that, filtered to the results the store still holds.
+- **Rapier's triangle split.** Rapier splits each heightfield cell from (x1, z0) to (x0, z1). `sampleTerrain` and the
+  terrain mesh use the same split, so heights agree with the collider to 2 cm. A ray straight down through a vertex
+  can slip between Rapier's triangles; the test samples off the lattice.
+- **Physics imports `procgen/gen`** for the `Terrain` component and its heights, as it imports `scene` for `Shape`.
+  Both are in the simulation layer.
+- **`hashBytes` is two 32-bit FNV lanes**, not a true 64-bit FNV, to avoid BigInt. It is only for comparing encodings.
+- **Generator prefabs are preloaded.** The engine's `levelAssets` now includes the prefab named by any generator
+  setting that refers to a prefab, such as scatter's, so their assets preload with the level.
+- **The dungeon's version** is 1000 plus the `artgen-mapgen` minor version, so a new release regenerates every
+  dungeon.
+- **`display-engine/procgen/serve`** is its own entry, so a game's worker can import `serveGenerators` without
+  running the engine's default worker.
+- **The 50 ms check measures generation**, the `prepare` step, with a long-task observer and frame gaps. Placing a
+  level's entities in the sim is part of loading, not generation, and is measured above in Node.
+
+## 12. What was not done
+
+- **The artgen part.** Section 9 is unchanged: it waits for the A1 to A6 release.
+- **Dungeon colliders, doors and kit pieces**, and terrain from an artgen terrain map: E12's level builders.
+- **A level that a rule loads mid-game** runs its generators in the sim, on the main thread, with no workers. The
+  generators' timing test keeps each under 50 ms at the sizes tested, but a game with very large requests should load
+  such levels through `engine.loadLevel`.
+- **A restore into a fresh page** regenerates the current level's results in the sim. E15 can run `prepare` first.
+- **Scatter makes one entity per point.** Instanced decoration with no entities is E16's, if the benchmark asks.
+- **No loading screen.** Progress is reported; E8 draws it.

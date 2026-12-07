@@ -8,7 +8,7 @@ import { ScatterGen } from './scatter.ts';
 import { Grounds, Terrain, TerrainGen } from './terrain.ts';
 
 export { hash2, valueNoise, fbm } from './noise.ts';
-export { encodeResult, decodeResult } from './codec.ts';
+export { encodeResult, decodeResult, hashBytes } from './codec.ts';
 export {
   Terrain, TerrainGen, Grounds, terrainHeights, sampleTerrain, heightAt, type TerrainResult,
 } from './terrain.ts';

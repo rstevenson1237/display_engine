@@ -1,0 +1,21 @@
+// A dungeon from a seed through artgen-mapgen (docs/design/E7-generation.md section 6), drawn as greybox floors and
+// wall blocks, with a marker at each room's anchor. E12 builds real levels from the same cells.
+level "dungeon" {
+    environment background="#101014" {
+        ambient "#a0a0b0" intensity=0.9
+        sun "#ffffff" intensity=0.8 {
+            direction -0.3 -1 -0.2
+        }
+    }
+    generate "dungeon" seed=7 rooms=8 cols=40 rows=30 cell=2 wall-height=2 {
+        colors floor="#5d5a54" wall="#9c907c"
+    }
+    spawn "anchor-marker" anchor="room-1"
+    spawn "anchor-marker" anchor="room-2"
+    spawn "anchor-marker" anchor="room-3"
+    spawn "anchor-marker" anchor="room-4"
+    spawn "anchor-marker" anchor="room-5"
+    spawn "anchor-marker" anchor="room-6"
+    spawn "anchor-marker" anchor="room-7"
+    spawn "anchor-marker" anchor="room-8"
+}

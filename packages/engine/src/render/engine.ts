@@ -256,7 +256,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
 
-  /** Every asset key the level's spawns, and the spawns in its rules, will need. */
+  /** Every asset key the level's spawns, the spawns in its rules and the prefabs its generators place will need. */
   const levelAssets = (id: string): string[] => {
     const record = content.level(id);
     if (record === undefined) return [];
@@ -284,6 +284,16 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     };
     visit(record.spawns);
     visit(record.rules);
+    // Prefabs that generators place, such as scatter's (E7): any setting that refers to a prefab.
+    for (const g of record.generate) {
+      const schema = sim.registry.generators.get(g.generator)?.schema ?? {};
+      for (const [name, field] of Object.entries(schema)) {
+        const value = g.settings[name];
+        if (field.info.refKind !== 'prefab' || typeof value !== 'string') continue;
+        const prefab = content.prefab(value);
+        if (prefab !== undefined) visitPrefab(prefab, undefined);
+      }
+    }
     return [...keys];
   };
 

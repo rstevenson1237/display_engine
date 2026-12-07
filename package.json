@@ -26,6 +26,7 @@
     "accept:fps-slice": "playwright test --trace off tests/accept/fps-slice.spec.ts",
     "accept:tps-slice": "playwright test --trace off tests/accept/tps-slice.spec.ts",
     "accept:rts-slice": "playwright test --trace off tests/accept/rts-slice.spec.ts",
+    "accept:procgen": "playwright test --trace off tests/accept/procgen.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts"
   },
