@@ -86,9 +86,44 @@ void main() {
 const SKY_FRAGMENT = /* glsl */ `
 uniform vec3 top;
 uniform vec3 bottom;
+uniform vec3 horizon;
+uniform float useHorizon;
+uniform vec3 sunDir;
+uniform vec3 sunColor;
+uniform float sunCos;
+uniform float stars;
+uniform float seed;
 varying vec3 vDir;
+
+float hash3(vec3 p) {
+  p = fract(p * 0.1031 + seed * 0.0137);
+  p += dot(p, p.zyx + 31.32);
+  return fract((p.x + p.y) * p.z);
+}
+
 void main() {
-  gl_FragColor = vec4(mix(bottom, top, clamp(vDir.y * 0.5 + 0.5, 0.0, 1.0)), 1.0);
+  vec3 d = normalize(vDir);
+  vec3 col;
+  if (useHorizon > 0.5) {
+    col = d.y >= 0.0 ? mix(horizon, top, pow(clamp(d.y, 0.0, 1.0), 0.6))
+                     : mix(horizon, bottom, pow(clamp(-d.y, 0.0, 1.0), 0.6));
+  } else {
+    col = mix(bottom, top, clamp(d.y * 0.5 + 0.5, 0.0, 1.0));
+  }
+  if (stars > 0.0 && d.y > 0.0) {
+    vec3 cell = floor(d * 160.0);
+    float h = hash3(cell);
+    if (h < stars * 0.05) {
+      vec3 centre = (cell + 0.5) / 160.0;
+      float glow = smoothstep(0.0035, 0.0, length(d - normalize(centre)));
+      col += vec3(glow) * clamp(d.y * 4.0, 0.0, 1.0) * (0.6 + 0.4 * fract(h * 97.0));
+    }
+  }
+  if (sunCos < 1.0) {
+    float c = dot(d, sunDir);
+    col = mix(col, sunColor, smoothstep(sunCos - 0.0004, sunCos + 0.0004, c));
+  }
+  gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
 
@@ -106,7 +141,17 @@ export class EnvironmentView {
   constructor(scene: Scene) {
     this.#scene = scene;
     this.#sky = new Mesh(new SphereGeometry(1, 24, 12), new ShaderMaterial({
-      uniforms: { top: { value: new Color() }, bottom: { value: new Color() } },
+      uniforms: {
+        top: { value: new Color() },
+        bottom: { value: new Color() },
+        horizon: { value: new Color() },
+        useHorizon: { value: 0 },
+        sunDir: { value: new Vector3(0, 1, 0) },
+        sunColor: { value: new Color() },
+        sunCos: { value: 2 },
+        stars: { value: 0 },
+        seed: { value: 0 },
+      },
       vertexShader: SKY_VERTEX,
       fragmentShader: SKY_FRAGMENT,
       side: BackSide,
@@ -151,8 +196,18 @@ export class EnvironmentView {
     if (env.sky === null) {
       scene.remove(this.#sky);
     } else {
-      this.#sky.material.uniforms['top']!.value.setHex(env.sky.top);
-      this.#sky.material.uniforms['bottom']!.value.setHex(env.sky.bottom);
+      const u = this.#sky.material.uniforms;
+      u['top']!.value.setHex(env.sky.top);
+      u['bottom']!.value.setHex(env.sky.bottom);
+      u['useHorizon']!.value = env.sky.horizon === null ? 0 : 1;
+      if (env.sky.horizon !== null) u['horizon']!.value.setHex(env.sky.horizon);
+      // The disc is drawn towards the sun: the opposite of the way its light travels.
+      const toSun = env.sun === null ? new Vector3(0, 1, 0) : env.sun.direction.clone().normalize().negate();
+      u['sunDir']!.value.copy(toSun);
+      u['sunColor']!.value.setHex(env.sun?.color ?? 0xffffff);
+      u['sunCos']!.value = env.sky.sunSize > 0 && env.sun !== null ? Math.cos(env.sky.sunSize / 2) : 2;
+      u['stars']!.value = Math.min(1, Math.max(0, env.sky.stars));
+      u['seed']!.value = env.sky.seed % 1000;
       scene.add(this.#sky);
     }
     if (env.sun === null) {

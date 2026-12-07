@@ -1,0 +1,27 @@
+// The simulation half of the procgen module (docs/design/E7-generation.md): the engine's generators, the components
+// their entities carry, and the codec that moves results between workers, the cache and the sim. Pure functions of
+// their requests, so they run the same in Node, in a page and in a worker.
+
+import { type Generator, type Plugin } from '../../core/index.ts';
+import { DungeonGen, DungeonMap } from './dungeon.ts';
+import { ScatterGen } from './scatter.ts';
+import { Grounds, Terrain, TerrainGen } from './terrain.ts';
+
+export { hash2, valueNoise, fbm } from './noise.ts';
+export { encodeResult, decodeResult, hashBytes } from './codec.ts';
+export {
+  Terrain, TerrainGen, Grounds, terrainHeights, sampleTerrain, heightAt, type TerrainResult,
+} from './terrain.ts';
+export { ScatterGen, SCATTER_LIMIT, type ScatterResult } from './scatter.ts';
+export { DungeonGen, DungeonMap, MAPGEN_VERSION, cellCentre, type DungeonResult } from './dungeon.ts';
+
+/** The engine's generators, as a worker serves them. */
+export const ENGINE_GENERATORS: readonly Generator<any, any>[] = [TerrainGen, ScatterGen, DungeonGen];
+
+/** What content configs and Node tests list: the generators and their components. The page lists `procgenPlugin()`. */
+export const procgenContent: Plugin = {
+  name: 'procgen',
+  components: [Terrain, DungeonMap],
+  resources: [Grounds],
+  generators: [...ENGINE_GENERATORS],
+};

@@ -4,6 +4,7 @@
 // the way the data is written in a KDL file. The list of field kinds is closed: there is no "any", map or union type.
 
 import { Euler, Quaternion, Vector2, Vector3 } from 'three';
+import type { World } from './world.ts';
 
 /** The closed list of field kinds (data contract 3.1). */
 export type FieldKind =
@@ -422,20 +423,48 @@ LevelBlock<S> {
   return { type: 'level-block', name, schema, args };
 }
 
-/** A generator's settings, as a level's `generate "<name>"` node writes them. E2 checks them; E7 runs generators. */
-export interface Generator<S extends Schema = Schema> {
+/** Where a generator request comes from, for its `place` and `publish` (E7 design note 3.1). */
+export interface GenerateContext {
+  /** The level being loaded. */
+  readonly level: string;
+  /** The request's place among the level's `generate` nodes. */
+  readonly index: number;
+  /** The request's key: the hash of the generator name, version, settings and seed. */
+  readonly key: string;
+  readonly seed: number;
+}
+
+/** What runs a generator (E7). A generator with none of these is only a settings schema. */
+export interface GeneratorRun<S extends Schema = Schema, R = unknown> {
+  /** Bump it when the same request would give a different result: it is part of the key. Default 1. */
+  version?: number;
+  /** Pure: settings with defaults filled, and the seed, to a result of plain data and typed arrays. */
+  generate?(settings: DataOf<S>, seed: number): R;
+  /** Once, when the level loads, before its spawns: make entities from the result. */
+  place?(world: World, result: R, settings: DataOf<S>, ctx: GenerateContext): void;
+  /** When the level loads and after every restore: fill what a save does not hold, such as anchors. */
+  publish?(world: World, result: R, settings: DataOf<S>, ctx: GenerateContext): void;
+}
+
+/** A generator's settings, as a level's `generate "<name>"` node writes them, and how to run it (E7). */
+export interface Generator<S extends Schema = Schema, R = unknown> extends GeneratorRun<S, R> {
   readonly type: 'generator';
   readonly name: string;
   readonly schema: S;
   readonly args: readonly string[];
+  readonly version: number;
 }
 
-/** Registers a generator's settings schema: `defineGenerator('dungeon', { seed: t.int(), rooms: t.int(8) })`. */
-export function defineGenerator<S extends Schema>(name: string, schema: S, options: { args?: string[] } = {}):
-Generator<S> {
-  const args = options.args ?? [];
+/**
+ * Registers a generator: `defineGenerator('dungeon', { seed: t.maybe(t.int()), rooms: t.int(8) }, { generate, place })`.
+ * A `seed` setting, when the level writes one, fixes the request's seed (E7 design note decision 5).
+ */
+export function defineGenerator<S extends Schema, R = unknown>(
+  name: string, schema: S, options: { args?: string[] } & GeneratorRun<S, R> = {},
+): Generator<S, R> {
+  const { args = [], ...run } = options;
   checkArgs(`generator ${name}`, schema, args);
-  return { type: 'generator', name, schema, args };
+  return { type: 'generator', name, schema, args, ...run, version: run.version ?? 1 };
 }
 
 /** A `CamelCase` name in kebab case, as KDL writes it: `CharacterBody` is `character-body`, `stepHeight` is `step-height`. */

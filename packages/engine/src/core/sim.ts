@@ -156,6 +156,7 @@ export function createSim(options: SimOptions = {}): Sim {
       for (const p of plugins) {
         if (p.load !== undefined && snapshot.plugins[p.name] !== undefined) p.load(sim, snapshot.plugins[p.name]);
       }
+      for (const p of plugins) p.restored?.(sim);
     },
 
     hash() {

@@ -16,7 +16,10 @@
     "./artgen": "./src/artgen/index.ts",
     "./artgen/node": "./src/artgen/dev/node.ts",
     "./input": "./src/input/index.ts",
-    "./physics": "./src/physics/index.ts"
+    "./physics": "./src/physics/index.ts",
+    "./procgen/gen": "./src/procgen/gen/index.ts",
+    "./procgen": "./src/procgen/index.ts",
+    "./procgen/serve": "./src/procgen/serve.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"
@@ -24,6 +27,7 @@
   "dependencies": {
     "@bgotink/kdl": "0.4.2",
     "@dimforge/rapier3d-deterministic-compat": "0.21.0",
+    "artgen-mapgen": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.14.0/artgen-mapgen-0.14.0.tgz",
     "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.14.0/artgen-runtime-1.5.0.tgz"
   }
 }

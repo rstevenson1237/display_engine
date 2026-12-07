@@ -52,6 +52,8 @@ export interface Plugin {
   save?(sim: Sim): unknown;
   /** Reads back what `save` returned. */
   load?(sim: Sim, data: unknown): void;
+  /** Runs after every restore, once every plugin's `load` has run: rebuild what a save does not hold. */
+  restored?(sim: Sim): void;
 }
 
 /** Everything the plugins registered, in plugin order then list order. */

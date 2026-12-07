@@ -15,6 +15,10 @@ export {
   Content, ContentRef, contentOf, findByName, instantiatePrefab, type InstantiateOptions,
 } from './store.ts';
 export { LevelState, LevelAnchors, LevelLoaded, loadLevel } from './level.ts';
+export {
+  Generated, GenerateStats, levelRequests, requestKey, resultOf, runLevelGenerators, republishLevel,
+  type GenerateRequest,
+} from './generate.ts';
 export { defineAction, CORE_ACTIONS, rulesSystem, levelChangeSystem } from './rules.ts';
 export { contentPluginBase, contentPluginFor, loadContent } from './plugin.ts';
 export {

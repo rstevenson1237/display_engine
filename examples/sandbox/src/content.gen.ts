@@ -72,8 +72,12 @@ export type IsometricCameraId = keyof typeof IsometricCameras;
 
 export const Levels = {
   "cameras": "cameras",
+  "dungeon": "dungeon",
   "empty": "empty",
   "missing": "missing",
+  "night": "night",
+  "outdoors": "outdoors",
+  "outdoors-large": "outdoors-large",
   "room": "room",
   "sandbox": "sandbox",
 } as const;
@@ -87,6 +91,10 @@ export type ModelId = keyof typeof Models;
 
 export const Orbits = {
   "default": "default",
+  "dungeon": "dungeon",
+  "night": "night",
+  "outdoors": "outdoors",
+  "outdoors-large": "outdoors-large",
 } as const;
 export type OrbitId = keyof typeof Orbits;
 
@@ -96,6 +104,7 @@ export const Packs = {
 export type PackId = keyof typeof Packs;
 
 export const Prefabs = {
+  "anchor-marker": "anchor-marker",
   "ball": "ball",
   "block": "block",
   "crate": "crate",
@@ -111,10 +120,12 @@ export const Prefabs = {
   "player": "player",
   "post": "post",
   "ramp": "ramp",
+  "rock": "rock",
   "room-floor": "room-floor",
   "room-wall": "room-wall",
   "spike": "spike",
   "steep-ramp": "steep-ramp",
+  "tree": "tree",
   "wall": "wall",
   "warden": "warden",
 } as const;

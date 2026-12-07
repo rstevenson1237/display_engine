@@ -11,6 +11,7 @@ import { suggest } from './errors.ts';
 import { type ComponentsRecord, type SpawnRecord } from './kinds.ts';
 import { componentsByNode, decodeComponentNode } from './prefab.ts';
 import { contentOf, instantiatePrefab, mergeComponents } from './store.ts';
+import { runLevelGenerators } from './generate.ts';
 
 /** Which level is running, and the state of its rules. Saved, so a restored game continues its rules exactly. */
 export const LevelState = defineResource('LevelState', {
@@ -31,8 +32,8 @@ export const LevelState = defineResource('LevelState', {
 });
 
 /**
- * Named places that generators publish, such as `room-3`. Phases E7 and E12 fill and save them; until then a spawn
- * at an anchor that is not here warns and uses the level origin.
+ * Named places that generators publish, such as `room-3`. Not saved: generators publish them again after a restore
+ * (E7). A spawn at an anchor that is not here warns and uses the level origin.
  */
 export const LevelAnchors = defineResource('LevelAnchors', () => new Map<string, Vector3>());
 
@@ -152,7 +153,8 @@ export function spawnFromRecord(
 
 /**
  * Loads a level: despawns every entity made from content, resets the rules, and creates the level's spawns. Inside a
- * system the entity changes are queued like any other. `generate` requests are left to phase E7.
+ * system the entity changes are queued like any other. Generators run before the spawns, so a spawn can stand at an
+ * anchor they publish (E7 design note 3.2).
  */
 export function loadLevel(world: World, id: string): void {
   const { content } = contentOf(world);
@@ -166,6 +168,8 @@ export function loadLevel(world: World, id: string): void {
   state.enabled = level.rules.map((r) => r.enabled);
   state.timers = [];
   state.request = '';
+  world.resource(LevelAnchors).clear();
+  runLevelGenerators(world, id);
 
   const names = new Map<string, Entity>();
   for (const s of level.spawns) if (s.name !== null && !names.has(s.name)) names.set(s.name, world.reserve());
