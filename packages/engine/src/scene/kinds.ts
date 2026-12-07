@@ -49,12 +49,23 @@ export const RenderSettingsKind = defineKind('render-settings', {
   snapDistance: t.num(2),
 });
 
-/** A level's look: background, fog, ambient light, a gradient sky and a sun. Every part is optional. */
+/** A level's look: background, fog, ambient light, a sky with a sun disc and stars, and a sun. Every part is optional. */
 export const Environment = defineLevelBlock('environment', {
   background: t.maybe(t.color('#000000')),
   fog: t.maybe(t.struct({ color: t.color('#000000'), near: t.num(1), far: t.num(100) }, { args: ['color'] })),
   ambient: t.maybe(t.struct({ color: t.color('#ffffff'), intensity: t.num(0.2) }, { args: ['color'] })),
-  sky: t.maybe(t.struct({ top: t.color('#203050'), bottom: t.color('#000000') })),
+  sky: t.maybe(t.struct({
+    top: t.color('#203050'),
+    bottom: t.color('#000000'),
+    /** A third colour at the horizon. Without it the sky blends from top to bottom (E7 design note 2.2). */
+    horizon: t.maybe(t.color('#808080')),
+    /** The sun's disc across, in degrees, along the `sun` direction. 0 draws none. */
+    sunSize: t.angle(0),
+    /** The share of the sky's star cells lit, 0 to 1. */
+    stars: t.num(0),
+    /** Where the stars are. */
+    seed: t.int(0),
+  })),
   sun: t.maybe(t.struct({
     color: t.color('#ffffff'), intensity: t.num(1), direction: t.vec3(-0.4, -1, -0.3),
   }, { args: ['color'] })),

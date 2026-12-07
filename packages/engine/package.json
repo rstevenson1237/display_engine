@@ -18,7 +18,8 @@
     "./input": "./src/input/index.ts",
     "./physics": "./src/physics/index.ts",
     "./procgen/gen": "./src/procgen/gen/index.ts",
-    "./procgen": "./src/procgen/index.ts"
+    "./procgen": "./src/procgen/index.ts",
+    "./procgen/serve": "./src/procgen/serve.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"

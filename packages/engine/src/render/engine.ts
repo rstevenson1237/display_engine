@@ -39,6 +39,11 @@ export interface ClientPlugin extends Plugin {
 export interface ClientPart {
   /** Before the frame's ticks, with the frame time in seconds: read devices, send commands. */
   frameStart?(dt: number): void;
+  /**
+   * Before a level loads through `engine.loadLevel`: make what the sim will need, such as generated results (E7 design
+   * note 3.4). Awaited in plugin order, before the level's assets preload.
+   */
+  prepareLevel?(id: string, progress: (done: number, total: number) => void): Promise<void>;
   /** Named input for camera rigs. The first part that has one provides it. */
   readonly controls?: ControlSource;
   dispose?(): void;
@@ -111,7 +116,8 @@ export interface Engine {
   /** The canvas's size in CSS pixels. */
   readonly size: Vector2;
   /**
-   * Preloads a level's assets, then loads it in the sim and frees the last level's assets. With no id it loads the
+   * Prepares a level (generated results, E7), preloads its assets, then loads it in the sim and frees the last
+   * level's assets. With no id it loads the
    * game's `start-level`, and fails if `game.kdl` names none.
    */
   loadLevel(id?: string, onProgress?: (done: number, total: number) => void): Promise<void>;
@@ -378,8 +384,20 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     async loadLevel(given, onProgress) {
       const id = given ?? content.game.startLevel;
       if (id === null) throw new Error('loadLevel: no level id given, and game.kdl names no start-level');
+      const keys = levelAssets(id);
+      // Progress counts what the parts prepare (generated results), then assets.
+      let before = 0;
+      for (const part of parts) {
+        if (part.prepareLevel === undefined) continue;
+        let total = 0;
+        await part.prepareLevel(id, (done, n) => {
+          total = n;
+          onProgress?.(before + done, before + n + keys.length);
+        });
+        before += total;
+      }
       const group = assets.group(`level:${id}`);
-      await group.preload(levelAssets(id), onProgress);
+      await group.preload(keys, onProgress === undefined ? undefined : (done, n) => onProgress(before + done, before + n));
       simLoadLevel(world, id);
       level = id;
       levelGroup?.release();
