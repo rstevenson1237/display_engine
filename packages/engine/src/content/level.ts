@@ -39,7 +39,9 @@ export const LevelAnchors = defineResource('LevelAnchors', () => new Map<string,
 /** Raised when a level has loaded and its spawns exist. */
 export const LevelLoaded = defineEvent('level-loaded', { level: t.str() });
 
-const SPAWN_PROPS = { name: t.maybe(t.str()), count: t.int(1), anchor: t.maybe(t.str()) };
+const SPAWN_PROPS = {
+  name: t.maybe(t.str()), count: t.int(1), anchor: t.maybe(t.str()), columns: t.int(0), spacing: t.num(0),
+};
 
 /** Reads a `spawn "<prefab>"` node of a level or a rule. Its body takes `at`, `facing` and component overrides. */
 export function decodeSpawn(node: Node, registry: Registry, ctx: DecodeContext): SpawnRecord {
@@ -53,6 +55,10 @@ export function decodeSpawn(node: Node, registry: Registry, ctx: DecodeContext):
   const props = decodeFields(node, SPAWN_PROPS, [], 1, ctx, 'spawn', () => true);
   const count = (props['count'] as number | undefined) ?? 1;
   if (count < 1) ctx.report.error(placeOf(ctx.file, node.getPropertyEntry('count')!), 'E-TYPE', `count on spawn must be 1 or more, found ${count}`);
+  const columns = (props['columns'] as number | undefined) ?? 0;
+  const spacing = (props['spacing'] as number | undefined) ?? 0;
+  if (columns < 0) ctx.report.error(placeOf(ctx.file, node.getPropertyEntry('columns')!), 'E-TYPE', `columns on spawn must be 0 or more, found ${columns}`);
+  if (spacing < 0) ctx.report.error(placeOf(ctx.file, node.getPropertyEntry('spacing')!), 'E-TYPE', `spacing on spawn must be 0 or more, found ${spacing}`);
 
   const byNode = componentsByNode(registry);
   const components: ComponentsRecord = {};
@@ -91,8 +97,21 @@ export function decodeSpawn(node: Node, registry: Registry, ctx: DecodeContext):
     name: (props['name'] as string | null | undefined) ?? null,
     count,
     anchor: (props['anchor'] as string | null | undefined) ?? null,
+    columns,
+    spacing,
     components,
   };
+}
+
+/**
+ * Where the `i`th of a spawn's `count` entities stands relative to its `at`: with `spacing` above 0 they fill a grid
+ * centred on `at`, `columns` along x (all of them when 0) and rows along z. Without spacing, all stand at `at`.
+ */
+export function gridOffset(record: Pick<SpawnRecord, 'count' | 'columns' | 'spacing'>, i: number): [number, number] {
+  if (record.spacing <= 0 || record.count <= 1) return [0, 0];
+  const columns = Math.min(record.columns > 0 ? record.columns : record.count, record.count);
+  const rows = Math.ceil(record.count / columns);
+  return [((i % columns) - (columns - 1) / 2) * record.spacing, (Math.floor(i / columns) - (rows - 1) / 2) * record.spacing];
 }
 
 /**
@@ -115,11 +134,15 @@ export function spawnFromRecord(
     }
   }
   const out: Entity[] = [];
+  const base = (overrides[Transform.name]?.['position'] as number[] | undefined) ?? [0, 0, 0];
   for (let i = 0; i < record.count; i++) {
     const reserved = i === 0 && record.name !== null ? names?.get(record.name) : undefined;
+    const [dx, dz] = gridOffset(record, i);
+    const placed = dx === 0 && dz === 0 ? overrides
+      : mergeComponents(overrides, { [Transform.name]: { position: [base[0]! + dx, base[1]!, base[2]! + dz] } });
     out.push(instantiatePrefab(world, record.prefab, {
       spawn: spawnIndex,
-      spawnOverrides: overrides,
+      spawnOverrides: placed,
       ...(names === undefined ? {} : { names }),
       ...(reserved === undefined ? {} : { into: reserved }),
     }));

@@ -27,6 +27,11 @@ export interface DeviceFrame {
   readonly wheel: number;
   /** The first connected pad, or none. */
   readonly pad: PadState | undefined;
+  /**
+   * Where the pointer is over the canvas, in CSS pixels from its top left corner, or null before the mouse first moves
+   * over the page. It can lie outside the canvas. Under pointer lock it stays where the lock began (E6 findings).
+   */
+  readonly pointer: { readonly x: number; readonly y: number } | null;
 }
 
 /** A pad button counts as held past half way. */
@@ -41,6 +46,7 @@ export class Devices {
   #mouseX = 0;
   #mouseY = 0;
   #wheel = 0;
+  #pointer: { x: number; y: number } | null = null;
 
   keyDown(code: string): void {
     if (this.#down.has(code)) return;
@@ -55,6 +61,11 @@ export class Devices {
   mouseMove(dx: number, dy: number): void {
     this.#mouseX += dx;
     this.#mouseY += dy;
+  }
+
+  /** The pointer's place over the canvas, in CSS pixels from its top left corner. */
+  pointerAt(x: number, y: number): void {
+    this.#pointer = { x, y };
   }
 
   wheel(deltaY: number): void {
@@ -91,6 +102,7 @@ export class Devices {
       mouseY: this.#mouseY,
       wheel: this.#wheel,
       pad: this.#pad,
+      pointer: this.#pointer,
     };
     this.#pressed = new Set();
     this.#padPressed = new Set();

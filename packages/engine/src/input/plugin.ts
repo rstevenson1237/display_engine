@@ -32,6 +32,11 @@ export interface InputPlugin extends ClientPlugin {
   readonly contexts: readonly string[];
   /** True while the canvas holds pointer lock. */
   readonly locked: boolean;
+  /**
+   * Where the pointer was over the canvas at the start of this frame, in CSS pixels from its top left corner, or null
+   * before the mouse first moved over the page. Pass it to `engine.pointerRay` to find what is under it.
+   */
+  readonly pointer: { readonly x: number; readonly y: number } | null;
   bindings(name: string): Binding;
   rebind(name: string, device: 'keys' | 'pad', slot: number, control: string): void;
   resetBindings(): void;
@@ -52,6 +57,7 @@ export function inputPlugin(options: InputOptions = {}): InputPlugin {
   let store: BindingStore | undefined;
   let canvas: HTMLCanvasElement | undefined;
   let waiting: ((control: string) => void)[] = [];
+  let pointer: { readonly x: number; readonly y: number } | null = null;
 
   const need = (): InputMap => {
     if (map === undefined) throw new Error('input: the engine has not started yet; read input once createEngine returns');
@@ -87,6 +93,7 @@ export function inputPlugin(options: InputOptions = {}): InputPlugin {
         const frame = devices.frame();
         for (const p of frame.padPressed) control(p);
         need().update(frame);
+        pointer = frame.pointer;
         const doc = canvas?.ownerDocument;
         if (doc !== undefined && doc.pointerLockElement === canvas && !need().wantsPointerLock) doc.exitPointerLock();
       },
@@ -111,6 +118,7 @@ export function inputPlugin(options: InputOptions = {}): InputPlugin {
     push: (c) => need().push(c),
     pop: (c) => need().pop(c),
     get contexts() { return need().contexts; },
+    get pointer() { return pointer; },
     get locked() { return canvas !== undefined && canvas.ownerDocument.pointerLockElement === canvas; },
     bindings: (n) => need().bindings(n),
     rebind(name, device, slot, c) { need().rebind(name, device, slot, c); save(); },

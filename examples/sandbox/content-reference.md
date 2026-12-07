@@ -575,6 +575,8 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 | `name` | text or #null | #null | config | property |
 | `count` | a whole number | 1 | config | property |
 | `anchor` | text or #null | #null | config | property |
+| `columns` | a whole number | 0 | config | property |
+| `spacing` | a number | 0 | config | property |
 
 ### `despawn`
 

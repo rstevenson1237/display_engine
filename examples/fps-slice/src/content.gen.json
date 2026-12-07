@@ -1,0 +1,659 @@
+{
+  "format": 1,
+  "hash": "664f082b5922b7c0",
+  "kinds": {
+    "action": {
+      "fire": {
+        "context": "play",
+        "keys": [
+          "Mouse0",
+          "KeyF"
+        ],
+        "pad": [
+          "RightBumper"
+        ]
+      }
+    },
+    "axis2": {
+      "look": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [],
+        "mouse": "move",
+        "pad": [
+          "RightStick"
+        ],
+        "scale": 1
+      },
+      "move": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyW",
+          "KeyS",
+          "KeyA",
+          "KeyD"
+        ],
+        "mouse": "none",
+        "pad": [
+          "LeftStick"
+        ],
+        "scale": 1
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "first-person-camera": {
+      "eyes": {
+        "eyeHeight": 1.5,
+        "fov": 75,
+        "look": "look",
+        "lookSpeed": 0.002617993877991494,
+        "move": "",
+        "near": 0.05,
+        "pitchMax": 1.4835298641951802,
+        "pitchMin": -1.4835298641951802,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "",
+        "zoomStep": 1
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "range",
+        "tickRate": 30,
+        "title": "First-person slice"
+      }
+    },
+    "input-context": {
+      "play": {
+        "active": true,
+        "blocks": false,
+        "pointerLock": true
+      }
+    },
+    "level": {
+      "range": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8425648,
+              "intensity": 1.4
+            },
+            "background": 724244,
+            "fog": {
+              "color": 724244,
+              "far": 50,
+              "near": 24
+            },
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.3,
+                -1,
+                -0.4
+              ],
+              "intensity": 1
+            }
+          }
+        },
+        "generate": [],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "despawn",
+                "data": {
+                  "entity": "@target"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "target-down",
+            "filters": {},
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "spawn",
+                "data": {
+                  "spawn": {
+                    "anchor": null,
+                    "columns": 0,
+                    "components": {
+                      "Transform": {
+                        "position": [
+                          0,
+                          0,
+                          12
+                        ]
+                      }
+                    },
+                    "count": 1,
+                    "name": "beacon",
+                    "prefab": "beacon",
+                    "spacing": 0
+                  }
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "cleared",
+            "filters": {},
+            "name": null,
+            "once": true
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "floor",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -18
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  18
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -12,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "side-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  12,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "side-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  4,
+                  -8
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "lamp",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  4,
+                  8
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "lamp",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -4,
+                  0,
+                  -6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "cover",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  4,
+                  0,
+                  -6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "cover",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -6,
+                  1.1,
+                  -14
+                ]
+              }
+            },
+            "count": 1,
+            "name": "target-1",
+            "prefab": "target",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -2,
+                  1.1,
+                  -15
+                ]
+              }
+            },
+            "count": 1,
+            "name": "target-2",
+            "prefab": "target",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  2,
+                  1.1,
+                  -15
+                ]
+              }
+            },
+            "count": 1,
+            "name": "target-3",
+            "prefab": "target",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  6,
+                  1.1,
+                  -14
+                ]
+              }
+            },
+            "count": 1,
+            "name": "target-4",
+            "prefab": "target",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  9,
+                  0.4,
+                  -2
+                ],
+                "rotation": [
+                  0,
+                  -0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": "target-5",
+            "prefab": "target",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  3.2,
+                  -17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "tough",
+            "prefab": "tough-target",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  12
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "player",
+            "spacing": 0
+          }
+        ]
+      }
+    },
+    "prefab": {
+      "beacon": {
+        "children": [],
+        "components": {
+          "Light": {
+            "color": 6356880,
+            "decay": 1.2,
+            "intensity": 4,
+            "kind": "point",
+            "range": 10
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 4251776,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              4,
+              0.6
+            ]
+          }
+        }
+      },
+      "cover": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 7235160,
+            "kind": "box",
+            "size": [
+              3,
+              1.2,
+              0.6
+            ]
+          }
+        }
+      },
+      "floor": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 3817290,
+            "kind": "plane",
+            "size": [
+              24,
+              0,
+              36
+            ]
+          }
+        }
+      },
+      "lamp": {
+        "children": [],
+        "components": {
+          "Light": {
+            "color": 16767144,
+            "decay": 1.2,
+            "intensity": 8,
+            "kind": "point",
+            "range": 20
+          }
+        }
+      },
+      "player": {
+        "children": [],
+        "components": {
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 1.7,
+            "jumpSpeed": 5,
+            "radius": 0.3
+          },
+          "Shape": {
+            "color": 14737648,
+            "kind": "capsule",
+            "size": [
+              0.6,
+              1.7,
+              0.6
+            ]
+          },
+          "Shooter": {
+            "cooldown": 0.25,
+            "eyeHeight": 1.5,
+            "range": 14
+          },
+          "Walker": {
+            "speed": 4
+          }
+        }
+      },
+      "side-wall": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 5857390,
+            "kind": "box",
+            "size": [
+              36,
+              3,
+              0.4
+            ]
+          }
+        }
+      },
+      "target": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 13647936,
+            "kind": "box",
+            "size": [
+              0.8,
+              0.8,
+              0.2
+            ]
+          },
+          "Target": {
+            "hits": 1
+          }
+        }
+      },
+      "tough-target": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 13666848,
+            "kind": "box",
+            "size": [
+              1,
+              1,
+              0.3
+            ]
+          },
+          "Target": {
+            "hits": 3
+          }
+        }
+      },
+      "wall": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 5857390,
+            "kind": "box",
+            "size": [
+              24,
+              3,
+              0.4
+            ]
+          }
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 160,
+        "resolutionScale": 1,
+        "shadowMapSize": 2048
+      },
+      "low": {
+        "drawDistance": 40,
+        "resolutionScale": 0.75,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 80,
+        "resolutionScale": 1,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    }
+  },
+  "text": {}
+}

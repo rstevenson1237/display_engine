@@ -52,6 +52,14 @@ level "named" {
         health max=200
     }
 }
+level "grid" {
+    spawn "base" count=5 columns=2 spacing=2 {
+        at 10 0 0
+    }
+    spawn "base" count=2 {
+        at -5 0 0
+    }
+}
 `,
 };
 
@@ -87,6 +95,16 @@ describe('prefabs', () => {
     expect(s.world.has(e, Regen)).toBe(false);
     expect(s.world.get(e, Tags)).toEqual({ list: ['c'] });
     expect(s.world.has(s.world.instantiate('mid'), Regen)).toBe(true);
+  });
+
+  it('lays a spawn with count and spacing out in a grid centred on its at (E6)', () => {
+    const s = sim();
+    loadLevel(s.world, 'grid');
+    const at = (spawn: number) => [...s.world.query(Origin, Transform)]
+      .filter((e) => s.world.get(e, Origin)!.spawn === spawn)
+      .map((e) => s.world.get(e, Transform)!.position.toArray());
+    expect(at(0)).toEqual([[9, 0, -2], [11, 0, -2], [9, 0, 0], [11, 0, 0], [9, 0, 2]]);
+    expect(at(1)).toEqual([[-5, 0, 0], [-5, 0, 0]]);
   });
 
   it('a prefab from KDL equals the same entity built in code (test 7)', () => {

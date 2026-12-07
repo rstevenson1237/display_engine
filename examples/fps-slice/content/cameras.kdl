@@ -1,0 +1,2 @@
+// The player's eyes. `eye-height` matches the shooter's in prefabs/range.kdl, so shots leave from where the camera is.
+first-person-camera "eyes" look="look" eye-height=1.5 fov=75 look-speed=0.15

@@ -1,0 +1,2 @@
+// The orbit camera behind the runner. Camera collision (E5) pulls it in front of walls.
+third-person-camera "orbit" look="look" zoom="zoom" distance=6 height=1.4 pitch=25 min-distance=3 max-distance=10 lag=0.15

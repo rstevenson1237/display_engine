@@ -144,7 +144,7 @@ async function start(): Promise<void> {
   });
   let orbit = 0;
   placeCamera(engine, orbit);
-  await engine.loadLevel(params.get('level') ?? content.game.startLevel ?? 'sandbox');
+  await engine.loadLevel(params.get('level') ?? undefined);
   if (movers > 0) addMovers(engine, movers);
   // The camera and room levels drive the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
   if (engine.level === 'cameras' || engine.level === 'room') controls.start();

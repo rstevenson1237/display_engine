@@ -1,0 +1,70 @@
+// The first-person range (docs/design/E6-greybox-slices.md): five targets beyond the player's 14 m reach, behind and
+// beside low cover, and one tough target up high. Walk in, aim with the mouse, fire. A target that goes down
+// disappears; when the last goes down a beacon rises where the player started.
+level "range" {
+    environment background="#0b0d14" {
+        fog "#0b0d14" near=24 far=50
+        ambient "#8090b0" intensity=1.4
+        sun "#fff0d0" intensity=1 {
+            direction -0.3 -1 -0.4
+        }
+    }
+    spawn "floor"
+    spawn "wall" {
+        at 0 0 -18
+    }
+    spawn "wall" {
+        at 0 0 18
+    }
+    spawn "side-wall" {
+        at -12 0 0
+        facing 90
+    }
+    spawn "side-wall" {
+        at 12 0 0
+        facing 90
+    }
+    spawn "lamp" {
+        at 0 4 -8
+    }
+    spawn "lamp" {
+        at 0 4 8
+    }
+    spawn "cover" {
+        at -4 0 -6
+    }
+    spawn "cover" {
+        at 4 0 -6
+    }
+    spawn "target" name="target-1" {
+        at -6 1.1 -14
+    }
+    spawn "target" name="target-2" {
+        at -2 1.1 -15
+    }
+    spawn "target" name="target-3" {
+        at 2 1.1 -15
+    }
+    spawn "target" name="target-4" {
+        at 6 1.1 -14
+    }
+    spawn "target" name="target-5" {
+        at 9 0.4 -2
+        facing -90
+    }
+    spawn "tough-target" name="tough" {
+        at 0 3.2 -17
+    }
+    spawn "player" name="player" {
+        at 0 0 12
+        facing 180
+    }
+    on "target-down" {
+        despawn "@target"
+    }
+    on "cleared" once=#true {
+        spawn "beacon" name="beacon" {
+            at 0 0 12
+        }
+    }
+}

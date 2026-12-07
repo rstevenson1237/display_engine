@@ -2,7 +2,8 @@
 // real time into fixed ticks, and after each frame's ticks makes the three.js scene match the world through views.
 
 import {
-  Object3D, OrthographicCamera, PerspectiveCamera, Scene, WebGLRenderer, type Camera, type Material, type Mesh,
+  Object3D, OrthographicCamera, PerspectiveCamera, Ray, Scene, Vector2, Vector3, WebGLRenderer, type Camera,
+  type Material, type Mesh,
 } from 'three';
 import { createSim, Transform, type Entity, type FrameStage, type Plugin, type Sim, type World } from '../core/index.ts';
 import {
@@ -97,8 +98,23 @@ export interface Engine {
   readonly quality: string;
   /** Milliseconds the last frame's ticks took, and the last frame's drawing. */
   readonly timings: { ticks: number; draw: number };
-  /** Preloads a level's assets, then loads it in the sim and frees the last level's assets. */
-  loadLevel(id: string, onProgress?: (done: number, total: number) => void): Promise<void>;
+  /**
+   * The ray from the last drawn camera through a point on the canvas, in CSS pixels from its top left corner, such as
+   * `input.pointer`. For picking the ground or an entity under the pointer (E6 findings).
+   */
+  pointerRay(x: number, y: number, out?: Ray): Ray;
+  /**
+   * Where a world point appears on the canvas in the last drawn frame, in CSS pixels from its top left corner. `z` is
+   * above 1 or below -1 when the point is outside the camera's depth range, such as behind it.
+   */
+  screenPoint(point: Vector3, out?: Vector3): Vector3;
+  /** The canvas's size in CSS pixels. */
+  readonly size: Vector2;
+  /**
+   * Preloads a level's assets, then loads it in the sim and frees the last level's assets. With no id it loads the
+   * game's `start-level`, and fails if `game.kdl` names none.
+   */
+  loadLevel(id?: string, onProgress?: (done: number, total: number) => void): Promise<void>;
   /** Manual mode: runs `ticks` fixed ticks, then draws one frame `alpha` of the way to the next tick. */
   advance(ticks: number, alpha?: number): void;
   setQuality(id: string): void;
@@ -335,14 +351,33 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     drawFrame(accumulator / world.dt, seconds);
   };
 
+  const ndc = new Vector3();
+  const size = new Vector2();
   const engine: Engine = {
     sim, world, content, renderer, scene, canvas, camera, orthoCamera, cameras, assets, views, debug, timings,
     get view() { return view; },
     get controls() { return controls; },
     get level() { return level; },
     get quality() { return qualityId; },
+    get size() { return size.set(canvas.clientWidth, canvas.clientHeight); },
 
-    async loadLevel(id, onProgress) {
+    pointerRay(x, y, out = new Ray()) {
+      const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
+      ndc.set((x / w) * 2 - 1, 1 - (y / h) * 2, -1).unproject(view);
+      out.origin.copy(ndc);
+      ndc.set((x / w) * 2 - 1, 1 - (y / h) * 2, 1).unproject(view);
+      out.direction.subVectors(ndc, out.origin).normalize();
+      return out;
+    },
+
+    screenPoint(point, out = new Vector3()) {
+      out.copy(point).project(view);
+      return out.set((out.x + 1) / 2 * canvas.clientWidth, (1 - out.y) / 2 * canvas.clientHeight, out.z);
+    },
+
+    async loadLevel(given, onProgress) {
+      const id = given ?? content.game.startLevel;
+      if (id === null) throw new Error('loadLevel: no level id given, and game.kdl names no start-level');
       const group = assets.group(`level:${id}`);
       await group.preload(levelAssets(id), onProgress);
       simLoadLevel(world, id);

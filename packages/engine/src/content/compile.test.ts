@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compileContent, contentTs } from './compile.ts';
+import { compileContent, contentTs, plural } from './compile.ts';
 import { formatError, type ErrorCode } from './errors.ts';
 import { APPENDIX_B, gameLayer, standIns } from './fixtures.ts';
 
@@ -36,6 +36,11 @@ describe('compileContent', () => {
     expect(ts).toContain('export const Prefabs = {\n  "warden": "warden",\n} as const;');
     expect(ts).toContain('export type LevelId = keyof typeof Levels;');
     expect(ts).toContain('"vault-alarm": "vault-alarm"');
+  });
+
+  it('names each kind\'s ids with an English plural (E6)', () => {
+    expect(['Prefab', 'Axis', 'Axis2', 'Quality', 'CameraSettings', 'Key', 'Text'].map(plural))
+      .toEqual(['Prefabs', 'Axes', 'Axis2s', 'Qualities', 'CameraSettings', 'Keys', 'Texts']);
   });
 });
 

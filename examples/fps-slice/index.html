@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>display-engine first-person slice</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #06070c; }
+      #view { width: 960px; height: 600px; position: relative; }
+      #view::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px;
+        background: #fff; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

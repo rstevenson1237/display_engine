@@ -54,6 +54,9 @@ export interface SpawnRecord {
   name: string | null;
   count: number;
   anchor: string | null;
+  /** With `spacing` above 0, `count` entities fill a grid of this many columns (0: one row), centred on `at`. */
+  columns: number;
+  spacing: number;
   components: ComponentsRecord;
 }
 
