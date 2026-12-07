@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "9e96a38cd8faa34a",
+  "hash": "664f082b5922b7c0",
   "kinds": {
     "action": {
       "fire": {
@@ -154,6 +154,7 @@
                 "data": {
                   "spawn": {
                     "anchor": null,
+                    "columns": 0,
                     "components": {
                       "Transform": {
                         "position": [
@@ -165,7 +166,8 @@
                     },
                     "count": 1,
                     "name": "beacon",
-                    "prefab": "beacon"
+                    "prefab": "beacon",
+                    "spacing": 0
                   }
                 }
               }
@@ -180,13 +182,16 @@
         "spawns": [
           {
             "anchor": null,
+            "columns": 0,
             "components": {},
             "count": 1,
             "name": null,
-            "prefab": "floor"
+            "prefab": "floor",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -198,10 +203,12 @@
             },
             "count": 1,
             "name": null,
-            "prefab": "wall"
+            "prefab": "wall",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -213,10 +220,12 @@
             },
             "count": 1,
             "name": null,
-            "prefab": "wall"
+            "prefab": "wall",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -234,10 +243,12 @@
             },
             "count": 1,
             "name": null,
-            "prefab": "side-wall"
+            "prefab": "side-wall",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -255,10 +266,12 @@
             },
             "count": 1,
             "name": null,
-            "prefab": "side-wall"
+            "prefab": "side-wall",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -270,10 +283,12 @@
             },
             "count": 1,
             "name": null,
-            "prefab": "lamp"
+            "prefab": "lamp",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -285,10 +300,12 @@
             },
             "count": 1,
             "name": null,
-            "prefab": "lamp"
+            "prefab": "lamp",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -300,10 +317,12 @@
             },
             "count": 1,
             "name": null,
-            "prefab": "cover"
+            "prefab": "cover",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -315,10 +334,12 @@
             },
             "count": 1,
             "name": null,
-            "prefab": "cover"
+            "prefab": "cover",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -330,10 +351,12 @@
             },
             "count": 1,
             "name": "target-1",
-            "prefab": "target"
+            "prefab": "target",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -345,10 +368,12 @@
             },
             "count": 1,
             "name": "target-2",
-            "prefab": "target"
+            "prefab": "target",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -360,10 +385,12 @@
             },
             "count": 1,
             "name": "target-3",
-            "prefab": "target"
+            "prefab": "target",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -375,10 +402,12 @@
             },
             "count": 1,
             "name": "target-4",
-            "prefab": "target"
+            "prefab": "target",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -396,10 +425,12 @@
             },
             "count": 1,
             "name": "target-5",
-            "prefab": "target"
+            "prefab": "target",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -411,10 +442,12 @@
             },
             "count": 1,
             "name": "tough",
-            "prefab": "tough-target"
+            "prefab": "tough-target",
+            "spacing": 0
           },
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -432,7 +465,8 @@
             },
             "count": 1,
             "name": "player",
-            "prefab": "player"
+            "prefab": "player",
+            "spacing": 0
           }
         ]
       }

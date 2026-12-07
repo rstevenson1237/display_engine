@@ -37,9 +37,15 @@ export function attachBrowserInput(options: BrowserInputOptions): () => void {
     options.onControl(e.code);
   };
   const keyup = (e: KeyboardEvent): void => { devices.keyUp(e.code); };
+  const place = (e: MouseEvent): void => {
+    if (doc.pointerLockElement === canvas) return;
+    const box = canvas.getBoundingClientRect();
+    devices.pointerAt(e.clientX - box.left, e.clientY - box.top);
+  };
   const mousedown = (e: MouseEvent): void => {
     const name = MOUSE_BUTTONS[e.button];
     if (name === undefined) return;
+    place(e);
     devices.keyDown(name);
     options.onControl(name);
     if (options.wantsPointerLock() && doc.pointerLockElement !== canvas) {
@@ -49,10 +55,14 @@ export function attachBrowserInput(options: BrowserInputOptions): () => void {
     }
   };
   const mouseup = (e: MouseEvent): void => {
+    place(e);
     const name = MOUSE_BUTTONS[e.button];
     if (name !== undefined) devices.keyUp(name);
   };
-  const mousemove = (e: MouseEvent): void => { devices.mouseMove(e.movementX, e.movementY); };
+  const mousemove = (e: MouseEvent): void => {
+    devices.mouseMove(e.movementX, e.movementY);
+    place(e);
+  };
   const wheel = (e: WheelEvent): void => {
     e.preventDefault();
     // Lines and pages become pixels at the browsers' usual sizes.

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "096931c97908572e",
+  "hash": "336814890747e7a0",
   "kinds": {
     "game": {
       "": {
@@ -39,6 +39,7 @@
         "spawns": [
           {
             "anchor": null,
+            "columns": 0,
             "components": {
               "Transform": {
                 "position": [
@@ -50,7 +51,8 @@
             },
             "count": 1,
             "name": "warden",
-            "prefab": "warden"
+            "prefab": "warden",
+            "spacing": 0
           }
         ]
       }

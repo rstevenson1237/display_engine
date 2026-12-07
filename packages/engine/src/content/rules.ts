@@ -67,7 +67,10 @@ void {
 
 /** The actions the core provides (data contract 5.5). `after` is run by the rules system itself. */
 export const CORE_ACTIONS: Action[] = [
-  defineAction('spawn', { prefab: t.ref('prefab'), name: t.maybe(t.str()), count: t.int(1), anchor: t.maybe(t.str()) },
+  defineAction('spawn', {
+    prefab: t.ref('prefab'), name: t.maybe(t.str()), count: t.int(1), anchor: t.maybe(t.str()), columns: t.int(0),
+    spacing: t.num(0),
+  },
     (world, data) => { spawnFromRecord(world, data['spawn'] as SpawnRecord, -1); }, { args: ['prefab'] }),
   defineAction('despawn', { entity: t.entity() },
     (world, data, context) => { world.despawn(context.entity(data['entity'] as string)); }, { args: ['entity'] }),

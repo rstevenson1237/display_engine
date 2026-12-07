@@ -93,6 +93,15 @@ describe('devices and bindings (test 2)', () => {
     expect(map.justReleased('jump')).toBe(true);
   });
 
+  it('the pointer is unknown until it moves, then stays where it was last put (E6)', () => {
+    const { devices } = setup();
+    expect(devices.frame().pointer).toBeNull();
+    devices.pointerAt(120, 80);
+    devices.pointerAt(130, 90);
+    expect(devices.frame().pointer).toEqual({ x: 130, y: 90 });
+    expect(devices.frame().pointer).toEqual({ x: 130, y: 90 });
+  });
+
   it('a press and release inside one frame still counts as pressed', () => {
     const { map, devices } = setup();
     devices.keyDown('Mouse0');
