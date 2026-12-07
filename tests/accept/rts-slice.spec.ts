@@ -3,7 +3,7 @@
 // marker to order them there. The hook only steps ticks and reports state.
 
 import { type Page } from '@playwright/test';
-import { expect, test, waitForHook } from './fixtures.ts';
+import { expect, stepHook, test, waitForHook } from './fixtures.ts';
 
 test.use({ exampleName: 'rts-slice' });
 
@@ -26,11 +26,7 @@ async function open(page: Page, url: string): Promise<void> {
   await waitForHook(page);
 }
 
-const step = (page: Page, ticks: number): Promise<Info> => page.evaluate((t) => {
-  const hook = (globalThis as unknown as { __engineTest: { step(t: number): void; info: unknown } }).__engineTest;
-  hook.step(t);
-  return hook.info;
-}, ticks) as Promise<Info>;
+const step = (page: Page, ticks: number): Promise<Info> => stepHook<Info>(page, ticks);
 
 const inView = (p: V2 | null, margin: number): boolean =>
   p !== null && p[0] > margin && p[0] < W - margin && p[1] > margin && p[1] < H - margin;

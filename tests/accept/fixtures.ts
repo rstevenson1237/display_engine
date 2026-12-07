@@ -1,7 +1,7 @@
 // Shared Playwright fixtures for browser checks. `example` serves the example named by the test file's
 // `test.use({ exampleName })` once per worker and closes it at the end.
 
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect, type Page } from '@playwright/test';
 import { serveExample, type ServedExample } from '../../tools/harness/serve.ts';
 
 export { waitForHook } from '../../tools/harness/hook.ts';
@@ -16,3 +16,24 @@ export const test = base.extend<{}, { exampleName: string; example: ServedExampl
 });
 
 export { expect };
+
+/** Steps a manual-mode page `ticks` ticks through its hook's `step`, draws a frame, and returns the hook's `info`. */
+export function stepHook<T>(page: Page, ticks: number, alpha = 0): Promise<T> {
+  return page.evaluate(([t, a]) => {
+    const hook = (globalThis as unknown as { __engineTest: { step(t: number, a: number): void; info: unknown } }).__engineTest;
+    hook.step(t!, a!);
+    return hook.info;
+  }, [ticks, alpha]) as Promise<T>;
+}
+
+/**
+ * Mouse movement as the browser reports it under pointer lock: `movementX` and `movementY` with no cursor, so a turn
+ * is never cut short at the edge of the window. Playwright's own mouse moves a cursor; the first move on a page
+ * reports the whole way from the corner, and under pointer lock Chromium pairs each move with one back. The event
+ * reaches the same listener as a real one (E6 findings).
+ */
+export function mouseLook(page: Page, dx: number, dy: number): Promise<void> {
+  return page.evaluate(([x, y]) => {
+    globalThis.dispatchEvent(new MouseEvent('mousemove', { movementX: x!, movementY: y! }));
+  }, [dx, dy]);
+}

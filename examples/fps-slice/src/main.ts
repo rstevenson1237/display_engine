@@ -68,9 +68,7 @@ async function start(): Promise<void> {
     loop: manual ? 'manual' : 'auto',
     warn: (m) => { hook.warnings!.push(m); console.warn(m); },
   });
-  const level = content.game.startLevel;
-  if (level === null) throw new Error('content/game.kdl names no start-level');
-  await engine.loadLevel(level);
+  await engine.loadLevel();
   controls.start();
   engine.sim.on(Shot, (e) => { lastShot = xyz(e.point); if (e.target !== 0) hits++; });
   engine.sim.on(Cleared, (e) => { cleared = e.shots; });

@@ -15,11 +15,11 @@ export const Actions = {
 } as const;
 export type ActionId = keyof typeof Actions;
 
-export const Axiss = {
+export const Axes = {
   "turn": "turn",
   "zoom": "zoom",
 } as const;
-export type AxisId = keyof typeof Axiss;
+export type AxisId = keyof typeof Axes;
 
 export const Axis2s = {
   "look": "look",
@@ -32,10 +32,10 @@ export const CameraCycles = {
 } as const;
 export type CameraCycleId = keyof typeof CameraCycles;
 
-export const CameraSettingss = {
+export const CameraSettings = {
   "default": "default",
 } as const;
-export type CameraSettingsId = keyof typeof CameraSettingss;
+export type CameraSettingsId = keyof typeof CameraSettings;
 
 export const CameraShakes = {
   "heavy": "heavy",
@@ -120,17 +120,17 @@ export const Prefabs = {
 } as const;
 export type PrefabId = keyof typeof Prefabs;
 
-export const Qualitys = {
+export const Qualities = {
   "high": "high",
   "low": "low",
   "medium": "medium",
 } as const;
-export type QualityId = keyof typeof Qualitys;
+export type QualityId = keyof typeof Qualities;
 
-export const RenderSettingss = {
+export const RenderSettings = {
   "default": "default",
 } as const;
-export type RenderSettingsId = keyof typeof RenderSettingss;
+export type RenderSettingsId = keyof typeof RenderSettings;
 
 export const Sprites = {
   "ghoul": "ghoul",
@@ -151,10 +151,10 @@ export const StrategyCameras = {
 } as const;
 export type StrategyCameraId = keyof typeof StrategyCameras;
 
-export const Stresss = {
+export const Stress = {
   "default": "default",
 } as const;
-export type StressId = keyof typeof Stresss;
+export type StressId = keyof typeof Stress;
 
 export const ThirdPersonCameras = {
   "follow": "follow",

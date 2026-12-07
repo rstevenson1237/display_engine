@@ -110,8 +110,11 @@ export interface Engine {
   screenPoint(point: Vector3, out?: Vector3): Vector3;
   /** The canvas's size in CSS pixels. */
   readonly size: Vector2;
-  /** Preloads a level's assets, then loads it in the sim and frees the last level's assets. */
-  loadLevel(id: string, onProgress?: (done: number, total: number) => void): Promise<void>;
+  /**
+   * Preloads a level's assets, then loads it in the sim and frees the last level's assets. With no id it loads the
+   * game's `start-level`, and fails if `game.kdl` names none.
+   */
+  loadLevel(id?: string, onProgress?: (done: number, total: number) => void): Promise<void>;
   /** Manual mode: runs `ticks` fixed ticks, then draws one frame `alpha` of the way to the next tick. */
   advance(ticks: number, alpha?: number): void;
   setQuality(id: string): void;
@@ -372,7 +375,9 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       return out.set((out.x + 1) / 2 * canvas.clientWidth, (1 - out.y) / 2 * canvas.clientHeight, out.z);
     },
 
-    async loadLevel(id, onProgress) {
+    async loadLevel(given, onProgress) {
+      const id = given ?? content.game.startLevel;
+      if (id === null) throw new Error('loadLevel: no level id given, and game.kdl names no start-level');
       const group = assets.group(`level:${id}`);
       await group.preload(levelAssets(id), onProgress);
       simLoadLevel(world, id);

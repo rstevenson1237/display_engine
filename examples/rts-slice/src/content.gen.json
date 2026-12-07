@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "91928f35e4861ddf",
+  "hash": "75cca153dbbd0824",
   "kinds": {
     "action": {
       "order": {
@@ -328,8 +328,10 @@
     },
     "selection-style": {
       "default": {
+        "click": 8,
         "color": 8454032,
-        "radius": 0.45
+        "radius": 0.45,
+        "width": 0.09
       }
     },
     "strategy-camera": {

@@ -317,6 +317,14 @@ function pascal(name: string): string {
   return name.split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('');
 }
 
+/** An English plural for a kind's name in code: `Prefabs`, `Axes`, `Qualities`, and `CameraSettings` as it is. */
+export function plural(name: string): string {
+  if (/is$/.test(name)) return name.replace(/is$/, 'es');
+  if (/[^aeiou]y$/.test(name)) return name.replace(/y$/, 'ies');
+  if (/s$/.test(name)) return name;
+  return `${name}s`;
+}
+
 /**
  * `content.gen.ts`: the loaded content and one `as const` object of ids per kind (`Prefabs`, `Levels`, ...), so a
  * wrong id in code is a compile error. `engineImport` is how the game imports the content module.
@@ -331,14 +339,15 @@ export function contentTs(content: CompiledContent, engineImport = 'display-engi
     'export const content = loadContent(data as CompiledContent);',
   ];
   const kindNames = Object.keys(content.kinds).filter((k) => k !== 'game').sort();
-  const lists: [string, string[]][] = kindNames.map((k) => [`${pascal(k)}s`, Object.keys(content.kinds[k]!).sort()]);
+  const lists: [string, string[]][] = kindNames.map((k) => [pascal(k), Object.keys(content.kinds[k]!).sort()]);
   const defaultLanguage = (content.kinds['game']?.[''] as { language?: string } | undefined)?.language ?? 'en';
-  lists.push(['Texts', Object.keys(content.text[defaultLanguage] ?? {}).sort()]);
-  for (const [name, ids] of lists) {
+  lists.push(['Text', Object.keys(content.text[defaultLanguage] ?? {}).sort()]);
+  for (const [one, ids] of lists) {
+    const name = plural(one);
     lines.push('', `export const ${name} = {`);
     for (const id of ids) lines.push(`  ${JSON.stringify(id)}: ${JSON.stringify(id)},`);
     lines.push('} as const;');
-    lines.push(`export type ${name.replace(/s$/, '')}Id = keyof typeof ${name};`);
+    lines.push(`export type ${one}Id = keyof typeof ${name};`);
   }
   return `${lines.join('\n')}\n`;
 }

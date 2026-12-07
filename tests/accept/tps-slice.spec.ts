@@ -3,7 +3,7 @@
 // hurdle with Space. The hook only steps ticks and reports state.
 
 import { type Page } from '@playwright/test';
-import { expect, test, waitForHook } from './fixtures.ts';
+import { expect, mouseLook, stepHook, test, waitForHook } from './fixtures.ts';
 
 test.use({ exampleName: 'tps-slice' });
 
@@ -27,16 +27,7 @@ async function open(page: Page, url: string): Promise<void> {
   await waitForHook(page);
 }
 
-const step = (page: Page, ticks: number): Promise<Info> => page.evaluate((t) => {
-  const hook = (globalThis as unknown as { __engineTest: { step(t: number): void; info: unknown } }).__engineTest;
-  hook.step(t);
-  return hook.info;
-}, ticks) as Promise<Info>;
-
-/** Mouse movement with no cursor, as under pointer lock (see fps-slice.spec.ts). */
-const look = (page: Page, dx: number, dy: number): Promise<void> => page.evaluate(([x, y]) => {
-  globalThis.dispatchEvent(new MouseEvent('mousemove', { movementX: x!, movementY: y! }));
-}, [dx, dy]);
+const step = (page: Page, ticks: number): Promise<Info> => stepHook<Info>(page, ticks);
 
 /** The same route as src/play.test.ts: [x, z, jump on the way]. */
 const ROUTE: [number, number, boolean][] = [
@@ -86,7 +77,7 @@ test('running round the obstacles crosses every pad in order (play to the goal)'
   for (const [i, [x, z, jump]] of ROUTE.entries()) {
     // Half way, swing the camera round; the keys follow wherever it looks.
     if (i === 5) {
-      await look(page, 400, 0);
+      await mouseLook(page, 400, 0);
       info = await step(page, 0);
     }
     let jumped = false;

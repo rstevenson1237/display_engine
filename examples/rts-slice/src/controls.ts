@@ -5,15 +5,13 @@
 import { Plane, Ray, Vector3 } from 'three';
 import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { type InputPlugin } from 'display-engine/input';
-import { MoveOrder, Select, Unit } from './sim/game.ts';
+import { MoveOrder, Select, SelectionStyle, Unit } from './sim/game.ts';
+import { StrategyCameras } from './content.gen.ts';
 
 export interface Controls extends ClientPlugin {
   /** Makes the strategy rig active. */
   start(): void;
 }
-
-/** Below this many pixels across, a drag is a click: the box grows to this size round the pointer. */
-const CLICK = 8;
 
 export function controlsPlugin(input: InputPlugin, box: HTMLElement): Controls {
   let engine: Engine | undefined;
@@ -24,16 +22,17 @@ export function controlsPlugin(input: InputPlugin, box: HTMLElement): Controls {
   const screen = new Vector3();
 
   const rect = (a: { x: number; y: number }, b: { x: number; y: number }) => {
+    const click = engine!.content.get(SelectionStyle, 'default').click;
     const r = { left: Math.min(a.x, b.x), top: Math.min(a.y, b.y), right: Math.max(a.x, b.x), bottom: Math.max(a.y, b.y) };
-    if (r.right - r.left < CLICK) { r.left -= CLICK / 2; r.right += CLICK / 2; }
-    if (r.bottom - r.top < CLICK) { r.top -= CLICK / 2; r.bottom += CLICK / 2; }
+    if (r.right - r.left < click) { r.left -= click / 2; r.right += click / 2; }
+    if (r.bottom - r.top < click) { r.top -= click / 2; r.bottom += click / 2; }
     return r;
   };
 
   return {
     name: 'rts-controls',
     requires: ['input'],
-    start() { engine!.cameras.use('overview', { blend: 0 }); },
+    start() { engine!.cameras.use(StrategyCameras.overview, { blend: 0 }); },
     client(e) {
       engine = e;
       return {

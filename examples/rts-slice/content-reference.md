@@ -327,7 +327,9 @@ Written `selection-style "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `radius` | a number | 0.5 | config | property |
+| `width` | a number | 0.1 | config | property |
 | `color` | a colour written "#rrggbb" | "#80ff90" | config | property |
+| `click` | a number | 8 | config | property |
 
 ## Components
 

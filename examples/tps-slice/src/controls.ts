@@ -6,6 +6,7 @@ import { findByName } from 'display-engine/content';
 import { forwardOf, rightOf, type ClientPlugin, type Engine } from 'display-engine/render';
 import { type InputPlugin } from 'display-engine/input';
 import { Jump, Walk } from './sim/game.ts';
+import { ThirdPersonCameras } from './content.gen.ts';
 
 export interface Controls extends ClientPlugin {
   /** Puts the orbit camera behind the runner. */
@@ -21,7 +22,7 @@ export function controlsPlugin(input: InputPlugin): Controls {
   return {
     name: 'tps-controls',
     requires: ['input'],
-    start() { engine!.cameras.use('orbit', { target: findByName(engine!.world, 'player'), blend: 0 }); },
+    start() { engine!.cameras.use(ThirdPersonCameras.orbit, { target: findByName(engine!.world, 'player'), blend: 0 }); },
     client(e) {
       engine = e;
       return {

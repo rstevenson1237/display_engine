@@ -23,8 +23,13 @@ export const Selected = defineComponent('Selected', {});
 /** How orders lay units out: `spacing` metres between formation slots. */
 export const OrderSettings = defineKind('order-settings', { spacing: t.num(1) });
 
-/** How the page draws a selected unit: a ring of this radius and colour on the ground. */
-export const SelectionStyle = defineKind('selection-style', { radius: t.num(0.5), color: t.color('#80ff90') });
+/**
+ * How the page selects and draws selected units: a ring of `radius` and `width` metres on the ground, and `click`, the
+ * size in pixels below which a dragged box counts as a click and grows to that size round the pointer.
+ */
+export const SelectionStyle = defineKind('selection-style', {
+  radius: t.num(0.5), width: t.num(0.1), color: t.color('#80ff90'), click: t.num(8),
+});
 
 /** The last order: where to, how many units it moved, and whether they are all there. */
 export const OrderState = defineResource('OrderState', {

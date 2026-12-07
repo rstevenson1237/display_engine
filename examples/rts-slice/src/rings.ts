@@ -9,7 +9,7 @@ export const selectionRing: ViewType = {
   needs: [Unit, Selected],
   create(ctx) {
     const style = ctx.content.get(SelectionStyle, 'default');
-    const geometry = new RingGeometry(style.radius * 0.8, style.radius, 32).rotateX(-Math.PI / 2).translate(0, 0.02, 0);
+    const geometry = new RingGeometry(style.radius - style.width, style.radius, 32).rotateX(-Math.PI / 2).translate(0, 0.02, 0);
     const material = new MeshBasicMaterial({ color: style.color });
     const object = new Mesh(geometry, material);
     return {

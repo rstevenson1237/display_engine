@@ -6,6 +6,7 @@ import { findByName } from 'display-engine/content';
 import { forwardOf, rightOf, type ClientPlugin, type Engine } from 'display-engine/render';
 import { type InputPlugin } from 'display-engine/input';
 import { Fire, Walk } from './sim/game.ts';
+import { FirstPersonCameras } from './content.gen.ts';
 
 export interface Controls extends ClientPlugin {
   /** Puts the camera in the player's eyes. */
@@ -21,7 +22,7 @@ export function controlsPlugin(input: InputPlugin): Controls {
   return {
     name: 'fps-controls',
     requires: ['input'],
-    start() { engine!.cameras.use('eyes', { target: findByName(engine!.world, 'player'), blend: 0 }); },
+    start() { engine!.cameras.use(FirstPersonCameras.eyes, { target: findByName(engine!.world, 'player'), blend: 0 }); },
     client(e) {
       engine = e;
       return {
