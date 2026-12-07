@@ -1,0 +1,5 @@
+// The strategy camera: pans over the field with `move`, zooms and turns.
+strategy-camera "overview" move="move" zoom="zoom" turn="turn" distance=18 min-distance=8 max-distance=30 pitch=55 pan-speed=0.8 {
+    bounds-min -25 -15
+    bounds-max 25 15
+}

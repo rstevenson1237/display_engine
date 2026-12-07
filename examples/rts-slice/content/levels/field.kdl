@@ -1,0 +1,28 @@
+// The strategy field (docs/design/E6-greybox-slices.md): twenty soldiers off to the east, out of the starting view.
+// Pan to them, drag a box round them all and order them west to the marker.
+level "field" {
+    environment background="#0b0d14" {
+        fog "#0b0d14" near=40 far=80
+        ambient "#8090b0" intensity=1.4
+        sun "#fff0d0" intensity=1 {
+            direction -0.3 -1 -0.4
+        }
+    }
+    spawn "field"
+    spawn "rock" {
+        at -6 0 -5
+    }
+    spawn "rock" {
+        at 4 0 6
+    }
+    spawn "rock" {
+        at 12 0 -9
+    }
+    spawn "marker" name="marker" {
+        at 8 0 3
+    }
+    spawn "soldier" count=20 columns=5 spacing=1.2 {
+        at 19 0 -3
+        facing -90
+    }
+}

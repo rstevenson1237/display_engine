@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>display-engine strategy slice</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #06070c; }
+      #view { width: 960px; height: 600px; position: relative; }
+      #box { position: absolute; display: none; border: 1px solid #9fe0a0; background: rgba(120, 220, 130, 0.12);
+        pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="view"><div id="box"></div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

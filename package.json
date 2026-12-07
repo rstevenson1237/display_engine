@@ -12,7 +12,7 @@
     "examples/*"
   ],
   "scripts": {
-    "check": "tsc -p packages/engine && tsc -p examples/smoke && tsc -p examples/content-demo && tsc -p examples/sandbox && tsc -p examples/fps-slice && tsc -p examples/tps-slice && tsc -p tools && tsc -p tests",
+    "check": "tsc -p packages/engine && tsc -p examples/smoke && tsc -p examples/content-demo && tsc -p examples/sandbox && tsc -p examples/fps-slice && tsc -p examples/tps-slice && tsc -p examples/rts-slice && tsc -p tools && tsc -p tests",
     "test": "vitest run",
     "content:check": "node packages/engine/src/content/dev/cli.ts check && node packages/engine/src/artgen/dev/cli.ts check",
     "content:build": "node packages/engine/src/content/dev/cli.ts build",
@@ -25,6 +25,7 @@
     "accept:physics": "playwright test --trace off tests/accept/physics.spec.ts",
     "accept:fps-slice": "playwright test --trace off tests/accept/fps-slice.spec.ts",
     "accept:tps-slice": "playwright test --trace off tests/accept/tps-slice.spec.ts",
+    "accept:rts-slice": "playwright test --trace off tests/accept/rts-slice.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts"
   },

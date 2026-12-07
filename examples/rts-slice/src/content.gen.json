@@ -1,0 +1,365 @@
+{
+  "format": 1,
+  "hash": "91928f35e4861ddf",
+  "kinds": {
+    "action": {
+      "order": {
+        "context": "play",
+        "keys": [
+          "Mouse2"
+        ],
+        "pad": []
+      },
+      "select": {
+        "context": "play",
+        "keys": [
+          "Mouse0"
+        ],
+        "pad": []
+      }
+    },
+    "axis": {
+      "turn": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyQ",
+          "KeyE"
+        ],
+        "mouse": "none",
+        "pad": [],
+        "scale": 1
+      },
+      "zoom": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "Equal",
+          "Minus"
+        ],
+        "mouse": "wheel",
+        "pad": [],
+        "scale": 0.01
+      }
+    },
+    "axis2": {
+      "move": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyW",
+          "KeyS",
+          "KeyA",
+          "KeyD"
+        ],
+        "mouse": "none",
+        "pad": [
+          "LeftStick"
+        ],
+        "scale": 1
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "field",
+        "tickRate": 30,
+        "title": "Strategy slice"
+      }
+    },
+    "input-context": {
+      "play": {
+        "active": true,
+        "blocks": false,
+        "pointerLock": false
+      }
+    },
+    "level": {
+      "field": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8425648,
+              "intensity": 1.4
+            },
+            "background": 724244,
+            "fog": {
+              "color": 724244,
+              "far": 80,
+              "near": 40
+            },
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.3,
+                -1,
+                -0.4
+              ],
+              "intensity": 1
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "field",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -6,
+                  0,
+                  -5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "rock",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  4,
+                  0,
+                  6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "rock",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  12,
+                  0,
+                  -9
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "rock",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  8,
+                  0,
+                  3
+                ]
+              }
+            },
+            "count": 1,
+            "name": "marker",
+            "prefab": "marker",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 5,
+            "components": {
+              "Transform": {
+                "position": [
+                  19,
+                  0,
+                  -3
+                ],
+                "rotation": [
+                  0,
+                  -0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 20,
+            "name": null,
+            "prefab": "soldier",
+            "spacing": 1.2
+          }
+        ]
+      }
+    },
+    "order-settings": {
+      "default": {
+        "spacing": 1.2
+      }
+    },
+    "prefab": {
+      "field": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 4086330,
+            "kind": "plane",
+            "size": [
+              60,
+              0,
+              40
+            ]
+          }
+        }
+      },
+      "marker": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "castShadow": false,
+            "color": 12632160,
+            "kind": "cylinder",
+            "size": [
+              0.3,
+              1.5,
+              0.3
+            ]
+          }
+        }
+      },
+      "rock": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 6974064,
+            "kind": "box",
+            "size": [
+              1.5,
+              0.8,
+              1.5
+            ]
+          }
+        }
+      },
+      "soldier": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 5275872,
+            "kind": "capsule",
+            "size": [
+              0.5,
+              1,
+              0.5
+            ]
+          },
+          "Unit": {
+            "speed": 3
+          }
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 160,
+        "resolutionScale": 1,
+        "shadowMapSize": 2048
+      },
+      "low": {
+        "drawDistance": 40,
+        "resolutionScale": 0.75,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 80,
+        "resolutionScale": 1,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    },
+    "selection-style": {
+      "default": {
+        "color": 8454032,
+        "radius": 0.45
+      }
+    },
+    "strategy-camera": {
+      "overview": {
+        "boundsMax": [
+          25,
+          15
+        ],
+        "boundsMin": [
+          -25,
+          -15
+        ],
+        "distance": 18,
+        "fov": 50,
+        "look": "",
+        "lookSpeed": 0.003490658503988659,
+        "maxDistance": 30,
+        "minDistance": 8,
+        "move": "move",
+        "near": 0.05,
+        "panSpeed": 0.8,
+        "pitch": 0.9599310885968813,
+        "turn": "turn",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "zoom",
+        "zoomStep": 1
+      }
+    }
+  },
+  "text": {}
+}

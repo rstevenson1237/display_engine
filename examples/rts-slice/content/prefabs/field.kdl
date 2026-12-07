@@ -1,0 +1,21 @@
+prefab "field" {
+    shape "plane" color="#3e5a3a" {
+        size 60 0 40
+    }
+}
+prefab "rock" {
+    shape "box" color="#6a6a70" {
+        size 1.5 0.8 1.5
+    }
+}
+prefab "marker" {
+    shape "cylinder" color="#c0c060" cast-shadow=#false {
+        size 0.3 1.5 0.3
+    }
+}
+prefab "soldier" {
+    shape "capsule" color="#5080e0" {
+        size 0.5 1 0.5
+    }
+    unit speed=3
+}

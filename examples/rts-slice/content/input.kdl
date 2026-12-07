@@ -1,0 +1,20 @@
+// The strategy slice's input: pan with the keys, drag a box with the left button, order with the right.
+
+input-context "play" active=#true
+
+action "select" context="play" {
+    keys "Mouse0"
+}
+action "order" context="play" {
+    keys "Mouse2"
+}
+axis2 "move" context="play" {
+    keys "KeyW" "KeyS" "KeyA" "KeyD"
+    pad "LeftStick"
+}
+axis "zoom" context="play" mouse="wheel" scale=0.01 {
+    keys "Equal" "Minus"
+}
+axis "turn" context="play" {
+    keys "KeyQ" "KeyE"
+}
