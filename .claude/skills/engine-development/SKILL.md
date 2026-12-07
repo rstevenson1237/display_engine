@@ -69,14 +69,27 @@ entity's `shape`; without a `rigid-body` it is fixed. Game systems move a `chara
 `overlapSphere`). The physics plugin sets `engine.cameras.probe` itself. Leak checks read `physicsOf(world).bodies`.
 The sandbox's `room` level shows all of it.
 
+## The greybox slices
+
+From E6 (docs/design/E6-greybox-slices.md, findings in docs/findings/E6.md). `examples/fps-slice`, `tps-slice` and
+`rts-slice` are the smallest whole games: copy one to start a game of that genre. Each has `src/play.test.ts`, which
+plays it in Node with the commands the page sends and checks the state hash repeats. Player intent that the rig owns
+(aim) travels in the command. Goals are events from systems; what follows is an `on` rule in the level. A spawn with
+`count`, `columns` and `spacing` lays out a grid. Under the pointer: `input.pointer`, then `engine.pointerRay(x, y)`;
+the other way, `engine.screenPoint(p)`. `engine.loadLevel()` with no id loads the start level. Name content ids in
+code through the lists in `content.gen.ts` (`ThirdPersonCameras.orbit`), so a wrong id fails `npm run check`.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the
    example with `test.use({ exampleName: '<example>' })`. The fixture builds the example, serves it and closes it.
 2. Add `"accept:<name>": "playwright test --trace off tests/accept/<name>.spec.ts"` to the root `package.json`.
-3. For a stored picture, use `toHaveScreenshot('<picture>.png')` on the canvas. Draw a fixed frame: no clock, no
+3. Step the page with `stepHook(page, ticks)` and turn a camera with `mouseLook(page, dx, dy)`, both from
+   `./fixtures.ts`. Playwright's own mouse is for clicks and pointer positions: its first move on a page jumps from
+   the corner, and it cannot turn past the window's edge.
+4. For a stored picture, use `toHaveScreenshot('<picture>.png')` on the canvas. Draw a fixed frame: no clock, no
    animation loop, fixed animation steps. Create or update the picture with
-   `npx playwright test --trace off --update-snapshots tests/accept/<name>.spec.ts`, then look at it before committing.
+   `npx playwright test --trace off --update-snapshots=all tests/accept/<name>.spec.ts`, then look at it before committing.
    Pictures live in `tests/accept/__screenshots__/`.
 
 Drawing in this environment and in CI is WebGL 2 in software (SwiftShader). The launch flags are in
