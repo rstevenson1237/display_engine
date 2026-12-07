@@ -16,7 +16,9 @@
     "./artgen": "./src/artgen/index.ts",
     "./artgen/node": "./src/artgen/dev/node.ts",
     "./input": "./src/input/index.ts",
-    "./physics": "./src/physics/index.ts"
+    "./physics": "./src/physics/index.ts",
+    "./procgen/gen": "./src/procgen/gen/index.ts",
+    "./procgen": "./src/procgen/index.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"
