@@ -93,7 +93,7 @@ export function terrainHeights(world: World, e: Entity): TerrainResult | undefin
 
 /**
  * The height of a terrain at a point in its own frame (metres from its centre), on the two triangles of each cell
- * split from (x0, z0) to (x1, z1), as the terrain view draws it. Undefined outside the square.
+ * split from (x1, z0) to (x0, z1), as Rapier's heightfield and the terrain view split them. Undefined outside it.
  */
 export function sampleTerrain(r: TerrainResult, x: number, z: number): number | undefined {
   const half = r.size / 2;
@@ -105,9 +105,9 @@ export function sampleTerrain(r: TerrainResult, x: number, z: number): number | 
   const n = r.cells + 1;
   const h00 = r.heights[z0 * n + x0]!, h10 = r.heights[z0 * n + x0 + 1]!;
   const h01 = r.heights[(z0 + 1) * n + x0]!, h11 = r.heights[(z0 + 1) * n + x0 + 1]!;
-  return u >= v
-    ? h00 + (h10 - h00) * u + (h11 - h10) * v
-    : h00 + (h11 - h01) * u + (h01 - h00) * v;
+  return u + v <= 1
+    ? h00 + (h10 - h00) * u + (h01 - h00) * v
+    : h11 + (h01 - h11) * (1 - u) + (h10 - h11) * (1 - v);
 }
 
 /** The highest generated terrain under a world point, or undefined when none is. */

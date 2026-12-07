@@ -4,6 +4,7 @@
 import { Quaternion, Vector3 } from 'three';
 import { indexOf, Transform, type DataOf, type Entity, type World } from '../core/index.ts';
 import { Shape } from '../scene/index.ts';
+import { Terrain, terrainHeights } from '../procgen/gen/index.ts';
 import type {
   Ball, Capsule, Collider as RCollider, ColliderDesc, EventQueue, RigidBody as RBody, World as RWorld,
 } from '@dimforge/rapier3d-deterministic-compat';
@@ -86,6 +87,7 @@ export class PhysicsWorld {
   readonly #R: Rapier;
   readonly #world: World;
   readonly #hasShape: boolean;
+  readonly #hasTerrain: boolean;
   #raw: RWorld;
   #events: EventQueue;
   readonly #records = new Map<Entity, Rec>();
@@ -95,12 +97,15 @@ export class PhysicsWorld {
   #orderStale = false;
   readonly #warned = new Set<Entity>();
 
-  constructor(R: Rapier, world: World, settings: PhysicsSettings, layers: LayerTable, hasShape: boolean) {
+  constructor(
+    R: Rapier, world: World, settings: PhysicsSettings, layers: LayerTable, hasShape: boolean, hasTerrain = false,
+  ) {
     this.#R = R;
     this.#world = world;
     this.settings = settings;
     this.layers = layers;
     this.#hasShape = hasShape;
+    this.#hasTerrain = hasTerrain;
     this.#raw = this.#makeRaw();
     this.#events = new R.EventQueue(true);
   }
@@ -213,7 +218,10 @@ export class PhysicsWorld {
       this.#add({ entity: e, body, collider: col, type: 'kinematic', cast, height, groups, ...this.#readBack(e) });
       return;
     }
-    if (collider === undefined && rb === undefined) return;
+    if (collider === undefined && rb === undefined) {
+      if (this.#hasTerrain) this.#buildTerrain(e, tr);
+      return;
+    }
 
     const type: BodyType = rb?.type ?? 'fixed';
     const desc = type === 'dynamic' ? R.RigidBodyDesc.dynamic()
@@ -244,6 +252,29 @@ export class PhysicsWorld {
       col = this.#raw.createCollider(cdesc, body);
     }
     this.#add({ entity: e, body, collider: col, type, cast: undefined, height: 0, groups, ...this.#readBack(e) });
+  }
+
+  /** A generated terrain: a fixed heightfield from the heights in the results store (E7 design note 3.6). */
+  #buildTerrain(e: Entity, tr: { position: Vector3 }): void {
+    const terrain = terrainHeights(this.#world, e);
+    if (terrain === undefined) {
+      if (this.#world.has(e, Terrain) && !this.#warned.has(e)) {
+        this.#warned.add(e);
+        console.warn(`entity ${e}: its terrain's heights are not in the results store, so it has no collider`);
+      }
+      return;
+    }
+    const R = this.#R;
+    const n = terrain.cells + 1;
+    // Rapier reads a column-major matrix with rows along z and columns along x; the result is row-major by z.
+    const heights = new Float32Array(n * n);
+    for (let z = 0; z < n; z++) for (let x = 0; x < n; x++) heights[x * n + z] = terrain.heights[z * n + x]!;
+    const body = this.#raw.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(tr.position.x, tr.position.y, tr.position.z));
+    const groups = this.layers.groups('');
+    const desc = R.ColliderDesc.heightfield(terrain.cells, terrain.cells, heights,
+      new R.Vector3(terrain.size, 1, terrain.size)).setCollisionGroups(groups);
+    const col = this.#raw.createCollider(desc, body);
+    this.#add({ entity: e, body, collider: col, type: 'fixed', cast: undefined, height: 0, groups, ...this.#readBack(e) });
   }
 
   #colliderDesc(e: Entity, c: DataOf<(typeof Collider)['schema']>, scale: Vector3): ColliderDesc {

@@ -110,7 +110,7 @@ describe('the generators', () => {
     expect(Math.min(...r.heights)).toBe(0);
     expect(Math.max(...r.heights)).toBeCloseTo(5, 5);
     const middle = sampleTerrain(r, 0, 0)!;
-    for (const [x, z] of [[2, 0], [0, -3], [-3.5, 3.5], [4.9, 0]]) expect(sampleTerrain(r, x!, z!)).toBeCloseTo(middle, 4);
+    for (const [x, z] of [[2, 0], [0, -3], [-3, 3], [4.9, 0]]) expect(sampleTerrain(r, x!, z!)).toBeCloseTo(middle, 4);
     expect(sampleTerrain(r, 20.01, 0)).toBeUndefined();
   });
 
