@@ -23,7 +23,13 @@ npx playwright install chromium   # once, for the browser checks
 | `npm run lint:boundaries` | Checks the layer rules and the simulation-code rules |
 | `npm run accept:smoke` | Draws the smoke scene in headless Chromium and compares it to the stored picture |
 | `npm run accept` | Every browser check |
+| `npm run pages:build` | Builds every example under `/display_engine/<example>/` with a landing page, into `_site/` |
 | `npm run session -- help` | The session tool: list examples, take a screenshot, run every check |
+
+## Live demo
+
+The Pages workflow (`.github/workflows/pages.yml`) builds every example from `main` and publishes them at
+<https://rstevenson1237.github.io/display_engine/>.
 
 ## Layout
 
@@ -33,6 +39,7 @@ examples/            example games; examples/smoke is the E0 smoke scene
 tools/boundaries/    the boundary lint
 tools/harness/       serving an example and reading its test hook, for browser checks and the session tool
 tools/session/       the session tool
+tools/pages/         the GitHub Pages build: every example under one base path, and a landing page
 tests/accept/        Playwright browser checks and their stored pictures
 docs/                the plan and the design notes
 ```
