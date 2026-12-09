@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "1df3e3f77d01e320",
+  "hash": "a74389f3793d455c",
   "kinds": {
     "action": {
       "back": {
@@ -2430,10 +2430,10 @@
         "targetHeight": 0.2
       },
       "crowd": {
-        "angle": 0.3490658503988659,
+        "angle": 1.2217304763960306,
         "fov": 60,
-        "height": 26,
-        "radius": 30,
+        "height": 36,
+        "radius": 24,
         "targetHeight": 0
       },
       "default": {

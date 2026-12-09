@@ -369,7 +369,7 @@ export const navDebugSystem = defineSystem({
     const field = nav.flows.newest;
     if (field !== undefined) {
       const g = field.grid;
-      const stride = Math.max(1, Math.round(1 / g.cell));
+      const stride = Math.max(1, Math.round(2 / g.cell));
       for (let cz = 0; cz < g.depth; cz += stride) {
         for (let cx = 0; cx < g.width; cx += stride) {
           const i = cz * g.width + cx;
