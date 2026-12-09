@@ -14,6 +14,12 @@ import { contentReference } from '../reference.ts';
  */
 export const ENGINE_CONTENT = fileURLToPath(new URL('../../../content', import.meta.url));
 
+/**
+ * The engine's starter sounds (docs/design/E9-audio.md section 4): generated cues a game plays or replaces by id. A
+ * game that lists `audioContent` among its plugins may list this layer after `ENGINE_CONTENT`.
+ */
+export const AUDIO_CONTENT = fileURLToPath(new URL('../../../content-audio', import.meta.url));
+
 /** A game's content set-up: its `content.config.ts` exports one of these as default. */
 export interface ContentConfig {
   /** The game's name, for the generated reference. */

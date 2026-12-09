@@ -1,0 +1,69 @@
+// The engine's starter sounds (docs/design/E9-audio.md section 4). Every one is generated from these numbers when it
+// first plays; nothing here is a recording. A game replaces a cue by giving its own with the same id in a later layer,
+// which is also how it adds a caption: captions are player-facing text, and the engine owns no language.
+
+audio-settings "default" voices=24 sample-rate=44100 caption-time=2.5
+
+// Interface: short and quiet, so moving through a menu never tires the ear.
+cue "ui-move" bus="interface" volume=0.25 voices=2 {
+    synth wave="triangle" pitch=660 attack=0.002 decay=0.05
+}
+cue "ui-accept" bus="interface" volume=0.3 voices=2 {
+    synth wave="triangle" pitch=660 attack=0.002 decay=0.06
+    synth wave="triangle" pitch=990 delay=0.05 attack=0.002 decay=0.09
+}
+cue "ui-back" bus="interface" volume=0.3 voices=2 {
+    synth wave="triangle" pitch=660 slide=-260 attack=0.002 decay=0.1
+}
+
+// Movement.
+cue "jump" bus="effects" volume=0.35 spatial=#true voices=2 {
+    synth wave="square" pitch=220 slide=380 attack=0.005 decay=0.14 cutoff=2400
+    vary pitch=0.05
+}
+cue "land" bus="effects" volume=0.6 spatial=#true voices=2 {
+    synth wave="noise" pitch=90 slide=-40 attack=0.002 decay=0.16
+    synth wave="sine" pitch=70 slide=-30 attack=0.002 decay=0.12 volume=0.8
+    vary pitch=0.08 volume=0.15
+}
+cue "step" bus="effects" volume=0.3 spatial=#true voices=4 {
+    synth wave="noise" pitch=160 attack=0.002 decay=0.06 cutoff=1800
+    vary pitch=0.15 volume=0.25
+}
+
+// Combat and pickups.
+cue "hit" bus="effects" volume=0.6 spatial=#true voices=4 {
+    synth wave="noise" pitch=400 slide=-300 attack=0.002 decay=0.12
+    synth wave="square" pitch=140 slide=-80 attack=0.002 decay=0.09 volume=0.5 cutoff=1200
+    vary pitch=0.1 volume=0.15
+}
+cue "laser" bus="effects" volume=0.35 spatial=#true voices=4 {
+    synth wave="saw" pitch=1400 slide=-1100 attack=0.002 decay=0.18 cutoff=5000
+    vary pitch=0.06
+}
+cue "explosion" bus="effects" volume=0.9 spatial=#true near=2 far=60 voices=3 {
+    synth wave="noise" pitch=60 slide=-35 attack=0.005 hold=0.05 decay=0.9
+    synth wave="noise" pitch=600 slide=-500 attack=0.002 decay=0.25 volume=0.5
+    vary pitch=0.1 volume=0.1
+}
+cue "pickup" bus="effects" volume=0.4 voices=2 {
+    synth wave="square" pitch=880 attack=0.002 decay=0.07 cutoff=4000
+    synth wave="square" pitch=1320 delay=0.06 attack=0.002 decay=0.12 cutoff=4000
+}
+
+// Signals.
+cue "chime" bus="effects" volume=0.5 voices=2 {
+    synth wave="sine" pitch=880 attack=0.005 decay=0.6
+    synth wave="sine" pitch=1320 delay=0.09 attack=0.005 decay=0.55 volume=0.6
+}
+cue "alarm" bus="effects" volume=0.45 voices=1 {
+    synth wave="square" pitch=620 attack=0.01 hold=0.18 decay=0.05 vibrato=0.04 vibrato-rate=9 cutoff=2600 repeat=3 gap=0.12
+}
+
+// A soft loop for music tracks to use: two detuned tones and a slow wobble. Seamless at its ends: it starts and stops
+// at zero and every layer spans the whole length.
+cue "hum" bus="music" volume=0.5 voices=1 {
+    synth wave="sine" pitch=110 attack=1 hold=2 decay=1
+    synth wave="sine" pitch=110.6 attack=1 hold=2 decay=1 volume=0.7
+    synth wave="triangle" pitch=220 attack=1 hold=2 decay=1 volume=0.15 vibrato=0.004 vibrato-rate=0.5
+}

@@ -364,7 +364,7 @@ Written `setting "<id>"`.
 | `option › id` | text | "" | config | property, or argument 1 |
 | `option › text` | the id of a text | "" | config | property |
 | `text` | the id of a text | "" | config | property |
-| `effect` | one of "none", "quality", "language", "interface-scale", "reduced-motion", "hold-toggle", "volume" | "none" | config | property |
+| `effect` | one of "none", "quality", "language", "interface-scale", "reduced-motion", "hold-toggle", "volume", "captions" | "none" | config | property |
 | `actions` | a list of the id of a action | (empty) | config | child node |
 | `bus` | text | "" | config | property |
 
@@ -418,6 +418,62 @@ Written `flow "<id>"`.
 | `accept` | the id of a action | "" | config | property |
 | `waiting` | the id of a text | "" | config | property |
 | `play` | the id of a level | "" | config | property |
+| `sound-move` | text | "" | config | property |
+| `sound-accept` | text | "" | config | property |
+| `sound-back` | text | "" | config | property |
+
+### `cue`
+
+Written `cue "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `bus` | one of "effects", "music", "interface" | "effects" | config | property |
+| `volume` | a number | 1 | config | property |
+| `spatial` | #true or #false | #false | config | property |
+| `near` | a number | 1 | config | property |
+| `far` | a number | 30 | config | property |
+| `voices` | a whole number | 4 | config | property |
+| `caption` | the id of a text | "" | config | property |
+| `synth` | a list of a child node | (empty) | config | one `synth` child node per item |
+| `synth › wave` | one of "sine", "square", "triangle", "saw", "noise" | "sine" | config | property |
+| `synth › pitch` | a number | 440 | config | property |
+| `synth › slide` | a number | 0 | config | property |
+| `synth › delay` | a number | 0 | config | property |
+| `synth › attack` | a number | 0.01 | config | property |
+| `synth › hold` | a number | 0 | config | property |
+| `synth › decay` | a number | 0.2 | config | property |
+| `synth › volume` | a number | 1 | config | property |
+| `synth › cutoff` | a number | 0 | config | property |
+| `synth › vibrato` | a number | 0 | config | property |
+| `synth › vibrato-rate` | a number | 6 | config | property |
+| `synth › repeat` | a whole number | 1 | config | property |
+| `synth › gap` | a number | 0 | config | property |
+| `vary` | a child node | (see fields) | config | child node |
+| `vary › pitch` | a number | 0 | config | property |
+| `vary › volume` | a number | 0 | config | property |
+
+### `music`
+
+Written `music "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | the id of a cue | "" | config | property |
+| `file` | text | "" | config | property |
+| `volume` | a number | 1 | config | property |
+| `loop` | #true or #false | #true | config | property |
+| `fade` | a number | 1.5 | config | property |
+
+### `audio-settings`
+
+Written `audio-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `voices` | a whole number | 24 | config | property |
+| `sample-rate` | a whole number | 44100 | config | property |
+| `caption-time` | a number | 2.5 | config | property |
 
 ## Components
 
@@ -557,6 +613,13 @@ No fields.
 | `velocity` | 3 numbers | 0 0 0 | state | child node |
 | `grounded` | #true or #false | #false | state | property |
 
+### `sound-on` (SoundOn)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `event` | text | "" | config | property, or argument 1 |
+| `cue` | the id of a cue | "" | config | property |
+
 ## Level blocks
 
 ### `environment`
@@ -607,6 +670,20 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 |---|---|---|---|---|
 | `entity` | an entity's name | (none) | state | property |
 | `speed` | a number | 0 | config | property |
+
+### `sound-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | text | "" | config | property |
+| `entity` | an entity's name | (none) | state | property |
+
+### `music-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `track` | text | "" | config | property |
+| `fade` | a number | -1 | config | property |
 
 ## Actions
 
@@ -677,3 +754,23 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `level` | the id of a level | "" | config | property, or argument 1 |
+
+### `play-sound`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | the id of a cue | "" | config | property, or argument 1 |
+| `entity` | an entity's name | (none) | state | property |
+
+### `play-music`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `track` | the id of a music | "" | config | property, or argument 1 |
+| `fade` | a number | -1 | config | property |
+
+### `stop-music`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fade` | a number | -1 | config | property |

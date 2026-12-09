@@ -9,6 +9,7 @@ setting "interface-scale" type="range" effect="interface-scale" value=1 min=0.75
 setting "volume-master" type="range" effect="volume" bus="master" value=1 min=0 max=1 step=0.1 text="setting-volume-master"
 setting "volume-music" type="range" effect="volume" bus="music" value=0.8 min=0 max=1 step=0.1 text="setting-volume-music"
 setting "volume-effects" type="range" effect="volume" bus="effects" value=1 min=0 max=1 step=0.1 text="setting-volume-effects"
+setting "captions" type="toggle" effect="captions" value=1 text="setting-captions"
 setting "reduced-motion" type="toggle" effect="reduced-motion" text="setting-reduced-motion"
 setting "fire-toggle" type="toggle" effect="hold-toggle" text="setting-fire-toggle" {
     actions "fire"

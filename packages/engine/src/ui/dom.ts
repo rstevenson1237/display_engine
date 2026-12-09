@@ -1,7 +1,7 @@
 // The overlay's elements and style sheet (docs/design/E8-ui-and-flow.md sections 2.4 and 2.5). Colours, font and size
 // come from the theme through CSS variables; nothing here names a colour of its own.
 
-export const LAYERS = ['world', 'hud', 'menu', 'dialog', 'debug'] as const;
+export const LAYERS = ['world', 'hud', 'captions', 'menu', 'dialog', 'debug'] as const;
 export type Layer = (typeof LAYERS)[number];
 
 const CSS = `
@@ -36,6 +36,10 @@ const CSS = `
 .de-ui .de-bottom-left { bottom: 0; left: 0; } .de-ui .de-bottom-right { bottom: 0; right: 0; }
 .de-ui .de-top { top: 0; left: 50%; transform: translateX(-50%); }
 .de-ui .de-bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+.de-ui .de-layer-captions { display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-bottom: 3.2em; gap: 0.3em; }
+.de-ui .de-caption { background: var(--ui-panel); border-radius: var(--ui-radius); padding: 0.2em 0.7em;
+  max-width: 70%; text-align: center; }
 .de-ui:not(.de-reduced-motion) .de-panel { transition: opacity 120ms; }
 `;
 

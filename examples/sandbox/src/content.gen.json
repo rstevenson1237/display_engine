@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "c6ea1d8890395541",
+  "hash": "6b0bdb5acf12b602",
   "kinds": {
     "action": {
       "back": {
@@ -114,6 +114,13 @@
         ]
       }
     },
+    "audio-settings": {
+      "default": {
+        "captionTime": 2.5,
+        "sampleRate": 44100,
+        "voices": 24
+      }
+    },
     "axis": {
       "turn": {
         "context": "play",
@@ -194,6 +201,363 @@
         "trauma": 0.25
       }
     },
+    "cue": {
+      "alarm": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.01,
+            "cutoff": 2600,
+            "decay": 0.05,
+            "gap": 0.12,
+            "hold": 0.18,
+            "pitch": 620,
+            "repeat": 3,
+            "vibrato": 0.04,
+            "vibratoRate": 9,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.45
+      },
+      "chime": {
+        "bus": "effects",
+        "caption": "caption-chime",
+        "far": 25,
+        "near": 2,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "pitch": 880,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.55,
+            "delay": 0.09,
+            "pitch": 1320,
+            "volume": 0.6,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "explosion": {
+        "bus": "effects",
+        "caption": "",
+        "far": 60,
+        "near": 2,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.9,
+            "hold": 0.05,
+            "pitch": 60,
+            "slide": -35,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.25,
+            "pitch": 600,
+            "slide": -500,
+            "volume": 0.5,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.1
+        },
+        "voices": 3,
+        "volume": 0.9
+      },
+      "hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 400,
+            "slide": -300,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 1200,
+            "decay": 0.09,
+            "pitch": 140,
+            "slide": -80,
+            "volume": 0.5,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.15
+        },
+        "voices": 4,
+        "volume": 0.6
+      },
+      "hum": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110.6,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 220,
+            "vibrato": 0.004,
+            "vibratoRate": 0.5,
+            "volume": 0.15,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "jump": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "cutoff": 2400,
+            "decay": 0.14,
+            "pitch": 220,
+            "slide": 380,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.05
+        },
+        "voices": 2,
+        "volume": 0.35
+      },
+      "land": {
+        "bus": "effects",
+        "caption": "caption-land",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.16,
+            "pitch": 90,
+            "slide": -40,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 70,
+            "slide": -30,
+            "volume": 0.8,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.15
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "laser": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 5000,
+            "decay": 0.18,
+            "pitch": 1400,
+            "slide": -1100,
+            "wave": "saw"
+          }
+        ],
+        "vary": {
+          "pitch": 0.06
+        },
+        "voices": 4,
+        "volume": 0.35
+      },
+      "pickup": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.07,
+            "pitch": 880,
+            "wave": "square"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.12,
+            "delay": 0.06,
+            "pitch": 1320,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "step": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 1800,
+            "decay": 0.06,
+            "pitch": 160,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.15,
+          "volume": 0.25
+        },
+        "voices": 4,
+        "volume": 0.3
+      },
+      "ui-accept": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.06,
+            "pitch": 660,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.09,
+            "delay": 0.05,
+            "pitch": 990,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-back": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 660,
+            "slide": -260,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-move": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.05,
+            "pitch": 660,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.25
+      }
+    },
     "display": {
       "pixel": {
         "antialias": false,
@@ -238,6 +602,9 @@
         "pauseAction": "pause",
         "play": "",
         "right": "ui-right",
+        "soundAccept": "ui-accept",
+        "soundBack": "ui-back",
+        "soundMove": "ui-move",
         "up": "ui-up",
         "waiting": "controls-waiting"
       }
@@ -952,7 +1319,44 @@
           }
         },
         "generate": [],
-        "rules": [],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "chime",
+                  "entity": "pad"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "trigger",
+            "filters": {
+              "entered": true,
+              "sensor": "pad"
+            },
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "play-music",
+                "data": {
+                  "track": "room-hum"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "level-loaded",
+            "filters": {
+              "level": "room"
+            },
+            "name": null,
+            "once": false
+          }
+        ],
         "spawns": [
           {
             "anchor": null,
@@ -1598,6 +2002,15 @@
         "variants": 0
       }
     },
+    "music": {
+      "room-hum": {
+        "cue": "hum",
+        "fade": 1.5,
+        "file": "",
+        "loop": true,
+        "volume": 0.6
+      }
+    },
     "orbit": {
       "barrels": {
         "angle": 0.2617993877991494,
@@ -1810,6 +2223,10 @@
               1.6,
               0.6
             ]
+          },
+          "SoundOn": {
+            "cue": "land",
+            "event": "landed"
           },
           "Walker": {
             "speed": 3
@@ -2330,6 +2747,10 @@
             "type": "setting"
           },
           {
+            "target": "captions",
+            "type": "setting"
+          },
+          {
             "target": "fire-toggle",
             "type": "setting"
           },
@@ -2354,6 +2775,19 @@
       }
     },
     "setting": {
+      "captions": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "captions",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-captions",
+        "type": "toggle",
+        "value": 1
+      },
       "fire-toggle": {
         "actions": [
           "fire"
@@ -2746,6 +3180,8 @@
       "action-move": "Walk",
       "action-next-camera": "Next camera",
       "action-pause": "Pause",
+      "caption-chime": "[A chime rings]",
+      "caption-land": "[Thud]",
       "common-back": "Back",
       "common-no": "No",
       "controls-reset": "Reset to the defaults",
@@ -2778,6 +3214,7 @@
       "reset-body": "Every setting goes back to its default. Key bindings stay.",
       "reset-title": "Reset settings?",
       "reset-yes": "Yes, reset them",
+      "setting-captions": "Captions for sounds",
       "setting-fire-toggle": "Press once to keep firing",
       "setting-language": "Language",
       "setting-quality": "Graphics quality",
@@ -2798,6 +3235,8 @@
       "action-move": "Marcher",
       "action-next-camera": "Caméra suivante",
       "action-pause": "Mettre en pause",
+      "caption-chime": "[Un carillon sonne]",
+      "caption-land": "[Bruit sourd]",
       "common-back": "Retour",
       "common-no": "Non",
       "controls-reset": "Rétablir les touches par défaut",
@@ -2830,6 +3269,7 @@
       "reset-body": "Chaque réglage reprend sa valeur par défaut. Les touches restent.",
       "reset-title": "Rétablir les réglages ?",
       "reset-yes": "Oui, les rétablir",
+      "setting-captions": "Sous-titres des sons",
       "setting-fire-toggle": "Appuyer une fois pour tirer sans arrêt",
       "setting-language": "Langue",
       "setting-quality": "Qualité graphique",

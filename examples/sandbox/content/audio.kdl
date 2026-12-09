@@ -1,0 +1,15 @@
+// The sandbox's sounds (docs/design/E9-audio.md section 5). The engine's starter layer has every cue; these replace
+// two of them to add captions, and name the room's music.
+
+cue "land" bus="effects" volume=0.6 spatial=#true voices=2 caption="caption-land" {
+    synth wave="noise" pitch=90 slide=-40 attack=0.002 decay=0.16
+    synth wave="sine" pitch=70 slide=-30 attack=0.002 decay=0.12 volume=0.8
+    vary pitch=0.08 volume=0.15
+}
+
+cue "chime" bus="effects" volume=0.5 spatial=#true near=2 far=25 voices=2 caption="caption-chime" {
+    synth wave="sine" pitch=880 attack=0.005 decay=0.6
+    synth wave="sine" pitch=1320 delay=0.09 attack=0.005 decay=0.55 volume=0.6
+}
+
+music "room-hum" cue="hum" volume=0.6 fade=1.5

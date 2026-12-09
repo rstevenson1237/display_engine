@@ -183,7 +183,7 @@ test('switching language changes every visible string (language)', async ({ page
   info = await tap(page, 'Enter');
   expect(info.ui.screens).toEqual(['pause', 'settings']);
   const settingsEn = words(info);
-  info = await tap(page, 'ArrowDown', 7);
+  info = await tap(page, 'ArrowDown', 8);
   expect(info.ui.focusedSetting).toBe('language');
   info = await tap(page, 'ArrowRight');
   expect(info.ui.language).toBe('fr');

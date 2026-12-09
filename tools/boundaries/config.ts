@@ -35,6 +35,8 @@ export const ENGINE_AREAS: Record<string, Area> = {
   'render/': { layer: 'client', sim: false },
   'assets/': { layer: 'client', sim: false },
   'input/': { layer: 'client', sim: false },
+  // Components, actions and events that ask for sound (E9 design note 2.2): game state, so the sim rules apply.
+  'audio/sim/': { layer: 'simulation', sim: true },
   'audio/': { layer: 'client', sim: false },
   'ui/': { layer: 'client', sim: false },
   'artgen/': { layer: 'client', sim: false },

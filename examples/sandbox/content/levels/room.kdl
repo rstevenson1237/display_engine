@@ -82,6 +82,13 @@ level "room" {
     spawn "crate-body" name="crate-4" {
         at 2.5 1.53 -2.5
     }
+    // Sound (E9 design note 5): the pad chimes when the player steps on it, and a soft hum plays while in the room.
+    on "trigger" sensor="pad" entered=#true {
+        play-sound "chime" entity="pad"
+    }
+    on "level-loaded" level="room" {
+        play-music "room-hum"
+    }
     spawn "hero" name="player" {
         at 0 0 1.5
         facing 180

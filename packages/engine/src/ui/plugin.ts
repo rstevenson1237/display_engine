@@ -43,6 +43,15 @@ export interface UiPlugin extends ClientPlugin {
   readonly root: HTMLElement;
   /** A text in the current language, with `{name}` filled from `values` and then `extra`. */
   text(id: string, extra?: Record<string, string | number>): string;
+  /** The captions showing now, in the current language, oldest first (E9 design note 2.3). */
+  readonly captions: readonly string[];
+  /**
+   * Shows a caption: text `id` for `seconds`, unless a setting with the `captions` effect is off. The audio plugin calls
+   * it for cues that name a caption; game code may too.
+   */
+  caption(id: string, seconds: number, extra?: Record<string, string | number>): void;
+  /** Hears the flow's interface sounds: a cue id when focus moves, an item is accepted or a screen closes. */
+  onSound(listener: (cue: string) => void): () => void;
   /** Hears a button with `do="event"`. Returns a function that stops listening. */
   on(event: string, listener: () => void): () => void;
   /** The loading screen, the start level, then the main menu. */
@@ -65,6 +74,12 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
   const input = options.input;
   const values = new UiValues();
   const listeners = new Map<string, (() => void)[]>();
+  let soundListeners: ((cue: string) => void)[] = [];
+  const sound = (cue: string): void => { if (cue !== '') for (const l of soundListeners) l(cue); };
+  /** Captions showing: the text id, its values and the seconds left. */
+  let captionList: { id: string; extra: Record<string, string | number>; left: number }[] = [];
+  let captionsOn = true;
+  let renderCaptions: () => void = () => {};
   let engine: Engine | undefined;
   let settings: Settings | undefined;
   let flow: Flow | undefined;
@@ -130,6 +145,11 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
           break;
         case 'hold-toggle':
           for (const a of r.actions) input?.setToggle(a, n > 0);
+          break;
+        case 'captions':
+          captionsOn = n > 0;
+          if (!captionsOn) captionList = [];
+          renderCaptions();
           break;
         default:
           break;
@@ -331,10 +351,15 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
       }
     };
 
+    renderCaptions = (): void => {
+      layers.captions.replaceChildren(...captionList.map((c) => el(doc, 'div', 'de-caption', text(c.id, c.extra))));
+    };
+
     const renderAll = (): void => {
       overlay.root.lang = language;
       renderScreens();
       renderHud();
+      renderCaptions();
     };
 
     /** Makes the host, the input stack and the page match the flow. */
@@ -381,20 +406,31 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
           return;
         }
         const focused = doc.activeElement;
-        if (pressed(flowRecord.back)) { api.back(); return; }
-        if (pressed(flowRecord.up)) moveFocus(-1);
-        if (pressed(flowRecord.down)) moveFocus(1);
+        if (pressed(flowRecord.back)) { sound(flowRecord.soundBack); api.back(); return; }
+        if (pressed(flowRecord.up)) { moveFocus(-1); sound(flowRecord.soundMove); }
+        if (pressed(flowRecord.down)) { moveFocus(1); sound(flowRecord.soundMove); }
         const setting = focused === null ? undefined : stepping.get(focused);
-        if (setting !== undefined && pressed(flowRecord.left)) settings!.step(setting, -1);
-        if (setting !== undefined && pressed(flowRecord.right)) settings!.step(setting, 1);
-        if (pressed(flowRecord.accept) && focused !== null) activate.get(focused)?.();
+        if (setting !== undefined && pressed(flowRecord.left)) { settings!.step(setting, -1); sound(flowRecord.soundMove); }
+        if (setting !== undefined && pressed(flowRecord.right)) { settings!.step(setting, 1); sound(flowRecord.soundMove); }
+        if (pressed(flowRecord.accept) && focused !== null && activate.has(focused)) {
+          sound(flowRecord.soundAccept);
+          activate.get(focused)!();
+        }
       },
-      frameEnd() {
+      frameEnd(dt) {
+        if (captionList.length > 0) {
+          const before = captionList.length;
+          for (const c of captionList) c.left -= dt;
+          captionList = captionList.filter((c) => c.left > 0);
+          if (captionList.length !== before) renderCaptions();
+        }
         if (hudCells.length > 0) updateHud();
         if (flow!.state === 'loading') updateBars();
       },
       dispose() {
         stopSettings();
+        captionList = [];
+        soundListeners = [];
         doc.removeEventListener('visibilitychange', visibility);
         overlay.remove();
         engine = undefined;
@@ -426,6 +462,19 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
     get language() { return language; },
     get root() { return need(root); },
     text,
+    get captions() { return captionList.map((c) => text(c.id, c.extra)); },
+    caption(id, seconds, extra = {}) {
+      if (!captionsOn || id === '' || !(seconds > 0)) return;
+      // The same caption again restarts its time instead of showing twice.
+      const same = captionList.find((c) => c.id === id);
+      if (same !== undefined) { same.left = Math.max(same.left, seconds); same.extra = extra; return; }
+      captionList.push({ id, extra, left: seconds });
+      renderCaptions();
+    },
+    onSound(listener) {
+      soundListeners.push(listener);
+      return () => { soundListeners = soundListeners.filter((l) => l !== listener); };
+    },
     on(event, listener) {
       listeners.set(event, [...(listeners.get(event) ?? []), listener]);
       return () => { listeners.set(event, (listeners.get(event) ?? []).filter((l) => l !== listener)); };

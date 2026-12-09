@@ -21,6 +21,11 @@ export const Actions = {
 } as const;
 export type ActionId = keyof typeof Actions;
 
+export const AudioSettings = {
+  "default": "default",
+} as const;
+export type AudioSettingsId = keyof typeof AudioSettings;
+
 export const Axes = {
   "turn": "turn",
   "zoom": "zoom",
@@ -48,6 +53,23 @@ export const CameraShakes = {
   "light": "light",
 } as const;
 export type CameraShakeId = keyof typeof CameraShakes;
+
+export const Cues = {
+  "alarm": "alarm",
+  "chime": "chime",
+  "explosion": "explosion",
+  "hit": "hit",
+  "hum": "hum",
+  "jump": "jump",
+  "land": "land",
+  "laser": "laser",
+  "pickup": "pickup",
+  "step": "step",
+  "ui-accept": "ui-accept",
+  "ui-back": "ui-back",
+  "ui-move": "ui-move",
+} as const;
+export type CueId = keyof typeof Cues;
 
 export const Displays = {
   "pixel": "pixel",
@@ -113,6 +135,11 @@ export const Models = {
   "warden": "warden",
 } as const;
 export type ModelId = keyof typeof Models;
+
+export const Musics = {
+  "room-hum": "room-hum",
+} as const;
+export type MusicId = keyof typeof Musics;
 
 export const Orbits = {
   "barrels": "barrels",
@@ -184,6 +211,7 @@ export const Screens = {
 export type ScreenId = keyof typeof Screens;
 
 export const Settings = {
+  "captions": "captions",
   "fire-toggle": "fire-toggle",
   "interface-scale": "interface-scale",
   "language": "language",
@@ -240,6 +268,8 @@ export const Texts = {
   "action-move": "action-move",
   "action-next-camera": "action-next-camera",
   "action-pause": "action-pause",
+  "caption-chime": "caption-chime",
+  "caption-land": "caption-land",
   "common-back": "common-back",
   "common-no": "common-no",
   "controls-reset": "controls-reset",
@@ -272,6 +302,7 @@ export const Texts = {
   "reset-body": "reset-body",
   "reset-title": "reset-title",
   "reset-yes": "reset-yes",
+  "setting-captions": "setting-captions",
   "setting-fire-toggle": "setting-fire-toggle",
   "setting-language": "setting-language",
   "setting-quality": "setting-quality",

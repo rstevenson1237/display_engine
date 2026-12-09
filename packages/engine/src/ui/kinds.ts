@@ -19,7 +19,7 @@ export const ThemeKind = defineKind('theme', {
 });
 
 export const SETTING_EFFECTS = [
-  'none', 'quality', 'language', 'interface-scale', 'reduced-motion', 'hold-toggle', 'volume',
+  'none', 'quality', 'language', 'interface-scale', 'reduced-motion', 'hold-toggle', 'volume', 'captions',
 ] as const;
 export type SettingEffect = (typeof SETTING_EFFECTS)[number];
 
@@ -92,6 +92,10 @@ export const FlowKind = defineKind('flow', {
   waiting: t.ref('text', ''),
   /** The level Play loads. Empty: the game's start level. */
   play: t.ref('level', ''),
+  /** Interface sounds (E9): cue ids that `ui.onSound` listeners hear when focus moves, an item is accepted, a screen closes. */
+  soundMove: t.str(''),
+  soundAccept: t.str(''),
+  soundBack: t.str(''),
 });
 
 export const UI_KINDS = [ThemeKind, SettingKind, ScreenKind, HudKind, FlowKind];
