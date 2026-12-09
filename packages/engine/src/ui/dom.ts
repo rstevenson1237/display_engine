@@ -36,6 +36,13 @@ const CSS = `
 .de-ui .de-bottom-left { bottom: 0; left: 0; } .de-ui .de-bottom-right { bottom: 0; right: 0; }
 .de-ui .de-top { top: 0; left: 50%; transform: translateX(-50%); }
 .de-ui .de-bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+.de-ui .de-hud-item.de-center { top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; background: none;
+  pointer-events: none; }
+.de-ui .de-world-label { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); white-space: nowrap;
+  font-size: 0.8em; text-align: center; background: var(--ui-panel); border-radius: var(--ui-radius);
+  padding: 0.1em 0.5em 0.25em; }
+.de-ui .de-world-label .de-bar { min-width: 5em; height: 0.4em; margin-top: 0.15em; }
+.de-ui .de-hud-flash { position: absolute; inset: 0; background: var(--ui-accent); opacity: 0; pointer-events: none; }
 .de-ui .de-layer-captions { display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
   padding-bottom: 3.2em; gap: 0.3em; }
 .de-ui .de-caption { background: var(--ui-panel); border-radius: var(--ui-radius); padding: 0.2em 0.7em;

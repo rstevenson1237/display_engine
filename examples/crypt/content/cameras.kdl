@@ -1,0 +1,2 @@
+// The player's eyes. The kit fires and uses from this rig's eye height, so the shot leaves from where the camera is.
+first-person-camera "eyes" look="look" eye-height=1.55 fov=75 look-speed=0.15

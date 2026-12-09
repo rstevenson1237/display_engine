@@ -129,6 +129,19 @@ tick; nothing baked is saved. Agents are `nav-agent "path"|"flow"|"mesh"`; send 
 `hearing` and `noticeable` raise `spotted`, `lost` and `heard`. Debug lines: `navOf(world).debug`, `aiOf(world).debug`.
 The sandbox's `crowd` and `patrol` levels show all of it; `tests/accept/nav.spec.ts` checks them.
 
+## First-person games and the kits
+
+From E11 (docs/design/E11-first-person-kit.md). Kits have two entry points: game `sim/` code imports
+`display-engine/kit-common/sim` and `display-engine/kit-fps/sim`; pages import `display-engine/kit-common` and
+`display-engine/kit-fps`, which add the view half. Content configs list `kitCommonContent` and `kitFpsContent`; sims
+and pages list `kitCommon` then `kitFps` (after physics, nav and ai). Weapons are `weapon` records; anything fires with
+`fireWeapon(world, shooter, from, dir)` and hurts with `damage(world, target, amount, source)`. `fps-player
+camera="eyes"` takes its eye height from that rig. Enemies are `brain "fps-enemy"` plus `fps-enemy`, `sight`, `hearing`
+and a nav agent. The page lists `fpsControls(input)`, `fpsHud(ui)` before the ui, `worldLabels({ ui })` after it,
+`weaponSounds(audio)` and `weaponView()`; something must call `controls.start()` once the level has its player.
+`examples/crypt` is the whole game; its scripted player (`src/bot.ts`) and `headless.ts` show how a check plays and
+replays a game.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

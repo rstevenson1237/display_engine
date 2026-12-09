@@ -58,6 +58,8 @@ export interface UiPlugin extends ClientPlugin {
   boot(): Promise<void>;
   /** Loads a level if it is not the one loaded (default: the flow's `play`, or the start level), then plays. */
   play(level?: string): Promise<void>;
+  /** Loads the current level afresh, through loading, then plays: an end screen's "again". */
+  restart(): Promise<void>;
   pause(): void;
   resume(): void;
   menu(): void;
@@ -210,6 +212,7 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
         case 'back': api.back(); break;
         case 'resume': api.resume(); break;
         case 'play': void api.play(item.target === '' ? undefined : item.target); break;
+        case 'restart': void api.restart(); break;
         case 'menu': api.menu(); break;
         case 'reset-bindings': input?.resetBindings(); renderScreens(); break;
         case 'reset-settings': settings!.reset(); break;
@@ -488,6 +491,11 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
       const flowRecord = e.content.has(FlowKind, 'default') ? e.content.get(FlowKind, 'default') : undefined;
       const target = level ?? (flowRecord?.play || e.content.game.startLevel || undefined);
       if (target !== undefined && target !== e.level) await load(target);
+      go((f) => f.play());
+    },
+    async restart() {
+      const e = need(engine);
+      await load(e.level);
       go((f) => f.play());
     },
     pause() {

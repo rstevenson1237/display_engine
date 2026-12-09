@@ -1,0 +1,21 @@
+// What the player can take: the vault key and a healing flask.
+prefab "crypt-key" {
+    shape "box" color="#e8c050" cast-shadow=#false {
+        size 0.3 0.12 0.12
+    }
+    light "point" color="#ffd870" intensity=2 range=3 decay=1.5
+    collider "box" sensor=#true {
+        size 1.6 1.6 2.2
+        offset 0 -0.9 0
+    }
+    pickup item="crypt-key"
+}
+prefab "flask" {
+    shape "sphere" color="#d04060" cast-shadow=#false {
+        size 0.3 0.35 0.3
+    }
+    collider "box" sensor=#true {
+        size 1.2 1.6 1.2
+    }
+    pickup heal=40
+}

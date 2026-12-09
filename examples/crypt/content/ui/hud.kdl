@@ -1,0 +1,8 @@
+// The crypt's HUD. The first-person kit fills health, hp, ammo, enemies and items (E11 design note 3.3).
+hud "play" {
+    item "bar" value="health" anchor="bottom-left"
+    item "label" text="hud-charges" anchor="bottom-right"
+    item "label" text="hud-enemies" anchor="top-left"
+    item "label" text="hud-items" anchor="top-right"
+    item "label" text="crosshair" anchor="center"
+}

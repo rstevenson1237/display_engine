@@ -1,0 +1,54 @@
+// The player and the crypt's dead (docs/design/E11-first-person-kit.md sections 3 and 5).
+
+// No shape: the camera is the player's eyes.
+prefab "player" {
+    character-body radius=0.3 height=1.7 jump-speed=5 gravity-scale=1.6
+    fps-player camera="eyes" speed=4 reach=2.4
+    health hp=100 max=100
+    team "player"
+    armed weapon="wand"
+    collector
+    noticeable eye=1.5
+    sound-on "damaged" cue="player-hurt"
+}
+// Ghouls rush in and claw.
+prefab "ghoul" {
+    shape "capsule" color="#7d9a6a" {
+        size 0.6 1.75 0.6
+    }
+    character-body radius=0.3 height=1.75 gravity-scale=1.6
+    nav-agent "path" speed=3.4 radius=0.3 accel=20
+    sight range=14 fov=140 eye=1.55 every=3
+    hearing range=20
+    brain "fps-enemy"
+    fps-enemy give-up=5 alert=10 aim-error=4
+    health hp=90 max=90 linger=1.2
+    team "crypt"
+    armed weapon="claws" eye=1.4
+    world-label text="name-ghoul" height=2.1 bar=#true range=18
+    sound-on "damaged" cue="ghoul-hurt"
+}
+// The caster keeps its distance and throws embers.
+prefab "caster" {
+    shape "capsule" color="#8a5aa8" {
+        size 0.6 1.9 0.6
+    }
+    character-body radius=0.3 height=1.9 gravity-scale=1.6
+    nav-agent "path" speed=1.8 radius=0.3 accel=12
+    sight range=16 fov=140 eye=1.7 every=3
+    hearing range=20
+    brain "fps-enemy"
+    fps-enemy attack-range=9 give-up=6 alert=10 aim-error=3
+    health hp=70 max=70 linger=1.2
+    team "crypt"
+    armed weapon="ember" eye=1.5
+    world-label text="name-caster" height=2.25 bar=#true range=18
+    sound-on "damaged" cue="ghoul-hurt"
+}
+prefab "ember" {
+    shape "sphere" color="#ff7a2a" cast-shadow=#false {
+        size 0.22 0.22 0.22
+    }
+    light "point" color="#ff8a3a" intensity=3 range=4 decay=1.5
+    projectile life=2.5 radius=0.08
+}
