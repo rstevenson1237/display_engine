@@ -6,7 +6,7 @@
 - **For:** The session that builds E11, and the phases that reuse its parts: E12 (levels from maps, which opens doors
   from triggers and needs the E11 scripted player), E13 and E14 (the other kits, which share `kit-common`) and E15
   (replays, which grow from this phase's replay check).
-- **Version:** 1, 2026-12-09. Status: designed.
+- **Version:** 1, 2026-12-09. Status: built 2026-12-09 (sections 8 to 10).
 - **Read first:** [the plan](../PLAN.md) sections 5.1, 5.4, 6 and phase E11, [the E6 findings](../findings/E6.md)
   section 4, and [the E10 design](E10-navigation-and-ai.md) sections 2.6 and 3. It changes no earlier note.
 
@@ -223,3 +223,49 @@ where two ghouls (claws) and a caster (embers) wait, takes the iron key from the
 - Levels from artgen dungeon maps and moving between levels (E12); saving to slots and the replay tool (E15).
 - Weapon switching and several weapons per player: `armed` holds one weapon, which a pickup can replace.
 - Models for enemies and the weapon from artgen recipes: the crypt is greybox, as the slices are.
+
+## 8. What was built
+
+| Part | Where |
+|---|---|
+| `kit-common`'s sim half: `health`, `team`, `armed`, `projectile`, `collector`, `pickup`, `zone`, `door`, `spawner`, `world-label`, the `weapon` table, the eight events, `damage`, `heal`, `fireWeapon`, `openDoor`, the `open-door` and `damage` actions, and the `weapons`, `spawners`, `projectiles`, `doors`, `pickups`, `zones` and `corpses` systems | `packages/engine/src/kit-common/sim/` (`display-engine/kit-common/sim`) |
+| `kit-common`'s view half: labels over characters (`worldLabels`), weapon sounds (`weaponSounds`) | `kit-common/labels.ts`, `kit-common/sounds.ts` (`display-engine/kit-common`) |
+| `kit-fps`'s sim half: `fps-player`, `fps-enemy`, the four commands, `player-died`, the `weapon-view` kind, the `fps-move`, `fps-actions`, `fps-noise`, `fps-deaths` and `fps-enemy-alarm` systems and the `fps-enemy` machine | `packages/engine/src/kit-fps/sim/` (`display-engine/kit-fps/sim`) |
+| `kit-fps`'s view half: `fpsControls`, `weaponView`, `fpsHud` | `kit-fps/controls.ts`, `weapon-view.ts`, `hud.ts` (`display-engine/kit-fps`) |
+| `ClientPart.overlay(frame)`; the ui's `center` anchor, `do="restart"` and `ui.restart()`, world-label and HUD-flash styles | `render/engine.ts`, `ui/kinds.ts`, `ui/plugin.ts`, `ui/dom.ts` |
+| The crypt: one greybox level, three keepers, the wand, embers, the key, a flask, the vault door, the exit, music, nine cues with captions, menus, a HUD and English text; the scripted player; a page with `?bot=1` and `?menus=` | `examples/crypt/` |
+| Node checks: 8 for kit-common, 5 for kit-fps, and the crypt's play-through (the bot escapes; same hash twice; a replayed recording and a save restored halfway end in the same hash) | `kit-common/sim/kit-common.test.ts`, `kit-fps/sim/kit-fps.test.ts`, `examples/crypt/src/play.test.ts` |
+| The browser check: the bot plays the crypt to the exit in the page, its recording replays to the same hash in the page and in Node, labels and the HUD follow, "Try again" restarts; keys and the mouse walk, turn and fire a hit; Escape pauses; the picture `crypt-start.png` | `tests/accept/crypt.spec.ts` (`npm run accept:crypt`) |
+
+All of section 6 passes. A recording made in Chromium replays in Node to the same state hash, so the browser and Node
+runs of the same commands match bit for bit, physics, navigation and AI included.
+
+## 9. Where it differs from the design
+
+- **`zone-entered` names the zone entity and who entered** (`{ zone, entity, by }`), so a rule can act on either.
+- **Hurt enemies are told by a system, `fps-enemy-alarm`,** which reads `damaged` events before the machine runs and
+  marks the enemy `provoked` with the source as its target. A machine's state runs once per entity and cannot read
+  events itself without taking them from the others.
+- **`openDoor` takes `force`.** The `open-door` rule action opens a locked door, since the level decided; the player's
+  `use` needs the item.
+- **Weapon sounds live in `kit-common`'s view half** (`weaponSounds(audio)`), since weapons are kit-common's and every
+  shooter's shot makes one, not only the player's.
+- **Labels hide behind walls.** A label whose entity a solid hides from the camera is hidden, with a physics ray from
+  the label toward the camera (`occlude`, on by default). The design said only range and the screen's edges.
+- **`armed.ammo` starts at -1** and is read from the weapon on the first shot; a weapon with ammo -1 stays unlimited.
+- **Waits shorter than a billionth of a second are over.** Sums of tick lengths drift, so a cooldown of 30 ticks
+  otherwise lasted 31.
+- **The scripted player fights from the corridor.** It shoots any keeper it can see within 12 m, so the keepers, which
+  hear the first shot, come to it; it then walks into the chamber for the key. The chamber is still cleared of all
+  three before the key is taken, which the Node check asserts.
+- **The page's HUD flash is an element over the HUD layer,** hidden under reduced motion.
+
+## 10. What was not done
+
+- Weapon switching and more than one weapon per player; a pickup can replace the held weapon.
+- A kit content layer (default input, HUD and camera for first-person games): a later layer replaces a whole
+  `language` record, so kit text would be lost under a game's, and each game writes its own for now.
+- Look input only while the pointer is locked, and camera collision on the first frame (E6 findings): still open.
+- Models from artgen recipes for the keepers and the wand: the crypt is greybox.
+- The crypt uses no spawner; spawners are checked in Node only.
+- Labels keep one size at every distance, and there is no gamepad check in the browser.
