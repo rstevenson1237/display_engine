@@ -1,0 +1,2 @@
+// The sandbox's 2D layer theme (docs/design/E8-ui-and-flow.md section 2.5). Every pair passes the contrast check.
+theme "default" background="#0b0d14" panel="#161a26" text="#e8ecf4" muted="#aab3c5" accent="#f0b84a" accent-text="#14110a" focus="#7fd1ff" font="system-ui, sans-serif" size=16 radius=6

@@ -44,6 +44,8 @@ export interface ClientPart {
    * note 3.4). Awaited in plugin order, before the level's assets preload.
    */
   prepareLevel?(id: string, progress: (done: number, total: number) => void): Promise<void>;
+  /** After the frame is drawn: the 2D layer reads state here (E8 design note 3). Never writes the world. */
+  frameEnd?(dt: number): void;
   /** Named input for camera rigs. The first part that has one provides it. */
   readonly controls?: ControlSource;
   dispose?(): void;
@@ -99,6 +101,11 @@ export interface Engine {
   readonly debug: DebugLines;
   /** The level now loaded, or "" for none. */
   readonly level: string;
+  /**
+   * While true the host runs no ticks: real time is dropped, not owed, and `advance` runs none either. Frames still
+   * draw and client parts still run (E8 design note 3).
+   */
+  paused: boolean;
   /** The quality preset now in use. */
   readonly quality: string;
   /** Milliseconds the last frame's ticks took, and the last frame's drawing. */
@@ -179,6 +186,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   let rafId = 0;
   let last = -1;
   let accumulator = 0;
+  let paused = false;
   const timings = { ticks: 0, draw: 0 };
 
   const resize = (force = false): void => {
@@ -361,6 +369,9 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   const frameStart = (dt: number): void => {
     for (const part of parts) part.frameStart?.(dt);
   };
+  const frameEnd = (dt: number): void => {
+    for (const part of parts) part.frameEnd?.(dt);
+  };
 
   const loop = (now: number): void => {
     if (disposed) return;
@@ -374,9 +385,11 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       n += 1;
     }
     if (n === MAX_TICKS_PER_FRAME) accumulator = Math.min(accumulator, world.dt);
+    if (paused) { n = 0; accumulator = 0; }
     frameStart(seconds);
-    runTicks(n);
+    runTicks(paused ? 0 : n);
     drawFrame(accumulator / world.dt, seconds);
+    frameEnd(seconds);
   };
 
   const ndc = new Vector3();
@@ -386,6 +399,8 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     get view() { return view; },
     get controls() { return controls; },
     get level() { return level; },
+    get paused() { return paused; },
+    set paused(value) { paused = value; },
     get quality() { return qualityId; },
     get size() { return size.set(canvas.clientWidth, canvas.clientHeight); },
 
@@ -435,8 +450,10 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
 
     advance(ticks, alpha = 0) {
       frameStart(ticks * world.dt);
-      runTicks(ticks);
+      // Pausing is read after frameStart, so a pause that a client part asks for there holds this frame's ticks too.
+      runTicks(paused ? 0 : ticks);
       drawFrame(alpha, ticks * world.dt);
+      frameEnd(ticks * world.dt);
     },
 
     setQuality(id) {

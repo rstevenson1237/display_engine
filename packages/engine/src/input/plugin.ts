@@ -40,6 +40,8 @@ export interface InputPlugin extends ClientPlugin {
   bindings(name: string): Binding;
   rebind(name: string, device: 'keys' | 'pad', slot: number, control: string): void;
   resetBindings(): void;
+  /** Makes an action press-to-toggle instead of hold-to-use (accessibility, E8 design note 3). Not saved here. */
+  setToggle(action: string, on: boolean): void;
   /** Resolves with the next control pressed, for a rebinding screen. */
   capture(): Promise<string>;
 }
@@ -123,6 +125,7 @@ export function inputPlugin(options: InputOptions = {}): InputPlugin {
     bindings: (n) => need().bindings(n),
     rebind(name, device, slot, c) { need().rebind(name, device, slot, c); save(); },
     resetBindings() { need().reset(); save(); },
+    setToggle: (a, on) => need().setToggle(a, on),
     capture: () => new Promise((resolve) => { waiting.push(resolve); }),
   };
 }

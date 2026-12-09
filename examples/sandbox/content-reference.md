@@ -331,6 +331,94 @@ Written `axis2 "<id>"`.
 | `scale` | a number | 1 | config | property |
 | `deadzone` | a number | 0.15 | config | property |
 
+### `theme`
+
+Written `theme "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `background` | a colour written "#rrggbb" | "#0b0d14" | config | property |
+| `panel` | a colour written "#rrggbb" | "#161a26" | config | property |
+| `text` | a colour written "#rrggbb" | "#e8ecf4" | config | property |
+| `muted` | a colour written "#rrggbb" | "#aab3c5" | config | property |
+| `accent` | a colour written "#rrggbb" | "#f0b84a" | config | property |
+| `accent-text` | a colour written "#rrggbb" | "#14110a" | config | property |
+| `focus` | a colour written "#rrggbb" | "#7fd1ff" | config | property |
+| `font` | text | "system-ui, sans-serif" | config | property |
+| `size` | a number | 16 | config | property |
+| `radius` | a number | 6 | config | property |
+
+### `setting`
+
+Written `setting "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `type` | one of "toggle", "range", "choice" | "toggle" | config | property |
+| `value` | a number | 0 | config | property |
+| `min` | a number | 0 | config | property |
+| `max` | a number | 1 | config | property |
+| `step` | a number | 0.1 | config | property |
+| `choice` | text | "" | config | property |
+| `options` | a list of a child node | (empty) | config | one `option` child node per item |
+| `option › id` | text | "" | config | property, or argument 1 |
+| `option › text` | the id of a text | "" | config | property |
+| `text` | the id of a text | "" | config | property |
+| `effect` | one of "none", "quality", "language", "interface-scale", "reduced-motion", "hold-toggle", "volume" | "none" | config | property |
+| `actions` | a list of the id of a action | (empty) | config | child node |
+| `bus` | text | "" | config | property |
+
+### `screen`
+
+Written `screen "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `layer` | one of "menu", "dialog" | "menu" | config | property |
+| `title` | the id of a text | "" | config | property |
+| `items` | a list of a child node | (empty) | config | one `item` child node per item |
+| `item › type` | one of "button", "setting", "binding", "heading", "label", "bar" | "button" | config | property, or argument 1 |
+| `item › text` | the id of a text | "" | config | property |
+| `item › target` | text | "" | config | property |
+| `item › do` | one of "none", "open", "back", "resume", "play", "menu", "reset-bindings", "reset-settings", "event" | "none" | config | property |
+| `item › value` | text | "" | config | property |
+| `item › anchor` | one of "top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right" | "top-left" | config | property |
+
+### `hud`
+
+Written `hud "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `items` | a list of a child node | (empty) | config | one `item` child node per item |
+| `item › type` | one of "button", "setting", "binding", "heading", "label", "bar" | "button" | config | property, or argument 1 |
+| `item › text` | the id of a text | "" | config | property |
+| `item › target` | text | "" | config | property |
+| `item › do` | one of "none", "open", "back", "resume", "play", "menu", "reset-bindings", "reset-settings", "event" | "none" | config | property |
+| `item › value` | text | "" | config | property |
+| `item › anchor` | one of "top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right" | "top-left" | config | property |
+
+### `flow`
+
+Written `flow "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `menu` | the id of a screen | "" | config | property |
+| `pause` | the id of a screen | "" | config | property |
+| `loading` | the id of a screen | "" | config | property |
+| `hud` | the id of a hud | "" | config | property |
+| `context` | the id of a input-context | "" | config | property |
+| `pause-action` | the id of a action | "" | config | property |
+| `back` | the id of a action | "" | config | property |
+| `up` | the id of a action | "" | config | property |
+| `down` | the id of a action | "" | config | property |
+| `left` | the id of a action | "" | config | property |
+| `right` | the id of a action | "" | config | property |
+| `accept` | the id of a action | "" | config | property |
+| `waiting` | the id of a text | "" | config | property |
+| `play` | the id of a level | "" | config | property |
+
 ### `orbit`
 
 Written `orbit "<id>"`.

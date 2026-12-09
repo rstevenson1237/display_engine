@@ -1,0 +1,2 @@
+// The sandbox's flow from boot to pause (docs/design/E8-ui-and-flow.md section 4).
+flow "default" menu="main" pause="pause" loading="loading" hud="play" context="menu" pause-action="pause" back="back" up="ui-up" down="ui-down" left="ui-left" right="ui-right" accept="ui-accept" waiting="controls-waiting"

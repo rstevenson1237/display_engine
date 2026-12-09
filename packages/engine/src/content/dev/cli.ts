@@ -17,6 +17,7 @@ import { contentReference } from '../reference.ts';
 import { scenePlugin } from '../../scene/index.ts';
 import { inputContent } from '../../input/kinds.ts';
 import { physicsContent } from '../../physics/kinds.ts';
+import { uiContent } from '../../ui/kinds.ts';
 
 const root = process.cwd();
 const command = process.argv[2] ?? 'check';
@@ -34,7 +35,7 @@ const games = existsSync(path.join(root, 'examples'))
 async function main(): Promise<number> {
   let failed = 0;
   const files = new Map<string, string>();
-  files.set(path.join(root, 'docs/content-reference.md'), contentReference(compileRegistry([scenePlugin, physicsContent, inputContent])));
+  files.set(path.join(root, 'docs/content-reference.md'), contentReference(compileRegistry([scenePlugin, physicsContent, inputContent, uiContent])));
 
   for (const dir of games) {
     const config = ((await import(pathToFileURL(path.join(dir, 'content.config.ts')).href)) as { default: ContentConfig }).default;

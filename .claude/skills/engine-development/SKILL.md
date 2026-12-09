@@ -96,6 +96,16 @@ export folder's `recipes/`; `npm run art:sync` writes the `model` record with it
 `artgenPlugin({ procgen })` to share the workers. Checks read `art.last.stats()` and `art.last.results()`; the sandbox's
 `barrels` level shows it.
 
+## Menus, HUD, settings and the flow
+
+From E8 (docs/design/E8-ui-and-flow.md). Content configs list `uiContent` (`display-engine/ui`); the page lists
+`uiPlugin({ input })` after `inputPlugin()` and calls `await ui.boot()` instead of `engine.loadLevel()`. Screens, the
+HUD, settings, the theme and the `flow` record are KDL in `content/ui/`; every string is a text id in `content/text/`.
+Menus move with the actions the flow names (in a context that blocks play), never with key listeners of their own.
+`engine.paused` stops ticks. Client code fills HUD values with `ui.values.set(name, value)` in `frameEnd`, listed before
+the ui plugin, and reads settings with `ui.settings.get(id)`. A theme must pass `themeProblems`. The sandbox shows the
+flow with `?ui=1` (on by default outside manual mode); `tests/accept/ui.spec.ts` drives it with the keyboard.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

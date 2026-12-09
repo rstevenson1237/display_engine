@@ -1,0 +1,61 @@
+// The sandbox's screens (docs/design/E8-ui-and-flow.md section 5).
+
+screen "loading" title="loading-title" {
+    item "bar" value="progress"
+}
+
+screen "main" title="main-title" {
+    item "button" text="main-play" do="play"
+    item "button" text="main-levels" do="open" target="levels"
+    item "button" text="main-settings" do="open" target="settings"
+    item "button" text="main-controls" do="open" target="controls"
+}
+
+screen "levels" title="levels-title" {
+    item "button" text="level-sandbox" do="play" target="sandbox"
+    item "button" text="level-cameras" do="play" target="cameras"
+    item "button" text="level-room" do="play" target="room"
+    item "button" text="level-outdoors" do="play" target="outdoors"
+    item "button" text="level-dungeon" do="play" target="dungeon"
+    item "button" text="level-barrels" do="play" target="barrels"
+    item "button" text="common-back" do="back"
+}
+
+screen "pause" title="pause-title" {
+    item "button" text="pause-resume" do="resume"
+    item "button" text="main-settings" do="open" target="settings"
+    item "button" text="main-controls" do="open" target="controls"
+    item "button" text="pause-quit" do="menu"
+}
+
+screen "settings" title="settings-title" {
+    item "heading" text="settings-display"
+    item "setting" target="quality"
+    item "setting" target="interface-scale"
+    item "heading" text="settings-sound"
+    item "setting" target="volume-master"
+    item "setting" target="volume-music"
+    item "setting" target="volume-effects"
+    item "heading" text="settings-access"
+    item "setting" target="reduced-motion"
+    item "setting" target="fire-toggle"
+    item "setting" target="language"
+    item "button" text="settings-reset" do="open" target="confirm-reset"
+    item "button" text="common-back" do="back"
+}
+
+screen "confirm-reset" layer="dialog" title="reset-title" {
+    item "label" text="reset-body"
+    item "button" text="common-no" do="back"
+    item "button" text="reset-yes" do="reset-settings"
+}
+
+screen "controls" title="controls-title" {
+    item "binding" text="action-move" target="move"
+    item "binding" text="action-jump" target="jump"
+    item "binding" text="action-fire" target="fire"
+    item "binding" text="action-next-camera" target="next-camera"
+    item "binding" text="action-pause" target="pause"
+    item "button" text="controls-reset" do="reset-bindings"
+    item "button" text="common-back" do="back"
+}
