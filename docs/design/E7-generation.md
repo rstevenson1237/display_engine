@@ -254,6 +254,8 @@ None needs Robert before building. These were chosen as the default reading of t
 
 ## 9. The artgen part, for when A1 is released
 
+*Built 2026-12-09 on `artgen-v0.15.0`; see the closing parts, 10 to 12, for what was built and where it differs.*
+
 Unchanged from [the artgen generation design](A1-A3-artgen-generation.md) section 7, on top of this phase:
 
 - `art-model … bake="load"` adds a request of a new job type, `recipe`, to `levelRequests`. Its key is
@@ -284,6 +286,27 @@ Unchanged from [the artgen generation design](A1-A3-artgen-generation.md) sectio
   and `hook.prepare`. `tests/accept/procgen.spec.ts` has seven checks: three stored pictures; the dungeon, terrain and
   scatter from the browser's workers equal Node's byte for byte; a reload reads all three results from the cache;
   no long task while `outdoors-large` generates; and leaving the levels frees their meshes and results.
+- **The artgen part (section 9), built 2026-12-09 on `artgen-v0.15.0`.** `art-model` gains `bake="load"`, `vary`
+  and `param` children; the `model` kind gains `variants`, which `art:sync` writes from the recipe bundle
+  (`<export>/recipes/recipes.json`), with a `model` record (`file=""`) for each model recipe that has no exported file.
+  A generated model is the asset `model-gen:<recipe>/<variant>[?<param>=<value>…]`. Its loader (`ModelGenerator` in
+  `artgen/generated.ts`) reads the bundle, works out the key with `artgen-generate`'s `requestKey`, reads the cache
+  (`display-engine-art-<generation>`, memory then Cache Storage), or sends a `recipe` job to the worker pool, then
+  parses the `.glb` on the page one model per task. The engine's worker entry imports `artgen-generate/models` and
+  the recipe modules only when a recipe job comes. The variant is `1 + (seed mod variants)` from the entity's
+  `Origin.seed`, or its root's for a child. `artgenPlugin({ procgen })` shares the procgen plugin's pool; without it the
+  artgen plugin makes its own. `ModelView` draws the greybox of the record's size until the model arrives.
+- **`ViewType.entityAssets`.** `engine.loadLevel` preloads, after the sim has made the level's entities, the assets
+  that depend on an entity: here a varied model's key, which needs the entity's seed. Progress counts them last.
+- **The sandbox's `barrels` level**: twenty barrels from one varied prefab and one at variant 0, from image_tools'
+  iso-dungeon barrel with a 64-variant approval added (`public/assets/README.md`), and `barrels-refused`.
+  `tests/accept/artgen-load.spec.ts` checks the artgen note's section 7.4: at least ten distinct models among the
+  twenty (a stored picture); a reload generates nothing and reads every model from the cache; a save restored after
+  the level was loaded again gives each barrel its saved variant; a refused request draws a greybox with one warning
+  naming the reason; no long task while 18 models generate; variant 0 from the browser is byte for byte the file Node
+  generates; leaving the level frees the models.
+- **Measured** (this container, SwiftShader, 4 cores): the `barrels` level generates 18 models in about 1.4 s of wall
+  time, 3.2 s of worker time over three workers, and 0.25 s of page time parsing, with no task over 50 ms.
 - **Measured** (this container, SwiftShader): `outdoors-large` (two 192-cell terrains and two scatters over a 70 m
   radius) generates in about 55 ms of wall time in workers, with 0.4 ms of page time and no long task. Loading it in
   the sim with its results stored takes 3 to 6 ms in Node; without them, 42 ms.
@@ -310,9 +333,32 @@ Unchanged from [the artgen generation design](A1-A3-artgen-generation.md) sectio
 - **The 50 ms check measures generation**, the `prepare` step, with a long-task observer and frame gaps. Placing a
   level's entities in the sim is part of loading, not generation, and is measured above in Node.
 
+- **Recipe requests are not in `levelRequests`.** Section 9 put them there. A varied model's key needs the entity's
+  seed, which exists only once the sim has spawned the entity, and the key comes from `artgen-generate`, a client
+  package. So a generated model is an ordinary asset: a prefab's unvaried model preloads with the level's assets, and
+  a varied one in the new `entityAssets` step after the sim loads the level. Entities a rule spawns later generate
+  theirs when their view is made. The sim never sees any of it, as the artgen note's 7.2 requires.
+- **The worker returns `.glb` bytes, not arrays.** Parsing `.glb` on the page was cheap once images skip three.js's
+  blob URL and fetch: `GLTFLoader` gets a plugin that decodes embedded images with `createImageBitmap` straight from
+  their bytes, the same texture three.js would make. Before that, a parse cost 30 to 60 ms of page time, nearly all
+  in `URL.createObjectURL` and `fetch`; after it, about 14 ms, one model per task.
+- **A refused request warns rather than logs an error.** It goes through the asset store's warning, like every missing
+  asset ("asset model-gen:barrel/0?hoops=2 is missing: barrel: {…} refused: hoops is not an open parameter (open:
+  bulge). Drawing a placeholder"), once. The generator remembers the failure and does not retry it in the session.
+- **Failed checks warn.** A generated model whose checks fail is still used; each failed check is a warning naming the
+  model, variant and check.
+- **The engine's Vite plugin sets `worker.format` to `es`** when the game sets none, because the worker imports
+  `artgen-generate` lazily, which classic workers cannot do in a build.
+- **The cache is its own**, `display-engine-art-<generation>` (artgen note 7.3), apart from the generators' cache.
+
 ## 12. What was not done
 
-- **The artgen part.** Section 9 is unchanged: it waits for the A1 to A6 release.
+- **The artgen part, not done.** Sprites from recipes (`generateSprites`); arrays transferred from the worker
+  (C6.5), since parsing `.glb` proved cheap enough; reading `RecipeEntry.model.game` into colliders and speeds in the
+  content build (C7.3); articulated and kit models in the model view; `unreviewed` is an option a game passes
+  (`import.meta.env.DEV`), not set by the engine itself. `art:sync` runs `artgen export --models` but not
+  `--recipes` for a game with artgen installed. A varied prefab keeps every variant its level's entities drew until
+  the level ends.
 - **Dungeon colliders, doors and kit pieces**, and terrain from an artgen terrain map: E12's level builders.
 - **A level that a rule loads mid-game** runs its generators in the sim, on the main thread, with no workers. The
   generators' timing test keeps each under 50 ms at the sizes tested, but a game with very large requests should load

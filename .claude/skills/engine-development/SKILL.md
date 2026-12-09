@@ -90,6 +90,12 @@ returns plain data and typed arrays; `place` makes entities; `publish` fills uns
 Bump `version` when its output changes. A game with its own generators gives `procgenPlugin({ worker })` an entry
 that calls `serveGenerators` from `display-engine/procgen/serve`. `heightAt(world, x, z)` reads generated terrain.
 
+Models from artgen recipes (E7 design note 9): write `art-model "<recipe>" bake="load"` (add `vary=#true` to pick a
+variant from the entity's seed, `param "<name>" <value>` for an `open` parameter). The recipe bundle goes in the
+export folder's `recipes/`; `npm run art:sync` writes the `model` record with its approved `variants`. The page passes
+`artgenPlugin({ procgen })` to share the workers. Checks read `art.last.stats()` and `art.last.results()`; the sandbox's
+`barrels` level shows it.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the
