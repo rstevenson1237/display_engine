@@ -27,6 +27,7 @@
     "accept:tps-slice": "playwright test --trace off tests/accept/tps-slice.spec.ts",
     "accept:rts-slice": "playwright test --trace off tests/accept/rts-slice.spec.ts",
     "accept:procgen": "playwright test --trace off tests/accept/procgen.spec.ts",
+    "accept:artgen-load": "playwright test --trace off tests/accept/artgen-load.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts"
   },

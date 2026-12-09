@@ -12,10 +12,18 @@ export const Shape = defineComponent('Shape', {
   receiveShadow: t.bool(true),
 }, { args: ['kind'] });
 
-/** Draws a model from the `model` kind. Its clip follows `Animator`. */
+/**
+ * Draws a model from the `model` kind. Its clip follows `Animator`. `bake="load"` generates the model from its artgen
+ * recipe while the level loads instead of reading the exported file (E7 design note 9, artgen generation design 7.1).
+ * `vary` picks a variant from the entity's seed; each `param` overrides an `open` parameter of the recipe. The sim never
+ * reads any of these: collider sizes and speeds stay in the content (artgen generation design 7.2).
+ */
 export const ArtModel = defineComponent('ArtModel', {
   model: t.ref('model'),
   scale: t.num(1),
+  bake: t.oneOf('build', 'load'),
+  vary: t.bool(false),
+  params: t.list(t.struct({ name: t.str(), value: t.num() }, { args: ['name', 'value'] }), { each: 'param' }),
 }, { args: ['model'] });
 
 /** A billboard sprite from the `sprite` kind. Facing comes from the entity's yaw and the camera. */

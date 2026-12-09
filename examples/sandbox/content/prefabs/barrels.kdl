@@ -1,0 +1,19 @@
+// Barrels generated from artgen's barrel recipe while the level loads (docs/design/E7-generation.md section 9). The
+// recipe is in public/assets/recipes/; art:sync wrote its `model` record, with the 64 variants it is approved for.
+
+// Each barrel picks a variant from its entity's seed.
+prefab "barrel-varied" {
+    art-model "barrel" bake="load" vary=#true
+}
+
+// Variant 0, the recipe's defaults: the same model `artgen mesh` writes for it.
+prefab "barrel-plain" {
+    art-model "barrel" bake="load"
+}
+
+// `hoops` is not an open parameter of the recipe, so the library refuses the request: a greybox and one warning.
+prefab "barrel-refused" {
+    art-model "barrel" bake="load" {
+        param "hoops" 2
+    }
+}

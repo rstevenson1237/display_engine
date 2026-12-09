@@ -55,6 +55,7 @@ Written `model "<id>"`.
 | `clip › duration` | a number | 1 | config | property |
 | `clip › loop` | #true or #false | #true | config | property |
 | `lods` | a list of a number | (empty) | config | child node |
+| `variants` | a whole number | 0 | config | property |
 
 ### `sprite`
 
@@ -376,6 +377,11 @@ Written `axis2 "<id>"`.
 |---|---|---|---|---|
 | `model` | the id of a model | "" | config | property, or argument 1 |
 | `scale` | a number | 1 | config | property |
+| `bake` | one of "build", "load" | "build" | config | property |
+| `vary` | #true or #false | #false | config | property |
+| `params` | a list of a child node | (empty) | config | one `param` child node per item |
+| `param › name` | text | "" | config | property, or argument 1 |
+| `param › value` | a number | 0 | config | property, or argument 2 |
 
 ### `art-sprite` (ArtSprite)
 

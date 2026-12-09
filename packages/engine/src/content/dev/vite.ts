@@ -27,6 +27,11 @@ export function contentPlugin(config: ContentConfig): VitePlugin {
 
   return {
     name: 'display-engine-content',
+    // The engine's generation worker is a module worker that imports artgen-generate only when a recipe job comes
+    // (E7 design note 9), which needs module workers in the build too. A game's own setting wins.
+    config(user) {
+      return user.worker?.format === undefined ? { worker: { format: 'es' } } : {};
+    },
     configResolved(resolved) {
       root = resolved.root;
     },

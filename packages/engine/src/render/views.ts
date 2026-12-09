@@ -50,6 +50,11 @@ export interface ViewType {
    * The host preloads them with a level.
    */
   assetsOf?(components: Readonly<Record<string, unknown>>, content: Content): string[];
+  /**
+   * The asset keys that depend on the entity itself, such as a model variant picked by its seed (E7 design note 9).
+   * `engine.loadLevel` preloads them once the sim has made the level's entities.
+   */
+  entityAssets?(world: World, e: Entity, content: Content): string[];
 }
 
 interface Root {

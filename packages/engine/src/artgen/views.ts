@@ -10,6 +10,7 @@ import { type Partial } from '../content/index.ts';
 import { ArtModel, ArtSprite, ModelKind, PackKind, SpriteKind } from '../scene/index.ts';
 import { animationTime, ClipClock, type FrameInfo, type View, type ViewContext, type ViewType } from '../render/index.ts';
 import { type AnyPack, type LoadedModel } from './loaders.ts';
+import { generatedModelKey, modelRequestOf, prefabModelRequest } from './generated.ts';
 
 const euler = new Euler(0, 0, 0, 'YXZ');
 const quat = new Quaternion();
@@ -55,6 +56,7 @@ class ModelView implements View {
   readonly #store: AssetStore;
   readonly #id: string;
   #handle: Handle<LoadedModel> | undefined;
+  #key = '';
   #rig: RiggedModel | undefined;
   #plain: Object3D | undefined;
   #placeholder: PlaceholderPart | undefined;
@@ -67,8 +69,18 @@ class ModelView implements View {
     this.#id = data.model;
     this.object.name = `model ${data.model}`;
     const record = ctx.content.has(ModelKind, data.model) ? ctx.content.get(ModelKind, data.model) : undefined;
-    if (record !== undefined && record.file !== '') {
-      this.#handle = ctx.assets.acquire<LoadedModel>(`model:${data.model}`);
+    const generated = modelRequestOf(ctx.world, e, ctx.content);
+    if (generated !== undefined) {
+      // Generated from the recipe while the level loads (E7 design note 9). The greybox stands in until it arrives.
+      if (data.vary && generated.variant === 0) {
+        ctx.warn(`model-gen:${data.model}:vary`, `model ${data.model} varies, but its recipe is approved for no`
+          + ' variants: drawing variant 0');
+      }
+      this.#key = generatedModelKey(generated);
+      this.#handle = ctx.assets.acquire<LoadedModel>(this.#key);
+    } else if (record !== undefined && record.file !== '') {
+      this.#key = `model:${data.model}`;
+      this.#handle = ctx.assets.acquire<LoadedModel>(this.#key);
     } else {
       ctx.warn(`model:${data.model}`, `model ${data.model} has no file yet: drawing a placeholder`);
     }
@@ -122,6 +134,16 @@ class ModelView implements View {
     this.#placeholder?.release(this.#store);
     this.#placeholder = undefined;
     this.object.add(object);
+  }
+
+  /** The asset key drawn: `model:<id>`, or `model-gen:<recipe>/<variant>` for a generated model. */
+  get key(): string {
+    return this.#key;
+  }
+
+  /** True once the model, not its greybox, is drawn. */
+  get drawn(): boolean {
+    return this.#rig !== undefined || this.#plain !== undefined;
   }
 
   /** Index of the level of detail shown, or -1. */
@@ -243,8 +265,18 @@ export const artModelView: ViewType = {
   create: (ctx, e) => new ModelView(ctx, e),
   assetsOf(components, content) {
     const data = loadData(ArtModel.schema, components['ArtModel'] as Partial, 'ArtModel');
+    const placeholder = ['placeholder:geometry', 'placeholder:material'];
+    if (data.bake === 'load') {
+      // A varied model's key depends on the entity's seed: `entityAssets` gives it once the sim has made the entity.
+      const r = prefabModelRequest(data, content);
+      return r === undefined ? placeholder : [generatedModelKey(r), ...placeholder];
+    }
     const ok = content.has(ModelKind, data.model) && content.get(ModelKind, data.model).file !== '';
-    return ok ? [`model:${data.model}`] : ['placeholder:geometry', 'placeholder:material'];
+    return ok ? [`model:${data.model}`] : placeholder;
+  },
+  entityAssets(world, e, content) {
+    const r = modelRequestOf(world, e, content);
+    return r === undefined ? [] : [generatedModelKey(r)];
   },
 };
 

@@ -19,7 +19,8 @@ export interface LoadedModel {
   rigged: boolean;
 }
 
-function disposeTree(root: Object3D): void {
+/** Frees a loaded model's geometry, materials, textures and skeletons. */
+export function disposeTree(root: Object3D): void {
   root.traverse((o) => {
     (o as Object3D & { skeleton?: { dispose(): void } }).skeleton?.dispose();
     const mesh = o as Object3D & { geometry?: { dispose(): void }; material?: unknown };
