@@ -3,10 +3,10 @@
 
 import { Vector3 } from 'three';
 import {
-  defineResource, defineSystem, Origin, t, Transform, type Entity, type Plugin, type Sim, type World,
+  createData, defineResource, defineSystem, Origin, t, Transform, type Entity, type Plugin, type Sim, type World,
 } from '../core/index.ts';
 import { ContentRef, defineAction } from '../content/index.ts';
-import { Grounds } from '../procgen/gen/index.ts';
+import { DungeonMap, dungeonPlan, Grounds } from '../procgen/gen/index.ts';
 import { Shape } from '../scene/index.ts';
 import { CharacterBody } from '../physics/components.ts';
 import { bakeGrid, meshGeometry, solids, solidsKey, type BakeContext } from './bake.ts';
@@ -59,7 +59,8 @@ export class NavState {
   bake(world: World): void {
     const list = solids(world, this.ctx);
     const terrains = this.ctx.hasTerrain ? [...world.resource(Grounds).keys()].join(',') : '';
-    const key = `${solidsKey(list)}#${world.query(NavGridArea).entities().join(',')}`
+    const dungeons = this.ctx.hasTerrain ? world.query(DungeonMap).entities().filter((e) => world.get(e, DungeonMap)!.navCell > 0) : [];
+    const key = `${solidsKey(list)}#${world.query(NavGridArea).entities().join(',')}#${dungeons.join(',')}`
       + `#${world.query(NavMeshArea).entities().join(',')}#${terrains}`;
     if (!this.dirty && key === this.#key) return;
     this.dirty = false;
@@ -75,6 +76,15 @@ export class NavState {
       const tr = world.get(e, Transform);
       if (tr !== undefined) at.copy(tr.position);
       this.grids.set(e, bakeGrid(world, this.ctx, world.get(e, NavGridArea)!, at, list));
+    }
+    // A dungeon built from a kit bakes its own grid over its cells (E12 design note 3).
+    for (const e of dungeons) {
+      if (dungeonPlan(world, e) === undefined) continue;
+      const map = world.get(e, DungeonMap)!;
+      at.copy(world.get(e, Transform)?.position ?? at.set(0, 0, 0));
+      const area = createData(NavGridArea.schema, { cell: map.navCell });
+      area.size.set(map.cols * map.cell, map.rows * map.cell);
+      this.grids.set(e, bakeGrid(world, this.ctx, area, at, list));
     }
     if (!this.recast) return;
     for (const e of world.query(NavMeshArea)) {

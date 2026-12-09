@@ -4,7 +4,7 @@
 import {
   defineComponent, defineEvent, defineGenerator, defineKind, defineLevelBlock, t, type Plugin,
 } from '../core/index.ts';
-import { compileContent, type ContentLayer, type SourceFile } from './compile.ts';
+import { type CompileOptions, compileContent, type ContentLayer, type SourceFile } from './compile.ts';
 import { defineAction } from './rules.ts';
 import { loadContent } from './plugin.ts';
 import { type Content } from './store.ts';
@@ -127,8 +127,8 @@ export function gameLayer(files: Record<string, string>): ContentLayer[] {
 }
 
 /** Compiles files against the stand-ins and loads them, failing with every error when they do not compile. */
-export function compileOrThrow(files: Record<string, string>, plugins: Plugin[] = [standIns]): Content {
-  const result = compileContent(gameLayer(files), plugins);
+export function compileOrThrow(files: Record<string, string>, plugins: Plugin[] = [standIns], options: CompileOptions = {}): Content {
+  const result = compileContent(gameLayer(files), plugins, options);
   if (result.content === undefined) {
     throw new Error(result.errors.map((e) => `${e.file}:${e.line}:${e.column} ${e.code} ${e.message}`).join('\n'));
   }

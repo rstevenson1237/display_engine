@@ -58,7 +58,7 @@ export const DungeonMap = defineComponent('DungeonMap', {
   seed: t.int(0),
   ceiling: t.bool(false),
   /** The nav grid's cell, metres, baked over the dungeon when it has a kit. 0: none. */
-  navCell: t.num(0.5),
+  navCell: t.num(0.4),
 });
 
 export const DungeonGen = defineGenerator('dungeon', {
@@ -84,7 +84,7 @@ export const DungeonGen = defineGenerator('dungeon', {
   doorPrefab: t.ref('prefab', 'kit-door'),
   lockedPrefab: t.ref('prefab', 'kit-door-locked'),
   ceiling: t.bool(false),
-  navCell: t.num(0.5),
+  navCell: t.num(0.4),
   /** Map symbols of a kind that become entities of a prefab. */
   symbols: t.list(t.struct({ kind: t.str(), prefab: t.ref('prefab') }, { args: ['kind'] }), { each: 'symbol' }),
 }, {
