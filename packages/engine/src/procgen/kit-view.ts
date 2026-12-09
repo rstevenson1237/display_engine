@@ -74,6 +74,17 @@ class Greybox {
 
 const UP = new Vector3(0, 1, 0);
 
+/**
+ * How much floors and walls grow along the ground, so that neighbours overlap by a millimetre or two. Pieces that only
+ * meet edge to edge show a dotted crack where rounding leaves a pixel uncovered; this hides it (E12 design note 3.4).
+ */
+const OVERLAP = 1.002;
+const SCALES: Record<string, Vector3> = {
+  floor: new Vector3(OVERLAP, 1, OVERLAP),
+  ceiling: new Vector3(OVERLAP, 1, OVERLAP),
+  wall: new Vector3(OVERLAP, 1, 1),
+};
+
 /** Draws a planned dungeon's pieces, swapping the greybox for the kit model once it loads. */
 export class KitPieces implements View {
   readonly object = new Object3D();
@@ -120,10 +131,11 @@ export class KitPieces implements View {
     const place = new Matrix4(), q = new Quaternion(), one = new Vector3(1, 1, 1), at = new Vector3(), m = new Matrix4();
     for (const name of [...byName.keys()].sort()) {
       const list = byName.get(name)!;
+      const scale = SCALES[pieceKind(name)] ?? one;
       for (const part of meshesOf(name)) {
         const mesh = new InstancedMesh(part.geometry, part.material, list.length);
         list.forEach((p, i) => {
-          place.compose(at.set(p.x, 0, p.z), q.setFromAxisAngle(UP, p.yaw), one);
+          place.compose(at.set(p.x, 0, p.z), q.setFromAxisAngle(UP, p.yaw), scale);
           mesh.setMatrixAt(i, m.multiplyMatrices(place, part.matrix));
         });
         mesh.instanceMatrix.needsUpdate = true;

@@ -1,0 +1,2 @@
+// The depths' 2D layer: candlelight on stone. Every pair passes the contrast check.
+theme "default" background="#0a0908" panel="#1b1814" text="#ece6dc" muted="#b8ad9b" accent="#d9a441" accent-text="#17120a" focus="#8fd0ff" font="Georgia, serif" size=16 radius=4

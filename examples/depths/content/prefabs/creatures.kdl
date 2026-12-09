@@ -1,0 +1,39 @@
+// The player, who goes from level to level, and the dead who wait in the dungeons.
+
+// No shape: the camera is the player's eyes. `persist` keeps the player, with its health and what it carries, when a
+// rule loads the next level; the lantern lights the stone around it.
+prefab "player" {
+    character-body radius=0.3 height=1.7 jump-speed=5 gravity-scale=1.6
+    fps-player camera="eyes" speed=4 reach=2.4
+    health hp=100 max=100
+    team "player"
+    armed weapon="wand"
+    collector
+    noticeable eye=1.5
+    persist
+    light "point" color="#ffc888" intensity=10 range=12 decay=1.2
+    sound-on "damaged" cue="player-hurt"
+}
+prefab "ghoul" {
+    shape "capsule" color="#7d9a6a" {
+        size 0.6 1.75 0.6
+    }
+    character-body radius=0.3 height=1.75 gravity-scale=1.6
+    nav-agent "path" speed=3.4 radius=0.3 accel=20
+    sight range=12 fov=140 eye=1.55 every=3
+    hearing range=16
+    brain "fps-enemy"
+    fps-enemy give-up=5 alert=10 aim-error=4
+    health hp=90 max=90 linger=1.2
+    team "crypt"
+    armed weapon="claws" eye=1.4
+    world-label text="name-ghoul" height=2.1 bar=#true range=18
+    sound-on "damaged" cue="ghoul-hurt"
+}
+// The units that cross the vale.
+prefab "walker" {
+    shape "capsule" color="#d0a040" {
+        size 0.8 1.8 0.8
+    }
+    nav-agent "path" speed=6 radius=0.4
+}

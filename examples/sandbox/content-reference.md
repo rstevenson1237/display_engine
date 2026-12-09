@@ -285,6 +285,25 @@ Written `physics-layer "<id>"`.
 |---|---|---|---|---|
 | `ignores` | a list of the id of a physics-layer | (empty) | config | child node |
 
+### `kit`
+
+Written `kit "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cell` | a number | 2 | config | property |
+| `height` | a number | 3 | config | property |
+| `wall` | a number | 0.4 | config | property |
+| `floor` | a number | 0.2 | config | property |
+| `door-width` | a number | 1 | config | property |
+| `door-height` | a number | 2.1 | config | property |
+| `model` | the id of a model | "" | config | property |
+| `pieces` | a list of text | ["floor","wall","post","doorway","door","arch","ceiling"] | config | child node |
+| `colors` | a child node | (see fields) | config | child node |
+| `colors › floor` | a colour written "#rrggbb" | "#6d6a64" | config | property |
+| `colors › wall` | a colour written "#rrggbb" | "#4a4640" | config | property |
+| `colors › door` | a colour written "#rrggbb" | "#5a3d24" | config | property |
+
 ### `input-context`
 
 Written `input-context "<id>"`.
@@ -544,6 +563,10 @@ Written `camera-cycle "<id>"`.
 | `spawn` | a whole number | -1 | config | property |
 | `seed` | a whole number | 0 | config | property |
 
+### `persist` (Persist)
+
+No fields.
+
 ### `shape` (Shape)
 
 | Name | Type | Default | Kind | Written as |
@@ -673,6 +696,28 @@ No fields.
 | `wall-height` | a number | 3 | config | property |
 | `floor` | a colour written "#rrggbb" | "#6d6a64" | config | property |
 | `wall` | a colour written "#rrggbb" | "#3b3936" | config | property |
+| `kit` | the id of a kit | "" | config | property |
+| `seed` | a whole number | 0 | config | property |
+| `ceiling` | #true or #false | #false | config | property |
+| `nav-cell` | a number | 0.4 | config | property |
+
+### `kit-piece` (KitPiece)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `kit` | the id of a kit | "" | config | property, or argument 1 |
+| `piece` | text | "door" | config | property, or argument 2 |
+
+### `ground` (Ground)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `key` | text | "" | config | property |
+| `tiles` | a list of a child node | (empty) | config | one `tile` child node per item |
+| `tile › class` | text | "" | config | property, or argument 1 |
+| `tile › sprite` | text | "" | config | property |
+| `tile › color` | a colour written "#rrggbb" or #null | #null | config | property |
+| `outside` | a colour written "#rrggbb" | "#3a5e7a" | config | property |
 
 ### `sound-on` (SoundOn)
 
@@ -882,6 +927,30 @@ Written `generate "<name>" …` in a level. Phase E7 runs them.
 | `colors` | a child node | (see fields) | config | child node |
 | `colors › floor` | a colour written "#rrggbb" | "#6d6a64" | config | property |
 | `colors › wall` | a colour written "#rrggbb" | "#3b3936" | config | property |
+| `map` | the path of a data file | (none) | config | property |
+| `kit` | the id of a kit | "" | config | property |
+| `door-prefab` | the id of a prefab | "kit-door" | config | property |
+| `locked-prefab` | the id of a prefab | "kit-door-locked" | config | property |
+| `ceiling` | #true or #false | #false | config | property |
+| `nav-cell` | a number | 0.4 | config | property |
+| `symbols` | a list of a child node | (empty) | config | one `symbol` child node per item |
+| `symbol › kind` | text | "" | config | property, or argument 1 |
+| `symbol › prefab` | the id of a prefab | "" | config | property |
+
+### `terrain-map`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `map` | the path of a data file | (none) | config | property |
+| `cell` | a number | 2 | config | property |
+| `height` | a number | 10 | config | property |
+| `detail` | a whole number | 1 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `outside` | a colour written "#rrggbb" | "#3a5e7a" | config | property |
+| `tiles` | a list of a child node | (empty) | config | one `tile` child node per item |
+| `tile › class` | text | "" | config | property, or argument 1 |
+| `tile › sprite` | text | "" | config | property |
+| `tile › color` | a colour written "#rrggbb" or #null | #null | config | property |
 
 ## Events
 
@@ -892,6 +961,7 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `level` | text | "" | config | property |
+| `from` | text | "" | config | property |
 
 ### `collision`
 
@@ -1040,6 +1110,7 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `level` | the id of a level | "" | config | property, or argument 1 |
+| `at` | text | "" | config | property |
 
 ### `play-sound`
 

@@ -1,0 +1,21 @@
+// Twenty rooms from a seed, drawn with the crypt kit (docs/design/E12-levels-from-maps.md section 3). The player comes
+// down from the first crypt to the entrance; two ghouls wait on the way to the exit, which leads to the hall.
+level "seeded" {
+    environment background="#07070a" {
+        fog "#07070a" near=6 far=26
+        ambient "#8088a0" intensity=1.1
+    }
+    generate "dungeon" seed=12 rooms=20 cols=64 rows=48 kit="crypt-kit"
+    spawn "player" name="player" anchor="entrance"
+    spawn "exit" name="exit" anchor="far"
+    spawn "ghoul" name="ghoul-1" anchor="room-6"
+    spawn "ghoul" name="ghoul-2" anchor="room-14"
+
+    on "door-opened" {
+        play-sound "door-grind" entity="@door"
+    }
+    on "zone-entered" zone="exit" {
+        play-sound "exit-chime"
+        load-level "hall" at="start"
+    }
+}

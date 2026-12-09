@@ -71,7 +71,7 @@ describe('glTF scenes', () => {
         at 0 1 0
     }
 }`,
-    }, [withModels], { files: memoryFiles({ 'scenes/hall.glb': hall }) });
+    }, [withModels], { files: memoryFiles({ 'models/scenes/hall.glb': hall }) });
     const sim = createSim({ content, plugins: [withModels], seed: 1 });
     loadLevel(sim.world, 'hall');
     sim.tick(1);

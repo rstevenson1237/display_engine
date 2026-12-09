@@ -41,8 +41,22 @@ export interface RecipesJson {
       bounds: [number, number, number, number, number, number];
       clips: Record<string, { duration: number; loop: boolean }>;
       lods: number[];
+      game?: { pieces?: Record<string, { shape: string; size?: number[]; centre?: number[] }[]> };
     };
+    /** Kits (A4d): the dimensions and pieces (E12 design note 3.2). */
+    kit?: { cell: number; height: number; wall: number; floor: number; pieces: { name: string }[] };
   }>;
+}
+
+/** A kit's doorway opening from its doorway piece's collision boxes: the gap between the jambs, the lintel's bottom. */
+function doorwayOf(kit: NonNullable<RecipesJson['recipes'][string]['kit']>,
+  pieces: Record<string, { shape: string; size?: number[]; centre?: number[] }[]> | undefined): { width: number; height: number } {
+  const boxes = (pieces?.['doorway'] ?? []).filter((b) => b.shape === 'box' && b.size !== undefined && b.centre !== undefined);
+  const jambs = boxes.filter((b) => b.size![1]! > kit.height * 0.9);
+  const lintel = boxes.find((b) => b.size![1]! <= kit.height * 0.9);
+  const width = jambs.length === 2 ? kit.cell - jambs[0]!.size![0]! - jambs[1]!.size![0]! : kit.cell / 2;
+  const height = lintel !== undefined ? lintel.centre![1]! - lintel.size![1]! / 2 : kit.height * 0.7;
+  return { width: Math.round(width * 1000) / 1000, height: Math.round(height * 1000) / 1000 };
 }
 
 type ModelEntry = ModelsJson['models'][number] & { variants: number };
@@ -98,6 +112,16 @@ export function artKdl(
       lines.push(`    clip ${str(state)} duration=${num(clip.duration)} loop=${clip.loop ? '#true' : '#false'}`);
     }
     if (m.lods.length > 0) lines.push(`    lods ${m.lods.map(num).join(' ')}`);
+    lines.push('}');
+  }
+  // A kit record for each kit recipe, so a level builder plans with it before anything is generated (E12).
+  for (const [id, r] of Object.entries(recipes?.recipes ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    if (r.kit === undefined) continue;
+    const k = r.kit;
+    const door = doorwayOf(k, r.model?.game?.pieces);
+    lines.push(`kit ${str(id)} cell=${num(k.cell)} height=${num(k.height)} wall=${num(k.wall)} floor=${num(k.floor)}`
+      + ` door-width=${num(door.width)} door-height=${num(door.height)} model=${str(id)} {`);
+    lines.push(`    pieces ${k.pieces.map((p) => str(p.name)).join(' ')}`);
     lines.push('}');
   }
   return `${lines.join('\n')}\n`;

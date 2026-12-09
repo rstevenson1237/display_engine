@@ -1,0 +1,32 @@
+// The pieces the levels place, beyond the prefab library in kit-common.
+
+// The hall's door: locked by a seal no one carries, so only the hall's rule can open it.
+prefab "hall-door" {
+    shape "box" color="#5a3d24" {
+        size 1.2 2.4 0.2
+    }
+    rigid-body "kinematic"
+    collider
+    door locked-by="seal" lift=2.3 time=1
+}
+prefab "hall-torch" {
+    shape "box" color="#e0862a" cast-shadow=#false {
+        size 0.12 0.25 0.12
+    }
+    light "point" color="#ffb066" intensity=8 range=10 decay=1.3
+}
+// Where the hall's paths are found: its floor and walls come from the glTF scene's fixed colliders.
+prefab "hall-nav" {
+    nav-grid cell=0.4 radius=0.3 {
+        size 12 16
+    }
+}
+prefab "vale-nav" {
+    nav-grid cell=1 radius=0.4 max-slope=35 {
+        size 132 132
+    }
+}
+// Where a dungeon file marks the stair up and down.
+prefab "stair-glow" {
+    light "point" color="#9fd0ff" intensity=3 range=5 decay=1.4
+}

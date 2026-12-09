@@ -180,7 +180,8 @@ export function compileContent(
             ctx.report.error(at, 'E-MISSING-FILE', `scene "${model}": the model record names no file`);
             return undefined;
           }
-          return readData(file, at);
+          // Pages load model files from the asset base's models/ folder, so the compiler reads the same file.
+          return readData(`models/${file}`, at);
         }, isWinner ? scenes : []);
         break;
       case 'language': {

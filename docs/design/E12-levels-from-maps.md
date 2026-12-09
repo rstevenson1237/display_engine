@@ -212,7 +212,7 @@ level "hall" {
 }
 ```
 
-At build time the compiler reads the model's file (section 2.1) and walks its nodes, composing transforms:
+At build time the compiler reads the model's file (section 2.1) from `models/<file>`, where pages load it, and walks its nodes, composing transforms:
 
 | Node | Becomes |
 |---|---|

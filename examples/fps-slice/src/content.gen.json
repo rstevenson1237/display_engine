@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "664f082b5922b7c0",
+  "hash": "303a97ffb09d8f80",
   "kinds": {
     "action": {
       "fire": {
@@ -107,6 +107,7 @@
     },
     "level": {
       "range": {
+        "anchors": [],
         "blocks": {
           "environment": {
             "ambient": {
