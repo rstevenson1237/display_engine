@@ -3,11 +3,12 @@ import { createSim, Transform } from 'display-engine/core';
 import { findByName, loadLevel } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { CharacterBody, physicsOf, physicsPlugin } from 'display-engine/physics';
+import { audioContent } from 'display-engine/audio';
 import { content } from './content.gen.ts';
 import { game } from './sim/game.ts';
 
 const physics = await physicsPlugin();
-const make = () => createSim({ content, plugins: [scenePlugin, physics, game], seed: 1, tickRate: content.game.tickRate });
+const make = () => createSim({ content, plugins: [scenePlugin, physics, audioContent, game], seed: 1, tickRate: content.game.tickRate });
 
 describe('the physics room', () => {
   it('stands the player on the floor and settles the crates', () => {

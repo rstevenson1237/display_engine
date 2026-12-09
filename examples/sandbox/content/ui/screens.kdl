@@ -38,6 +38,7 @@ screen "settings" title="settings-title" {
     item "setting" target="volume-effects"
     item "heading" text="settings-access"
     item "setting" target="reduced-motion"
+    item "setting" target="captions"
     item "setting" target="fire-toggle"
     item "setting" target="language"
     item "button" text="settings-reset" do="open" target="confirm-reset"

@@ -29,6 +29,7 @@
     "accept:procgen": "playwright test --trace off tests/accept/procgen.spec.ts",
     "accept:artgen-load": "playwright test --trace off tests/accept/artgen-load.spec.ts",
     "accept:ui": "playwright test --trace off tests/accept/ui.spec.ts",
+    "accept:audio": "playwright test --trace off tests/accept/audio.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts",
     "pages:build": "node tools/pages/build.ts"

@@ -106,6 +106,17 @@ Menus move with the actions the flow names (in a context that blocks play), neve
 the ui plugin, and reads settings with `ui.settings.get(id)`. A theme must pass `themeProblems`. The sandbox shows the
 flow with `?ui=1` (on by default outside manual mode); `tests/accept/ui.spec.ts` drives it with the keyboard.
 
+## Sound and captions
+
+From E9 (docs/design/E9-audio.md). Content configs list `audioContent` (`display-engine/audio`) and, for the starter
+sounds, the `AUDIO_CONTENT` layer after `ENGINE_CONTENT`; sim tests list `audioContent` in `createSim`'s plugins. The
+page lists `audioPlugin({ ui })` after the ui plugin. Cues are `cue` records of `synth` layers in `audio.kdl`; a game
+replaces a starter cue by id, which is how it adds a `caption` text. The sim asks for sound only through events: a
+`sound-on "<event>" cue=` component, or the `play-sound`, `play-music` and `stop-music` rule actions. Volume settings
+are `effect="volume" bus=` (master, music, effects, interface); captions follow `effect="captions"`. Checks read
+`audio.level(bus)` (a meter) and `audio.stats()`; `tests/accept/audio.spec.ts` shows both, and how to remove
+`AudioContext` to check a page with no device.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

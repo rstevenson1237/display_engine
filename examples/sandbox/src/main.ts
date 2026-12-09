@@ -12,6 +12,7 @@ import { inputPlugin } from 'display-engine/input';
 import { CharacterBody, physicsOf, physicsPlugin, Trigger } from 'display-engine/physics';
 import { hashBytes, encodeResult, procgenPlugin } from 'display-engine/procgen';
 import { uiPlugin, type UiPlugin } from 'display-engine/ui';
+import { audioPlugin, type Bus } from 'display-engine/audio';
 import { controlsPlugin } from './controls.ts';
 import { content } from './content.gen.ts';
 import { game, Orbit, Patrol, Stress } from './sim/game.ts';
@@ -37,6 +38,10 @@ interface TestHook {
   warnings?: string[];
   /** Sets a setting through the store, as the settings screen does (E8 checks). */
   setting?(id: string, value: number | string): void;
+  /** A bus's meter now (E9 checks). */
+  meter?(bus: Bus): number;
+  /** Plays a cue as client code would (E9 checks). */
+  play?(cue: string): boolean;
 }
 const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [] };
 (globalThis as { __engineTest?: TestHook }).__engineTest = hook;
@@ -85,6 +90,9 @@ function procgenInfo(engine: Engine): Record<string, unknown> {
 }
 const controls = controlsPlugin(input);
 const ui = uiPlugin({ input });
+// Sound (docs/design/E9-audio.md section 5): always listed, because the sandbox's prefabs name `sound-on`. It reads
+// volume settings and shows captions through the ui when the ui is on.
+const audio = audioPlugin(withUi ? { ui } : {});
 
 /**
  * Fills the values the HUD shows, once a frame, and sets the camera up again when the menus load another level. Reads
@@ -217,6 +225,7 @@ function report(engine: Engine): void {
     procgen: procgenInfo(engine),
     art: artInfo(engine),
     ui: uiInfo(engine),
+    audio: { ...audio.stats(), captions: withUi ? [...ui.captions] : [] },
   };
 }
 
@@ -225,7 +234,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, procgen, game, art, input, ...(withUi ? [hudValues, ui as UiPlugin] : []), controls],
+    plugins: [scenePlugin, physics, procgen, game, art, input, ...(withUi ? [hudValues, ui as UiPlugin] : []), audio, controls],
     seed: 1,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -275,6 +284,8 @@ async function start(): Promise<void> {
   hook.pop = (c) => input.pop(c);
   hook.rebind = (name, device, slot, c) => input.rebind(name, device, slot, c);
   hook.setting = (id, value) => ui.settings.set(id, value);
+  hook.meter = (bus) => audio.level(bus);
+  hook.play = (cue) => audio.play(cue);
   const lose = () => engine.renderer.getContext().getExtension('WEBGL_lose_context');
   const loseExt = lose();
   hook.loseContext = () => { loseExt?.loseContext(); };

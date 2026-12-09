@@ -49,4 +49,5 @@ prefab "hero" {
     }
     character-body radius=0.3 height=1.6 jump-speed=5.5 gravity-scale=1.6 push=40
     walker speed=3
+    sound-on "landed" cue="land"
 }
