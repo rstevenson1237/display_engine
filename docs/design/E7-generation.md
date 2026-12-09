@@ -35,7 +35,8 @@ into entities and named places (anchors). Six decisions shape the rest:
 6. **The artgen part waits.** Generating artgen recipes at load time needs package A1's release. image_tools has
    merged A1 to A6, but the one release Robert chose has not been cut (the newest is `artgen-v0.14.0`, from before A1).
    This phase builds everything that part needs (keys, cache, pool, progress) and leaves the recipe job type to a
-   short follow-up (section 9).
+   short follow-up (section 9). *Update 2026-12-09:* the release is out as `artgen-v0.15.0` and is installed; see
+   [docs/findings/artgen-v0.15.0.md](../findings/artgen-v0.15.0.md).
 
 ## 2. Content
 
@@ -302,7 +303,7 @@ Unchanged from [the artgen generation design](A1-A3-artgen-generation.md) sectio
 - **`hashBytes` is two 32-bit FNV lanes**, not a true 64-bit FNV, to avoid BigInt. It is only for comparing encodings.
 - **Generator prefabs are preloaded.** The engine's `levelAssets` now includes the prefab named by any generator
   setting that refers to a prefab, such as scatter's, so their assets preload with the level.
-- **The dungeon's version** is 1000 plus the `artgen-mapgen` minor version, so a new release regenerates every
+- **The dungeon's version** was 1000 plus the `artgen-mapgen` minor version (from 0.14.1: `10000 + minor × 100 + patch`), so a new release regenerates every
   dungeon.
 - **`display-engine/procgen/serve`** is its own entry, so a game's worker can import `serveGenerators` without
   running the engine's default worker.
