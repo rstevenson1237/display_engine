@@ -11,6 +11,7 @@ import { artgenPlugin, type ModelView, type SpriteView } from 'display-engine/ar
 import { inputPlugin } from 'display-engine/input';
 import { CharacterBody, physicsOf, physicsPlugin, Trigger } from 'display-engine/physics';
 import { hashBytes, encodeResult, procgenPlugin } from 'display-engine/procgen';
+import { uiPlugin, type UiPlugin } from 'display-engine/ui';
 import { controlsPlugin } from './controls.ts';
 import { content } from './content.gen.ts';
 import { game, Orbit, Patrol, Stress } from './sim/game.ts';
@@ -34,6 +35,8 @@ interface TestHook {
   pop?(context: string): void;
   rebind?(name: string, device: 'keys' | 'pad', slot: number, control: string): void;
   warnings?: string[];
+  /** Sets a setting through the store, as the settings screen does (E8 checks). */
+  setting?(id: string, value: number | string): void;
 }
 const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [] };
 (globalThis as { __engineTest?: TestHook }).__engineTest = hook;
@@ -41,6 +44,9 @@ const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warning
 const params = new URLSearchParams(location.search);
 const manual = params.get('loop') === 'manual';
 const movers = Number(params.get('movers') ?? 0);
+// The 2D layer and its flow (docs/design/E8-ui-and-flow.md section 5): on for people, off for the older checks unless
+// they ask, so their pictures stay as they were.
+const withUi = params.get('ui') === null ? !manual : params.get('ui') === '1';
 
 function placeCamera(engine: Engine, extra: number): void {
   // A level with an orbit record of its own uses it: the generated levels are larger than the default view (E7).
@@ -78,6 +84,54 @@ function procgenInfo(engine: Engine): Record<string, unknown> {
   return { stats: procgen.last?.stats() ?? null, results, anchors, progress: loadProgress };
 }
 const controls = controlsPlugin(input);
+const ui = uiPlugin({ input });
+
+/**
+ * Fills the values the HUD shows, once a frame, and sets the camera up again when the menus load another level. Reads
+ * the world; changes nothing in it.
+ */
+let seenLevel = '';
+const hudValues = {
+  name: 'sandbox-hud',
+  client: (engine: Engine) => ({
+    // After drawing and before the ui's own frameEnd, which is listed after this plugin, so the HUD shows this frame.
+    frameEnd() {
+      ui.values.set('level', engine.level);
+      ui.values.set('tick', engine.world.tick);
+      if (engine.level === seenLevel || seenLevel === '') { seenLevel = engine.level; return; }
+      seenLevel = engine.level;
+      if (engine.level === 'cameras' || engine.level === 'room') controls.start();
+      else { engine.cameras.use(null); placeCamera(engine, 0); }
+    },
+  }),
+};
+
+/** The 2D layer's state for the E8 checks: the flow, the screen, what has focus and every visible string. */
+function uiInfo(engine: Engine): Record<string, unknown> | null {
+  if (!withUi) return null;
+  const active = document.activeElement as HTMLElement | null;
+  const texts: { text: string; raw: boolean }[] = [];
+  const walker = document.createTreeWalker(ui.root, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
+    const value = n.textContent?.trim() ?? '';
+    const parent = n.parentElement!;
+    if (value === '' || parent.getClientRects().length === 0) continue;
+    texts.push({ text: value, raw: parent.closest('[data-raw]') !== null });
+  }
+  return {
+    state: ui.state,
+    screens: [...ui.screens],
+    paused: engine.paused,
+    language: ui.language,
+    focused: active !== null && ui.root.contains(active) ? (active.textContent ?? '') : null,
+    focusedSetting: active?.dataset['setting'] ?? null,
+    settings: Object.fromEntries(ui.settings.ids.map((id) => [id, ui.settings.get(id)])),
+    quality: engine.quality,
+    shakeScale: engine.cameras.shakeScale,
+    bindings: { jump: input.bindings('jump'), fire: input.bindings('fire') },
+    texts,
+  };
+}
 // Models generated from recipes share the procgen plugin's workers (E7 design note 9).
 const art = artgenPlugin({ procgen });
 
@@ -162,6 +216,7 @@ function report(engine: Engine): void {
     room: roomInfo(engine),
     procgen: procgenInfo(engine),
     art: artInfo(engine),
+    ui: uiInfo(engine),
   };
 }
 
@@ -170,7 +225,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, procgen, game, art, input, controls],
+    plugins: [scenePlugin, physics, procgen, game, art, input, ...(withUi ? [hudValues, ui as UiPlugin] : []), controls],
     seed: 1,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -178,7 +233,13 @@ async function start(): Promise<void> {
   });
   let orbit = 0;
   placeCamera(engine, orbit);
-  await engine.loadLevel(params.get('level') ?? undefined);
+  if (withUi) {
+    // The flow loads the start level behind its loading screen, then shows the main menu over it.
+    await ui.boot();
+    if (params.get('level') !== null) await engine.loadLevel(params.get('level')!);
+  } else {
+    await engine.loadLevel(params.get('level') ?? undefined);
+  }
   placeCamera(engine, orbit);
   if (movers > 0) addMovers(engine, movers);
   // The camera and room levels drive the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
@@ -213,6 +274,7 @@ async function start(): Promise<void> {
   hook.push = (c) => input.push(c);
   hook.pop = (c) => input.pop(c);
   hook.rebind = (name, device, slot, c) => input.rebind(name, device, slot, c);
+  hook.setting = (id, value) => ui.settings.set(id, value);
   const lose = () => engine.renderer.getContext().getExtension('WEBGL_lose_context');
   const loseExt = lose();
   hook.loseContext = () => { loseExt?.loseContext(); };

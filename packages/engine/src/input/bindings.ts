@@ -67,6 +67,8 @@ export class InputMap {
   #axes = new Map<string, AxisValue>();
   #axes2 = new Map<string, Axis2Value>();
   #fired: string[] = [];
+  #toggles = new Set<string>();
+  #latched = new Set<string>();
 
   constructor(records: InputRecords, warn: (message: string) => void = () => {}) {
     this.#records = records;
@@ -146,8 +148,20 @@ export class InputMap {
       const record = this.#records.actions[id]!;
       if (!this.live(record.context)) continue;
       const b = this.bindings(id);
-      if (b.keys.some((k) => frame.down.has(k)) || b.pad.some((p) => frame.padDown.has(p))) this.#held.add(id);
-      if (b.keys.some((k) => frame.pressed.has(k)) || b.pad.some((p) => frame.padPressed.has(p))) this.#edge.add(id);
+      const down = b.keys.some((k) => frame.down.has(k)) || b.pad.some((p) => frame.padDown.has(p));
+      const went = b.keys.some((k) => frame.pressed.has(k)) || b.pad.some((p) => frame.padPressed.has(p));
+      if (this.#toggles.has(id)) {
+        // A toggled action latches on one press and lets go on the next (E8 design note 3).
+        if (went && this.#latched.has(id)) this.#latched.delete(id);
+        else if (went) this.#latched.add(id);
+        if (this.#latched.has(id)) {
+          this.#held.add(id);
+          if (!this.#prevHeld.has(id)) this.#edge.add(id);
+        }
+      } else {
+        if (down) this.#held.add(id);
+        if (went) this.#edge.add(id);
+      }
       if (this.justPressed(id)) this.#fired.push(id);
     }
 
@@ -188,6 +202,18 @@ export class InputMap {
         dy: moving ? -frame.mouseY * record.scale || 0 : 0,
       });
     }
+  }
+
+  /** Makes an action hold-to-use (false, the default) or press-to-toggle (true). */
+  setToggle(action: string, on: boolean): void {
+    if (this.#records.actions[action] === undefined) throw new Error(`no action "${action}" in the content`);
+    if (on) this.#toggles.add(action);
+    else { this.#toggles.delete(action); this.#latched.delete(action); }
+  }
+
+  /** The actions that toggle. */
+  get toggles(): readonly string[] {
+    return [...this.#toggles].sort();
   }
 
   // -- Rebinding ------------------------------------------------------------------------------------------------

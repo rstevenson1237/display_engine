@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "a7a0be81c244b61a",
+  "hash": "c6ea1d8890395541",
   "kinds": {
     "action": {
       "back": {
@@ -39,6 +39,16 @@
           "Y"
         ]
       },
+      "pause": {
+        "context": "play",
+        "keys": [
+          "Escape",
+          "KeyP"
+        ],
+        "pad": [
+          "Start"
+        ]
+      },
       "physics-debug": {
         "context": "play",
         "keys": [
@@ -52,6 +62,56 @@
           "KeyV"
         ],
         "pad": []
+      },
+      "ui-accept": {
+        "context": "menu",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      },
+      "ui-down": {
+        "context": "menu",
+        "keys": [
+          "ArrowDown",
+          "KeyS"
+        ],
+        "pad": [
+          "DPadDown"
+        ]
+      },
+      "ui-left": {
+        "context": "menu",
+        "keys": [
+          "ArrowLeft",
+          "KeyA"
+        ],
+        "pad": [
+          "DPadLeft"
+        ]
+      },
+      "ui-right": {
+        "context": "menu",
+        "keys": [
+          "ArrowRight",
+          "KeyD"
+        ],
+        "pad": [
+          "DPadRight"
+        ]
+      },
+      "ui-up": {
+        "context": "menu",
+        "keys": [
+          "ArrowUp",
+          "KeyW"
+        ],
+        "pad": [
+          "DPadUp"
+        ]
       }
     },
     "axis": {
@@ -164,6 +224,24 @@
         "zoomStep": 1
       }
     },
+    "flow": {
+      "default": {
+        "accept": "ui-accept",
+        "back": "back",
+        "context": "menu",
+        "down": "ui-down",
+        "hud": "play",
+        "left": "ui-left",
+        "loading": "loading",
+        "menu": "main",
+        "pause": "pause",
+        "pauseAction": "pause",
+        "play": "",
+        "right": "ui-right",
+        "up": "ui-up",
+        "waiting": "controls-waiting"
+      }
+    },
     "free-camera": {
       "fly": {
         "fov": 70,
@@ -198,6 +276,27 @@
         "title": "Sandbox"
       }
     },
+    "hud": {
+      "play": {
+        "items": [
+          {
+            "anchor": "top-left",
+            "text": "hud-level",
+            "type": "label"
+          },
+          {
+            "anchor": "top-right",
+            "text": "hud-tick",
+            "type": "label"
+          },
+          {
+            "anchor": "bottom",
+            "text": "hud-pause",
+            "type": "label"
+          }
+        ]
+      }
+    },
     "input-context": {
       "menu": {
         "active": false,
@@ -227,6 +326,10 @@
         "zoom": "zoom",
         "zoomStep": 1
       }
+    },
+    "language": {
+      "en": {},
+      "fr": {}
     },
     "level": {
       "barrels": {
@@ -2012,6 +2115,374 @@
         "snapDistance": 2
       }
     },
+    "screen": {
+      "confirm-reset": {
+        "items": [
+          {
+            "text": "reset-body",
+            "type": "label"
+          },
+          {
+            "do": "back",
+            "text": "common-no",
+            "type": "button"
+          },
+          {
+            "do": "reset-settings",
+            "text": "reset-yes",
+            "type": "button"
+          }
+        ],
+        "layer": "dialog",
+        "title": "reset-title"
+      },
+      "controls": {
+        "items": [
+          {
+            "target": "move",
+            "text": "action-move",
+            "type": "binding"
+          },
+          {
+            "target": "jump",
+            "text": "action-jump",
+            "type": "binding"
+          },
+          {
+            "target": "fire",
+            "text": "action-fire",
+            "type": "binding"
+          },
+          {
+            "target": "next-camera",
+            "text": "action-next-camera",
+            "type": "binding"
+          },
+          {
+            "target": "pause",
+            "text": "action-pause",
+            "type": "binding"
+          },
+          {
+            "do": "reset-bindings",
+            "text": "controls-reset",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "controls-title"
+      },
+      "levels": {
+        "items": [
+          {
+            "do": "play",
+            "target": "sandbox",
+            "text": "level-sandbox",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "cameras",
+            "text": "level-cameras",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "room",
+            "text": "level-room",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "outdoors",
+            "text": "level-outdoors",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "dungeon",
+            "text": "level-dungeon",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "barrels",
+            "text": "level-barrels",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "levels-title"
+      },
+      "loading": {
+        "items": [
+          {
+            "type": "bar",
+            "value": "progress"
+          }
+        ],
+        "layer": "menu",
+        "title": "loading-title"
+      },
+      "main": {
+        "items": [
+          {
+            "do": "play",
+            "text": "main-play",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "levels",
+            "text": "main-levels",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "main-title"
+      },
+      "pause": {
+        "items": [
+          {
+            "do": "resume",
+            "text": "pause-resume",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "pause-title"
+      },
+      "settings": {
+        "items": [
+          {
+            "text": "settings-display",
+            "type": "heading"
+          },
+          {
+            "target": "quality",
+            "type": "setting"
+          },
+          {
+            "target": "interface-scale",
+            "type": "setting"
+          },
+          {
+            "text": "settings-sound",
+            "type": "heading"
+          },
+          {
+            "target": "volume-master",
+            "type": "setting"
+          },
+          {
+            "target": "volume-music",
+            "type": "setting"
+          },
+          {
+            "target": "volume-effects",
+            "type": "setting"
+          },
+          {
+            "text": "settings-access",
+            "type": "heading"
+          },
+          {
+            "target": "reduced-motion",
+            "type": "setting"
+          },
+          {
+            "target": "fire-toggle",
+            "type": "setting"
+          },
+          {
+            "target": "language",
+            "type": "setting"
+          },
+          {
+            "do": "open",
+            "target": "confirm-reset",
+            "text": "settings-reset",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "settings-title"
+      }
+    },
+    "setting": {
+      "fire-toggle": {
+        "actions": [
+          "fire"
+        ],
+        "bus": "",
+        "choice": "",
+        "effect": "hold-toggle",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-fire-toggle",
+        "type": "toggle",
+        "value": 0
+      },
+      "interface-scale": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "interface-scale",
+        "max": 1.5,
+        "min": 0.75,
+        "options": [],
+        "step": 0.25,
+        "text": "setting-scale",
+        "type": "range",
+        "value": 1
+      },
+      "language": {
+        "actions": [],
+        "bus": "",
+        "choice": "en",
+        "effect": "language",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "en",
+            "text": "language-en"
+          },
+          {
+            "id": "fr",
+            "text": "language-fr"
+          }
+        ],
+        "step": 0.1,
+        "text": "setting-language",
+        "type": "choice",
+        "value": 0
+      },
+      "quality": {
+        "actions": [],
+        "bus": "",
+        "choice": "medium",
+        "effect": "quality",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "low",
+            "text": "quality-low"
+          },
+          {
+            "id": "medium",
+            "text": "quality-medium"
+          },
+          {
+            "id": "high",
+            "text": "quality-high"
+          }
+        ],
+        "step": 0.1,
+        "text": "setting-quality",
+        "type": "choice",
+        "value": 0
+      },
+      "reduced-motion": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "reduced-motion",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-reduced-motion",
+        "type": "toggle",
+        "value": 0
+      },
+      "volume-effects": {
+        "actions": [],
+        "bus": "effects",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-effects",
+        "type": "range",
+        "value": 1
+      },
+      "volume-master": {
+        "actions": [],
+        "bus": "master",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-master",
+        "type": "range",
+        "value": 1
+      },
+      "volume-music": {
+        "actions": [],
+        "bus": "music",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-music",
+        "type": "range",
+        "value": 0.8
+      }
+    },
     "sprite": {
       "ghoul": {
         "anchor": [
@@ -2210,6 +2681,20 @@
         "spacing": 0.8
       }
     },
+    "theme": {
+      "default": {
+        "accent": 15775818,
+        "accentText": 1315082,
+        "background": 724244,
+        "focus": 8376831,
+        "font": "system-ui, sans-serif",
+        "muted": 11187141,
+        "panel": 1448486,
+        "radius": 6,
+        "size": 16,
+        "text": 15265012
+      }
+    },
     "third-person-camera": {
       "follow": {
         "distance": 3.2,
@@ -2254,5 +2739,110 @@
       }
     }
   },
-  "text": {}
+  "text": {
+    "en": {
+      "action-fire": "Fire",
+      "action-jump": "Jump",
+      "action-move": "Walk",
+      "action-next-camera": "Next camera",
+      "action-pause": "Pause",
+      "common-back": "Back",
+      "common-no": "No",
+      "controls-reset": "Reset to the defaults",
+      "controls-title": "Controls",
+      "controls-waiting": "Press a key",
+      "hud-level": "Level: {level}",
+      "hud-pause": "Escape pauses the game",
+      "hud-tick": "Tick {tick}",
+      "language-en": "English",
+      "language-fr": "French",
+      "level-barrels": "Generated barrels",
+      "level-cameras": "Camera rigs",
+      "level-dungeon": "Generated dungeon",
+      "level-outdoors": "Generated terrain",
+      "level-room": "Physics room",
+      "level-sandbox": "Shapes and art",
+      "levels-title": "Levels",
+      "loading-title": "Loading",
+      "main-controls": "Controls",
+      "main-levels": "Choose a level",
+      "main-play": "Play",
+      "main-settings": "Settings",
+      "main-title": "Sandbox",
+      "pause-quit": "Quit to the main menu",
+      "pause-resume": "Resume",
+      "pause-title": "Paused",
+      "quality-high": "High",
+      "quality-low": "Low",
+      "quality-medium": "Medium",
+      "reset-body": "Every setting goes back to its default. Key bindings stay.",
+      "reset-title": "Reset settings?",
+      "reset-yes": "Yes, reset them",
+      "setting-fire-toggle": "Press once to keep firing",
+      "setting-language": "Language",
+      "setting-quality": "Graphics quality",
+      "setting-reduced-motion": "Reduce motion",
+      "setting-scale": "Interface size",
+      "setting-volume-effects": "Effects volume",
+      "setting-volume-master": "Overall volume",
+      "setting-volume-music": "Music volume",
+      "settings-access": "Accessibility",
+      "settings-display": "Display",
+      "settings-reset": "Reset all settings",
+      "settings-sound": "Sound",
+      "settings-title": "Settings"
+    },
+    "fr": {
+      "action-fire": "Tirer",
+      "action-jump": "Sauter",
+      "action-move": "Marcher",
+      "action-next-camera": "Caméra suivante",
+      "action-pause": "Mettre en pause",
+      "common-back": "Retour",
+      "common-no": "Non",
+      "controls-reset": "Rétablir les touches par défaut",
+      "controls-title": "Commandes du jeu",
+      "controls-waiting": "Appuyez sur une touche",
+      "hud-level": "Niveau : {level}",
+      "hud-pause": "Échap met le jeu en pause",
+      "hud-tick": "Instant {tick}",
+      "language-en": "Anglais",
+      "language-fr": "Français",
+      "level-barrels": "Tonneaux générés",
+      "level-cameras": "Caméras",
+      "level-dungeon": "Donjon généré",
+      "level-outdoors": "Terrain généré",
+      "level-room": "Salle de physique",
+      "level-sandbox": "Formes et dessins",
+      "levels-title": "Niveaux",
+      "loading-title": "Chargement",
+      "main-controls": "Commandes",
+      "main-levels": "Choisir un niveau",
+      "main-play": "Jouer",
+      "main-settings": "Réglages",
+      "main-title": "Bac à sable",
+      "pause-quit": "Quitter vers le menu principal",
+      "pause-resume": "Reprendre",
+      "pause-title": "En pause",
+      "quality-high": "Haute",
+      "quality-low": "Basse",
+      "quality-medium": "Moyenne",
+      "reset-body": "Chaque réglage reprend sa valeur par défaut. Les touches restent.",
+      "reset-title": "Rétablir les réglages ?",
+      "reset-yes": "Oui, les rétablir",
+      "setting-fire-toggle": "Appuyer une fois pour tirer sans arrêt",
+      "setting-language": "Langue",
+      "setting-quality": "Qualité graphique",
+      "setting-reduced-motion": "Réduire les mouvements",
+      "setting-scale": "Taille de l'interface",
+      "setting-volume-effects": "Volume des effets",
+      "setting-volume-master": "Volume général",
+      "setting-volume-music": "Volume de la musique",
+      "settings-access": "Accessibilité",
+      "settings-display": "Affichage",
+      "settings-reset": "Rétablir tous les réglages",
+      "settings-sound": "Son",
+      "settings-title": "Réglages du jeu"
+    }
+  }
 }

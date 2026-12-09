@@ -25,6 +25,31 @@ action "back" context="menu" {
     keys "Escape"
     pad "B"
 }
+// The 2D layer's actions (docs/design/E8-ui-and-flow.md section 2.3): pause in play, focus and accept in menus.
+action "pause" context="play" {
+    keys "Escape" "KeyP"
+    pad "Start"
+}
+action "ui-up" context="menu" {
+    keys "ArrowUp" "KeyW"
+    pad "DPadUp"
+}
+action "ui-down" context="menu" {
+    keys "ArrowDown" "KeyS"
+    pad "DPadDown"
+}
+action "ui-left" context="menu" {
+    keys "ArrowLeft" "KeyA"
+    pad "DPadLeft"
+}
+action "ui-right" context="menu" {
+    keys "ArrowRight" "KeyD"
+    pad "DPadRight"
+}
+action "ui-accept" context="menu" {
+    keys "Enter" "Space"
+    pad "A"
+}
 axis2 "move" context="play" {
     keys "KeyW" "KeyS" "KeyA" "KeyD"
     pad "LeftStick"

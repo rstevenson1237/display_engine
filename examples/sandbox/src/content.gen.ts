@@ -10,8 +10,14 @@ export const Actions = {
   "fire": "fire",
   "jump": "jump",
   "next-camera": "next-camera",
+  "pause": "pause",
   "physics-debug": "physics-debug",
   "shake": "shake",
+  "ui-accept": "ui-accept",
+  "ui-down": "ui-down",
+  "ui-left": "ui-left",
+  "ui-right": "ui-right",
+  "ui-up": "ui-up",
 } as const;
 export type ActionId = keyof typeof Actions;
 
@@ -54,10 +60,20 @@ export const FirstPersonCameras = {
 } as const;
 export type FirstPersonCameraId = keyof typeof FirstPersonCameras;
 
+export const Flows = {
+  "default": "default",
+} as const;
+export type FlowId = keyof typeof Flows;
+
 export const FreeCameras = {
   "fly": "fly",
 } as const;
 export type FreeCameraId = keyof typeof FreeCameras;
+
+export const Huds = {
+  "play": "play",
+} as const;
+export type HudId = keyof typeof Huds;
 
 export const InputContexts = {
   "menu": "menu",
@@ -69,6 +85,12 @@ export const IsometricCameras = {
   "iso": "iso",
 } as const;
 export type IsometricCameraId = keyof typeof IsometricCameras;
+
+export const Languages = {
+  "en": "en",
+  "fr": "fr",
+} as const;
+export type LanguageId = keyof typeof Languages;
 
 export const Levels = {
   "barrels": "barrels",
@@ -150,6 +172,29 @@ export const RenderSettings = {
 } as const;
 export type RenderSettingsId = keyof typeof RenderSettings;
 
+export const Screens = {
+  "confirm-reset": "confirm-reset",
+  "controls": "controls",
+  "levels": "levels",
+  "loading": "loading",
+  "main": "main",
+  "pause": "pause",
+  "settings": "settings",
+} as const;
+export type ScreenId = keyof typeof Screens;
+
+export const Settings = {
+  "fire-toggle": "fire-toggle",
+  "interface-scale": "interface-scale",
+  "language": "language",
+  "quality": "quality",
+  "reduced-motion": "reduced-motion",
+  "volume-effects": "volume-effects",
+  "volume-master": "volume-master",
+  "volume-music": "volume-music",
+} as const;
+export type SettingId = keyof typeof Settings;
+
 export const Sprites = {
   "ghoul": "ghoul",
   "iron-bed": "iron-bed",
@@ -174,6 +219,11 @@ export const Stress = {
 } as const;
 export type StressId = keyof typeof Stress;
 
+export const Themes = {
+  "default": "default",
+} as const;
+export type ThemeId = keyof typeof Themes;
+
 export const ThirdPersonCameras = {
   "follow": "follow",
 } as const;
@@ -185,5 +235,55 @@ export const TopDownCameras = {
 export type TopDownCameraId = keyof typeof TopDownCameras;
 
 export const Texts = {
+  "action-fire": "action-fire",
+  "action-jump": "action-jump",
+  "action-move": "action-move",
+  "action-next-camera": "action-next-camera",
+  "action-pause": "action-pause",
+  "common-back": "common-back",
+  "common-no": "common-no",
+  "controls-reset": "controls-reset",
+  "controls-title": "controls-title",
+  "controls-waiting": "controls-waiting",
+  "hud-level": "hud-level",
+  "hud-pause": "hud-pause",
+  "hud-tick": "hud-tick",
+  "language-en": "language-en",
+  "language-fr": "language-fr",
+  "level-barrels": "level-barrels",
+  "level-cameras": "level-cameras",
+  "level-dungeon": "level-dungeon",
+  "level-outdoors": "level-outdoors",
+  "level-room": "level-room",
+  "level-sandbox": "level-sandbox",
+  "levels-title": "levels-title",
+  "loading-title": "loading-title",
+  "main-controls": "main-controls",
+  "main-levels": "main-levels",
+  "main-play": "main-play",
+  "main-settings": "main-settings",
+  "main-title": "main-title",
+  "pause-quit": "pause-quit",
+  "pause-resume": "pause-resume",
+  "pause-title": "pause-title",
+  "quality-high": "quality-high",
+  "quality-low": "quality-low",
+  "quality-medium": "quality-medium",
+  "reset-body": "reset-body",
+  "reset-title": "reset-title",
+  "reset-yes": "reset-yes",
+  "setting-fire-toggle": "setting-fire-toggle",
+  "setting-language": "setting-language",
+  "setting-quality": "setting-quality",
+  "setting-reduced-motion": "setting-reduced-motion",
+  "setting-scale": "setting-scale",
+  "setting-volume-effects": "setting-volume-effects",
+  "setting-volume-master": "setting-volume-master",
+  "setting-volume-music": "setting-volume-music",
+  "settings-access": "settings-access",
+  "settings-display": "settings-display",
+  "settings-reset": "settings-reset",
+  "settings-sound": "settings-sound",
+  "settings-title": "settings-title",
 } as const;
 export type TextId = keyof typeof Texts;

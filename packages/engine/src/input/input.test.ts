@@ -93,6 +93,29 @@ describe('devices and bindings (test 2)', () => {
     expect(map.justReleased('jump')).toBe(true);
   });
 
+  it('a toggled action latches on one press and lets go on the next (E8)', () => {
+    const { map, devices } = setup();
+    map.setToggle('jump', true);
+    devices.keyDown('Space');
+    map.update(devices.frame());
+    expect([map.pressed('jump'), map.justPressed('jump')]).toEqual([true, true]);
+    devices.keyUp('Space');
+    map.update(devices.frame());
+    expect([map.pressed('jump'), map.justPressed('jump'), map.justReleased('jump')]).toEqual([true, false, false]);
+    devices.keyDown('Space');
+    map.update(devices.frame());
+    expect([map.pressed('jump'), map.justReleased('jump')]).toEqual([false, true]);
+    devices.keyUp('Space');
+    devices.keyDown('Space');
+    map.update(devices.frame());
+    map.setToggle('jump', false);
+    devices.keyUp('Space');
+    map.update(devices.frame());
+    expect(map.pressed('jump')).toBe(false);
+    expect(map.toggles).toEqual([]);
+    expect(() => map.setToggle('nope', true)).toThrow('nope');
+  });
+
   it('the pointer is unknown until it moves, then stays where it was last put (E6)', () => {
     const { devices } = setup();
     expect(devices.frame().pointer).toBeNull();

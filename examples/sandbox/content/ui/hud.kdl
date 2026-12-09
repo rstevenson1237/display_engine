@@ -1,0 +1,6 @@
+// The sandbox's HUD: the level, the tick and how to pause, filled from values the page sets each frame.
+hud "play" {
+    item "label" text="hud-level" anchor="top-left"
+    item "label" text="hud-tick" anchor="top-right"
+    item "label" text="hud-pause" anchor="bottom"
+}
