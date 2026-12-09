@@ -12,11 +12,12 @@ import { NavAgent, NavArrived, NavMeshArea, navOf, navPlugin } from 'display-eng
 import { aiPlugin, Brain } from 'display-engine/ai';
 import { content } from './content.gen.ts';
 import { game } from './sim/game.ts';
+import { guards } from './sim/guard.ts';
 
 const physics = await physicsPlugin();
 const nav = await navPlugin();
 const make = () => createSim({
-  content, plugins: [scenePlugin, physics, audioContent, nav, aiPlugin(), game], seed: 1, tickRate: content.game.tickRate,
+  content, plugins: [scenePlugin, physics, audioContent, nav, aiPlugin(), game, guards], seed: 1, tickRate: content.game.tickRate,
 });
 
 describe('navigation meshes', () => {

@@ -4,7 +4,6 @@ import { Vector3 } from 'three';
 import { defineCommand, defineComponent, defineKind, defineSystem, t, Transform, type Plugin } from 'display-engine/core';
 import { setAnimation } from 'display-engine/scene';
 import { CharacterBody } from 'display-engine/physics';
-import { GuardPost, guardMachine } from './guard.ts';
 
 /** Walk to each point in turn at `speed` metres a second, waiting `wait` seconds at each. */
 export const Patrol = defineComponent('Patrol', {
@@ -127,8 +126,8 @@ export const jumpSystem = defineSystem({
 export const game: Plugin = {
   name: 'sandbox',
   requires: ['scene', 'physics'],
-  components: [Patrol, Walker, GuardPost],
+  components: [Patrol, Walker],
   commands: [Walk, Jump],
   kinds: [Orbit, Stress, CameraCycle],
-  systems: [patrolSystem, walkSystem, jumpSystem, guardMachine],
+  systems: [patrolSystem, walkSystem, jumpSystem],
 };

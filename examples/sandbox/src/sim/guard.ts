@@ -3,7 +3,7 @@
 // target for `give-up` seconds. Every number is in KDL.
 
 import { Vector3 } from 'three';
-import { defineComponent, t, Transform, type Entity, type World } from 'display-engine/core';
+import { defineComponent, t, Transform, type Entity, type Plugin, type World } from 'display-engine/core';
 import { NavAgent, setGoal, stopAgent } from 'display-engine/nav';
 import { defineMachine, Sight, type MachineContext } from 'display-engine/ai';
 
@@ -81,3 +81,11 @@ export const guardMachine = defineMachine('guard', {
     },
   },
 });
+
+/** The guard's component and machine: a plugin of its own, since only sims with nav and ai can run it. */
+export const guards: Plugin = {
+  name: 'sandbox-guards',
+  requires: ['nav', 'ai'],
+  components: [GuardPost],
+  systems: [guardMachine],
+};
