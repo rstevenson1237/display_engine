@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type Plugin } from '../../core/index.ts';
 import { compileContent, contentJson, contentTs, type CompileResult, type ContentLayer } from '../compile.ts';
+import { type DataFiles } from '../scene.ts';
 import { contentReference } from '../reference.ts';
 
 /**
@@ -35,6 +36,11 @@ export interface ContentConfig {
    * (docs/design/E3-render-and-art.md section 8.2). List that layer, `art.gen` by default, last in `layers`.
    */
   art?: { exportDir?: string; layer?: string };
+  /**
+   * The folder the page serves as its asset base, relative to the game folder (default `public/assets`). Data files
+   * that content names, such as a glTF scene, are looked up here after the layer folders (E12 design note 2.1).
+   */
+  assets?: string;
 }
 
 /** Type help for `content.config.ts`. */
@@ -62,6 +68,26 @@ export function readLayers(gameDir: string, layers: readonly string[], base = ga
   }));
 }
 
+/**
+ * Data files for a game's content: each layer folder, last first, then the asset folder. Paths are relative to the
+ * folder that holds them, and may not climb out of it.
+ */
+export function dataFiles(gameDir: string, config: Pick<ContentConfig, 'layers' | 'assets'>, base = gameDir): DataFiles {
+  const dirs = [...config.layers].reverse().map((l) => path.resolve(gameDir, l));
+  dirs.push(path.resolve(gameDir, config.assets ?? 'public/assets'));
+  return {
+    read(file) {
+      if (path.isAbsolute(file) || file.split(/[\\/]/).includes('..')) return undefined;
+      for (const dir of dirs) {
+        const full = path.join(dir, file);
+        if (existsSync(full) && statSync(full).isFile()) return new Uint8Array(readFileSync(full));
+      }
+      return undefined;
+    },
+    searched: dirs.map((d) => path.relative(base, d).split(path.sep).join('/') || '.'),
+  };
+}
+
 /** The files a successful compile produces, by path. */
 export function outputsOf(gameDir: string, config: ContentConfig, result: CompileResult): Map<string, string> {
   const out = new Map<string, string>();
@@ -76,7 +102,7 @@ export function outputsOf(gameDir: string, config: ContentConfig, result: Compil
 
 /** Compiles a game's content. `base` is where error paths start. */
 export function compileGame(gameDir: string, config: ContentConfig, base = gameDir): CompileResult {
-  return compileContent(readLayers(gameDir, config.layers, base), config.plugins);
+  return compileContent(readLayers(gameDir, config.layers, base), config.plugins, { files: dataFiles(gameDir, config, base) });
 }
 
 /** Writes the files that differ from what is on disk. Returns the paths written. */

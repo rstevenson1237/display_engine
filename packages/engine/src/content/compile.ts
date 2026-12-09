@@ -3,18 +3,21 @@
 // all run this.
 
 import { InvalidKdlError, parse, type Document, type Node } from '@bgotink/kdl';
+import { Quaternion, Vector3 } from 'three';
 import {
-  canonicalJson, corePlugin, fnv64, kebab, registerPlugins, type Plugin, type Registry, type SaveValue,
+  canonicalJson, corePlugin, fnv64, kebab, registerPlugins, t, type Plugin, type Registry, type SaveValue,
 } from '../core/index.ts';
 import { decodeFields, placeOf, type DecodeContext, type Partial } from './decode.ts';
 import { Report, suggest, type ContentError, type ContentWarning, type Place } from './errors.ts';
 import {
-  CONTENT_FORMAT, type CompiledContent, type GenerateRecord, type LevelRecord, type RuleRecord, type SpawnRecord,
+  CONTENT_FORMAT, type CompiledContent, type ComponentsRecord, type GenerateRecord, type LevelRecord, type RuleRecord,
+  type SpawnRecord,
 } from './kinds.ts';
 import { decodeSpawn } from './level.ts';
 import { contentPluginBase } from './plugin.ts';
 import { decodeBody, flattenPrefabs, type RawBody } from './prefab.ts';
 import { decodeRule, type RuleNames } from './rules.ts';
+import { parseDataFile, scenePlacements, type DataFiles } from './scene.ts';
 
 export interface SourceFile {
   /** The path errors name, relative to the repository or game folder. */
@@ -38,6 +41,22 @@ export interface CompileResult {
 
 const ID = /^[a-z0-9-]+$/;
 
+/** What a compile may read besides KDL. */
+export interface CompileOptions {
+  /** Data files for `file` fields and `scene` nodes (E12 design note 2.1). Without it, naming a file is an error. */
+  readonly files?: DataFiles;
+}
+
+/** A `scene` node, finished once prefabs are flattened (E12 design note 5). */
+interface PendingScene {
+  level: LevelRecord;
+  model: string;
+  data: SaveValue;
+  position: number[];
+  facing: number;
+  at: Place;
+}
+
 /** Every plugin the compiler registers: the core, the content module, then the game's. */
 export function compileRegistry(plugins: readonly Plugin[]): Registry {
   return registerPlugins([corePlugin, contentPluginBase, ...plugins.filter((p) => p.name !== 'core' && p.name !== 'content')]);
@@ -51,11 +70,41 @@ interface Found {
 }
 
 /** Compiles content layers against the schemas the plugins register. Collects up to 50 errors across all files. */
-export function compileContent(layers: readonly ContentLayer[], plugins: readonly Plugin[]): CompileResult {
+export function compileContent(
+  layers: readonly ContentLayer[], plugins: readonly Plugin[], options: CompileOptions = {},
+): CompileResult {
   const registry = compileRegistry(plugins);
   const report = new Report();
   const refs: { kind: string; id: string; at: Place }[] = [];
-  const contextFor = (file: string): DecodeContext => ({ file, report, ref: (kind, id, at) => refs.push({ kind, id, at }) });
+  const dataCache = new Map<string, SaveValue | Error | null>();
+  const readData = (path: string, at: Place): SaveValue | undefined => {
+    if (!dataCache.has(path)) {
+      const bytes = options.files?.read(path);
+      if (bytes === undefined) dataCache.set(path, null);
+      else {
+        try {
+          dataCache.set(path, parseDataFile(path, bytes));
+        } catch (e) {
+          dataCache.set(path, e instanceof Error ? e : new Error(String(e)));
+        }
+      }
+    }
+    const got = dataCache.get(path)!;
+    if (got === null) {
+      const where = options.files === undefined ? 'this compile reads no files' : `looked in ${options.files.searched.join(', ')}`;
+      report.error(at, 'E-MISSING-FILE', `no data file "${path}": ${where}`);
+      return undefined;
+    }
+    if (got instanceof Error) {
+      report.error(at, 'E-MISSING-FILE', `the data file "${path}" cannot be read: ${got.message}`);
+      return undefined;
+    }
+    return got;
+  };
+  const contextFor = (file: string): DecodeContext => ({
+    file, report, ref: (kind, id, at) => refs.push({ kind, id, at }), readData,
+  });
+  const scenes: PendingScene[] = [];
 
   // 1 and 2: read and parse every file, in layer order. 3: find each record.
   const winners = new Map<string, Map<string, Found>>();
@@ -123,7 +172,16 @@ export function compileContent(layers: readonly ContentLayer[], plugins: readonl
       }
       case 'level':
         checkOnlyId(found.node, ctx, owner);
-        value = decodeLevel(found.node, registry, ctx);
+        value = decodeLevel(found.node, registry, ctx, (model, at) => {
+          const node = winners.get('model')?.get(model)?.node;
+          if (node === undefined) return undefined;
+          const file = node.getProperty('file');
+          if (typeof file !== 'string' || file === '') {
+            ctx.report.error(at, 'E-MISSING-FILE', `scene "${model}": the model record names no file`);
+            return undefined;
+          }
+          return readData(file, at);
+        }, isWinner ? scenes : []);
         break;
       case 'language': {
         checkOnlyId(found.node, ctx, owner);
@@ -148,6 +206,7 @@ export function compileContent(layers: readonly ContentLayer[], plugins: readonl
   const defaultLanguage = (kinds['game']![''] as { language: string }).language;
   const flat = flattenPrefabs(rawPrefabs, report);
   if (flat.size > 0) kinds['prefab'] = Object.fromEntries(flat);
+  for (const scene of scenes) finishScene(scene, flat, report, (kind, id, at) => refs.push({ kind, id, at }));
   const text: Record<string, Record<string, string>> = {};
   for (const [lang, { texts }] of languages) text[lang] = texts;
   const textIds = Object.keys(text[defaultLanguage] ?? {});
@@ -223,14 +282,39 @@ Partial {
 }
 
 /** Reads a level body (data contract 5.4). */
-function decodeLevel(node: Node, registry: Registry, ctx: DecodeContext): LevelRecord {
-  const level: LevelRecord = { blocks: {}, generate: [], spawns: [], rules: [] };
+function decodeLevel(
+  node: Node, registry: Registry, ctx: DecodeContext, sceneData: (model: string, at: Place) => SaveValue | undefined,
+  scenes: PendingScene[],
+): LevelRecord {
+  const level: LevelRecord = { blocks: {}, generate: [], spawns: [], rules: [], anchors: [] };
   const names: RuleNames = { defined: new Map(), used: [] };
-  const known = ['generate', 'spawn', 'on', ...registry.levelBlocks.keys()];
+  const known = ['generate', 'spawn', 'on', 'anchor', 'scene', ...registry.levelBlocks.keys()];
   for (const child of node.children?.nodes ?? []) {
     const name = child.getName();
     const at = placeOf(ctx.file, child);
-    if (name === 'spawn') {
+    if (name === 'anchor') {
+      const anchor = decodeAnchor(child, ctx);
+      if (anchor !== undefined) {
+        if (level.anchors.some((a) => a.name === anchor.name)) {
+          ctx.report.error(at, 'E-DUPLICATE', `the anchor "${anchor.name}" appears twice in this level`);
+        } else level.anchors.push(anchor);
+      }
+    } else if (name === 'scene') {
+      const model = child.getArgument(0);
+      if (typeof model !== 'string') {
+        ctx.report.error(at, 'E-TYPE', 'scene needs a model id as its first argument: scene "hall"');
+        continue;
+      }
+      ctx.ref('model', model, placeOf(ctx.file, child.getArgumentEntry(0)!.value));
+      const props = decodeFields(child, SCENE_PROPS, [], 1, ctx, `scene "${model}"`);
+      const data = sceneData(model, at);
+      if (data === undefined) continue;
+      scenes.push({
+        level, model, data, at,
+        position: (props['at'] as number[] | undefined) ?? [0, 0, 0],
+        facing: (props['facing'] as number | undefined) ?? 0,
+      });
+    } else if (name === 'spawn') {
       level.spawns.push(decodeSpawn(child, registry, ctx) satisfies SpawnRecord);
     } else if (name === 'on') {
       const rule: RuleRecord | undefined = decodeRule(child, registry, ctx, names);
@@ -265,6 +349,67 @@ function decodeLevel(node: Node, registry: Registry, ctx: DecodeContext): LevelR
   }
   return level;
 }
+
+const SCENE_PROPS = { at: t.vec3(), facing: t.angle() };
+
+/** Reads `anchor "<name>" { at x y z }`. */
+function decodeAnchor(node: Node, ctx: DecodeContext): { name: string; at: number[] } | undefined {
+  const name = node.getArgument(0);
+  const at = placeOf(ctx.file, node);
+  if (typeof name !== 'string' || name === '') {
+    ctx.report.error(at, 'E-TYPE', 'anchor needs a name as its first argument: anchor "gate" { at 0 0 4 }');
+    return undefined;
+  }
+  const props = decodeFields(node, { at: t.vec3() }, [], 1, ctx, `anchor "${name}"`);
+  return { name, at: (props['at'] as number[] | undefined) ?? [0, 0, 0] };
+}
+
+/**
+ * Turns a scene's prefab nodes into spawns, then adds one spawn that draws the whole model (E12 design note 5). A
+ * node with a mesh whose prefab has a `Collider` fits the collider to the mesh's bounds.
+ */
+function finishScene(
+  scene: PendingScene, prefabs: ReadonlyMap<string, { components: ComponentsRecord }>, report: Report,
+  ref: (kind: string, id: string, at: Place) => void,
+): void {
+  const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), scene.facing);
+  const base = new Vector3().fromArray(scene.position);
+  const p = new Vector3(), q = new Quaternion();
+  for (const n of scenePlacements(scene.data)) {
+    ref('prefab', n.prefab, scene.at);
+    const prefab = prefabs.get(n.prefab);
+    if (prefab === undefined) continue;
+    p.fromArray(n.position).applyQuaternion(turn).add(base);
+    q.fromArray(n.rotation).premultiply(turn);
+    const components: ComponentsRecord = {
+      Transform: { position: [p.x, p.y, p.z].map(tidy), rotation: [q.x, q.y, q.z, q.w].map(tidy) },
+    };
+    if (n.zone !== null && prefab.components['Zone'] !== undefined) components['Zone'] = { name: n.zone };
+    if (n.bounds !== null && prefab.components['Collider'] !== undefined) {
+      const size = [0, 1, 2].map((i) => Math.abs((n.bounds!.max[i]! - n.bounds!.min[i]!) * n.scale[i]!));
+      const centre = [0, 1, 2].map((i) => ((n.bounds!.max[i]! + n.bounds!.min[i]!) / 2) * n.scale[i]!);
+      components['Collider'] = {
+        shape: 'box', size: size.map(tidy), offset: [centre[0]!, centre[1]! - size[1]! / 2, centre[2]!].map(tidy),
+      };
+    }
+    scene.level.spawns.push({
+      prefab: n.prefab, name: n.name, count: 1, anchor: null, columns: 0, spacing: 0, components,
+    });
+  }
+  scene.level.spawns.push({
+    prefab: '', name: null, count: 1, anchor: null, columns: 0, spacing: 0,
+    components: {
+      Transform: { position: [base.x, base.y, base.z].map(tidy), rotation: [turn.x, turn.y, turn.z, turn.w].map(tidy) },
+      ArtModel: { model: scene.model },
+    },
+  });
+  void report;
+}
+
+const tidy = (n: number): number => {
+  const r = Math.round(n * 1e6) / 1e6;
+  return r === 0 ? 0 : r;
+};
 
 /** Reads a `language` body: `text "<id>" "<text>"` nodes (data contract 5.9). */
 function decodeLanguage(node: Node, ctx: DecodeContext): Record<string, string> {

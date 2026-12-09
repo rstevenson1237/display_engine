@@ -94,8 +94,10 @@ export const CORE_ACTIONS: Action[] = [
   defineAction('after', { seconds: t.num() }, () => { /* the rules system schedules it */ }, { args: ['seconds'] }),
   defineAction('enable', { rule: t.str() }, (world, data) => { setEnabled(world, data['rule'] as string, true); }, { args: ['rule'] }),
   defineAction('disable', { rule: t.str() }, (world, data) => { setEnabled(world, data['rule'] as string, false); }, { args: ['rule'] }),
-  defineAction('load-level', { level: t.ref('level') }, (world, data) => {
-    world.resource(LevelState).request = data['level'] as string;
+  defineAction('load-level', { level: t.ref('level'), at: t.str() }, (world, data) => {
+    const state = world.resource(LevelState);
+    state.request = data['level'] as string;
+    state.requestAt = (data['at'] as string | undefined) ?? '';
   }, { args: ['level'] }),
 ];
 
@@ -365,6 +367,6 @@ export const levelChangeSystem = defineSystem({
   after: ['rules'],
   run(world) {
     const state = world.resource(LevelState);
-    if (state.request !== '') loadLevel(world, state.request);
+    if (state.request !== '') loadLevel(world, state.request, state.requestAt === '' ? {} : { at: state.requestAt });
   },
 });

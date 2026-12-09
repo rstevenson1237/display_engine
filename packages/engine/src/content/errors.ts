@@ -4,7 +4,7 @@
 export type ErrorCode =
   | 'E-SYNTAX' | 'E-UNKNOWN-KIND' | 'E-UNKNOWN-NODE' | 'E-UNKNOWN-PROP' | 'E-UNKNOWN-FIELD' | 'E-TYPE' | 'E-ARITY'
   | 'E-EXTRA-ARG' | 'E-NOT-PROP' | 'E-DUPLICATE' | 'E-ID' | 'E-MISSING-REF' | 'E-CYCLE' | 'E-UNKNOWN-EVENT'
-  | 'E-UNKNOWN-ACTION' | 'E-FILTER';
+  | 'E-UNKNOWN-ACTION' | 'E-FILTER' | 'E-MISSING-FILE';
 
 /** A place in a content file. Lines and columns count from 1. */
 export interface Place {

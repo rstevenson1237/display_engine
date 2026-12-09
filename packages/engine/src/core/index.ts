@@ -7,7 +7,7 @@ export const ENGINE_VERSION = '0.0.0';
 export {
   t, Field, defineComponent, defineEvent, defineCommand, defineResource, defineKind, defineLevelBlock, defineGenerator, kebab, createData, cloneData,
   saveData, loadData,
-  type FieldKind, type FieldInfo, type FieldValue, type Schema, type DataOf, type SaveValue, type Component,
+  type FieldKind, type FieldInfo, type FieldValue, type Schema, type DataOf, type SaveValue, type FileData, type Component,
   type ComponentInit, type ComponentOptions, type EventType, type CommandType, type Resource, type Kind, type LevelBlock, type Generator, type GeneratorRun, type GenerateContext,
 } from './schema.ts';
 export { indexOf, generationOf, makeId, MAX_ENTITIES, type Entity } from './entity.ts';

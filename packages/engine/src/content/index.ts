@@ -14,7 +14,8 @@ export {
 export {
   Content, ContentRef, contentOf, findByName, instantiatePrefab, type InstantiateOptions,
 } from './store.ts';
-export { LevelState, LevelAnchors, LevelLoaded, loadLevel } from './level.ts';
+export { LevelState, LevelAnchors, LevelLoaded, Persist, loadLevel, publishHandAnchors } from './level.ts';
+export { memoryFiles, parseDataFile, scenePlacements, type DataFiles, type ScenePlacement } from './scene.ts';
 export {
   Generated, GenerateStats, levelRequests, requestKey, resultOf, runLevelGenerators, republishLevel,
   type GenerateRequest,
@@ -23,7 +24,7 @@ export { defineAction, CORE_ACTIONS, rulesSystem, levelChangeSystem } from './ru
 export { contentPluginBase, contentPluginFor, loadContent } from './plugin.ts';
 export {
   compileContent, compileRegistry, contentJson, contentTs, sortKeys,
-  type SourceFile, type ContentLayer, type CompileResult,
+  type SourceFile, type ContentLayer, type CompileResult, type CompileOptions,
 } from './compile.ts';
 export { reloadContent, type ReloadResult } from './reload.ts';
 export { contentReference } from './reference.ts';

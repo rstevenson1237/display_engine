@@ -46,7 +46,7 @@ export function contentPlugin(config: ContentConfig): VitePlugin {
       // Saving a file can fire more than one event, the first while the file is still empty, so wait for quiet.
       let timer: ReturnType<typeof setTimeout> | undefined;
       const onChange = (file: string): void => {
-        if (!file.endsWith('.kdl') || !dirs.some((d) => file.startsWith(d + path.sep))) return;
+        if (!/\.(kdl|json|gltf|glb)$/.test(file) || !dirs.some((d) => file.startsWith(d + path.sep))) return;
         if (timer !== undefined) clearTimeout(timer);
         timer = setTimeout(recompile, 80);
       };

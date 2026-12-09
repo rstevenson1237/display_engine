@@ -4,7 +4,7 @@
 import { Quaternion, Vector3 } from 'three';
 import { indexOf, Transform, type DataOf, type Entity, type World } from '../core/index.ts';
 import { Shape } from '../scene/index.ts';
-import { Terrain, terrainHeights } from '../procgen/gen/index.ts';
+import { DungeonMap, dungeonPlan, Terrain, terrainHeights } from '../procgen/gen/index.ts';
 import type {
   Ball, Capsule, Collider as RCollider, ColliderDesc, EventQueue, RigidBody as RBody, World as RWorld,
 } from '@dimforge/rapier3d-deterministic-compat';
@@ -133,7 +133,7 @@ export class PhysicsWorld {
     this.#dirty.add(entity);
     const rec = this.#records.get(entity);
     if (rec === undefined) return;
-    if (rec.collider !== undefined) this.#byCollider.delete(rec.collider.handle);
+    for (let k = 0; k < rec.body.numColliders(); k++) this.#byCollider.delete(rec.body.collider(k).handle);
     this.#raw.removeRigidBody(rec.body);
     this.#records.delete(entity);
     this.#orderStale = true;
@@ -219,7 +219,8 @@ export class PhysicsWorld {
       return;
     }
     if (collider === undefined && rb === undefined) {
-      if (this.#hasTerrain) this.#buildTerrain(e, tr);
+      if (this.#hasTerrain && world.has(e, Terrain)) this.#buildTerrain(e, tr);
+      else if (this.#hasTerrain && world.has(e, DungeonMap)) this.#buildDungeon(e, tr);
       return;
     }
 
@@ -277,6 +278,31 @@ export class PhysicsWorld {
     this.#add({ entity: e, body, collider: col, type: 'fixed', cast: undefined, height: 0, groups, ...this.#readBack(e) });
   }
 
+  /**
+   * A dungeon built from a kit: one fixed body holding a box per wall run, floor run, post and doorway jamb, from the
+   * plan (E12 design note 3.3). Without a kit, or with its result missing, it has no colliders.
+   */
+  #buildDungeon(e: Entity, tr: { position: Vector3 }): void {
+    const plan = dungeonPlan(this.#world, e);
+    if (plan === undefined) {
+      if (this.#world.get(e, DungeonMap)!.kit !== '' && !this.#warned.has(e)) {
+        this.#warned.add(e);
+        console.warn(`entity ${e}: its dungeon's cells are not in the results store, so it has no colliders`);
+      }
+      return;
+    }
+    const R = this.#R;
+    const body = this.#raw.createRigidBody(R.RigidBodyDesc.fixed().setTranslation(tr.position.x, tr.position.y, tr.position.z));
+    const groups = this.layers.groups('');
+    let first: RCollider | undefined;
+    for (const b of plan.solids) {
+      const col = this.#raw.createCollider(R.ColliderDesc.cuboid(b.hx, b.hy, b.hz).setTranslation(b.cx, b.cy, b.cz)
+        .setCollisionGroups(groups), body);
+      first ??= col;
+    }
+    this.#add({ entity: e, body, collider: first, type: 'fixed', cast: undefined, height: 0, groups, ...this.#readBack(e) });
+  }
+
   #colliderDesc(e: Entity, c: DataOf<(typeof Collider)['schema']>, scale: Vector3): ColliderDesc {
     const R = this.#R;
     let kind: string = c.shape;
@@ -314,7 +340,7 @@ export class PhysicsWorld {
 
   #add(rec: Rec): void {
     this.#records.set(rec.entity, rec);
-    if (rec.collider !== undefined) this.#byCollider.set(rec.collider.handle, rec.entity);
+    for (let k = 0; k < rec.body.numColliders(); k++) this.#byCollider.set(rec.body.collider(k).handle, rec.entity);
     this.#orderStale = true;
   }
 

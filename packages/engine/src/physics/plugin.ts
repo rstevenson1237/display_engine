@@ -4,7 +4,7 @@
 import { Vector3 } from 'three';
 import { defineResource, defineSystem, type Component, type Plugin, type Sim, type World } from '../core/index.ts';
 import { ContentRef } from '../content/index.ts';
-import { Terrain } from '../procgen/gen/index.ts';
+import { DungeonMap, Terrain } from '../procgen/gen/index.ts';
 import { Shape } from '../scene/index.ts';
 import { CharacterBody, Collider, RigidBody } from './components.ts';
 import { PhysicsLayerKind, PhysicsSettingsKind, physicsContent } from './kinds.ts';
@@ -97,8 +97,10 @@ export async function physicsPlugin(): Promise<PhysicsPlugin> {
         sim.world.onRemove(c, (e) => physics.release(e));
       }
       if (hasTerrain) {
-        sim.world.onAdd(Terrain, (e) => physics.mark(e));
-        sim.world.onRemove(Terrain, (e) => physics.release(e));
+        for (const c of [Terrain, DungeonMap] as Component<any>[]) {
+          sim.world.onAdd(c, (e) => physics.mark(e));
+          sim.world.onRemove(c, (e) => physics.release(e));
+        }
       }
     },
     save(sim) {
