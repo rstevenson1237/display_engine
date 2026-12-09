@@ -5,10 +5,13 @@ import { Vector3 } from 'three';
 import { Transform, type Entity } from '../core/index.ts';
 import { type ClientPlugin, type Engine } from '../render/index.ts';
 import { type UiPlugin } from '../ui/index.ts';
+import { PhysicsRef } from '../physics/index.ts';
 import { Health, WorldLabel } from './sim/index.ts';
 
 export interface WorldLabelsOptions {
   ui: UiPlugin;
+  /** Hide a label whose entity a solid hides from the camera, with a physics ray. Default true. */
+  occlude?: boolean;
 }
 
 /** One label on the page, for checks. */
@@ -63,6 +66,19 @@ export function worldLabels(options: WorldLabelsOptions): WorldLabels {
         layer()?.appendChild(el);
         return { el, text, fill, info: { entity: e, text: '', visible: false, x: 0, y: 0, bar: bar ? 1 : null } };
       };
+      const occlude = options.occlude ?? true;
+      const dir = new Vector3();
+      /** True when a solid other than the entity stands between the label's point and the camera. */
+      const hidden = (e: Entity, distance: number): boolean => {
+        if (!occlude || distance < 1e-3) return false;
+        const physics = engine.world.resource(PhysicsRef).physics;
+        if (physics === undefined) return false;
+        // From the label toward the camera, which sits inside the player's own body: a hit near the camera's end is
+        // that body.
+        dir.subVectors(engine.view.position, at).normalize();
+        const hit = physics.ray(at, dir, distance);
+        return hit !== null && hit.entity !== e && hit.distance < distance - 0.5;
+      };
       return {
         frameEnd() {
           const world = engine.world;
@@ -80,8 +96,9 @@ export function worldLabels(options: WorldLabelsOptions): WorldLabels {
             at.y += label.height;
             const health = world.get(e, Health);
             engine.screenPoint(at, screen);
+            const distance = at.distanceTo(camera);
             const visible = playing && health?.dead !== true && screen.z > -1 && screen.z < 1
-              && at.distanceTo(camera) <= label.range;
+              && distance <= label.range && !hidden(e, distance);
             s.info.visible = visible;
             s.el.style.display = visible ? '' : 'none';
             if (!visible) continue;

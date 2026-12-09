@@ -1,0 +1,207 @@
+// The crypt (docs/design/E11-first-person-kit.md section 5): an entry hall, a corridor, a pillared chamber where two
+// ghouls and a caster wait, the key on the altar, the vault door, and the stair out beyond it.
+//
+//   z  18 ┌─────────┐ entry hall (the player starts here)
+//      10 └──┐   ┌──┘
+//            │   │     corridor
+//       2 ┌──┘   └──┐
+//         │ ▪     ▪ │  chamber: pillars, ghouls, caster, flask (west), altar and key (east)
+//         │ ▪     ▪ │
+//     -12 └───┤=├───┘  the vault door
+//             │ │      the stair out
+//     -20     └─┘
+level "crypt" {
+    environment background="#050404" {
+        fog "#050404" near=5 far=24
+        ambient "#6a7088" intensity=0.9
+    }
+    spawn "floor" {
+        at 0 0 -1
+    }
+
+    // The entry hall.
+    spawn "wall" {
+        at 0 0 18
+        shape {
+            size 8.4 3 0.4
+        }
+    }
+    spawn "wall" {
+        at -4 0 14
+        shape {
+            size 0.4 3 8
+        }
+    }
+    spawn "wall" {
+        at 4 0 14
+        shape {
+            size 0.4 3 8
+        }
+    }
+    spawn "wall" {
+        at -2.75 0 10
+        shape {
+            size 2.5 3 0.4
+        }
+    }
+    spawn "wall" {
+        at 2.75 0 10
+        shape {
+            size 2.5 3 0.4
+        }
+    }
+    spawn "torch" {
+        at -3.7 2.1 14
+    }
+    spawn "torch" {
+        at 3.7 2.1 14
+    }
+
+    // The corridor.
+    spawn "wall" {
+        at -1.5 0 6
+        shape {
+            size 0.4 3 8
+        }
+    }
+    spawn "wall" {
+        at 1.5 0 6
+        shape {
+            size 0.4 3 8
+        }
+    }
+    spawn "torch" {
+        at 1.25 2.1 6
+    }
+
+    // The chamber.
+    spawn "wall" {
+        at -4.75 0 2
+        shape {
+            size 6.5 3 0.4
+        }
+    }
+    spawn "wall" {
+        at 4.75 0 2
+        shape {
+            size 6.5 3 0.4
+        }
+    }
+    spawn "wall" {
+        at -8 0 -5
+        shape {
+            size 0.4 3 14.4
+        }
+    }
+    spawn "wall" {
+        at 8 0 -5
+        shape {
+            size 0.4 3 14.4
+        }
+    }
+    spawn "wall" {
+        at -4.625 0 -12
+        shape {
+            size 6.75 3 0.4
+        }
+    }
+    spawn "wall" {
+        at 4.625 0 -12
+        shape {
+            size 6.75 3 0.4
+        }
+    }
+    spawn "pillar" {
+        at -4 0 -3
+    }
+    spawn "pillar" {
+        at 4 0 -3
+    }
+    spawn "pillar" {
+        at -4 0 -8
+    }
+    spawn "pillar" {
+        at 4 0 -8
+    }
+    spawn "torch" {
+        at -7.7 2.1 -1.5
+    }
+    spawn "torch" {
+        at 7.7 2.1 -1.5
+    }
+    spawn "torch" {
+        at -7.7 2.1 -9
+    }
+    spawn "torch" {
+        at 7.7 2.1 -9
+    }
+    spawn "altar" {
+        at 5.5 0 -10.2
+    }
+    spawn "crypt-key" name="key" {
+        at 5.5 0.95 -10.2
+    }
+    spawn "flask" name="flask" {
+        at -6.8 0 -0.6
+    }
+    spawn "vault-door" name="vault-door" {
+        at 0 0 -12
+    }
+    spawn "ghoul" name="ghoul-west" {
+        at -3 0 -6
+    }
+    spawn "ghoul" name="ghoul-east" {
+        at 3 0 -6
+    }
+    spawn "caster" name="caster" {
+        at 0 0 -10
+    }
+
+    // The stair out.
+    spawn "wall" {
+        at -2 0 -16
+        shape {
+            size 0.4 3 8
+        }
+    }
+    spawn "wall" {
+        at 2 0 -16
+        shape {
+            size 0.4 3 8
+        }
+    }
+    spawn "wall" {
+        at 0 0 -20
+        shape {
+            size 4.4 3 0.4
+        }
+    }
+    spawn "exit" name="exit" {
+        at 0 0 -18
+    }
+
+    spawn "player" name="player" {
+        at 0 0 15
+        facing 180
+    }
+
+    on "level-loaded" {
+        play-music "crypt-drone"
+    }
+    on "picked-up" item="crypt-key" {
+        play-sound "key-pickup"
+    }
+    on "picked-up" item="" {
+        play-sound "flask"
+    }
+    on "door-locked" {
+        play-sound "locked"
+    }
+    on "door-opened" {
+        play-sound "door-grind" entity="@door"
+    }
+    on "zone-entered" zone="exit" once=#true {
+        play-sound "exit-chime"
+        emit "escaped"
+    }
+}

@@ -1,0 +1,25 @@
+// The weapons table (docs/design/E11-first-person-kit.md section 2.1) and how the player's wand looks in hand.
+
+// The player's wand: an instant bolt, heard across the crypt.
+weapon "wand" mode="hitscan" damage=34 range=30 cooldown=0.5 spread=0.6 loudness=18 sound="wand-fire"
+// Ghouls claw at arm's length.
+weapon "claws" mode="hitscan" damage=8 range=1.7 cooldown=0.9 sound="claw"
+// The caster throws slow embers that can be dodged.
+weapon "ember" mode="projectile" projectile="ember" speed=9 damage=12 range=11 cooldown=1.8 spread=2 loudness=8 sound="ember-cast"
+
+weapon-view "wand" kick=0.07 bob=0.018 {
+    offset 0.28 -0.3 -0.62
+    part "cylinder" color="#6b4a2a" {
+        size 0.03 0.5 0.03
+        turn 90 0 0
+    }
+    part "cylinder" color="#b88a3a" {
+        size 0.05 0.06 0.05
+        at 0 0 -0.2
+        turn 90 0 0
+    }
+    part "sphere" color="#9fe0ff" glow=#true {
+        size 0.08 0.08 0.08
+        at 0 0 -0.3
+    }
+}

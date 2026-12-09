@@ -1,0 +1,53 @@
+// The crypt's input: walk, look, fire, use and jump in play; the menu actions in menus.
+
+input-context "play" active=#true pointer-lock=#true
+input-context "menu" blocks=#true
+
+action "fire" context="play" {
+    keys "Mouse0" "KeyF"
+    pad "RightTrigger"
+}
+action "use" context="play" {
+    keys "KeyE"
+    pad "X"
+}
+action "jump" context="play" {
+    keys "Space"
+    pad "A"
+}
+action "pause" context="play" {
+    keys "Escape" "KeyP"
+    pad "Start"
+}
+axis2 "move" context="play" {
+    keys "KeyW" "KeyS" "KeyA" "KeyD"
+    pad "LeftStick"
+}
+axis2 "look" context="play" mouse="move" {
+    pad "RightStick"
+}
+
+action "back" context="menu" {
+    keys "Escape"
+    pad "B"
+}
+action "ui-up" context="menu" {
+    keys "ArrowUp" "KeyW"
+    pad "DPadUp"
+}
+action "ui-down" context="menu" {
+    keys "ArrowDown" "KeyS"
+    pad "DPadDown"
+}
+action "ui-left" context="menu" {
+    keys "ArrowLeft" "KeyA"
+    pad "DPadLeft"
+}
+action "ui-right" context="menu" {
+    keys "ArrowRight" "KeyD"
+    pad "DPadRight"
+}
+action "ui-accept" context="menu" {
+    keys "Enter" "Space"
+    pad "A"
+}

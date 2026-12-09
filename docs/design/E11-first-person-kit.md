@@ -172,7 +172,8 @@ On entering `chase`, enemies of the same team within `alert` metres that are idl
 - **Weapon sounds**: with `audio` passed in, a `shot` plays its weapon's `sound` at the shooter.
 
 ```kdl
-weapon-view "wand" offset=0.22 -0.2 -0.45 kick=0.06 bob=0.02 {
+weapon-view "wand" kick=0.06 bob=0.02 {
+    offset 0.22 -0.2 -0.45
     part "cylinder" color="#6b4a2a" size=0.035 0.035 0.5 at=0 0 0 turn=90 0 0
     part "sphere" color="#9fe0ff" size=0.07 0.07 0.07 at=0 0 -0.27 glow=#true
 }
