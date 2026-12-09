@@ -21,6 +21,13 @@ export const ENGINE_CONTENT = fileURLToPath(new URL('../../../content', import.m
  */
 export const AUDIO_CONTENT = fileURLToPath(new URL('../../../content-audio', import.meta.url));
 
+/**
+ * The prefab library (docs/design/E12-levels-from-maps.md section 2.3): `solid`, `trigger`, `door`, `door-locked`,
+ * `kit-door`, `kit-door-locked`, `exit` and `marker`. A game that lists `kitCommonContent` may list this layer after
+ * `ENGINE_CONTENT`.
+ */
+export const KIT_COMMON_CONTENT = fileURLToPath(new URL('../../../content-kit-common', import.meta.url));
+
 /** A game's content set-up: its `content.config.ts` exports one of these as default. */
 export interface ContentConfig {
   /** The game's name, for the generated reference. */

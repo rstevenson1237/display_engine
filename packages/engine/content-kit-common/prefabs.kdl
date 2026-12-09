@@ -1,0 +1,65 @@
+// The prefab library (docs/design/E12-levels-from-maps.md section 2.3): pieces most levels need, for games that use
+// kit-common. A game replaces any of them by writing a prefab of the same id in its own layer.
+
+// A fixed box. A glTF scene node with a mesh fits its size to the mesh.
+prefab "solid" {
+    collider "box" {
+        size 1 1 1
+    }
+}
+// A sensor that raises `zone-entered` with the zone "trigger". A spawn or a scene node (extras.zone) renames it.
+prefab "trigger" {
+    collider "box" sensor=#true {
+        size 2 2 2
+    }
+    zone "trigger"
+}
+// A plain door: a greybox slab that rises when opened.
+prefab "door" {
+    shape "box" color="#5a3d24" {
+        size 1.2 2.4 0.2
+    }
+    rigid-body "kinematic"
+    collider
+    door lift=2.3 time=1
+}
+prefab "door-locked" {
+    shape "box" color="#4a3a2e" {
+        size 1.2 2.4 0.2
+    }
+    rigid-body "kinematic"
+    collider
+    door locked-by="key" lift=2.3 time=1
+}
+// The doors a dungeon builder places: drawn as the kit's door piece, sized from the kit.
+prefab "kit-door" {
+    rigid-body "kinematic"
+    collider "box" {
+        size 1 2.1 0.2
+    }
+    door lift=2.2 time=1
+}
+prefab "kit-door-locked" {
+    rigid-body "kinematic"
+    collider "box" {
+        size 1 2.1 0.2
+    }
+    door locked-by="key" lift=2.2 time=1
+}
+// The way out: a pale disc and a sensor. Entering it raises `zone-entered` with the zone "exit".
+prefab "exit" {
+    shape "cylinder" color="#7fe0b0" cast-shadow=#false {
+        size 1.8 0.05 1.8
+    }
+    light "point" color="#80ffc0" intensity=4 range=6 decay=1.2
+    collider "box" sensor=#true {
+        size 1.8 2 1.8
+    }
+    zone "exit" team="player" once=#true
+}
+// A small post, for sketches and checks.
+prefab "marker" {
+    shape "box" color="#d0b040" {
+        size 0.2 1 0.2
+    }
+}
