@@ -5,7 +5,7 @@
   and hearing), with debug drawings for both.
 - **For:** The session that builds E10, and the kits that move enemies and units (E11, E13, E14) and the level
   builders that make terrain walkable (E12).
-- **Version:** 1, 2026-12-09. Status: design.
+- **Version:** 1, 2026-12-09. Status: built 2026-12-09 (sections 8 to 10).
 - **Read first:** [the plan](../PLAN.md) sections 4.1 (decision 4), 5.1, 5.4 and phase E10, and
   [the E5 design](E5-physics-and-character.md) sections 2 and 4 (colliders and the character body, which nav reads and
   drives). The plan marks flow fields and steering as Opus work, so this note covers them in more depth than the
@@ -66,7 +66,7 @@ prefab "cart" {
 |---|---|
 | `nav-grid` | `size` vec2 (metres along x and z, centred on the entity); `cell` m (0.5); `radius` m (0.3: agents keep this far from walls); `climb` m (0.3: a solid lower than this does not block); `height` m (1.8: a solid wholly above this does not block); `max-slope` angle (40°: steeper terrain blocks) |
 | `nav-mesh` | `size` vec3 (the box to bake, centred on the entity, bottom at its origin); `cell` m (0.1); `cell-height` m (0.05); `radius`, `climb`, `height`, `max-slope` as above |
-| `nav-agent` | `speed` m/s (3); `radius` m (0.3); `mode` one of `path`, `flow`, `mesh`; `arrive` m (0.3); state: `goal` vec3, `moving` bool, `path` list of vec3, `waypoint` int, `velocity` vec3, `wanted` vec3, `replan` bool |
+| `nav-agent` | `speed` m/s (3); `radius` m (0.3); `mode` one of `path`, `flow`, `mesh`; `arrive` m (0.3); `accel` m/s² (0: at once); state: `goal` vec3, `moving` bool, `arrived` bool, `path` list of vec3, `waypoint` int, `version` int, `velocity` vec3, `wanted` vec3, `replan` bool |
 | `nav-obstacle` | `radius` m (0.5): the cells it covers block grid agents while it stands there |
 
 An agent of mode `path` or `flow` uses the first grid whose area holds it; `mesh` uses the first mesh. Games set a goal
@@ -243,3 +243,52 @@ With `aiOf(world).debug` on, `ai-debug` draws each sight cone and a line to each
   through world labels; the first kit with enemies (E11) or the strategy kit's health bars (E14) is the better home.
 - Off-mesh links (jumps, ladders) and Recast's tile cache for moving obstacles on meshes.
 - Formations: the strategy kit (E14) gives units their own slots and uses `path` agents or one field per slot group.
+
+## 8. What was built
+
+- **`nav`** (`packages/engine/src/nav/`): `NavGrid` with A*, line tests and path pulling (`grid.ts`), a keyed heap
+  (`heap.ts`), `FlowField` and `FlowCache` (`flow.ts`), the bake from colliders and terrain (`bake.ts`), `MeshNav` over
+  Recast 0.44.0 (`mesh.ts`, the only file that names Recast), and the plugin: the `nav-bake`, `nav-obstacles`,
+  `nav-plan`, `nav-follow`, `nav-move` and `nav-debug` systems, `setGoal`, `stopAgent`, `navOf`, the `nav-goal` action
+  and the client half (`plugin.ts`). `navContent` for content configs, `await navPlugin()` for sims and pages.
+- **`ai`** (`packages/engine/src/ai/`): `steering` and the `steer` system, `defineMachine` with `brain`,
+  `defineBehaviour` with `sequence`, `selector`, `invert`, `condition` and `action`, `sight`, `hearing`,
+  `noticeable`, `makeNoise` and the `make-noise` action, `ai-debug` (sight cones), `aiContent` and `aiPlugin()`.
+- **`core`**: `SpatialHash` (PLAN.md 5.4 lists it in core).
+- **Sandbox:** the `crowd` and `patrol` levels, `content/prefabs/nav.kdl`, the guard machine as its own plugin
+  (`src/sim/guard.ts`, `sandbox-guards`, so sims without nav and ai still run the sandbox's rules), nav and ai debug
+  lines on in those two levels, and `info.nav` in the hook.
+- **Checks:** `nav/grid.test.ts` (known maps, 300 random maps against brute force, flow fields, the cache),
+  `nav/crowd.test.ts` (the acceptance: 200 runners through a 2 m gap, about 1,430 ticks at 60 a second and 0.7 ms a
+  tick here; same hash twice and through a save and restore; obstacle replanning; the bake of a turned box),
+  `ai/ai.test.ts`, `examples/sandbox/src/nav.test.ts` (the room's stairs on a mesh, the guard's rounds and chase, the
+  crowd level) and `tests/accept/nav.spec.ts` with the picture `nav-crowd.png`.
+
+## 9. Where it differs from the design
+
+- **Steering adds to `wanted`, not `velocity`.** `nav-agent` gained `accel`; `nav-move` turns `wanted` into
+  `velocity` at most `accel × dt` at a time. So `steer` never needs last tick's velocity overwritten by `nav-follow`,
+  and an agent with no `steering` still accelerates. `steering` has `weight`, `range` (default 0.3 m) and `crowd`.
+- **Crowd arrival needed two more rules.** Stopping on touching any arrived agent froze the single file coming out of
+  the gap back through the gap. Stopping only where touching left a sparse, branching crowd that the last runners
+  could not reach. What works: an agent stops on touching an arrived agent with the same goal that stands between it
+  and the goal, only inside the disc that the arrived agents plus one would fill (`arrive + spacing × (√(1.6n/π) +
+  0.5)`), and arrived agents still give way to neighbours, so newcomers press the crowd together. The disc assumes open
+  ground round the goal; a goal against a wall fills less of it.
+- **Flow sampling is bilinear** over the four nearest open cell centres the agent's cell can step to, rather than a
+  blend with the next cell; it is simpler and needs no heading.
+- **Round shapes bake as their boxes,** in grids and meshes alike: a cylinder blocks the square round it.
+- **`nav-goal` takes `prefab=`** to order every agent made from a prefab, which is how the crowd level orders 200
+  runners from one rule.
+- **The crowd acceptance allows 1,800 ticks,** not 900. The crowd needs about 1,430 at 60 ticks a second: the gap
+  passes about ten runners a second.
+- **A moving obstacle rebuilds flow fields often.** The crowd level's cart changes the grid's cover whenever it
+  crosses a cell edge, so the field is rebuilt then (139 fields in 450 ticks). Each costs about a millisecond on an
+  80 × 128 grid; a game with many obstacles would want fields that patch the changed cells.
+
+## 10. What was not done
+
+- Labels over characters (E8's leftover) stay undone: section 7.
+- Off-mesh links, Recast's tile cache, and moving obstacles on meshes.
+- Mesh agents without a character body follow the path's heights rather than a sampled floor.
+- No world-label or inspector view of brain states: the hook's `info.nav.guard` and the debug lines carry them for now.
