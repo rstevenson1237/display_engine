@@ -1,0 +1,29 @@
+// 200 runners cross a field through a 2 m gap in a wall to a point on the far side, sharing one flow field, while a
+// cart rolls across the approach (docs/design/E10-navigation-and-ai.md section 5). The debug lines show the blocked
+// cells, the flow field and the cart's cover.
+level "crowd" {
+    environment background="#0d1016" {
+        ambient "#a0a8c0" intensity=0.9
+        sun "#fff0d0" intensity=0.8 {
+            direction -0.3 -1 -0.4
+        }
+    }
+    spawn "crowd-field"
+    spawn "crowd-wall" {
+        at -10.5 0 0
+    }
+    spawn "crowd-wall" {
+        at 10.5 0 0
+    }
+    spawn "cart" name="cart" {
+        at 0 0 -5
+    }
+    spawn "runner" count=200 columns=20 spacing=0.9 {
+        at 0 0 -12.5
+    }
+    on "level-loaded" level="crowd" {
+        nav-goal prefab="runner" {
+            at 0 0 16
+        }
+    }
+}

@@ -3,7 +3,7 @@
 
 import { Vector3 } from 'three';
 import {
-  defineResource, defineSystem, t, Transform, type Entity, type Plugin, type Sim, type World,
+  defineResource, defineSystem, Origin, t, Transform, type Entity, type Plugin, type Sim, type World,
 } from '../core/index.ts';
 import { ContentRef, defineAction } from '../content/index.ts';
 import { Grounds } from '../procgen/gen/index.ts';
@@ -409,18 +409,27 @@ export const navDebugSystem = defineSystem({
   },
 });
 
-/** Sends an entity to another entity's place (`to`) or to a point (`at`). */
+/**
+ * Sends an agent to another entity's place (`to`) or to a point (`at`). With `prefab`, sends every agent made from that
+ * prefab instead of `entity`, which is how a level orders a whole crowd.
+ */
 export const NavGoalAction = defineAction('nav-goal', {
   entity: t.entity(),
+  prefab: t.ref('prefab'),
   to: t.entity(),
   at: t.maybe(t.vec3()),
 }, (world, data, context) => {
-  const e = context.entity(data['entity'] as string);
-  if (e === 0 || !world.has(e, NavAgent)) return;
   const at = data['at'] as Vector3 | null;
   const to = (data['to'] as string) === '' ? 0 : context.entity(data['to'] as string);
-  const goal = at ?? (to !== 0 ? world.get(to, Transform)?.position : undefined);
-  if (goal !== undefined) setGoal(world, e, goal);
+  const goal = at ?? (to !== 0 ? world.get(to, Transform)?.position.clone() : undefined);
+  if (goal === undefined) return;
+  const prefab = data['prefab'] as string;
+  if (prefab !== '') {
+    for (const e of world.query(NavAgent, Origin)) if (world.get(e, Origin)!.prefab === prefab) setGoal(world, e, goal);
+    return;
+  }
+  const e = (data['entity'] as string) === '' ? 0 : context.entity(data['entity'] as string);
+  if (e !== 0 && world.has(e, NavAgent)) setGoal(world, e, goal);
 }, { args: ['entity'] });
 
 /** The nav kinds, components and events with no Recast, for content configs. `navPlugin()` is the whole module. */

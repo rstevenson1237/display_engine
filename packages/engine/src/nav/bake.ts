@@ -2,7 +2,7 @@
 // colliders and generated terrain; writes nothing to the world.
 
 import { Matrix4, Vector3 } from 'three';
-import { Transform, worldTransform, type DataOf, type Entity, type World } from '../core/index.ts';
+import { worldTransform, type DataOf, type Entity, type World } from '../core/index.ts';
 import { Collider, RigidBody } from '../physics/components.ts';
 import { Shape } from '../scene/index.ts';
 import { heightAt } from '../procgen/gen/index.ts';
@@ -32,7 +32,8 @@ export interface BakeContext {
 /** Every solid collider that does not move: no sensor, and no body other than a fixed one. In id order. */
 export function solids(world: World, ctx: BakeContext): Solid[] {
   const out: Solid[] = [];
-  for (const e of world.query(Collider, Transform)) {
+  // An entity with no Transform stands at the origin, as physics places it.
+  for (const e of world.query(Collider)) {
     const c = world.get(e, Collider)!;
     if (c.sensor) continue;
     const body = world.get(e, RigidBody);

@@ -1,0 +1,60 @@
+// Navigation and AI (docs/design/E10-navigation-and-ai.md section 5): the crowd's field, wall, runners and cart, and
+// the patrol level's mesh area, guard and intruder.
+prefab "crowd-field" {
+    shape "plane" color="#3a4a3a" {
+        size 40 0 64
+    }
+    nav-grid cell=0.5 radius=0.3 {
+        size 40 64
+    }
+}
+prefab "crowd-wall" {
+    shape "box" color="#8a8a96" {
+        size 19 2 0.4
+    }
+    collider
+}
+prefab "runner" {
+    shape "capsule" color="#e0c070" cast-shadow=#false {
+        size 0.5 1.2 0.5
+    }
+    nav-agent "flow" speed=3 radius=0.3 arrive=0.4 accel=20
+    steering
+}
+// A cart that rolls back and forth in front of the gap. Runners' flow fields step round it.
+prefab "cart" {
+    shape "box" color="#c06040" {
+        size 1.4 0.8 1.4
+    }
+    nav-obstacle radius=1.1
+    patrol speed=1.2 wait=0.5 {
+        point -6 0 -5
+        point 6 0 -5
+    }
+}
+prefab "patrol-mesh" {
+    nav-mesh cell=0.1 radius=0.3 climb=0.3 height=1.8 {
+        size 12 4 12
+    }
+}
+prefab "guard" {
+    shape "capsule" color="#d05050" {
+        size 0.6 1.6 0.6
+    }
+    character-body radius=0.3 height=1.6 gravity-scale=1.6
+    nav-agent "mesh" speed=2 radius=0.3 arrive=0.3 accel=12
+    sight range=8 fov=110 eye=1.4 every=3
+    brain "guard"
+    guard-post wait=1.5 give-up=2 chase-arrive=1 {
+        point 0 0 3.5
+        point 0 0.6 -2.6
+    }
+}
+prefab "intruder" {
+    shape "capsule" color="#e0e0f0" {
+        size 0.6 1.6 0.6
+    }
+    character-body radius=0.3 height=1.6 jump-speed=5.5 gravity-scale=1.6 push=40
+    walker speed=3
+    noticeable eye=1.2
+}

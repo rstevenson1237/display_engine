@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "6b0bdb5acf12b602",
+  "hash": "1df3e3f77d01e320",
   "kinds": {
     "action": {
       "back": {
@@ -960,6 +960,130 @@
           }
         ]
       },
+      "crowd": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 10528960,
+              "intensity": 0.9
+            },
+            "background": 856086,
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.3,
+                -1,
+                -0.4
+              ],
+              "intensity": 0.8
+            }
+          }
+        },
+        "generate": [],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "nav-goal",
+                "data": {
+                  "at": [
+                    0,
+                    0,
+                    16
+                  ],
+                  "prefab": "runner"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "level-loaded",
+            "filters": {
+              "level": "crowd"
+            },
+            "name": null,
+            "once": false
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "crowd-field",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -10.5,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crowd-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  10.5,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crowd-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -5
+                ]
+              }
+            },
+            "count": 1,
+            "name": "cart",
+            "prefab": "cart",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 20,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -12.5
+                ]
+              }
+            },
+            "count": 200,
+            "name": null,
+            "prefab": "runner",
+            "spacing": 0.9
+          }
+        ]
+      },
       "dungeon": {
         "blocks": {
           "environment": {
@@ -1293,6 +1417,292 @@
         ],
         "rules": [],
         "spawns": []
+      },
+      "patrol": {
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8425648,
+              "intensity": 0.8
+            },
+            "background": 395020,
+            "fog": {
+              "color": 395020,
+              "far": 30,
+              "near": 12
+            },
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.4,
+                -1,
+                -0.3
+              ],
+              "intensity": 0.9
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "room-floor",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -6,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  6,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  2.2,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "lamp",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shape": {
+                "size": [
+                  1.6,
+                  0.2,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -1.2
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "block",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shape": {
+                "size": [
+                  1.6,
+                  0.4,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -1.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "block",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shape": {
+                "size": [
+                  1.6,
+                  0.6,
+                  1.2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -2.4
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "block",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shape": {
+                "size": [
+                  2,
+                  0.45,
+                  2
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3.5,
+                  0,
+                  1.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "block",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "patrol-mesh",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  3.5
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "guard",
+            "prefab": "guard",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  4.5,
+                  0,
+                  4.5
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "intruder",
+            "spacing": 0
+          }
+        ]
       },
       "room": {
         "blocks": {
@@ -2019,6 +2429,13 @@
         "radius": 4.8,
         "targetHeight": 0.2
       },
+      "crowd": {
+        "angle": 0.3490658503988659,
+        "fov": 60,
+        "height": 26,
+        "radius": 30,
+        "targetHeight": 0
+      },
       "default": {
         "angle": 0,
         "fov": 70,
@@ -2053,6 +2470,13 @@
         "height": 30,
         "radius": 60,
         "targetHeight": 4
+      },
+      "patrol": {
+        "angle": 0.5235987755982988,
+        "fov": 60,
+        "height": 8,
+        "radius": 9,
+        "targetHeight": 0
       }
     },
     "pack": {
@@ -2134,6 +2558,39 @@
           }
         }
       },
+      "cart": {
+        "children": [],
+        "components": {
+          "NavObstacle": {
+            "radius": 1.1
+          },
+          "Patrol": {
+            "points": [
+              [
+                -6,
+                0,
+                -5
+              ],
+              [
+                6,
+                0,
+                -5
+              ]
+            ],
+            "speed": 1.2,
+            "wait": 0.5
+          },
+          "Shape": {
+            "color": 12607552,
+            "kind": "box",
+            "size": [
+              1.4,
+              0.8,
+              1.4
+            ]
+          }
+        }
+      },
       "crate": {
         "children": [],
         "components": {
@@ -2164,6 +2621,43 @@
               0.5,
               0.5,
               0.5
+            ]
+          }
+        }
+      },
+      "crowd-field": {
+        "children": [],
+        "components": {
+          "NavGrid": {
+            "cell": 0.5,
+            "radius": 0.3,
+            "size": [
+              40,
+              64
+            ]
+          },
+          "Shape": {
+            "color": 3820090,
+            "kind": "plane",
+            "size": [
+              40,
+              0,
+              64
+            ]
+          }
+        }
+      },
+      "crowd-wall": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 9079446,
+            "kind": "box",
+            "size": [
+              19,
+              2,
+              0.4
             ]
           }
         }
@@ -2205,6 +2699,58 @@
           }
         }
       },
+      "guard": {
+        "children": [],
+        "components": {
+          "Brain": {
+            "machine": "guard"
+          },
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 1.6,
+            "radius": 0.3
+          },
+          "GuardPost": {
+            "chaseArrive": 1,
+            "giveUp": 2,
+            "points": [
+              [
+                0,
+                0,
+                3.5
+              ],
+              [
+                0,
+                0.6,
+                -2.6
+              ]
+            ],
+            "wait": 1.5
+          },
+          "NavAgent": {
+            "accel": 12,
+            "arrive": 0.3,
+            "mode": "mesh",
+            "radius": 0.3,
+            "speed": 2
+          },
+          "Shape": {
+            "color": 13652048,
+            "kind": "capsule",
+            "size": [
+              0.6,
+              1.6,
+              0.6
+            ]
+          },
+          "Sight": {
+            "every": 3,
+            "eye": 1.4,
+            "fov": 1.9198621771937625,
+            "range": 8
+          }
+        }
+      },
       "hero": {
         "children": [],
         "components": {
@@ -2227,6 +2773,33 @@
           "SoundOn": {
             "cue": "land",
             "event": "landed"
+          },
+          "Walker": {
+            "speed": 3
+          }
+        }
+      },
+      "intruder": {
+        "children": [],
+        "components": {
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 1.6,
+            "jumpSpeed": 5.5,
+            "push": 40,
+            "radius": 0.3
+          },
+          "Noticeable": {
+            "eye": 1.2
+          },
+          "Shape": {
+            "color": 14737648,
+            "kind": "capsule",
+            "size": [
+              0.6,
+              1.6,
+              0.6
+            ]
           },
           "Walker": {
             "speed": 3
@@ -2298,6 +2871,22 @@
               1.2,
               0.04,
               0.8
+            ]
+          }
+        }
+      },
+      "patrol-mesh": {
+        "children": [],
+        "components": {
+          "NavMesh": {
+            "cell": 0.1,
+            "climb": 0.3,
+            "height": 1.8,
+            "radius": 0.3,
+            "size": [
+              12,
+              4,
+              12
             ]
           }
         }
@@ -2410,6 +2999,29 @@
               0.3
             ]
           }
+        }
+      },
+      "runner": {
+        "children": [],
+        "components": {
+          "NavAgent": {
+            "accel": 20,
+            "arrive": 0.4,
+            "mode": "flow",
+            "radius": 0.3,
+            "speed": 3
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 14729328,
+            "kind": "capsule",
+            "size": [
+              0.5,
+              1.2,
+              0.5
+            ]
+          },
+          "Steering": {}
         }
       },
       "spike": {
