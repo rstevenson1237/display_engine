@@ -475,6 +475,15 @@ Written `audio-settings "<id>"`.
 | `sample-rate` | a whole number | 44100 | config | property |
 | `caption-time` | a number | 2.5 | config | property |
 
+### `nav-settings`
+
+Written `nav-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `plans-per-tick` | a whole number | 32 | config | property |
+| `flow-fields` | a whole number | 8 | config | property |
+
 ### `orbit`
 
 Written `orbit "<id>"`.
@@ -672,6 +681,105 @@ No fields.
 | `event` | text | "" | config | property, or argument 1 |
 | `cue` | the id of a cue | "" | config | property |
 
+### `nav-grid` (NavGrid)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `size` | 2 numbers | 32 32 | config | child node |
+| `cell` | a number | 0.5 | config | property |
+| `radius` | a number | 0.3 | config | property |
+| `climb` | a number | 0.3 | config | property |
+| `height` | a number | 1.8 | config | property |
+| `max-slope` | an angle in degrees | 40 | config | property |
+
+### `nav-mesh` (NavMesh)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `size` | 3 numbers | 16 4 16 | config | child node |
+| `cell` | a number | 0.1 | config | property |
+| `cell-height` | a number | 0.05 | config | property |
+| `radius` | a number | 0.3 | config | property |
+| `climb` | a number | 0.3 | config | property |
+| `height` | a number | 1.8 | config | property |
+| `max-slope` | an angle in degrees | 45 | config | property |
+
+### `nav-agent` (NavAgent)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `speed` | a number | 3 | config | property |
+| `radius` | a number | 0.3 | config | property |
+| `mode` | one of "path", "flow", "mesh" | "path" | config | property, or argument 1 |
+| `arrive` | a number | 0.3 | config | property |
+| `accel` | a number | 0 | config | property |
+| `goal` | 3 numbers | 0 0 0 | state | child node |
+| `moving` | #true or #false | #false | state | property |
+| `arrived` | #true or #false | #false | state | property |
+| `replan` | #true or #false | #false | state | property |
+| `path` | a list of 3 numbers | (empty) | state | child node |
+| `waypoint` | a whole number | 0 | state | property |
+| `version` | a whole number | 0 | state | property |
+| `wanted` | 3 numbers | 0 0 0 | state | child node |
+| `velocity` | 3 numbers | 0 0 0 | state | child node |
+
+### `nav-obstacle` (NavObstacle)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `radius` | a number | 0.5 | config | property |
+
+### `steering` (Steering)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `weight` | a number | 1.5 | config | property |
+| `range` | a number | 0.3 | config | property |
+| `crowd` | #true or #false | #true | config | property |
+
+### `brain` (Brain)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `machine` | text | "" | config | property, or argument 1 |
+| `state` | text | "" | state | property |
+| `since` | a whole number | 0 | state | property |
+
+### `behaviour` (Behaviour)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `tree` | text | "" | config | property, or argument 1 |
+| `leaf` | text | "" | state | property |
+| `status` | one of "success", "failure", "running" | "success" | state | property |
+
+### `sight` (Sight)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `range` | a number | 12 | config | property |
+| `fov` | an angle in degrees | 110 | config | property |
+| `eye` | a number | 1.6 | config | property |
+| `every` | a whole number | 3 | config | property |
+| `team` | a whole number | 0 | config | property |
+| `seen` | a list of an entity's name | (empty) | state | child node |
+
+### `hearing` (Hearing)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `range` | a number | 12 | config | property |
+| `heard` | an entity's name | (none) | state | property |
+| `heard-at` | 3 numbers | 0 0 0 | state | child node |
+| `heard-tick` | a whole number | -1 | state | property |
+
+### `noticeable` (Noticeable)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `eye` | a number | 1 | config | property |
+| `team` | a whole number | 0 | config | property |
+
 ### `patrol` (Patrol)
 
 | Name | Type | Default | Kind | Written as |
@@ -690,6 +798,20 @@ No fields.
 | `player` | a whole number | 0 | config | property |
 | `dir-x` | a number | 0 | state | property |
 | `dir-z` | a number | 0 | state | property |
+
+### `guard-post` (GuardPost)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `points` | a list of 3 numbers | (empty) | config | one `point` child node per item |
+| `wait` | a number | 1 | config | property |
+| `give-up` | a number | 2 | config | property |
+| `chase-arrive` | a number | 1 | config | property |
+| `next` | a whole number | 0 | state | property |
+| `wait-left` | a number | 0 | state | property |
+| `target` | an entity's name | (none) | state | property |
+| `unseen` | a number | 0 | state | property |
+| `retarget` | a number | 0 | state | property |
 
 ## Level blocks
 
@@ -808,6 +930,47 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `track` | text | "" | config | property |
 | `fade` | a number | -1 | config | property |
 
+### `nav-arrived`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property |
+
+### `nav-failed`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property |
+
+### `spotted`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property |
+| `target` | an entity's name | (none) | state | property |
+
+### `lost`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property |
+| `target` | an entity's name | (none) | state | property |
+
+### `noise`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `source` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `loudness` | a number | 10 | config | property |
+
+### `heard`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property |
+| `source` | an entity's name | (none) | state | property |
+
 ## Actions
 
 Actions go in the body of an `on` rule. An entity is a level name, or `@field` for an entity field of the event.
@@ -897,3 +1060,19 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `fade` | a number | -1 | config | property |
+
+### `nav-goal`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+| `prefab` | the id of a prefab | "" | config | property |
+| `to` | an entity's name | (none) | state | property |
+| `at` | 3 numbers or #null | #null | config | child node |
+
+### `make-noise`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+| `loudness` | a number | 10 | config | property |

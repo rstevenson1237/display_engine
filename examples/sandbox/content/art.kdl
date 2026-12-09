@@ -11,3 +11,5 @@ orbit "night" radius=34 height=10 target-height=6 angle=35 fov=60
 orbit "outdoors-large" radius=60 height=30 target-height=4 angle=35 fov=60
 orbit "dungeon" radius=0.5 height=62 target-height=0 angle=0 fov=60
 orbit "barrels" radius=4.8 height=3 target-height=0.2 angle=15 fov=60
+orbit "crowd" radius=24 height=36 target-height=0 angle=70 fov=60
+orbit "patrol" radius=9 height=8 target-height=0 angle=30 fov=60

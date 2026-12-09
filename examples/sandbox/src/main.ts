@@ -13,7 +13,10 @@ import { CharacterBody, physicsOf, physicsPlugin, Trigger } from 'display-engine
 import { hashBytes, encodeResult, procgenPlugin } from 'display-engine/procgen';
 import { uiPlugin, type UiPlugin } from 'display-engine/ui';
 import { audioPlugin, type Bus } from 'display-engine/audio';
+import { NavAgent, navOf, navPlugin } from 'display-engine/nav';
+import { aiOf, aiPlugin, Brain } from 'display-engine/ai';
 import { controlsPlugin } from './controls.ts';
+import { guards } from './sim/guard.ts';
 import { content } from './content.gen.ts';
 import { game, Orbit, Patrol, Stress } from './sim/game.ts';
 
@@ -47,6 +50,10 @@ const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warning
 (globalThis as { __engineTest?: TestHook }).__engineTest = hook;
 
 const params = new URLSearchParams(location.search);
+/** The levels where the player walks and the camera follows (E4, E5, E10). */
+const WALKING_LEVELS = new Set(['cameras', 'room', 'patrol']);
+/** The levels that show nav and ai debug lines (E10 design note 5). */
+const NAV_LEVELS = new Set(['crowd', 'patrol']);
 const manual = params.get('loop') === 'manual';
 const movers = Number(params.get('movers') ?? 0);
 // The 2D layer and its flow (docs/design/E8-ui-and-flow.md section 5): on for people, off for the older checks unless
@@ -108,7 +115,7 @@ const hudValues = {
       ui.values.set('tick', engine.world.tick);
       if (engine.level === seenLevel || seenLevel === '') { seenLevel = engine.level; return; }
       seenLevel = engine.level;
-      if (engine.level === 'cameras' || engine.level === 'room') controls.start();
+      if (WALKING_LEVELS.has(engine.level)) controls.start();
       else { engine.cameras.use(null); placeCamera(engine, 0); }
     },
   }),
@@ -168,6 +175,53 @@ function cameraInfo(engine: Engine): Record<string, unknown> {
   };
 }
 
+/**
+ * Turns the nav and ai debug lines on in the levels that show them, before each frame's drawing. Debug flags are
+ * client state, never saved, so this changes nothing in the game.
+ */
+let lastLines = 0;
+const navDebug = {
+  name: 'sandbox-nav-debug',
+  client: (engine: Engine) => ({
+    frameStart() {
+      const on = NAV_LEVELS.has(engine.level);
+      navOf(engine.world).debug = on;
+      aiOf(engine.world).debug = on;
+    },
+    frameEnd() {
+      lastLines = engine.debug.object.geometry.drawRange.count / 2;
+    },
+  }),
+};
+
+/** The nav and ai state for the E10 checks: how many agents are moving and arrived, the guard's state. */
+function navInfo(engine: Engine): Record<string, unknown> | null {
+  if (!NAV_LEVELS.has(engine.level)) return null;
+  const world = engine.world;
+  const nav = navOf(world);
+  let moving = 0, arrived = 0;
+  for (const e of world.query(NavAgent)) {
+    const a = world.get(e, NavAgent)!;
+    if (a.moving) moving++;
+    if (a.arrived) arrived++;
+  }
+  const guard = findByName(world, 'guard');
+  const at = guard === 0 ? undefined : world.get(guard, Transform)?.position;
+  const r = (n: number): number => Math.round(n * 1000) / 1000;
+  return {
+    agents: world.query(NavAgent).entities().length,
+    moving,
+    arrived,
+    plans: nav.plans,
+    grids: nav.grids.size,
+    meshes: nav.meshes.size,
+    meshErrors: [...nav.meshErrors.values()],
+    flows: nav.flows.built,
+    lines: lastLines,
+    guard: guard === 0 ? null : { state: world.get(guard, Brain)?.state ?? '', at: at ? [r(at.x), r(at.y), r(at.z)] : null },
+  };
+}
+
 /** The physics room's state for checks (E5 design note 6). */
 let triggers = 0;
 function roomInfo(engine: Engine): Record<string, unknown> | null {
@@ -222,6 +276,7 @@ function report(engine: Engine): void {
     },
     player: playerAt ? [playerAt.x, playerAt.y, playerAt.z].map((n) => Math.round(n * 1000) / 1000) : null,
     room: roomInfo(engine),
+    nav: navInfo(engine),
     procgen: procgenInfo(engine),
     art: artInfo(engine),
     ui: uiInfo(engine),
@@ -231,10 +286,11 @@ function report(engine: Engine): void {
 
 async function start(): Promise<void> {
   const physics = await physicsPlugin();
+  const nav = await navPlugin();
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, procgen, game, art, input, ...(withUi ? [hudValues, ui as UiPlugin] : []), audio, controls],
+    plugins: [scenePlugin, physics, nav, aiPlugin(), procgen, game, guards, art, input, navDebug, ...(withUi ? [hudValues, ui as UiPlugin] : []), audio, controls],
     seed: 1,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -251,8 +307,8 @@ async function start(): Promise<void> {
   }
   placeCamera(engine, orbit);
   if (movers > 0) addMovers(engine, movers);
-  // The camera and room levels drive the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
-  if (engine.level === 'cameras' || engine.level === 'room') controls.start();
+  // The walking levels drive the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
+  if (WALKING_LEVELS.has(engine.level)) controls.start();
   engine.sim.on(Trigger, (e) => { if (e.entered) triggers++; });
 
   hook.step = (ticks, alpha = 0) => {

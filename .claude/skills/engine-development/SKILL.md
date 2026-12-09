@@ -117,6 +117,18 @@ are `effect="volume" bus=` (master, music, effects, interface); captions follow 
 `audio.level(bus)` (a meter) and `audio.stats()`; `tests/accept/audio.spec.ts` shows both, and how to remove
 `AudioContext` to check a page with no device.
 
+## Navigation and AI
+
+From E10 (docs/design/E10-navigation-and-ai.md). Content configs list `navContent` (`display-engine/nav`) and
+`aiContent` (`display-engine/ai`); sims and pages take `await navPlugin()` (loads Recast) and `aiPlugin()`. A
+`nav-grid` or `nav-mesh` component on an entity bakes its area from the level's fixed colliders and terrain on the next
+tick; nothing baked is saved. Agents are `nav-agent "path"|"flow"|"mesh"`; send one with `setGoal(world, e, point)` or the
+`nav-goal` rule action (`prefab=` orders a whole crowd); add `steering` for separation and crowd arrival. A
+`nav-obstacle` blocks grid cells while it stands. State machines and behaviour trees are code: `defineMachine` and
+`defineBehaviour` return systems for the game's plugin; `brain` and `behaviour` components pick them. `sight`,
+`hearing` and `noticeable` raise `spotted`, `lost` and `heard`. Debug lines: `navOf(world).debug`, `aiOf(world).debug`.
+The sandbox's `crowd` and `patrol` levels show all of it; `tests/accept/nav.spec.ts` checks them.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

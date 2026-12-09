@@ -6,11 +6,14 @@ import { inputContent } from 'display-engine/input';
 import { physicsContent } from 'display-engine/physics';
 import { procgenContent } from 'display-engine/procgen/gen';
 import { uiContent } from 'display-engine/ui';
+import { navContent } from 'display-engine/nav';
+import { aiContent } from 'display-engine/ai';
 import { game } from './src/sim/game.ts';
+import { guards } from './src/sim/guard.ts';
 
 export default defineContentConfig({
   title: 'sandbox',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content', 'art.gen'],
-  plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, game],
+  plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, navContent, aiContent, game, guards],
   art: { exportDir: 'public/assets' },
 });

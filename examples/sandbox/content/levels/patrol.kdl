@@ -1,0 +1,62 @@
+// A guard on a navigation mesh (docs/design/E10-navigation-and-ai.md section 5): it walks from the floor up the stairs
+// to the platform and back, chases the player on sight, and goes back to its rounds when it has lost them.
+level "patrol" {
+    environment background="#06070c" {
+        fog "#06070c" near=12 far=30
+        ambient "#8090b0" intensity=0.8
+        sun "#fff0d0" intensity=0.9 {
+            direction -0.4 -1 -0.3
+        }
+    }
+    spawn "room-floor"
+    spawn "room-wall" {
+        at 0 0 -6
+    }
+    spawn "room-wall" {
+        at 0 0 6
+    }
+    spawn "room-wall" {
+        at -6 0 0
+        facing 90
+    }
+    spawn "room-wall" {
+        at 6 0 0
+        facing 90
+    }
+    spawn "lamp" {
+        at 0 2.2 0
+    }
+    spawn "block" {
+        at 0 0 -1.2
+        shape {
+            size 1.6 0.2 0.4
+        }
+    }
+    spawn "block" {
+        at 0 0 -1.6
+        shape {
+            size 1.6 0.4 0.4
+        }
+    }
+    spawn "block" {
+        at 0 0 -2.4
+        shape {
+            size 1.6 0.6 1.2
+        }
+    }
+    spawn "block" {
+        at -3.5 0 1.5
+        shape {
+            size 2 0.45 2
+        }
+    }
+    spawn "patrol-mesh"
+    spawn "guard" name="guard" {
+        at 0 0 3.5
+        facing 180
+    }
+    spawn "intruder" name="player" {
+        at 4.5 0 4.5
+        facing 180
+    }
+}

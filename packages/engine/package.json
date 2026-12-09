@@ -21,7 +21,9 @@
     "./procgen": "./src/procgen/index.ts",
     "./procgen/serve": "./src/procgen/serve.ts",
     "./ui": "./src/ui/index.ts",
-    "./audio": "./src/audio/index.ts"
+    "./audio": "./src/audio/index.ts",
+    "./nav": "./src/nav/index.ts",
+    "./ai": "./src/ai/index.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"
@@ -31,6 +33,7 @@
     "@dimforge/rapier3d-deterministic-compat": "0.21.0",
     "artgen-generate": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.15.0/artgen-generate-0.15.0.tgz",
     "artgen-mapgen": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.15.0/artgen-mapgen-0.14.1.tgz",
-    "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.15.0/artgen-runtime-1.6.0.tgz"
+    "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.15.0/artgen-runtime-1.6.0.tgz",
+    "recast-navigation": "0.44.0"
   }
 }
