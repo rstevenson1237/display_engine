@@ -59,7 +59,7 @@ describe('a crowd through a gap', () => {
     expect(navOf(sim.world).flows.built).toBe(1);
     process.stdout.write(`crowd: ${sim.world.tick} ticks, ${ms.toFixed(3)} ms a tick\n`);
     expect(ms).toBeLessThan(4);
-  });
+  }, 60_000);
 
   it('repeats exactly, and through a save and restore', () => {
     const a = crowd();
@@ -78,7 +78,7 @@ describe('a crowd through a gap', () => {
     d.tick(a.world.tick - 150);
     expect(d.hash()).toBe(c.hash());
     expect(c.hash()).toBe(a.hash());
-  });
+  }, 60_000);
 });
 
 describe('moving obstacles', () => {

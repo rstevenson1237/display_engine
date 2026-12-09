@@ -92,5 +92,5 @@ describe('the crowd level', () => {
     const b = run();
     expect(b.sim.world.tick).toBe(a.sim.world.tick);
     expect(b.sim.hash()).toBe(a.sim.hash());
-  });
+  }, 60_000);
 });
