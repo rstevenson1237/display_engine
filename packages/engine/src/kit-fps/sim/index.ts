@@ -1,0 +1,9 @@
+// display-engine/kit-fps/sim: the simulation half of the first-person kit (docs/design/E11-first-person-kit.md
+// section 3.1): the player's movement, firing and use from commands, and the enemies' state machine.
+
+export {
+  FpsPlayer, FpsMove, FpsJump, FpsFire, FpsUse, PlayerDied, eyeHeight, aimOf, fpsMoveSystem, fpsActionsSystem,
+  fpsNoiseSystem, fpsDeathsSystem,
+} from './player.ts';
+export { FpsEnemy, fpsEnemyMachine, fpsEnemyAlarmSystem, attackRange } from './enemy.ts';
+export { kitFps, kitFpsContent } from './plugin.ts';

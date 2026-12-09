@@ -1,0 +1,224 @@
+# E11: the first-person kit and the crypt
+
+- **Purpose:** Build phase E11: `kit-common` (health and damage, teams, weapons, projectiles, pickups, triggers,
+  spawners, doors and labels over characters), `kit-fps` (first-person movement and look, a weapon view drawn over the
+  scene, instant-hit and projectile weapons, enemy behaviour and a HUD), and a small crypt game built on them.
+- **For:** The session that builds E11, and the phases that reuse its parts: E12 (levels from maps, which opens doors
+  from triggers and needs the E11 scripted player), E13 and E14 (the other kits, which share `kit-common`) and E15
+  (replays, which grow from this phase's replay check).
+- **Version:** 1, 2026-12-09. Status: designed.
+- **Read first:** [the plan](../PLAN.md) sections 5.1, 5.4, 6 and phase E11, [the E6 findings](../findings/E6.md)
+  section 4, and [the E10 design](E10-navigation-and-ai.md) sections 2.6 and 3. It changes no earlier note.
+
+## 1. Summary
+
+The kits are the first code above the client layer. Each has a simulation half in `<kit>/sim/`, which follows the
+simulation rules and runs in Node, and a view half beside it, which reads the world and draws, plays sound or fills
+the 2D layer. Six decisions shape the rest:
+
+1. **Two entry points per kit.** `display-engine/kit-common/sim` and `display-engine/kit-fps/sim` hold the plugins,
+   components, events, commands and functions; game `sim/` folders import only these. `display-engine/kit-common` and
+   `display-engine/kit-fps` add the view half and re-export the sim half, for pages.
+2. **Weapons are a table, firing is one function.** A `weapon` record holds every number (damage, range, cooldown,
+   ammo, spread, pellets, the projectile prefab and its speed, how loud it is, its sound). `fireWeapon(world, shooter,
+   from, dir)` is the one way anything fires: the player's `fps-fire` command and an enemy's attack state both call it.
+   An instant-hit weapon casts a physics ray per pellet; a projectile weapon spawns its prefab, which a system moves
+   and sweeps with a ray each tick, so a fast bolt never passes through a wall.
+3. **Damage is a function and two events.** `damage(world, target, amount, source)` lowers `health`, raises `damaged`,
+   and on the last point marks the entity dead and raises `died`. Teams stop friendly fire. What follows a death (a
+   door that opens, a sound, a score) is a level rule or a listener; the kit only removes a dead entity after its
+   `linger` seconds, if it has one.
+4. **Eye height has one home: the camera rig.** `fps-player camera="eyes"` names the `first-person-camera` record; the
+   sim reads its `eye-height` to fire and use from the eye, and the page's rig draws from the same number (E6 findings
+   section 4).
+5. **Enemy behaviour is one state machine with its numbers in KDL.** `fps-enemy` is a `defineMachine` machine (E10):
+   `idle`, `chase`, `attack` and `dead`, driven by sight, hearing and damage, moving with a nav agent and attacking with
+   `fireWeapon`. A game lists the kit's machine system; its enemies differ only in their prefabs and weapons.
+6. **The scripted player is a command source like the page.** The crypt's bot reads the world and sends the same
+   commands the controls send. Node tests run it; the browser check runs it as a client part, then replays the page's
+   own recording of commands in Node and in the page, and both reach the same state hash.
+
+## 2. `kit-common`
+
+### 2.1. Components
+
+```kdl
+prefab "ghoul" {
+    health hp=60 max=60 linger=1.5
+    team "crypt"
+    armed weapon="claws"
+    world-label text="name-ghoul" height=2 bar=#true range=14
+}
+prefab "ember" {
+    projectile life=3 radius=0.1
+}
+prefab "flask" {
+    collider "sphere" sensor=#true { size 0.8 0.8 0.8 }
+    pickup heal=40 item=""
+}
+prefab "vault-door" {
+    rigid-body "kinematic"
+    collider
+    door locked-by="crypt-key" lift=2.6 time=1.2
+}
+prefab "exit-zone" {
+    collider "box" sensor=#true { size 3 2 3 }
+    zone "exit" team="player" once=#true
+}
+prefab "grave" {
+    spawner prefab="ghoul" count=2 every=3 active=#false
+}
+```
+
+| Component | Fields |
+|---|---|
+| `health` | `hp`, `max` num; `linger` s (-1: never removed after death); state `dead` bool, `left` s |
+| `team` | `name` text (argument). Weapons do not hurt their own team |
+| `armed` | `weapon` ref; `eye` m (1.5: the muzzle height for non-player shooters); state `ammo` int (-1 until first set from the weapon), `wait` s, `shots` int |
+| `projectile` | `life` s (3); `radius` m (0: a ray); state `owner` entity, `weapon` text, `velocity` vec3, `left` s |
+| `collector` | state `items` list of text. Needed to take pickups and to unlock doors |
+| `pickup` | `heal` num, `ammo` int, `item` text. Taken when a collector's body enters its sensor; a heal-only pickup stays while its taker is at full health |
+| `zone` | `name` text (argument); `team` text (empty: anyone with a `team`); `once` bool; state `fired` bool |
+| `door` | `locked-by` text (an item; empty: unlocked); `lift` m; `time` s; state `open` bool, `amount` 0–1, `base` vec3 |
+| `spawner` | `prefab` ref, `count` int, `every` s, `active` bool, `spread` m; state `made` int, `wait` s |
+| `world-label` | `text` text id; `height` m above the origin; `bar` bool (a health bar); `range` m (hidden beyond it) |
+
+`weapon` records (a content kind, the weapons table):
+
+```kdl
+weapon "wand" mode="hitscan" damage=34 range=30 cooldown=0.35 ammo=-1 spread=0.5 pellets=1 loudness=18 sound="wand-fire"
+weapon "ember" mode="projectile" projectile="ember" speed=9 damage=15 range=14 cooldown=1.6 loudness=8 sound="ember-cast"
+weapon "claws" mode="hitscan" damage=12 range=1.7 cooldown=0.9 sound="claw"
+```
+
+| Field | Meaning |
+|---|---|
+| `mode` | `hitscan` or `projectile` |
+| `damage` | per pellet or projectile |
+| `range` | metres: a ray's length; for enemies also how near they come before attacking |
+| `cooldown` | seconds between shots |
+| `ammo` | shots it starts with; -1 unlimited |
+| `spread` | degrees: each pellet turns by up to half of it, from the world's seeded random numbers |
+| `pellets` | rays per shot |
+| `projectile`, `speed` | the prefab spawned and its speed |
+| `loudness` | metres it is heard at (the kit-fps noise system reads it; 0 silent) |
+| `sound` | a cue the view half plays on each shot (optional) |
+
+### 2.2. Systems, functions and events
+
+| System | Stage | Does |
+|---|---|---|
+| `weapons` | `before` | counts down every `armed` wait |
+| `projectiles` | `step` | sweeps each projectile `velocity × dt` with a ray (or sphere cast), damages and removes it on a hit, removes it when its life ends |
+| `pickups` | `after` | reads `trigger` events: a collector entering a pickup takes it (`picked-up`) and the pickup goes |
+| `zones` | `after` | reads `trigger` events: an entity of the right team entering raises `zone-entered` |
+| `doors` | `step` | moves an opening door's kinematic body from `base` up by `lift × amount` over `time`; removes its `nav-obstacle` once open |
+| `spawners` | `before` | an active spawner makes its prefab every `every` seconds, up to `count` |
+| `corpses` | `after` | removes dead entities whose `linger` has run out |
+
+Functions: `damage(world, target, amount, source)`, `fireWeapon(world, shooter, from, dir)` (returns false while
+cooling down or out of ammo), `openDoor(world, door, by)` (returns `opened`, `locked` or `open`), `giveItem`,
+`hasItem`, `hostile(world, a, b)`.
+
+Events: `damaged { entity, source, amount, hp }`, `died { entity, source }`, `shot { shooter, weapon, target, point }`,
+`picked-up { entity, by, item }`, `zone-entered { zone, entity }`, `door-opened { door, by }`, `door-locked { door, by,
+item }`, `spawned { spawner, entity }`. Actions: `open-door "<door>"` and `damage "<entity>" amount=`.
+
+### 2.3. The view half: labels over characters
+
+`worldLabels({ ui })` is a client plugin (E8 and E10 left world labels open). Each frame it reads every entity with a
+`world-label` and places one element in the ui's `world` layer at `engine.screenPoint` of the entity's position plus
+`height`, with the text in the current language and, with `bar`, a bar of `hp / max`. Labels behind the camera, past
+`range` or on dead entities are hidden; an element is removed when its entity goes. It never writes the world.
+
+## 3. `kit-fps`
+
+### 3.1. The sim half
+
+| Part | What |
+|---|---|
+| `fps-player` | `camera` ref (a `first-person-camera`), `speed` m/s, `reach` m (how far `use` reaches), `player` int; state the walking direction |
+| `fps-enemy` | `attack-range` m (default: the weapon's range), `give-up` s, `repath` s, `aim-error` degrees, `alert` m (enemies within it join a chase); state `target` entity, `unseen` s, `retarget` s, `last-hp` |
+| Commands | `fps-move { x z }` (a world-space direction, length up to 1), `fps-jump`, `fps-fire { yaw pitch }`, `fps-use { yaw pitch }` |
+| Systems | `fps-move` and `fps-actions` (stage `step`): walking through the character body, jumping, firing and using along the command's aim from the eye; `fps-noise` (`after`): each shot of a weapon with `loudness` makes noise at the shooter for the ai module's hearing |
+| Machine | `machine:fps-enemy`: see 3.2 |
+| Events | `player-died { entity }` |
+
+The player is turned to face the yaw of each fire or use command, as in E6. Damage to a dead player does nothing.
+
+### 3.2. Enemy behaviour
+
+| State | Each tick | Leaves for |
+|---|---|---|
+| `idle` | stands | `chase` when it sees a hostile, hears a noise, or loses health (its target is then the source) |
+| `chase` | sets a nav goal at its target every `repath` s; counts `unseen` while sight has lost the target | `attack` when within `attack-range` with a clear line; `idle` after `give-up` s unseen or when the target is dead |
+| `attack` | stops, turns to the target, fires along the line to the target's eye, turned by up to `aim-error` from the seeded random numbers | `chase` when the target is beyond `attack-range × 1.25` or out of sight; `idle` when the target is dead |
+| `dead` | nothing: its nav agent stops and its brain stays here | — |
+
+On entering `chase`, enemies of the same team within `alert` metres that are idle join it with the same target.
+
+### 3.3. The view half
+
+- **`fpsControls(input, options)`**: puts the rig in the player's eyes; each frame turns `move` into `fps-move`
+  relative to the rig's yaw, `jump` into `fps-jump`, and `fire` (held) and `use` (pressed) into commands carrying the
+  rig's yaw and pitch. Action names are options with defaults.
+- **The weapon view**: `weaponView()` draws the held weapon's `weapon-view` record (greybox parts, an offset from the
+  eye, a recoil kick and a walking bob) in its own scene after the main one, depth cleared, so it never sinks into a
+  wall. It kicks on the player's `shot` events. This needs one render change: `ClientPart.overlay(frame)`, run after the
+  scene is drawn.
+- **The HUD**: `fpsHud(ui)` sets `health` (0–1), `health-text`, `ammo`, `items` and `enemies` values in `frameEnd`,
+  and flashes the HUD layer when the player is damaged. The HUD layout is the game's `hud` record. The crosshair is a
+  label at the new `center` anchor.
+- **Weapon sounds**: with `audio` passed in, a `shot` plays its weapon's `sound` at the shooter.
+
+```kdl
+weapon-view "wand" offset=0.22 -0.2 -0.45 kick=0.06 bob=0.02 {
+    part "cylinder" color="#6b4a2a" size=0.035 0.035 0.5 at=0 0 0 turn=90 0 0
+    part "sphere" color="#9fe0ff" size=0.07 0.07 0.07 at=0 0 -0.27 glow=#true
+}
+```
+
+## 4. Changes to earlier modules
+
+- `render`: `ClientPart.overlay(frame)`, after the scene is drawn and before the ui stage, skipped while the context is
+  lost.
+- `ui`: the `center` anchor, and `do="restart"`, which reloads the current level and plays (the end screens' "Again").
+- `package.json` (engine): entry points `./kit-common`, `./kit-common/sim`, `./kit-fps`, `./kit-fps/sim`.
+
+## 5. The crypt
+
+`examples/crypt`, greybox, one level. The player starts in an entry hall, walks a corridor into a pillared chamber
+where two ghouls (claws) and a caster (embers) wait, takes the iron key from the altar, opens the vault door with
+`use`, and walks down to the exit, which raises `escaped`. A flask on a ledge heals. Torches light it; fog closes it in.
+
+- Content: `game.kdl`, `input.kdl` (play and menu contexts, `move`, `look`, `fire`, `use`, `jump`, `pause` and the menu
+  actions), `cameras.kdl`, `weapons.kdl` (weapons and weapon views), `audio.kdl`, `prefabs/`, `levels/crypt.kdl`,
+  `ui/` (theme, flow, main, pause, settings, controls, escaped, died, HUD), `text/en.kdl`.
+- Rules in the level: `on "zone-entered" zone="exit"` emits `escaped`; `on "door-opened"` plays the door sound and
+  shows a caption; `on "door-locked"` shows "It is locked"; `on "died" entity="player"` nothing more than the
+  kit's `player-died`, which the page turns into the died screen.
+- The crypt's own plugin is small: the `escaped` event and the count of enemies left, which the HUD shows.
+- The bot (`src/bot.ts`): walks a list of waypoints; in the chamber, aims at the nearest living enemy in sight and
+  fires; then takes the key, uses the door and walks to the exit. It reads the world and returns commands.
+
+## 6. Checks
+
+- **Node, kit-common** (`kit-common/sim/*.test.ts`): damage, death, linger and teams; an instant-hit weapon hits the
+  first solid, honours cooldown, ammo and pellets, and spread repeats with the seed; a projectile hits a wall and a
+  target and dies at the end of its life; pickups heal, give ammo and items, and a full-health taker leaves a flask;
+  zones raise once per team; a locked door needs its item and rises over `time`; spawners make `count` every `every`.
+- **Node, kit-fps** (`kit-fps/sim/*.test.ts`): movement from commands; firing and using from the rig's eye height; the
+  enemy machine goes idle → chase → attack → idle on a dead target, joins on alert, chases on hearing and on damage.
+- **Node, the acceptance** (`examples/crypt/src/play.test.ts`): the bot clears the chamber's three enemies, takes the
+  key, opens the door and reaches the exit (`escaped`); two runs give the same hash; a fresh sim replaying the first
+  run's recording reaches the same hash; a run saved halfway and restored ends with the same hash.
+- **Browser** (`tests/accept/crypt.spec.ts`): the bot plays the crypt in the page to `escaped`; the page replays its
+  own recording in a second sim to the same hash, and Node replays it too; with keys and the mouse, a player walks,
+  turns and fires a shot that hits; labels show over enemies and follow them; the HUD shows health and the key; the
+  weapon view is drawn; the menus reach play; and a picture of the start matches.
+
+## 7. Not in this phase
+
+- Levels from artgen dungeon maps and moving between levels (E12); saving to slots and the replay tool (E15).
+- Weapon switching and several weapons per player: `armed` holds one weapon, which a pickup can replace.
+- Models for enemies and the weapon from artgen recipes: the crypt is greybox, as the slices are.

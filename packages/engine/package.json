@@ -23,7 +23,11 @@
     "./ui": "./src/ui/index.ts",
     "./audio": "./src/audio/index.ts",
     "./nav": "./src/nav/index.ts",
-    "./ai": "./src/ai/index.ts"
+    "./ai": "./src/ai/index.ts",
+    "./kit-common/sim": "./src/kit-common/sim/index.ts",
+    "./kit-common": "./src/kit-common/index.ts",
+    "./kit-fps/sim": "./src/kit-fps/sim/index.ts",
+    "./kit-fps": "./src/kit-fps/index.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"
