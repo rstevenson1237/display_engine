@@ -28,7 +28,8 @@
     "accept:rts-slice": "playwright test --trace off tests/accept/rts-slice.spec.ts",
     "accept:procgen": "playwright test --trace off tests/accept/procgen.spec.ts",
     "accept": "playwright test --trace off",
-    "session": "node tools/session/cli.ts"
+    "session": "node tools/session/cli.ts",
+    "pages:build": "node tools/pages/build.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
