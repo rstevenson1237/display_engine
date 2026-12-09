@@ -11,6 +11,8 @@ export const ModelKind = defineKind('model', {
   clips: t.list(t.struct({ state: t.str(), duration: t.num(1), loop: t.bool(true) }, { args: ['state'] }),
     { each: 'clip' }),
   lods: t.list(t.num()),
+  /** How many variants the recipe is approved for (`vary.variants` in artgen's recipe bundle). 0: variant 0 only. */
+  variants: t.int(0),
 });
 
 /** A sprite in an artgen pack, written by `art:sync`. Sizes are in pixels. */

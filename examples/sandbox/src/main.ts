@@ -5,7 +5,7 @@
 import { Vector3 } from 'three';
 import { ENGINE_VERSION, Transform } from 'display-engine/core';
 import { findByName, Generated, LevelAnchors, type CompiledContent, reloadContent } from 'display-engine/content';
-import { scenePlugin } from 'display-engine/scene';
+import { ArtModel, scenePlugin } from 'display-engine/scene';
 import { createEngine, type Engine } from 'display-engine/render';
 import { artgenPlugin, type ModelView, type SpriteView } from 'display-engine/artgen';
 import { inputPlugin } from 'display-engine/input';
@@ -21,9 +21,13 @@ interface TestHook {
   info: Record<string, unknown>;
   step?(ticks: number, alpha?: number): void;
   orbit?(degrees: number): void;
-  loadLevel?(id: string): Promise<void>;
+  /** Loads a level and draws a frame; with `draw` false it only loads (E7's frame-time checks measure loading). */
+  loadLevel?(id: string, draw?: boolean): Promise<void>;
   /** Generates a level's results without loading it (E7's frame-time check). */
   prepare?(id: string): Promise<void>;
+  /** Saves the game, and restores the save (E7's artgen checks: variants survive a restore). */
+  save?(): void;
+  restore?(): void;
   loseContext?(): void;
   restoreContext?(): Promise<void>;
   push?(context: string): void;
@@ -74,6 +78,18 @@ function procgenInfo(engine: Engine): Record<string, unknown> {
   return { stats: procgen.last?.stats() ?? null, results, anchors, progress: loadProgress };
 }
 const controls = controlsPlugin(input);
+// Models generated from recipes share the procgen plugin's workers (E7 design note 9).
+const art = artgenPlugin({ procgen });
+
+/** The generated models (E7's artgen checks): counts, each model's artgen key and bytes hash, and each entity's key. */
+function artInfo(engine: Engine): Record<string, unknown> {
+  const models: { entity: number; key: string; drawn: boolean }[] = [];
+  for (const e of engine.world.query(ArtModel).entities()) {
+    const view = engine.views.viewOf(e, 'art-model') as ModelView | undefined;
+    models.push({ entity: e, key: view?.key ?? '', drawn: view?.drawn ?? false });
+  }
+  return { stats: art.last?.stats() ?? null, results: art.last?.results() ?? {}, models };
+}
 
 function cameraInfo(engine: Engine): Record<string, unknown> {
   const v = engine.view;
@@ -145,6 +161,7 @@ function report(engine: Engine): void {
     player: playerAt ? [playerAt.x, playerAt.y, playerAt.z].map((n) => Math.round(n * 1000) / 1000) : null,
     room: roomInfo(engine),
     procgen: procgenInfo(engine),
+    art: artInfo(engine),
   };
 }
 
@@ -153,7 +170,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, procgen, game, artgenPlugin(), input, controls],
+    plugins: [scenePlugin, physics, procgen, game, art, input, controls],
     seed: 1,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -174,15 +191,23 @@ async function start(): Promise<void> {
     report(engine);
   };
   hook.orbit = (degrees) => { orbit = (degrees * Math.PI) / 180; };
-  hook.loadLevel = async (id) => {
+  hook.loadLevel = async (id, draw = true) => {
     loadProgress = [];
     await engine.loadLevel(id, (done, total) => loadProgress.push([done, total]));
+    if (!draw) { report(engine); return; }
     if (engine.cameras.active === null) placeCamera(engine, orbit);
     engine.advance(0);
     report(engine);
   };
   hook.prepare = async (id) => {
     await procgen.last!.prepare(id);
+    report(engine);
+  };
+  let saved: ReturnType<typeof engine.sim.snapshot> | undefined;
+  hook.save = () => { saved = engine.sim.snapshot(); };
+  hook.restore = () => {
+    if (saved !== undefined) engine.sim.restore(saved);
+    engine.advance(0);
     report(engine);
   };
   hook.push = (c) => input.push(c);

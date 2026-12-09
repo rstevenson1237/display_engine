@@ -40,6 +40,18 @@ describe('art:sync (test 7)', () => {
     expect(after).toContain('height=2');
   });
 
+  it('writes a model record for each model recipe with no exported file, with its approved variants', () => {
+    const recipes = JSON.parse(readFileSync(path.join(sandbox, 'public/assets/recipes/recipes.json'), 'utf8'));
+    const text = artKdl([], { models: [] }, 'x', recipes);
+    expect(text).toContain('model "barrel" file="" rigged=#false height=1.125 variants=64 {');
+    const content = loadContent(compileContent([{ name: 'art', files: [{ path: 'art.kdl', text }] }], [scenePlugin]).content!);
+    expect(content.get(ModelKind, 'barrel')).toMatchObject({ file: '', variants: 64, lods: [0, 4.5, 13.5] });
+    // An exported model keeps its file and gains the variants.
+    const exported = artKdl([], { models: [{ id: 'barrel', file: 'barrel.glb', rigged: false, clips: {}, height: 1, bounds: [0, 0, 0, 1, 1, 1], lods: [] }] }, 'x', recipes);
+    expect(exported).toContain('model "barrel" file="barrel.glb" rigged=#false height=1 variants=64 {');
+    expect(exported.match(/model "barrel"/g)).toHaveLength(1);
+  });
+
   it("reads the export folder from artgen's own config when the game has artgen installed", () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'art-config-'));
     cpSync(path.join(sandbox, 'public/assets'), path.join(dir, 'out'), { recursive: true });

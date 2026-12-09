@@ -4,7 +4,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { artKdl, type ModelsJson, type PackJson } from './sync.ts';
+import { artKdl, type ModelsJson, type PackJson, type RecipesJson } from './sync.ts';
 
 /** The `art` section of a game's `content.config.ts`. */
 export interface ArtConfig {
@@ -33,8 +33,13 @@ export function runArtgenExport(gameDir: string): boolean {
   return true;
 }
 
-/** Reads an export folder: every `<pack>/pack.json`, and `models/models.json` if there is one. */
-export function readExport(dir: string): { packs: PackJson[]; models: ModelsJson | undefined } {
+/**
+ * Reads an export folder: every `<pack>/pack.json`, and `models/models.json` and the recipe bundle
+ * `recipes/recipes.json` if there are.
+ */
+export function readExport(dir: string): {
+  packs: PackJson[]; models: ModelsJson | undefined; recipes: RecipesJson | undefined;
+} {
   if (!existsSync(dir)) throw new Error(`no artgen export at ${dir}`);
   const packs = readdirSync(dir).sort()
     .map((name) => path.join(dir, name, 'pack.json'))
@@ -42,13 +47,15 @@ export function readExport(dir: string): { packs: PackJson[]; models: ModelsJson
     .map((file) => JSON.parse(readFileSync(file, 'utf8')) as PackJson);
   const modelsFile = path.join(dir, 'models/models.json');
   const models = existsSync(modelsFile) ? JSON.parse(readFileSync(modelsFile, 'utf8')) as ModelsJson : undefined;
-  return { packs, models };
+  const recipesFile = path.join(dir, 'recipes/recipes.json');
+  const recipes = existsSync(recipesFile) ? JSON.parse(readFileSync(recipesFile, 'utf8')) as RecipesJson : undefined;
+  return { packs, models, recipes };
 }
 
 /** The generated layer's file and text for a game. `root` is where the source path in the header starts. */
 export function artLayerFile(gameDir: string, art: ArtConfig, root: string): { file: string; text: string } {
   const dir = exportDirOf(gameDir, art);
-  const { packs, models } = readExport(dir);
+  const { packs, models, recipes } = readExport(dir);
   const source = path.relative(root, dir).split(path.sep).join('/');
-  return { file: path.join(gameDir, art.layer ?? 'art.gen', 'art.kdl'), text: artKdl(packs, models, source) };
+  return { file: path.join(gameDir, art.layer ?? 'art.gen', 'art.kdl'), text: artKdl(packs, models, source, recipes) };
 }

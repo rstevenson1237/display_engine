@@ -297,6 +297,18 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     return [...keys];
   };
 
+  /** The assets every live entity's views will need that depend on the entity itself (`ViewType.entityAssets`). */
+  const entityAssets = (): string[] => {
+    const keys = new Set<string>();
+    for (const type of viewTypes) {
+      if (type.entityAssets === undefined) continue;
+      for (const e of world.query(...type.needs).entities()) {
+        for (const key of type.entityAssets(world, e, content)) keys.add(key);
+      }
+    }
+    return [...keys];
+  };
+
   /** Notices a level change that a rule made during a tick, and swaps the asset groups. */
   const followLevel = (): void => {
     const now = world.resource(LevelState).level;
@@ -413,6 +425,12 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       levelGroup?.release();
       levelGroup = group;
       blender.clear();
+      // Assets that depend on the entities the level made, such as varied generated models, come last.
+      const later = entityAssets();
+      if (later.length > 0) {
+        before += keys.length;
+        await group.preload(later, onProgress === undefined ? undefined : (done, n) => onProgress(before + done, before + n));
+      }
     },
 
     advance(ticks, alpha = 0) {

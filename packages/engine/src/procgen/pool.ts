@@ -4,15 +4,39 @@
 import { type SaveValue } from '../core/index.ts';
 
 /** A job for a worker: which generator, its settings as saved data, the seed, and the key. */
-export interface GenJob {
+export interface GeneratorJob {
+  kind?: 'generator';
   key: string;
   generator: string;
   settings: SaveValue;
   seed: number;
 }
 
-/** What a worker sends back. */
-export type GenReply = { key: string; bytes: ArrayBuffer; ms: number } | { key: string; error: string };
+/**
+ * A model from an artgen recipe (E7 design note 9): the recipe's bundle entry and art direction, the absolute URLs of
+ * its modules, and the request. The key is `artgen-generate`'s `requestKey`; the worker refuses a result whose key
+ * differs. The reply's bytes are the `.glb`.
+ */
+export interface RecipeJob {
+  kind: 'recipe';
+  key: string;
+  entry: unknown;
+  direction: unknown;
+  module: string;
+  finish?: string;
+  request: { variant: number; params?: Record<string, number> };
+  options: Record<string, unknown>;
+}
+
+export type GenJob = GeneratorJob | RecipeJob;
+
+/** What a worker sends back. `warnings` names failed checks of a generated model. */
+export type GenReply =
+  | { key: string; bytes: ArrayBuffer; ms: number; warnings?: string[] }
+  | { key: string; error: string };
+
+/** A job's answer. */
+export interface GenOutput { bytes: ArrayBuffer; ms: number; warnings?: string[] }
 
 /** The part of `Worker` the pool uses, so tests can pass a fake. */
 export interface WorkerLike {
@@ -24,7 +48,7 @@ export interface WorkerLike {
 
 interface Pending {
   job: GenJob;
-  resolve(r: { bytes: ArrayBuffer; ms: number }): void;
+  resolve(r: GenOutput): void;
   reject(e: Error): void;
 }
 
@@ -41,7 +65,7 @@ export class WorkerPool {
   readonly #create: () => WorkerLike;
   readonly #slots: Slot[] = [];
   readonly #queue: Pending[] = [];
-  readonly #running = new Map<string, Promise<{ bytes: ArrayBuffer; ms: number }>>();
+  readonly #running = new Map<string, Promise<GenOutput>>();
   #disposed = false;
   /** The most jobs that ran at once, for checks. */
   peak = 0;
@@ -52,10 +76,10 @@ export class WorkerPool {
   }
 
   /** Runs a job in a worker. A second job with the same key, while the first runs, shares its answer. */
-  run(job: GenJob): Promise<{ bytes: ArrayBuffer; ms: number }> {
+  run(job: GenJob): Promise<GenOutput> {
     const running = this.#running.get(job.key);
     if (running !== undefined) return running;
-    const promise = new Promise<{ bytes: ArrayBuffer; ms: number }>((resolve, reject) => {
+    const promise = new Promise<GenOutput>((resolve, reject) => {
       this.#queue.push({ job, resolve, reject });
     }).finally(() => this.#running.delete(job.key));
     this.#running.set(job.key, promise);
@@ -103,7 +127,7 @@ export class WorkerPool {
       slot.job = undefined;
       if (pending !== undefined && pending.job.key === reply.key) {
         if ('error' in reply) pending.reject(new Error(reply.error));
-        else pending.resolve({ bytes: reply.bytes, ms: reply.ms });
+        else pending.resolve({ bytes: reply.bytes, ms: reply.ms, ...(reply.warnings ? { warnings: reply.warnings } : {}) });
       }
       this.#pump();
     };
