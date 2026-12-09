@@ -48,7 +48,7 @@ const controls = fpsControls(input);
 const labels = worldLabels({ ui });
 const weapon = weaponView();
 const hud = fpsHud(ui);
-const bot = new CryptBot();
+let bot = new CryptBot();
 
 /** Puts the camera back in the player's eyes whenever a level load makes a new player. Reads the world only. */
 let following: Entity = 0;
@@ -59,7 +59,10 @@ const follow: ClientPlugin = {
       const player = findPlayer(engine.world);
       if (player === following) return;
       following = player;
-      if (player !== 0) controls.start();
+      if (player === 0) return;
+      controls.start();
+      // A level loaded afresh, as "Try again" does: the scripted player starts over too.
+      bot = new CryptBot();
     },
   }),
 };
@@ -121,6 +124,7 @@ function report(engine: Engine): void {
     weapon: { ...weapon.state },
     flash: hud.flash,
     hud: ui.values.all(),
+    hudText: ui.root.querySelector('.de-layer-hud')?.textContent ?? '',
     ui: { state: ui.state, screens: [...ui.screens], captions: [...ui.captions] },
     audio: audio.stats(),
     bodies: physicsOf(world).bodies,
