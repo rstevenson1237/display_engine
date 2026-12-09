@@ -8,7 +8,13 @@ import { defineComponent, defineGenerator, Origin, t, Transform } from '../../co
 import { LevelAnchors } from '../../content/index.ts';
 
 /** The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. */
-export const MAPGEN_VERSION = '0.14.0';
+export const MAPGEN_VERSION = '0.14.1';
+
+/** A generator version from an artgen-mapgen release: `10000 + minor * 100 + patch` (0.14.1 is 11401). */
+function mapgenVersion(release: string): number {
+  const [, minor, patch] = release.split('.').map(Number);
+  return 10000 + minor! * 100 + patch!;
+}
 
 export interface DungeonResult {
   cols: number;
@@ -52,8 +58,9 @@ export const DungeonGen = defineGenerator('dungeon', {
   at: t.vec3(),
   colors: t.struct({ floor: t.color('#6d6a64'), wall: t.color('#3b3936') }),
 }, {
-  // The artgen-mapgen release is in the version, so a new release regenerates every dungeon.
-  version: 1000 + Number(MAPGEN_VERSION.split('.')[1]),
+  // The artgen-mapgen release is in the version, patch included, so any new release regenerates every dungeon.
+  // 0.14.0 was 1014 under the old minor-only rule; this rule starts above it.
+  version: mapgenVersion(MAPGEN_VERSION),
   generate(s, seed): DungeonResult {
     const spec = newDungeon('generated', { cols: s.cols, rows: s.rows, seed });
     spec.gen = {

@@ -8,7 +8,9 @@ travel with the game. This list grows as phases add libraries; the phase that ad
 | Library | Version | Licence | Used by | Copyright |
 |---|---|---|---|---|
 | [three.js](https://github.com/mrdoob/three.js) | 0.187.0 | MIT | Every module that draws, and the maths classes in the core | © 2010-2026 three.js authors |
-| [artgen-runtime](https://github.com/rstevenson1237/image_tools) | 1.5.0 | MIT | Loading artgen packs and models (the `artgen` module from E3; the smoke example now) | © rstevenson1237 |
+| [artgen-runtime](https://github.com/rstevenson1237/image_tools) | 1.6.0 | MIT | Loading artgen packs and models (the `artgen` module from E3; the smoke example now) | © rstevenson1237 |
+| [artgen-mapgen](https://github.com/rstevenson1237/image_tools) | 0.14.1 | MIT | Dungeon layouts (the `dungeon` generator from E7), with its dependencies artgen-primitives and artgen-workflow 0.15.0 | © rstevenson1237 |
+| [artgen-generate](https://github.com/rstevenson1237/image_tools) | 0.15.0 | MIT | Generating artgen recipes at load time (E7's artgen part; installed, not yet called by the engine) | © rstevenson1237 |
 
 ## Planned, not yet installed
 
@@ -54,7 +56,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### artgen-runtime
+### artgen-runtime, artgen-mapgen, artgen-generate
 
-artgen-runtime declares the MIT licence in its package file. Its release ships no separate licence text; the MIT text
+Each artgen package declares the MIT licence in its package file. Their release ships no separate licence text; the MIT text
 in this repository's `LICENSE` applies, with the copyright of the image_tools author.
