@@ -45,9 +45,9 @@ export const SettingKind = defineKind('setting', {
 
 export const ITEM_TYPES = ['button', 'setting', 'binding', 'heading', 'label', 'bar'] as const;
 export const ITEM_DOES = [
-  'none', 'open', 'back', 'resume', 'play', 'menu', 'reset-bindings', 'reset-settings', 'event',
+  'none', 'open', 'back', 'resume', 'play', 'restart', 'menu', 'reset-bindings', 'reset-settings', 'event',
 ] as const;
-export const ANCHORS = ['top-left', 'top', 'top-right', 'bottom-left', 'bottom', 'bottom-right'] as const;
+export const ANCHORS = ['top-left', 'top', 'top-right', 'bottom-left', 'bottom', 'bottom-right', 'center'] as const;
 
 const item = t.struct({
   type: t.oneOf(...ITEM_TYPES),

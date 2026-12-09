@@ -44,6 +44,12 @@ export interface ClientPart {
    * note 3.4). Awaited in plugin order, before the level's assets preload.
    */
   prepareLevel?(id: string, progress: (done: number, total: number) => void): Promise<void>;
+  /**
+   * Right after the scene is drawn, before the 2D layer: draw something over it with `engine.renderer`, such as a
+   * first-person weapon in its own scene with the depth cleared (E11 design note 3.3). Not called while the graphics
+   * context is lost. Never writes the world.
+   */
+  overlay?(frame: FrameInfo): void;
   /** After the frame is drawn: the 2D layer reads state here (E8 design note 3). Never writes the world. */
   frameEnd?(dt: number): void;
   /** Named input for camera rigs. The first part that has one provides it. */
@@ -360,7 +366,10 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     stage('sync', frameDt);
     stage('render', frameDt);
     debug.flush();
-    if (!lost) renderer.render(scene, view);
+    if (!lost) {
+      renderer.render(scene, view);
+      for (const part of parts) part.overlay?.(frame);
+    }
     debug.clear();
     stage('ui', frameDt);
     timings.draw = performance.now() - start;

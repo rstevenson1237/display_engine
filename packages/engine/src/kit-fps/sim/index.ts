@@ -6,4 +6,5 @@ export {
   fpsNoiseSystem, fpsDeathsSystem,
 } from './player.ts';
 export { FpsEnemy, fpsEnemyMachine, fpsEnemyAlarmSystem, attackRange } from './enemy.ts';
+export { WeaponViewKind } from './kinds.ts';
 export { kitFps, kitFpsContent } from './plugin.ts';
