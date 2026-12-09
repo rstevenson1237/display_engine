@@ -9,7 +9,7 @@ export const Steering = defineComponent('Steering', {
   /** How hard neighbours push, as a fraction of the agent's speed. */
   weight: t.num(1.5),
   /** Extra metres beyond the two radii at which a neighbour starts to push. */
-  range: t.num(0.6),
+  range: t.num(0.3),
   /** Stop on touching a stopped agent that arrived at the same goal. */
   crowd: t.bool(true),
 });
@@ -33,18 +33,35 @@ export function steer(world: World, scratch: SteerScratch): void {
   if (scratch.hash.cell !== cell) scratch.hash = new SpatialHash(cell);
   const hash = scratch.hash;
   hash.clear();
+  // How many agents have arrived at each goal: the next stops only inside the disc that one more would fill, so a crowd
+  // fills its disc from the middle out, and a queue that touches its back far from the goal keeps walking.
+  const crowds = new Map<string, number>();
   for (const e of agents) {
     const p = world.get(e, Transform)!.position;
     hash.insert(e, p.x, p.z);
+    const a = world.get(e, NavAgent)!;
+    if (a.arrived) {
+      const key = `${a.goal.x},${a.goal.z}`;
+      crowds.set(key, (crowds.get(key) ?? 0) + 1);
+    }
   }
   for (const e of agents) {
     const s = world.get(e, Steering);
     if (s === undefined) continue;
     const a = world.get(e, NavAgent)!;
-    if (!a.moving || a.replan) continue;
+    if (a.replan || (!a.moving && !a.arrived)) continue;
     const p = world.get(e, Transform)!.position;
+    // An agent that has arrived still gives way to its neighbours, so newcomers press a crowd together instead of
+    // stopping wherever they first touch it.
+    const settled = !a.moving;
     let sx = 0, sz = 0;
     let stop = false;
+    // The disc that the arrived agents and this one fill at the spacing separation keeps.
+    const spacing = 2 * a.radius + s.range * 0.5;
+    const key = `${a.goal.x},${a.goal.z}`;
+    const count = (crowds.get(key) ?? 0) + 1;
+    const disc = a.arrive + spacing * (Math.sqrt((count * 1.6) / Math.PI) + 0.5);
+    const inDisc = Math.hypot(a.goal.x - p.x, a.goal.z - p.z) <= disc;
     hash.near(p.x, p.z, reachMax, (other: Entity, d2, ox, oz) => {
       if (other === e || stop) return;
       const b = world.get(other, NavAgent)!;
@@ -52,8 +69,10 @@ export function steer(world: World, scratch: SteerScratch): void {
       const reach = touch + s.range;
       if (d2 >= reach * reach) return;
       const d = Math.sqrt(d2);
-      if (s.crowd && !b.moving && b.arrived && d <= touch + 0.05
-        && Math.abs(b.goal.x - a.goal.x) < 1e-6 && Math.abs(b.goal.z - a.goal.z) < 1e-6) {
+      // Stop on touching an agent that arrived at the same goal and stands between this one and the goal.
+      if (!settled && s.crowd && inDisc && !b.moving && b.arrived && d <= touch + s.range * 0.5 + 0.05
+        && Math.abs(b.goal.x - a.goal.x) < 1e-6 && Math.abs(b.goal.z - a.goal.z) < 1e-6
+        && (ox - p.x) * (a.goal.x - p.x) + (oz - p.z) * (a.goal.z - p.z) > 0) {
         stop = true;
         return;
       }
