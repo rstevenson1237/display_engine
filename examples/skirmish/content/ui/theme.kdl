@@ -1,0 +1,2 @@
+// The skirmish's 2D layer: slate and brass. Every pair passes the contrast check.
+theme "default" background="#0b0d10" panel="#1a1f26" text="#eef0f2" muted="#b4bcc6" accent="#e0b040" accent-text="#16120a" focus="#8fd0ff" font="system-ui, sans-serif" size=15 radius=4

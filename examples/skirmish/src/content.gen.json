@@ -1,0 +1,2731 @@
+{
+  "format": 1,
+  "hash": "7d14db60c3f518fd",
+  "kinds": {
+    "action": {
+      "add": {
+        "context": "play",
+        "keys": [
+          "ShiftLeft",
+          "ShiftRight"
+        ],
+        "pad": []
+      },
+      "attack-move": {
+        "context": "play",
+        "keys": [
+          "KeyA"
+        ],
+        "pad": []
+      },
+      "back": {
+        "context": "menu",
+        "keys": [
+          "Escape"
+        ],
+        "pad": [
+          "B"
+        ]
+      },
+      "build-barracks": {
+        "context": "play",
+        "keys": [
+          "KeyB"
+        ],
+        "pad": []
+      },
+      "build-hall": {
+        "context": "play",
+        "keys": [
+          "KeyV"
+        ],
+        "pad": []
+      },
+      "cancel": {
+        "context": "play",
+        "keys": [
+          "KeyX"
+        ],
+        "pad": []
+      },
+      "group-1": {
+        "context": "play",
+        "keys": [
+          "Digit1"
+        ],
+        "pad": []
+      },
+      "group-2": {
+        "context": "play",
+        "keys": [
+          "Digit2"
+        ],
+        "pad": []
+      },
+      "group-3": {
+        "context": "play",
+        "keys": [
+          "Digit3"
+        ],
+        "pad": []
+      },
+      "group-4": {
+        "context": "play",
+        "keys": [
+          "Digit4"
+        ],
+        "pad": []
+      },
+      "group-set": {
+        "context": "play",
+        "keys": [
+          "KeyG"
+        ],
+        "pad": []
+      },
+      "hold": {
+        "context": "play",
+        "keys": [
+          "KeyH"
+        ],
+        "pad": []
+      },
+      "order": {
+        "context": "play",
+        "keys": [
+          "Mouse2"
+        ],
+        "pad": []
+      },
+      "pause": {
+        "context": "play",
+        "keys": [
+          "Escape",
+          "KeyP"
+        ],
+        "pad": [
+          "Start"
+        ]
+      },
+      "queue": {
+        "context": "play",
+        "keys": [
+          "ShiftLeft",
+          "ShiftRight"
+        ],
+        "pad": []
+      },
+      "select": {
+        "context": "play",
+        "keys": [
+          "Mouse0"
+        ],
+        "pad": []
+      },
+      "stop": {
+        "context": "play",
+        "keys": [
+          "KeyS"
+        ],
+        "pad": []
+      },
+      "train-ranger": {
+        "context": "play",
+        "keys": [
+          "KeyT"
+        ],
+        "pad": []
+      },
+      "train-soldier": {
+        "context": "play",
+        "keys": [
+          "KeyR"
+        ],
+        "pad": []
+      },
+      "train-worker": {
+        "context": "play",
+        "keys": [
+          "KeyE"
+        ],
+        "pad": []
+      },
+      "ui-accept": {
+        "context": "menu",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      },
+      "ui-down": {
+        "context": "menu",
+        "keys": [
+          "ArrowDown",
+          "KeyS"
+        ],
+        "pad": [
+          "DPadDown"
+        ]
+      },
+      "ui-left": {
+        "context": "menu",
+        "keys": [
+          "ArrowLeft",
+          "KeyA"
+        ],
+        "pad": [
+          "DPadLeft"
+        ]
+      },
+      "ui-right": {
+        "context": "menu",
+        "keys": [
+          "ArrowRight",
+          "KeyD"
+        ],
+        "pad": [
+          "DPadRight"
+        ]
+      },
+      "ui-up": {
+        "context": "menu",
+        "keys": [
+          "ArrowUp",
+          "KeyW"
+        ],
+        "pad": [
+          "DPadUp"
+        ]
+      }
+    },
+    "audio-settings": {
+      "default": {
+        "captionTime": 2.5,
+        "sampleRate": 44100,
+        "voices": 24
+      }
+    },
+    "axis": {
+      "turn": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "Comma",
+          "Period"
+        ],
+        "mouse": "none",
+        "pad": [],
+        "scale": 1
+      },
+      "zoom": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "Equal",
+          "Minus"
+        ],
+        "mouse": "wheel",
+        "pad": [],
+        "scale": 0.01
+      }
+    },
+    "axis2": {
+      "pan": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "mouse": "none",
+        "pad": [
+          "LeftStick"
+        ],
+        "scale": 1
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
+    "cue": {
+      "alarm": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.01,
+            "cutoff": 2600,
+            "decay": 0.05,
+            "gap": 0.12,
+            "hold": 0.18,
+            "pitch": 620,
+            "repeat": 3,
+            "vibrato": 0.04,
+            "vibratoRate": 9,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.45
+      },
+      "built": {
+        "bus": "effects",
+        "caption": "caption-built",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.01,
+            "decay": 0.25,
+            "pitch": 392,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.01,
+            "decay": 0.35,
+            "hold": 0.1,
+            "pitch": 523,
+            "volume": 0.6,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.45
+      },
+      "chime": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "pitch": 880,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.55,
+            "delay": 0.09,
+            "pitch": 1320,
+            "volume": 0.6,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "explosion": {
+        "bus": "effects",
+        "caption": "",
+        "far": 60,
+        "near": 2,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.9,
+            "hold": 0.05,
+            "pitch": 60,
+            "slide": -35,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.25,
+            "pitch": 600,
+            "slide": -500,
+            "volume": 0.5,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.1
+        },
+        "voices": 3,
+        "volume": 0.9
+      },
+      "hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 400,
+            "slide": -300,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 1200,
+            "decay": 0.09,
+            "pitch": 140,
+            "slide": -80,
+            "volume": 0.5,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.15
+        },
+        "voices": 4,
+        "volume": 0.6
+      },
+      "hum": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110.6,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 220,
+            "vibrato": 0.004,
+            "vibratoRate": 0.5,
+            "volume": 0.15,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "jump": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "cutoff": 2400,
+            "decay": 0.14,
+            "pitch": 220,
+            "slide": 380,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.05
+        },
+        "voices": 2,
+        "volume": 0.35
+      },
+      "land": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.16,
+            "pitch": 90,
+            "slide": -40,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 70,
+            "slide": -30,
+            "volume": 0.8,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.15
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "laser": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 5000,
+            "decay": 0.18,
+            "pitch": 1400,
+            "slide": -1100,
+            "wave": "saw"
+          }
+        ],
+        "vary": {
+          "pitch": 0.06
+        },
+        "voices": 4,
+        "volume": 0.35
+      },
+      "pickup": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.07,
+            "pitch": 880,
+            "wave": "square"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.12,
+            "delay": 0.06,
+            "pitch": 1320,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "rifle": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 3200,
+            "decay": 0.08,
+            "pitch": 900,
+            "slide": -600,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.12,
+          "volume": 0.2
+        },
+        "voices": 6,
+        "volume": 0.25
+      },
+      "step": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 1800,
+            "decay": 0.06,
+            "pitch": 160,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.15,
+          "volume": 0.25
+        },
+        "voices": 4,
+        "volume": 0.3
+      },
+      "trained": {
+        "bus": "effects",
+        "caption": "caption-trained",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "cutoff": 1600,
+            "decay": 0.12,
+            "pitch": 440,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.35
+      },
+      "ui-accept": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.06,
+            "pitch": 660,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.09,
+            "delay": 0.05,
+            "pitch": 990,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-back": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 660,
+            "slide": -260,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-move": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.05,
+            "pitch": 660,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.25
+      }
+    },
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "flow": {
+      "default": {
+        "accept": "ui-accept",
+        "back": "back",
+        "context": "menu",
+        "down": "ui-down",
+        "hud": "play",
+        "left": "ui-left",
+        "loading": "loading",
+        "menu": "main",
+        "pause": "pause",
+        "pauseAction": "pause",
+        "play": "",
+        "right": "ui-right",
+        "soundAccept": "ui-accept",
+        "soundBack": "ui-back",
+        "soundMove": "ui-move",
+        "up": "ui-up",
+        "waiting": "controls-waiting"
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "skirmish",
+        "tickRate": 30,
+        "title": "Skirmish"
+      }
+    },
+    "hud": {
+      "play": {
+        "items": [
+          {
+            "anchor": "top-left",
+            "text": "hud-stock",
+            "type": "label"
+          },
+          {
+            "anchor": "top",
+            "text": "hud-units",
+            "type": "label"
+          },
+          {
+            "anchor": "bottom-left",
+            "text": "hud-selected",
+            "type": "label"
+          },
+          {
+            "anchor": "bottom",
+            "type": "bar",
+            "value": "progress"
+          }
+        ]
+      }
+    },
+    "input-context": {
+      "menu": {
+        "active": false,
+        "blocks": true,
+        "pointerLock": false
+      },
+      "play": {
+        "active": true,
+        "blocks": false,
+        "pointerLock": false
+      }
+    },
+    "language": {
+      "en": {}
+    },
+    "level": {
+      "battle": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 9476272,
+              "intensity": 1.3
+            },
+            "background": 10466504,
+            "fog": {
+              "color": 10466504,
+              "far": 95,
+              "near": 55
+            },
+            "sun": {
+              "color": 16773336,
+              "direction": [
+                -0.35,
+                -1,
+                -0.25
+              ],
+              "intensity": 1.1
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "terrain",
+            "settings": {
+              "cells": 80,
+              "colors": {
+                "high": 10787444,
+                "low": 6126152
+              },
+              "feature": 45,
+              "height": 4,
+              "octaves": 3,
+              "roughness": 0.45,
+              "seed": 14,
+              "size": 160
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "map",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "RtsSide": {
+                "ai": "battle",
+                "lose": "everything",
+                "team": "blue"
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "blue",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "RtsSide": {
+                "ai": "battle",
+                "lose": "everything",
+                "team": "red"
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "red",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 10,
+            "components": {
+              "Team": {
+                "name": "blue"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -24
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 30,
+            "name": null,
+            "prefab": "soldier",
+            "spacing": 1.6
+          },
+          {
+            "anchor": null,
+            "columns": 10,
+            "components": {
+              "Team": {
+                "name": "blue"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -30
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 20,
+            "name": null,
+            "prefab": "ranger",
+            "spacing": 1.6
+          },
+          {
+            "anchor": null,
+            "columns": 10,
+            "components": {
+              "Team": {
+                "name": "red"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  24
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 30,
+            "name": null,
+            "prefab": "soldier",
+            "spacing": 1.6
+          },
+          {
+            "anchor": null,
+            "columns": 10,
+            "components": {
+              "Team": {
+                "name": "red"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  30
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 20,
+            "name": null,
+            "prefab": "ranger",
+            "spacing": 1.6
+          }
+        ]
+      },
+      "drill": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 9476272,
+              "intensity": 1.3
+            },
+            "background": 10466504,
+            "fog": {
+              "color": 10466504,
+              "far": 95,
+              "near": 55
+            },
+            "sun": {
+              "color": 16773336,
+              "direction": [
+                -0.35,
+                -1,
+                -0.25
+              ],
+              "intensity": 1.1
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "terrain",
+            "settings": {
+              "cells": 40,
+              "colors": {
+                "high": 10787444,
+                "low": 6126152
+              },
+              "feature": 30,
+              "flat": 30,
+              "height": 2,
+              "octaves": 3,
+              "roughness": 0.4,
+              "seed": 5,
+              "size": 80
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "small-map",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "RtsSide": {
+                "limit": 20,
+                "stock": [
+                  {
+                    "amount": 400,
+                    "resource": "crystal"
+                  }
+                ],
+                "team": "blue"
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "blue",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "RtsSide": {
+                "limit": 20,
+                "team": "red"
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "red",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Team": {
+                "name": "blue"
+              },
+              "Transform": {
+                "position": [
+                  -22,
+                  0,
+                  -22
+                ]
+              }
+            },
+            "count": 1,
+            "name": "hall",
+            "prefab": "hall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 3,
+            "components": {
+              "Team": {
+                "name": "blue"
+              },
+              "Transform": {
+                "position": [
+                  -14,
+                  0,
+                  -26
+                ]
+              }
+            },
+            "count": 3,
+            "name": null,
+            "prefab": "worker",
+            "spacing": 1.4
+          },
+          {
+            "anchor": null,
+            "columns": 3,
+            "components": {
+              "Team": {
+                "name": "blue"
+              },
+              "Transform": {
+                "position": [
+                  -12,
+                  0,
+                  -16
+                ]
+              }
+            },
+            "count": 6,
+            "name": null,
+            "prefab": "soldier",
+            "spacing": 1.5
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -31,
+                  0,
+                  -12
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -29,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -32,
+                  0,
+                  -9
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Team": {
+                "name": "red"
+              },
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  20
+                ]
+              }
+            },
+            "count": 1,
+            "name": "outpost",
+            "prefab": "barracks",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 3,
+            "components": {
+              "Team": {
+                "name": "red"
+              },
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  14
+                ]
+              }
+            },
+            "count": 3,
+            "name": null,
+            "prefab": "soldier",
+            "spacing": 1.5
+          }
+        ]
+      },
+      "skirmish": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 9476272,
+              "intensity": 1.3
+            },
+            "background": 10466504,
+            "fog": {
+              "color": 10466504,
+              "far": 95,
+              "near": 55
+            },
+            "sun": {
+              "color": 16773336,
+              "direction": [
+                -0.35,
+                -1,
+                -0.25
+              ],
+              "intensity": 1.1
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "terrain",
+            "settings": {
+              "cells": 80,
+              "colors": {
+                "high": 10787444,
+                "low": 6126152
+              },
+              "feature": 45,
+              "height": 4,
+              "octaves": 3,
+              "roughness": 0.45,
+              "seed": 14,
+              "size": 160
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "map",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "blue",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "RtsSide": {
+                "ai": "normal",
+                "team": "red"
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "red",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Team": {
+                "name": "blue"
+              },
+              "Transform": {
+                "position": [
+                  -52,
+                  0,
+                  -52
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 2,
+            "components": {
+              "Team": {
+                "name": "blue"
+              },
+              "Transform": {
+                "position": [
+                  -45,
+                  0,
+                  -46
+                ]
+              }
+            },
+            "count": 4,
+            "name": null,
+            "prefab": "worker",
+            "spacing": 1.4
+          },
+          {
+            "anchor": null,
+            "columns": 2,
+            "components": {
+              "Team": {
+                "name": "blue"
+              },
+              "Transform": {
+                "position": [
+                  -46,
+                  0,
+                  -54
+                ]
+              }
+            },
+            "count": 2,
+            "name": null,
+            "prefab": "soldier",
+            "spacing": 1.4
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -63,
+                  0,
+                  -44
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -65,
+                  0,
+                  -41
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -62,
+                  0,
+                  -40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -66,
+                  0,
+                  -45
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -44,
+                  0,
+                  -64
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -41,
+                  0,
+                  -66
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -45,
+                  0,
+                  -67
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -40,
+                  0,
+                  -62
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Team": {
+                "name": "red"
+              },
+              "Transform": {
+                "position": [
+                  52,
+                  0,
+                  52
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 2,
+            "components": {
+              "Team": {
+                "name": "red"
+              },
+              "Transform": {
+                "position": [
+                  45,
+                  0,
+                  46
+                ]
+              }
+            },
+            "count": 4,
+            "name": null,
+            "prefab": "worker",
+            "spacing": 1.4
+          },
+          {
+            "anchor": null,
+            "columns": 2,
+            "components": {
+              "Team": {
+                "name": "red"
+              },
+              "Transform": {
+                "position": [
+                  46,
+                  0,
+                  54
+                ]
+              }
+            },
+            "count": 2,
+            "name": null,
+            "prefab": "soldier",
+            "spacing": 1.4
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  63,
+                  0,
+                  44
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  65,
+                  0,
+                  41
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  62,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  66,
+                  0,
+                  45
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  44,
+                  0,
+                  64
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  41,
+                  0,
+                  66
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  45,
+                  0,
+                  67
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  62
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  2.6,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -2.4,
+                  0,
+                  1.4
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0.6,
+                  0,
+                  -2.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -1.2,
+                  0,
+                  2.8
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "crystals",
+            "spacing": 0
+          }
+        ]
+      }
+    },
+    "prefab": {
+      "barracks": {
+        "children": [],
+        "components": {
+          "Health": {
+            "hp": 800,
+            "linger": 3,
+            "max": 800
+          },
+          "Producer": {
+            "queueLimit": 5,
+            "types": [
+              "soldier",
+              "ranger"
+            ]
+          },
+          "RtsBuilding": {
+            "height": 3,
+            "sight": 10,
+            "size": [
+              5,
+              5
+            ],
+            "type": "barracks"
+          },
+          "Shape": {
+            "color": 8022620,
+            "kind": "box",
+            "size": [
+              5,
+              2.6,
+              5
+            ]
+          },
+          "SoundOn": {
+            "cue": "built",
+            "event": "built"
+          }
+        }
+      },
+      "blue": {
+        "children": [],
+        "components": {
+          "RtsSide": {
+            "color": 4885759,
+            "limit": 40,
+            "player": 0,
+            "stock": [
+              {
+                "amount": 250,
+                "resource": "crystal"
+              }
+            ],
+            "team": "blue"
+          }
+        }
+      },
+      "crystals": {
+        "children": [],
+        "components": {
+          "NavObstacle": {
+            "radius": 1
+          },
+          "ResourceNode": {
+            "amount": 1200,
+            "radius": 0.9,
+            "resource": "crystal"
+          },
+          "Shape": {
+            "color": 4245680,
+            "kind": "cylinder",
+            "size": [
+              1.6,
+              1.3,
+              1.6
+            ]
+          }
+        }
+      },
+      "hall": {
+        "children": [],
+        "components": {
+          "DropOff": {},
+          "Health": {
+            "hp": 1500,
+            "linger": 3,
+            "max": 1500
+          },
+          "Producer": {
+            "queueLimit": 5,
+            "types": [
+              "worker"
+            ]
+          },
+          "RtsBuilding": {
+            "height": 3.6,
+            "sight": 13,
+            "size": [
+              7,
+              7
+            ],
+            "type": "hall"
+          },
+          "Shape": {
+            "color": 9208952,
+            "kind": "box",
+            "size": [
+              7,
+              3.2,
+              7
+            ]
+          },
+          "SoundOn": {
+            "cue": "built",
+            "event": "built"
+          }
+        }
+      },
+      "map": {
+        "children": [],
+        "components": {
+          "NavGrid": {
+            "cell": 1,
+            "climb": 0.5,
+            "height": 2,
+            "maxSlope": 0.5585053606381855,
+            "radius": 0.4,
+            "size": [
+              160,
+              160
+            ]
+          },
+          "RtsMap": {
+            "fogCell": 2,
+            "size": [
+              160,
+              160
+            ]
+          }
+        }
+      },
+      "ranger": {
+        "children": [],
+        "components": {
+          "Health": {
+            "hp": 55,
+            "linger": 1.5,
+            "max": 55
+          },
+          "NavAgent": {
+            "accel": 20,
+            "mode": "path",
+            "radius": 0.32,
+            "speed": 3.6
+          },
+          "RtsArmed": {
+            "weapon": "bow"
+          },
+          "RtsUnit": {
+            "height": 1.85,
+            "radius": 0.32,
+            "sight": 12,
+            "speed": 3.6,
+            "type": "ranger"
+          },
+          "Shape": {
+            "color": 11061392,
+            "kind": "cylinder",
+            "size": [
+              0.45,
+              1.6,
+              0.45
+            ]
+          },
+          "SoundOn": {
+            "cue": "trained",
+            "event": "trained"
+          },
+          "Steering": {}
+        }
+      },
+      "red": {
+        "children": [],
+        "components": {
+          "RtsSide": {
+            "color": 16734794,
+            "limit": 40,
+            "player": 1,
+            "stock": [
+              {
+                "amount": 250,
+                "resource": "crystal"
+              }
+            ],
+            "team": "red"
+          }
+        }
+      },
+      "small-map": {
+        "children": [],
+        "components": {
+          "NavGrid": {
+            "cell": 1,
+            "climb": 0.5,
+            "height": 2,
+            "maxSlope": 0.5585053606381855,
+            "radius": 0.4,
+            "size": [
+              80,
+              80
+            ]
+          },
+          "RtsMap": {
+            "fogCell": 2,
+            "size": [
+              80,
+              80
+            ]
+          }
+        }
+      },
+      "soldier": {
+        "children": [],
+        "components": {
+          "Health": {
+            "hp": 100,
+            "linger": 1.5,
+            "max": 100
+          },
+          "NavAgent": {
+            "accel": 20,
+            "mode": "path",
+            "radius": 0.42,
+            "speed": 3.2
+          },
+          "RtsArmed": {
+            "weapon": "rifle"
+          },
+          "RtsUnit": {
+            "height": 1.75,
+            "radius": 0.42,
+            "sight": 10,
+            "speed": 3.2,
+            "type": "soldier"
+          },
+          "Shape": {
+            "color": 12106952,
+            "kind": "capsule",
+            "size": [
+              0.65,
+              1.5,
+              0.65
+            ]
+          },
+          "SoundOn": {
+            "cue": "rifle",
+            "event": "rts-fired"
+          },
+          "Steering": {}
+        }
+      },
+      "worker": {
+        "children": [],
+        "components": {
+          "Builder": {
+            "rate": 1,
+            "types": [
+              "barracks",
+              "hall"
+            ]
+          },
+          "Gatherer": {
+            "carry": 10,
+            "rate": 4,
+            "reach": 0.9
+          },
+          "Health": {
+            "hp": 40,
+            "linger": 1.5,
+            "max": 40
+          },
+          "NavAgent": {
+            "accel": 24,
+            "mode": "path",
+            "radius": 0.35,
+            "speed": 4
+          },
+          "RtsUnit": {
+            "height": 1.3,
+            "radius": 0.35,
+            "sight": 9,
+            "speed": 4,
+            "type": "worker"
+          },
+          "Shape": {
+            "color": 14207120,
+            "kind": "capsule",
+            "size": [
+              0.5,
+              1.1,
+              0.5
+            ]
+          },
+          "SoundOn": {
+            "cue": "trained",
+            "event": "trained"
+          },
+          "Steering": {}
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 160,
+        "resolutionScale": 1,
+        "shadowMapSize": 2048
+      },
+      "low": {
+        "drawDistance": 40,
+        "resolutionScale": 0.75,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 80,
+        "resolutionScale": 1,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    },
+    "rts-ai": {
+      "battle": {
+        "attackAt": 1,
+        "builds": [],
+        "defend": 0,
+        "regroup": 0,
+        "think": 1,
+        "trains": [],
+        "workers": 0
+      },
+      "normal": {
+        "attackAt": 8,
+        "builds": [
+          {
+            "count": 1,
+            "type": "barracks",
+            "workers": 5
+          },
+          {
+            "count": 2,
+            "type": "barracks",
+            "workers": 8
+          }
+        ],
+        "defend": 20,
+        "regroup": 3,
+        "think": 1,
+        "trains": [
+          {
+            "type": "soldier"
+          },
+          {
+            "type": "ranger"
+          }
+        ],
+        "workers": 8
+      }
+    },
+    "rts-controls": {
+      "default": {
+        "add": "add",
+        "attackMove": "attack-move",
+        "cancel": "cancel",
+        "click": 6,
+        "groupSet": "group-set",
+        "groups": [
+          "group-1",
+          "group-2",
+          "group-3",
+          "group-4"
+        ],
+        "hold": "hold",
+        "order": "order",
+        "queue": "queue",
+        "select": "select",
+        "stop": "stop",
+        "twice": 0.4
+      }
+    },
+    "rts-resource": {
+      "crystal": {
+        "color": 6348992,
+        "text": "res-crystal"
+      }
+    },
+    "rts-settings": {
+      "default": {
+        "acquire": 0.4,
+        "fogEvery": 0.25,
+        "nextNode": 24,
+        "placement": 1,
+        "repath": 0.5,
+        "siteHealth": 0.1,
+        "slope": 0.2792526803190927,
+        "spacing": 0.5
+      }
+    },
+    "rts-type": {
+      "barracks": {
+        "action": "build-barracks",
+        "costs": [
+          {
+            "amount": 150,
+            "resource": "crystal"
+          }
+        ],
+        "limit": -1,
+        "prefab": "barracks",
+        "text": "type-barracks",
+        "time": 25
+      },
+      "hall": {
+        "action": "build-hall",
+        "costs": [
+          {
+            "amount": 300,
+            "resource": "crystal"
+          }
+        ],
+        "limit": -1,
+        "prefab": "hall",
+        "text": "type-hall",
+        "time": 45
+      },
+      "ranger": {
+        "action": "train-ranger",
+        "costs": [
+          {
+            "amount": 80,
+            "resource": "crystal"
+          }
+        ],
+        "limit": -1,
+        "prefab": "ranger",
+        "text": "type-ranger",
+        "time": 14
+      },
+      "soldier": {
+        "action": "train-soldier",
+        "costs": [
+          {
+            "amount": 70,
+            "resource": "crystal"
+          }
+        ],
+        "limit": -1,
+        "prefab": "soldier",
+        "text": "type-soldier",
+        "time": 12
+      },
+      "worker": {
+        "action": "train-worker",
+        "costs": [
+          {
+            "amount": 50,
+            "resource": "crystal"
+          }
+        ],
+        "limit": -1,
+        "prefab": "worker",
+        "text": "type-worker",
+        "time": 8
+      }
+    },
+    "rts-view": {
+      "default": {
+        "barBack": 2103320,
+        "barGood": 5296224,
+        "barHeight": 0.14,
+        "barLow": 14696512,
+        "barWidth": 1.2,
+        "explored": 0.5,
+        "fogColor": 329226,
+        "ghostBad": 16732240,
+        "ghostGood": 6356864,
+        "hostile": 16732240,
+        "minimap": 180,
+        "ring": 0.16,
+        "selectedRing": 0.34,
+        "tracer": 16773280,
+        "tracerTime": 0.12,
+        "unexplored": 0.88
+      }
+    },
+    "rts-weapon": {
+      "bow": {
+        "building": 0.35,
+        "cooldown": 1.6,
+        "damage": 11,
+        "range": 10
+      },
+      "rifle": {
+        "building": 0.6,
+        "cooldown": 1,
+        "damage": 8,
+        "range": 6
+      }
+    },
+    "screen": {
+      "controls": {
+        "items": [
+          {
+            "target": "select",
+            "text": "action-select",
+            "type": "binding"
+          },
+          {
+            "target": "order",
+            "text": "action-order",
+            "type": "binding"
+          },
+          {
+            "target": "pan",
+            "text": "action-pan",
+            "type": "binding"
+          },
+          {
+            "target": "attack-move",
+            "text": "action-attack-move",
+            "type": "binding"
+          },
+          {
+            "target": "stop",
+            "text": "action-stop",
+            "type": "binding"
+          },
+          {
+            "target": "hold",
+            "text": "action-hold",
+            "type": "binding"
+          },
+          {
+            "target": "group-set",
+            "text": "action-group-set",
+            "type": "binding"
+          },
+          {
+            "target": "build-barracks",
+            "text": "action-build-barracks",
+            "type": "binding"
+          },
+          {
+            "target": "train-worker",
+            "text": "action-train-worker",
+            "type": "binding"
+          },
+          {
+            "target": "train-soldier",
+            "text": "action-train-soldier",
+            "type": "binding"
+          },
+          {
+            "target": "train-ranger",
+            "text": "action-train-ranger",
+            "type": "binding"
+          },
+          {
+            "target": "pause",
+            "text": "action-pause",
+            "type": "binding"
+          },
+          {
+            "do": "reset-bindings",
+            "text": "controls-reset",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "controls-title"
+      },
+      "loading": {
+        "items": [
+          {
+            "type": "bar",
+            "value": "progress"
+          }
+        ],
+        "layer": "menu",
+        "title": "loading-title"
+      },
+      "lost": {
+        "items": [
+          {
+            "text": "lost-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "lost-title"
+      },
+      "main": {
+        "items": [
+          {
+            "text": "main-story",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "text": "main-play",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "main-title"
+      },
+      "pause": {
+        "items": [
+          {
+            "do": "resume",
+            "text": "pause-resume",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "pause-title"
+      },
+      "settings": {
+        "items": [
+          {
+            "text": "settings-display",
+            "type": "heading"
+          },
+          {
+            "target": "quality",
+            "type": "setting"
+          },
+          {
+            "target": "interface-scale",
+            "type": "setting"
+          },
+          {
+            "text": "settings-sound",
+            "type": "heading"
+          },
+          {
+            "target": "volume-master",
+            "type": "setting"
+          },
+          {
+            "target": "volume-music",
+            "type": "setting"
+          },
+          {
+            "target": "volume-effects",
+            "type": "setting"
+          },
+          {
+            "text": "settings-access",
+            "type": "heading"
+          },
+          {
+            "target": "reduced-motion",
+            "type": "setting"
+          },
+          {
+            "target": "captions",
+            "type": "setting"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "settings-title"
+      },
+      "won": {
+        "items": [
+          {
+            "text": "won-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      }
+    },
+    "setting": {
+      "captions": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "captions",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-captions",
+        "type": "toggle",
+        "value": 1
+      },
+      "interface-scale": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "interface-scale",
+        "max": 1.5,
+        "min": 0.75,
+        "options": [],
+        "step": 0.25,
+        "text": "setting-scale",
+        "type": "range",
+        "value": 1
+      },
+      "quality": {
+        "actions": [],
+        "bus": "",
+        "choice": "medium",
+        "effect": "quality",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "low",
+            "text": "quality-low"
+          },
+          {
+            "id": "medium",
+            "text": "quality-medium"
+          },
+          {
+            "id": "high",
+            "text": "quality-high"
+          }
+        ],
+        "step": 0.1,
+        "text": "setting-quality",
+        "type": "choice",
+        "value": 0
+      },
+      "reduced-motion": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "reduced-motion",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-reduced-motion",
+        "type": "toggle",
+        "value": 0
+      },
+      "volume-effects": {
+        "actions": [],
+        "bus": "effects",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-effects",
+        "type": "range",
+        "value": 1
+      },
+      "volume-master": {
+        "actions": [],
+        "bus": "master",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-master",
+        "type": "range",
+        "value": 1
+      },
+      "volume-music": {
+        "actions": [],
+        "bus": "music",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-music",
+        "type": "range",
+        "value": 0.7
+      }
+    },
+    "strategy-camera": {
+      "overview": {
+        "boundsMax": [
+          75,
+          75
+        ],
+        "boundsMin": [
+          -75,
+          -75
+        ],
+        "distance": 34,
+        "fov": 50,
+        "look": "",
+        "lookSpeed": 0.003490658503988659,
+        "maxDistance": 50,
+        "minDistance": 14,
+        "move": "pan",
+        "near": 0.05,
+        "panSpeed": 0.9,
+        "pitch": 0.9599310885968813,
+        "turn": "turn",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "zoom",
+        "zoomStep": 1
+      }
+    },
+    "theme": {
+      "default": {
+        "accent": 14725184,
+        "accentText": 1446410,
+        "background": 724240,
+        "focus": 9425151,
+        "font": "system-ui, sans-serif",
+        "muted": 11844806,
+        "panel": 1711910,
+        "radius": 4,
+        "size": 15,
+        "text": 15659250
+      }
+    }
+  },
+  "text": {
+    "en": {
+      "action-attack-move": "Attack-move",
+      "action-build-barracks": "Build barracks",
+      "action-group-set": "Hold to store a group",
+      "action-hold": "Hold position",
+      "action-order": "Order",
+      "action-pan": "Move the camera",
+      "action-pause": "Pause",
+      "action-select": "Select (click or drag)",
+      "action-stop": "Stop",
+      "action-train-ranger": "Train a ranger",
+      "action-train-soldier": "Train a soldier",
+      "action-train-worker": "Train a worker",
+      "caption-built": "[Construction complete]",
+      "caption-trained": "[Unit ready]",
+      "card-cost": "{cost}",
+      "common-back": "Back",
+      "controls-reset": "Reset to the defaults",
+      "controls-title": "Controls",
+      "controls-waiting": "Press a key",
+      "end-again": "Play again",
+      "end-menu": "Main menu",
+      "hud-selected": "{selected-name}",
+      "hud-stock": "Crystal {crystal}",
+      "hud-units": "Units {units} / {limit}",
+      "loading-title": "Surveying the valley",
+      "lost-body": "Your last building has fallen.",
+      "lost-title": "Defeat",
+      "main-controls": "Controls",
+      "main-play": "Start the skirmish",
+      "main-settings": "Settings",
+      "main-story": "Gather crystal, raise barracks and train an army. Destroy every building the red side holds before it destroys yours.",
+      "main-title": "Skirmish",
+      "pause-quit": "Quit to the main menu",
+      "pause-resume": "Resume",
+      "pause-title": "Paused",
+      "quality-high": "High",
+      "quality-low": "Low",
+      "quality-medium": "Medium",
+      "res-crystal": "Crystal",
+      "selected-many": "{count} {name}",
+      "setting-captions": "Captions for sounds",
+      "setting-quality": "Graphics quality",
+      "setting-reduced-motion": "Reduce motion",
+      "setting-scale": "Interface size",
+      "setting-volume-effects": "Effects volume",
+      "setting-volume-master": "Overall volume",
+      "setting-volume-music": "Music volume",
+      "settings-access": "Accessibility",
+      "settings-display": "Display",
+      "settings-sound": "Sound",
+      "settings-title": "Settings",
+      "type-barracks": "Barracks",
+      "type-hall": "Hall",
+      "type-ranger": "Ranger",
+      "type-soldier": "Soldier",
+      "type-worker": "Worker",
+      "won-body": "The valley is yours.",
+      "won-title": "Victory"
+    }
+  }
+}

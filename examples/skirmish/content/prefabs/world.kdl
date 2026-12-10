@@ -1,0 +1,65 @@
+// The skirmish's buildings, crystal fields, sides and map (E14 design note 5).
+
+prefab "hall" {
+    shape "box" color="#8c8478" {
+        size 7 3.2 7
+    }
+    rts-building type="hall" sight=13 height=3.6 {
+        size 7 7
+    }
+    producer queue-limit=5 {
+        trains "worker"
+    }
+    drop-off
+    health hp=1500 max=1500 linger=3
+    sound-on "built" cue="built"
+}
+prefab "barracks" {
+    shape "box" color="#7a6a5c" {
+        size 5 2.6 5
+    }
+    rts-building type="barracks" sight=10 height=3 {
+        size 5 5
+    }
+    producer queue-limit=5 {
+        trains "soldier" "ranger"
+    }
+    health hp=800 max=800 linger=3
+    sound-on "built" cue="built"
+}
+prefab "crystals" {
+    shape "cylinder" color="#40c8b0" {
+        size 1.6 1.3 1.6
+    }
+    resource-node "crystal" amount=1200 radius=0.9
+    nav-obstacle radius=1
+}
+
+// The map: the area units, placement, fog and the minimap cover, and its nav grid of 1 m cells.
+prefab "map" {
+    rts-map fog-cell=2 {
+        size 160 160
+    }
+    nav-grid cell=1 radius=0.4 climb=0.5 height=2 max-slope=32 {
+        size 160 160
+    }
+}
+prefab "small-map" {
+    rts-map fog-cell=2 {
+        size 80 80
+    }
+    nav-grid cell=1 radius=0.4 climb=0.5 height=2 max-slope=32 {
+        size 80 80
+    }
+}
+
+prefab "blue" {
+    rts-side "blue" player=0 color="#4a8cff" limit=40 {
+        stock "crystal" 250
+    }
+}
+prefab "red" {
+    rts-side "red" player=1 color="#ff5a4a" limit=40 {
+        stock "crystal" 250
+    }
+}

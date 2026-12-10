@@ -1,0 +1,52 @@
+// The drill (E14 design note 5): the browser scenario. Blue has a hall, three workers and six soldiers; red holds an
+// outpost of one barracks with three guards and no computer opponent. Build a barracks, train, and take the outpost.
+level "drill" {
+    environment background="#9fb4c8" {
+        fog "#9fb4c8" near=55 far=95
+        ambient "#9098b0" intensity=1.3
+        sun "#fff0d8" intensity=1.1 {
+            direction -0.35 -1 -0.25
+        }
+    }
+    generate "terrain" seed=5 size=80 cells=40 height=2 feature=30 octaves=3 roughness=0.4 flat=30 {
+        colors low="#5d7a48" high="#a49a74"
+    }
+    spawn "small-map"
+    spawn "blue" {
+        rts-side "blue" limit=20 {
+            stock "crystal" 400
+        }
+    }
+    spawn "red" {
+        rts-side "red" limit=20
+    }
+    spawn "hall" name="hall" {
+        at -22 0 -22
+        team "blue"
+    }
+    spawn "worker" count=3 columns=3 spacing=1.4 {
+        at -14 0 -26
+        team "blue"
+    }
+    spawn "soldier" count=6 columns=3 spacing=1.5 {
+        at -12 0 -16
+        team "blue"
+    }
+    spawn "crystals" {
+        at -31 0 -12
+    }
+    spawn "crystals" {
+        at -29 0 -10
+    }
+    spawn "crystals" {
+        at -32 0 -9
+    }
+    spawn "barracks" name="outpost" {
+        at 20 0 20
+        team "red"
+    }
+    spawn "soldier" count=3 columns=3 spacing=1.5 {
+        at 17 0 14
+        team "red"
+    }
+}

@@ -10,7 +10,7 @@ export { FlowField, FlowCache } from './flow.ts';
 export { MeshNav, loadRecast, type MeshPath } from './mesh.ts';
 export { solids, bakeGrid, meshGeometry, type Solid, type BakeContext } from './bake.ts';
 export {
-  navPlugin, navContent, navOf, NavRef, NavState, setGoal, stopAgent, arrive, NavGoalAction, navBakeSystem,
+  navPlugin, navContent, navOf, NavRef, NavVersions, NavState, setGoal, stopAgent, arrive, NavGoalAction, navBakeSystem,
   navObstacleSystem, navPlanSystem, navFollowSystem, navMoveSystem, navDebugSystem, type NavPlugin, type NavHost,
   type NavLineSink,
 } from './plugin.ts';

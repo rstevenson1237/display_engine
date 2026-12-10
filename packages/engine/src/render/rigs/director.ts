@@ -38,6 +38,7 @@ export class CameraDirector {
   shakeScale = 1;
 
   readonly #content: Content;
+  #focus: Vector3 | null = null;
   readonly #states = new Map<string, RigState>();
   readonly #shake = new Shake();
   readonly #from = pose();
@@ -122,6 +123,18 @@ export class CameraDirector {
     else (this.#lock ??= new Vector3()).copy(point);
   }
 
+  /**
+   * Moves the active rig's focus to a point on the ground, as a strategy minimap or a control group recall does (E14).
+   * Rigs that follow a target move back to it next frame. Applied at the next update when the rig has no state yet.
+   */
+  focusOn(point: Vector3): void {
+    const active = this.#active;
+    if (active === undefined) return;
+    const state = this.#states.get(active.id);
+    if (state === undefined) (this.#focus ??= new Vector3()).copy(point);
+    else state.focus.copy(point);
+  }
+
   /** The locked point, or null. */
   get locked(): Readonly<Vector3> | null {
     return this.#lock;
@@ -150,6 +163,7 @@ export class CameraDirector {
     const target = active.target !== 0 ? targetPose(active.target) : undefined;
     let state = this.#states.get(active.id);
     if (state === undefined) this.#states.set(active.id, (state = startRig(active.kind, settings, target)));
+    if (this.#focus !== null) { state.focus.copy(this.#focus); this.#focus = null; }
 
     const input = readInput(settings, controls);
     input.lock = this.#lock;

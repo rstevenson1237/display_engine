@@ -1,0 +1,62 @@
+// The skirmish's screens.
+
+screen "loading" title="loading-title" {
+    item "bar" value="progress"
+}
+
+screen "main" title="main-title" {
+    item "label" text="main-story"
+    item "button" text="main-play" do="play"
+    item "button" text="main-settings" do="open" target="settings"
+    item "button" text="main-controls" do="open" target="controls"
+}
+
+screen "pause" title="pause-title" {
+    item "button" text="pause-resume" do="resume"
+    item "button" text="main-settings" do="open" target="settings"
+    item "button" text="main-controls" do="open" target="controls"
+    item "button" text="pause-quit" do="menu"
+}
+
+screen "won" title="won-title" {
+    item "label" text="won-body"
+    item "button" text="end-again" do="restart"
+    item "button" text="end-menu" do="back"
+}
+
+screen "lost" title="lost-title" {
+    item "label" text="lost-body"
+    item "button" text="end-again" do="restart"
+    item "button" text="end-menu" do="back"
+}
+
+screen "settings" title="settings-title" {
+    item "heading" text="settings-display"
+    item "setting" target="quality"
+    item "setting" target="interface-scale"
+    item "heading" text="settings-sound"
+    item "setting" target="volume-master"
+    item "setting" target="volume-music"
+    item "setting" target="volume-effects"
+    item "heading" text="settings-access"
+    item "setting" target="reduced-motion"
+    item "setting" target="captions"
+    item "button" text="common-back" do="back"
+}
+
+screen "controls" title="controls-title" {
+    item "binding" text="action-select" target="select"
+    item "binding" text="action-order" target="order"
+    item "binding" text="action-pan" target="pan"
+    item "binding" text="action-attack-move" target="attack-move"
+    item "binding" text="action-stop" target="stop"
+    item "binding" text="action-hold" target="hold"
+    item "binding" text="action-group-set" target="group-set"
+    item "binding" text="action-build-barracks" target="build-barracks"
+    item "binding" text="action-train-worker" target="train-worker"
+    item "binding" text="action-train-soldier" target="train-soldier"
+    item "binding" text="action-train-ranger" target="train-ranger"
+    item "binding" text="action-pause" target="pause"
+    item "button" text="controls-reset" do="reset-bindings"
+    item "button" text="common-back" do="back"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "example-skirmish",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The E14 skirmish: a small strategy game on kit-common and kit-rts. Gather crystal, build barracks, train an army and destroy the other side on generated terrain.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "display-engine": "0.0.0",
+    "three": "0.187.0"
+  }
+}

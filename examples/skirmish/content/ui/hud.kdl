@@ -1,0 +1,8 @@
+// The skirmish's HUD. The strategy kit fills crystal, units, limit, selected, selected-name, queue and progress (E14
+// design note 3) and adds the command card and the minimap itself.
+hud "play" {
+    item "label" text="hud-stock" anchor="top-left"
+    item "label" text="hud-units" anchor="top"
+    item "label" text="hud-selected" anchor="bottom-left"
+    item "bar" value="progress" anchor="bottom"
+}

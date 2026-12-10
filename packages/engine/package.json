@@ -29,7 +29,9 @@
     "./kit-fps/sim": "./src/kit-fps/sim/index.ts",
     "./kit-fps": "./src/kit-fps/index.ts",
     "./kit-tps/sim": "./src/kit-tps/sim/index.ts",
-    "./kit-tps": "./src/kit-tps/index.ts"
+    "./kit-tps": "./src/kit-tps/index.ts",
+    "./kit-rts/sim": "./src/kit-rts/sim/index.ts",
+    "./kit-rts": "./src/kit-rts/index.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"
