@@ -4,8 +4,8 @@
 display "pixel" internal-height=200 max-pixel-ratio=1 antialias=#false
 display "smooth" internal-height=0 max-pixel-ratio=2 antialias=#true
 
-quality "low" resolution-scale=0.75 shadow-map-size=0 draw-distance=40
-quality "medium" resolution-scale=1 shadow-map-size=1024 draw-distance=80
-quality "high" resolution-scale=1 shadow-map-size=2048 draw-distance=160
+quality "low" resolution-scale=0.75 shadow-map-size=0 draw-distance=40 local-shadows=0
+quality "medium" resolution-scale=1 shadow-map-size=1024 draw-distance=80 local-shadows=2 local-shadow-size=256
+quality "high" resolution-scale=1 shadow-map-size=2048 draw-distance=160 local-shadows=4 local-shadow-size=512
 
 render-settings "default" quality="medium" snap-distance=2

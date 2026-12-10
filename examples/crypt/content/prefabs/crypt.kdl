@@ -31,7 +31,7 @@ prefab "torch" {
     shape "box" color="#e0862a" cast-shadow=#false {
         size 0.12 0.25 0.12
     }
-    light "point" color="#ffb066" intensity=9 range=11 decay=1.3
+    light "point" color="#ffb066" intensity=9 range=11 decay=1.3 cast-shadow=#true
 }
 // The vault door: a slab on a kinematic body that rises when opened with the key. While shut it blocks paths.
 prefab "vault-door" {
@@ -48,7 +48,7 @@ prefab "exit" {
     shape "cylinder" color="#7fe0b0" cast-shadow=#false {
         size 2.2 0.05 2.2
     }
-    light "point" color="#80ffc0" intensity=5 range=8 decay=1.2
+    light "point" color="#80ffc0" intensity=5 range=8 decay=1.2 cast-shadow=#true
     collider "box" sensor=#true {
         size 2.4 2 2.4
     }

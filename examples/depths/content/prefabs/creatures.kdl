@@ -11,7 +11,7 @@ prefab "player" {
     collector
     noticeable eye=1.5
     persist
-    light "point" color="#ffc888" intensity=10 range=12 decay=1.2
+    light "point" color="#ffc888" intensity=10 range=12 decay=1.2 cast-shadow=#true
     sound-on "damaged" cue="player-hurt"
 }
 prefab "ghoul" {

@@ -51,8 +51,9 @@ const input = inputPlugin();
 const saves = saveSlots({ game: HEADLESS.id });
 const panel = replayPanel({ game: HEADLESS.id });
 const ui = uiPlugin({ input, saves });
-const audio = audioPlugin({ ui });
 const controls = rtsControls(input);
+// The other side's units are heard only where the player can see them.
+const audio = audioPlugin({ ui, hears: (_world, e) => controls.shown(e) });
 const overlay = rtsOverlay(controls);
 const fog = fogView(controls);
 const minimap = rtsMinimap(ui, controls);
@@ -137,6 +138,7 @@ function report(engine: Engine): void {
 }
 
 async function start(): Promise<void> {
+  if (manual) document.querySelector<HTMLElement>('#view')!.classList.add('fixed');
   const physics = await physicsPlugin();
   const nav = await navPlugin();
   const engine = await createEngine({
@@ -159,7 +161,7 @@ async function start(): Promise<void> {
   });
 
   if (menus) {
-    await ui.boot();
+    await ui.boot({ play: params.get('level') ?? undefined });
   } else {
     await engine.loadLevel(level);
     await ui.play(level);

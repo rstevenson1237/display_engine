@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "9aa18dce6010f9c2",
+  "hash": "b56ea95bca68b123",
   "kinds": {
     "action": {
       "back": {
@@ -2488,6 +2488,7 @@
         "children": [],
         "components": {
           "Light": {
+            "castShadow": true,
             "color": 16756838,
             "decay": 1.3,
             "intensity": 8,
@@ -2584,6 +2585,7 @@
             "max": 100
           },
           "Light": {
+            "castShadow": true,
             "color": 16763016,
             "decay": 1.2,
             "intensity": 10,
@@ -2620,6 +2622,7 @@
         "children": [],
         "components": {
           "Light": {
+            "castShadow": true,
             "color": 10473727,
             "decay": 1.4,
             "intensity": 3,
@@ -2682,16 +2685,22 @@
     "quality": {
       "high": {
         "drawDistance": 160,
+        "localShadowSize": 512,
+        "localShadows": 4,
         "resolutionScale": 1,
         "shadowMapSize": 2048
       },
       "low": {
         "drawDistance": 40,
+        "localShadowSize": 256,
+        "localShadows": 0,
         "resolutionScale": 0.75,
         "shadowMapSize": 0
       },
       "medium": {
         "drawDistance": 80,
+        "localShadowSize": 256,
+        "localShadows": 2,
         "resolutionScale": 1,
         "shadowMapSize": 1024
       }

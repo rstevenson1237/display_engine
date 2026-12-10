@@ -9,10 +9,83 @@ import { type Content, type Partial } from '../content/index.ts';
 import { Environment, Light } from '../scene/index.ts';
 import { type View, type ViewContext, type ViewType } from './views.ts';
 
+type ShadowMap = NonNullable<PointLight['shadow']['map']>;
+
 /** Whether lights may cast shadows now: set by the quality. */
 export interface ShadowSwitch {
   shadows: boolean;
   shadowMapSize: number;
+  /** How many point and spot lights may cast shadows in one frame: the nearest to the camera that ask to. */
+  localShadows: number;
+  /** Pixels a side of a point or spot light's shadow map. */
+  localShadowSize: number;
+  /** Shadow maps no light holds now, kept to hand to the next light that gets a shadow (`releaseShadowMap`). */
+  spare?: ShadowMap[];
+}
+
+/** Stops a light's shadow and puts its map aside, so maps exist only for the lights drawing a shadow now. */
+function dropShadow(light: PointLight | SpotLight, shadows: ShadowSwitch): void {
+  light.castShadow = false;
+  releaseShadowMap(light, shadows);
+}
+
+/**
+ * Takes a point or spot light's shadow map away from it. three.js never frees the depth cube of a point light's map
+ * (its texture is not marked as uploaded, so dispose skips it), so each disposed map leaked a texture. Maps are
+ * therefore kept and handed to the next light that gets a shadow (`giveShadowMap`); only a map of the wrong size, or
+ * one past the `local-shadows` that can be in use at once, is disposed.
+ */
+function releaseShadowMap(light: PointLight | SpotLight, shadows: ShadowSwitch): void {
+  const map = light.shadow.map;
+  if (map === null) return;
+  light.shadow.map = null;
+  const spare = (shadows.spare ??= []);
+  if (map.width === shadows.localShadowSize && spare.length < shadows.localShadows * 2) spare.push(map);
+  else disposeShadowMap(map);
+}
+
+/** Gives a light that is about to draw a shadow a kept map of its kind, if there is one. */
+function giveShadowMap(light: PointLight | SpotLight, shadows: ShadowSwitch): void {
+  if (light.shadow.map !== null || shadows.spare === undefined) return;
+  const cube = (light as PointLight).isPointLight === true;
+  const i = shadows.spare.findIndex((m) => (m as { isWebGLCubeRenderTarget?: boolean }).isWebGLCubeRenderTarget === cube
+    && m.width === shadows.localShadowSize);
+  if (i >= 0) light.shadow.map = shadows.spare.splice(i, 1)[0]!;
+}
+
+function disposeShadowMap(map: ShadowMap): void {
+  map.depthTexture?.dispose();
+  map.dispose();
+}
+
+/** Frees a directional light's shadow map (its depth texture is freed with it). */
+function freeShadowMap(light: DirectionalLight): void {
+  if (light.shadow.map === null) return;
+  disposeShadowMap(light.shadow.map);
+  light.shadow.map = null;
+}
+
+/**
+ * Gives shadows to the point and spot lights nearest the camera that ask for them, up to the quality's
+ * `local-shadows`. A light with no shadow shines through walls, so a dungeon's lamps ask for one; each such shadow
+ * draws the scene six more times (a point light) or once more (a spot), so only the nearest few pay for it.
+ */
+export function pickLocalShadows(scene: Object3D, camera: Camera, shadows: ShadowSwitch): number {
+  const wanting: { light: PointLight | SpotLight; d: number }[] = [];
+  const at = new Vector3();
+  const eye = camera.getWorldPosition(new Vector3());
+  scene.traverseVisible((o) => {
+    const light = o as PointLight | SpotLight;
+    if (!(light as PointLight).isPointLight && !(light as SpotLight).isSpotLight) return;
+    if (light.userData['wantsShadow'] !== true || !shadows.shadows) { dropShadow(light, shadows); return; }
+    wanting.push({ light, d: light.getWorldPosition(at).distanceToSquared(eye) });
+  });
+  wanting.sort((a, b) => a.d - b.d);
+  wanting.forEach((w, i) => {
+    if (i < shadows.localShadows) { giveShadowMap(w.light, shadows); w.light.castShadow = true; }
+    else dropShadow(w.light, shadows);
+  });
+  return Math.min(wanting.length, shadows.localShadows);
 }
 
 class LightView implements View {
@@ -49,18 +122,27 @@ class LightView implements View {
     }
     if (light instanceof SpotLight) light.angle = data.angle;
     const cast = data.castShadow && this.#shadows.shadows;
-    light.castShadow = cast;
-    if (cast && light.shadow.mapSize.x !== this.#shadows.shadowMapSize) {
-      light.shadow.mapSize.set(this.#shadows.shadowMapSize, this.#shadows.shadowMapSize);
-      light.shadow.map?.dispose();
-      light.shadow.map = null;
+    // Point and spot lights are rationed each frame by `pickLocalShadows`; the sun-like directional light is not.
+    if (light instanceof DirectionalLight) light.castShadow = cast;
+    else light.userData['wantsShadow'] = cast;
+    if (!(light instanceof DirectionalLight)) {
+      light.shadow.bias = -0.0005;
+      light.shadow.normalBias = 0.02;
+      if (light instanceof PointLight) light.shadow.camera.near = 0.05;
+    }
+    const size = light instanceof DirectionalLight ? this.#shadows.shadowMapSize : this.#shadows.localShadowSize;
+    if (cast && light.shadow.mapSize.x !== size) {
+      light.shadow.mapSize.set(size, size);
+      if (light instanceof DirectionalLight) freeShadowMap(light);
+      else releaseShadowMap(light, this.#shadows);
     }
   }
 
   #drop(): void {
     if (this.#light === undefined) return;
     this.object.remove(this.#light);
-    this.#light.shadow.map?.dispose();
+    if (this.#light instanceof DirectionalLight) freeShadowMap(this.#light);
+    else releaseShadowMap(this.#light, this.#shadows);
     this.#light.dispose();
     this.#light = undefined;
   }

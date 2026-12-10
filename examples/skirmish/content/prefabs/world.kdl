@@ -4,7 +4,7 @@ prefab "hall" {
     shape "box" color="#8c8478" {
         size 7 3.2 7
     }
-    rts-building type="hall" sight=13 height=3.6 {
+    rts-building type="hall" sight=20 height=3.6 {
         size 7 7
     }
     producer queue-limit=5 {

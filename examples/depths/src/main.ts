@@ -150,6 +150,7 @@ function report(engine: Engine): void {
 }
 
 async function start(): Promise<void> {
+  if (manual) document.querySelector<HTMLElement>('#view')!.classList.add('fixed');
   const physics = await physicsPlugin();
   const nav = await navPlugin();
   const engine = await createEngine({
@@ -169,7 +170,7 @@ async function start(): Promise<void> {
   const noteLevel = (): void => { if (engine.level !== seen) { seen = engine.level; levels.push(seen); } };
 
   if (menus) {
-    await ui.boot();
+    await ui.boot({ play: startLevel ?? undefined });
   } else {
     await ui.play(startLevel ?? undefined);
   }

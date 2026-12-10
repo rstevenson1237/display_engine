@@ -61,8 +61,8 @@ export interface UiPlugin extends ClientPlugin {
   onSound(listener: (cue: string) => void): () => void;
   /** Hears a button with `do="event"`. Returns a function that stops listening. */
   on(event: string, listener: () => void): () => void;
-  /** The loading screen, the start level, then the main menu. */
-  boot(): Promise<void>;
+  /** The loading screen, the start level, then the main menu. `play` names the level that Play then starts. */
+  boot(options?: { play?: string | undefined }): Promise<void>;
   /** Loads a level if it is not the one loaded (default: the flow's `play`, or the start level), then plays. */
   play(level?: string): Promise<void>;
   /** Loads the current level afresh, through loading, then plays: an end screen's "again". */
@@ -93,6 +93,8 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
   let settings: Settings | undefined;
   let flow: Flow | undefined;
   let root: HTMLElement | undefined;
+  /** The level that Play starts when its button names none: `boot`'s `play`, else the flow's or the game's. */
+  let playLevel: string | undefined;
   let language = '';
   let sync: () => void = () => {};
   /** Which item had focus on each screen, so going back returns to it. A screen opened afresh starts at the top. */
@@ -358,14 +360,17 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
       (again ?? list[0])?.focus({ preventScroll: true });
     };
 
+    // Only the record's own cells are replaced: kits add their own parts to the HUD layer (a command card, a
+    // minimap), and those must survive the HUD being drawn again when play starts.
     const renderHud = (): void => {
-      layers.hud.replaceChildren();
+      for (const cell of hudCells) cell.el.remove();
       hudCells = [];
       if (!flow!.hud || flowRecord.hud === '' || !content.has(HudKind, flowRecord.hud)) return;
+      const before = layers.hud.firstChild;
       for (const item of content.get(HudKind, flowRecord.hud).items) {
         const cell = el(doc, 'div', `de-hud-item de-${item.anchor}`);
         if (item.type === 'bar') cell.appendChild(bar(item));
-        layers.hud.appendChild(cell);
+        layers.hud.insertBefore(cell, before);
         hudCells.push({ el: cell, item, last: '' });
       }
       updateHud();
@@ -516,14 +521,15 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
       listeners.set(event, [...(listeners.get(event) ?? []), listener]);
       return () => { listeners.set(event, (listeners.get(event) ?? []).filter((l) => l !== listener)); };
     },
-    async boot() {
+    async boot(options) {
+      playLevel = options?.play;
       await load(undefined);
       go((f) => f.menu());
     },
     async play(level) {
       const e = need(engine);
       const flowRecord = e.content.has(FlowKind, 'default') ? e.content.get(FlowKind, 'default') : undefined;
-      const target = level ?? (flowRecord?.play || e.content.game.startLevel || undefined);
+      const target = level ?? playLevel ?? (flowRecord?.play || e.content.game.startLevel || undefined);
       if (target !== undefined && target !== e.level) await load(target);
       go((f) => f.play());
     },

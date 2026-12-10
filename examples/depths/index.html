@@ -6,7 +6,10 @@
     <title>display-engine depths</title>
     <style>
       html, body { margin: 0; height: 100%; background: #07070a; }
-      #view { width: 960px; height: 600px; }
+      /* People get the whole window; checks (?loop=manual) get a fixed 960 by 600 so pictures and clicks repeat. */
+      html, body { overflow: hidden; }
+      #view { width: 100vw; height: 100vh; }
+      #view.fixed { width: 960px; height: 600px; }
     </style>
   </head>
   <body>

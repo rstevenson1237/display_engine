@@ -2,7 +2,7 @@
 language "en" {
     text "loading-title" "Surveying the valley"
     text "main-title" "Skirmish"
-    text "main-story" "Gather crystal, raise barracks and train an army. Destroy every building the red side holds before it destroys yours."
+    text "main-story" "You hold the south west. The red side, a computer opponent, holds the north east and will attack once it has an army. Gather crystal, raise barracks and train an army, then destroy every building red holds before it destroys yours."
     text "main-play" "Start the skirmish"
     text "main-settings" "Settings"
     text "main-controls" "Controls"
