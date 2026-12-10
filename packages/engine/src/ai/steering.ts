@@ -49,7 +49,10 @@ export function steer(world: World, scratch: SteerScratch): void {
     const s = world.get(e, Steering);
     if (s === undefined) continue;
     const a = world.get(e, NavAgent)!;
-    if (a.replan || (!a.moving && !a.arrived)) continue;
+    if (a.replan) continue;
+    // An idle agent (no goal) steps aside for agents that walk into it, or a unit standing in a doorway or beside a
+    // building site would hold up everyone behind it for good. It ignores other idle agents, so a still crowd stays still.
+    const idle = !a.moving && !a.arrived;
     const p = world.get(e, Transform)!.position;
     // An agent that has arrived still gives way to its neighbours, so newcomers press a crowd together instead of
     // stopping wherever they first touch it.
@@ -65,6 +68,7 @@ export function steer(world: World, scratch: SteerScratch): void {
     hash.near(p.x, p.z, reachMax, (other: Entity, d2, ox, oz) => {
       if (other === e || stop) return;
       const b = world.get(other, NavAgent)!;
+      if (idle && !b.moving) return;
       const touch = a.radius + b.radius;
       const reach = touch + s.range;
       if (d2 >= reach * reach) return;

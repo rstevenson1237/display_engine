@@ -3,7 +3,7 @@
 // arrives or when the kit has none. `kit-piece` draws one piece at an entity, a door for one.
 
 import {
-  BoxGeometry, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, Object3D, Quaternion, Vector3, type BufferGeometry,
+  Box3, BoxGeometry, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, Object3D, Quaternion, Vector3, type BufferGeometry,
   type Material,
 } from 'three';
 import { type Entity } from '../core/index.ts';
@@ -75,15 +75,36 @@ class Greybox {
 const UP = new Vector3(0, 1, 0);
 
 /**
- * How much floors and walls grow along the ground, so that neighbours overlap by a millimetre or two. Pieces that only
- * meet edge to edge show a dotted crack where rounding leaves a pixel uncovered; this hides it (E12 design note 3.4).
+ * How pieces are scaled where they meet (E12 design note 3.4, the kit review). Generated kit floors and walls are a
+ * hair short of one cell (1.99988 m of 2), which leaves a dotted crack between neighbours. Floors, ceilings and walls
+ * are therefore stretched to exactly one cell along the ground, plus `SEAM` so rounding never opens a pixel. The
+ * overlap that leaves is a fifth of a millimetre: two neighbours' faces share that strip at the same depth, and a strip
+ * that thin never covers a whole pixel, so it cannot flicker. (A 0.2% growth, 4 mm, flickered in strips.)
+ *
+ * Posts stand where walls meet, and a kit's post has faces in the very plane of the walls beside it, so the two
+ * fought for the same pixels in strips 3 m tall. Posts are drawn `POST` wider so they stand a few millimetres proud.
  */
-const OVERLAP = 1.002;
-const SCALES: Record<string, Vector3> = {
-  floor: new Vector3(OVERLAP, 1, OVERLAP),
-  ceiling: new Vector3(OVERLAP, 1, OVERLAP),
-  wall: new Vector3(OVERLAP, 1, 1),
-};
+const SEAM = 1.0001;
+const POST = 1.02;
+const STRETCH: Record<string, 'xz' | 'x'> = { floor: 'xz', ceiling: 'xz', wall: 'x' };
+
+/** The scale for every instance of one piece, from its meshes' extent about the piece's origin. */
+function pieceScale(kit: KitData, name: string, meshes: readonly PieceMesh[]): Vector3 {
+  const kind = pieceKind(name);
+  if (kind === 'post') return new Vector3(POST, 1, POST);
+  const axes = STRETCH[kind];
+  if (axes === undefined || meshes.length === 0) return new Vector3(1, 1, 1);
+  const box = new Box3(), part = new Box3();
+  for (const m of meshes) {
+    m.geometry.computeBoundingBox();
+    box.union(part.copy(m.geometry.boundingBox!).applyMatrix4(m.matrix));
+  }
+  // Only a piece that is meant to fill a cell is stretched to one: within 2% of the cell, so a deliberately narrow
+  // piece keeps its size.
+  const fit = (size: number): number => (size > 0 && Math.abs(size - kit.cell) <= kit.cell * 0.02 ? (kit.cell / size) * SEAM : 1);
+  const sx = fit(box.max.x - box.min.x);
+  return new Vector3(sx, 1, axes === 'xz' ? fit(box.max.z - box.min.z) : 1);
+}
 
 /** Draws a planned dungeon's pieces, swapping the greybox for the kit model once it loads. */
 export class KitPieces implements View {
@@ -128,11 +149,12 @@ export class KitPieces implements View {
       if (list === undefined) byName.set(p.name, (list = []));
       list.push(p);
     }
-    const place = new Matrix4(), q = new Quaternion(), one = new Vector3(1, 1, 1), at = new Vector3(), m = new Matrix4();
+    const place = new Matrix4(), q = new Quaternion(), at = new Vector3(), m = new Matrix4();
     for (const name of [...byName.keys()].sort()) {
       const list = byName.get(name)!;
-      const scale = SCALES[pieceKind(name)] ?? one;
-      for (const part of meshesOf(name)) {
+      const parts = meshesOf(name);
+      const scale = pieceScale(this.#kit, name, parts);
+      for (const part of parts) {
         const mesh = new InstancedMesh(part.geometry, part.material, list.length);
         list.forEach((p, i) => {
           place.compose(at.set(p.x, 0, p.z), q.setFromAxisAngle(UP, p.yaw), scale);
@@ -197,7 +219,11 @@ export class KitPieceView implements View {
     for (const part of meshes) {
       const mesh = new Mesh(part.geometry, part.material);
       part.matrix.decompose(mesh.position, mesh.quaternion, mesh.scale);
-      mesh.castShadow = mesh.receiveShadow = true;
+      // A door casts no shadow. With lamp shadows on, a door drawn from the kit model left one texture behind each time
+      // its level went (the leak check found it; the walls, drawn from the same model, do not). The cause inside
+      // three.js's shadow pass was not pinned down; a door's shadow in its own doorway is not worth the leak.
+      mesh.castShadow = false;
+      mesh.receiveShadow = true;
       this.object.add(mesh);
     }
   }

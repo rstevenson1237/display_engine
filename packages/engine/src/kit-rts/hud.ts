@@ -107,7 +107,8 @@ export function rtsHud(ui: UiPlugin, controls: RtsControls): RtsHud {
             const side = world.get(sideEntity(world, team), RtsSide);
             const room = side === undefined || usedLimit(world, team) + limitOf(world, type) <= side.limit;
             const enabled = canAfford(world, team, type) && room;
-            const text = `${r.text === '' ? type : ui.text(r.text)} (${cost})`;
+            const key = controls.keyOf(r.action);
+            const text = `${r.text === '' ? type : ui.text(r.text)} (${cost})${key === '' ? '' : ` [${key}]`}`;
             if (el.textContent !== text) el.textContent = text;
             el.disabled = !enabled;
             el.style.opacity = enabled ? '1' : '0.5';

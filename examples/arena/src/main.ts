@@ -191,6 +191,7 @@ function report(engine: Engine): void {
 }
 
 async function start(): Promise<void> {
+  if (manual) document.querySelector<HTMLElement>('#view')!.classList.add('fixed');
   const physics = await physicsPlugin();
   const nav = await navPlugin();
   const ai = aiPlugin();

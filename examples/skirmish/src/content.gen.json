@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "0a4561df7d052dbb",
+  "hash": "3ad0b1afa9bea9f9",
   "kinds": {
     "action": {
       "add": {
@@ -1867,7 +1867,7 @@
           },
           "RtsBuilding": {
             "height": 3.6,
-            "sight": 13,
+            "sight": 20,
             "size": [
               7,
               7
@@ -2085,16 +2085,19 @@
     "quality": {
       "high": {
         "drawDistance": 160,
+        "localShadows": 4,
         "resolutionScale": 1,
         "shadowMapSize": 2048
       },
       "low": {
         "drawDistance": 40,
+        "localShadows": 0,
         "resolutionScale": 0.75,
         "shadowMapSize": 0
       },
       "medium": {
         "drawDistance": 80,
+        "localShadows": 2,
         "resolutionScale": 1,
         "shadowMapSize": 1024
       }
@@ -2711,7 +2714,7 @@
       "main-controls": "Controls",
       "main-play": "Start the skirmish",
       "main-settings": "Settings",
-      "main-story": "Gather crystal, raise barracks and train an army. Destroy every building the red side holds before it destroys yours.",
+      "main-story": "You hold the south west. The red side, a computer opponent, holds the north east and will attack once it has an army. Gather crystal, raise barracks and train an army, then destroy every building red holds before it destroys yours.",
       "main-title": "Skirmish",
       "pause-load": "Load game",
       "pause-quit": "Quit to the main menu",

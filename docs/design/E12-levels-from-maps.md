@@ -342,3 +342,23 @@ None needs Robert before building. Chosen as the default reading of the plan:
   has an approved kit. Once one does, `artgen export --recipes` replaces the script.
 - The vale's grass uses the fixture pack's one tile, `linoleum`; outdoor tiles wait for an artgen tile set.
 
+
+## 12. Kit review, 2026-12-10
+
+Robert saw walls flash and light come through walls in the depths. Both had causes in this phase's view code.
+
+- **Flashing walls.** Measured on the generated crypt kit: a post's core faces lie at ±0.2 m, in the very plane of the
+  wall faces beside it, so posts and walls fought for the same pixels in strips 3 m tall at every corner and joint.
+  The 0.2% growth of section 10 also made 4 mm coplanar overlaps along every floor seam and wall joint. The kit view
+  now stretches floors, ceilings and walls to exactly one cell plus 0.01% (a fifth of a millimetre, under a pixel) and
+  draws posts 2% wider, 4 mm proud of the walls. A jitter check (the camera moved by 0.7 mm steps) counted 85% fewer
+  flickering pixels in the seeded dungeon; the magenta gap check still finds no gaps.
+- **Light through walls.** No point light cast a shadow, so a lamp in the next room lit the floor on the near side of
+  a wall. The dungeon lamps and the player's lantern now ask for shadows (`cast-shadow=#true`), and the renderer
+  rations them: each frame the `local-shadows` nearest lamps that ask for one get it (quality low 0, medium 2, high 4),
+  and the others free their maps. `engine.stats().localShadows` reports how many drew a shadow.
+- For image_tools: kit floors and walls are 1.999885 m, not 2 m, and the post's core faces are coplanar with the
+  walls'. The engine works round both; the kit would be cleaner without them.
+- Lamp shadow maps are kept and handed from lamp to lamp rather than disposed: three.js never frees a point light's
+  depth cube, so each disposed map leaked a texture. Doors drawn from the kit cast no shadow, because with lamp
+  shadows on each door left one texture behind when its level went; the cause inside three.js's shadow pass is open.

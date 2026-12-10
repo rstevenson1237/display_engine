@@ -38,11 +38,13 @@ export const DisplayKind = defineKind('display', {
   antialias: t.bool(false),
 });
 
-/** A quality preset. `shadowMapSize` 0 turns shadow maps off. */
+/** A quality preset. `shadowMapSize` 0 turns shadow maps off, `localShadows` rations lamp shadows. */
 export const QualityKind = defineKind('quality', {
   resolutionScale: t.num(1),
   shadowMapSize: t.int(1024),
   drawDistance: t.num(80),
+  /** How many point and spot lights that ask for shadows get them each frame, nearest the camera first. */
+  localShadows: t.int(2),
 });
 
 /** Render settings. The engine layer has one record, `default`; a game record of the same id replaces it. */

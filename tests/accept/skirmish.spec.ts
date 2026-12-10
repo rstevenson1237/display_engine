@@ -233,3 +233,39 @@ test('the fifty-a-side battle draws every health bar in one call', async ({ page
   expect(info.overlay.bars).toBeGreaterThanOrEqual(10);
   expect(info.overlay.barCalls).toBe(1);
 });
+
+// The kit review (2026-12-10): played from the main menu as a person plays it, the HUD's command card and minimap must
+// survive the HUD being drawn again when play starts, and a worker must reach a site even when another worker stands
+// in its way (idle units step aside).
+test('from the main menu: the command card and minimap show, and a worker beside the others builds a barracks', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: W, height: H });
+  const url = (page as unknown as { exampleUrl: string }).exampleUrl;
+  await page.goto(`${url}?loop=manual&menus=1`);
+  await waitForHook(page);
+  await page.keyboard.press('Enter');
+  let info = await until(page, (i) => (i as unknown as { ui: { state: string } }).ui.state === 'play' && i.team === 'blue', 600, 5);
+  expect(info.level).toBe('skirmish');
+  await expect(page.locator('.de-rts-minimap')).toBeVisible();
+
+  // The worker at the back of the group, with another worker between it and the site.
+  const worker = info.units.filter((u) => u.team === 'blue' && u.type === 'worker').sort((a, b) => a.at[0] + a.at[1] - b.at[0] - b.at[1])[0]!;
+  info = await click(page, worker.screen![0], worker.screen![1]);
+  expect(info.selection).toEqual([worker.entity]);
+  const buttons = page.locator('.de-rts-card button');
+  await expect(buttons).toHaveCount(2);
+  await expect(buttons.first()).toBeVisible();
+  expect(info.card[0]!.text).toContain('[B]');
+
+  const spot = (await page.evaluate(() => (globalThis as unknown as {
+    __engineTest: { placeNear(t: string, x: number, z: number): { x: number; z: number } | null };
+  }).__engineTest.placeNear('barracks', -40.5, -42.5)))!;
+  info = await press(page, 'KeyB');
+  expect(info.mode.kind).toBe('place');
+  const at = (await screenOf(page, spot.x, spot.z))!;
+  info = await click(page, at.x, at.y);
+  const site = info.buildings.find((b) => b.type === 'barracks' && b.team === 'blue');
+  expect(site).toBeDefined();
+  info = await until(page, (i) => i.buildings.find((b) => b.entity === site!.entity)?.done === true, 1500, 30);
+  expect(info.buildings.find((b) => b.entity === site!.entity)?.done).toBe(true);
+});

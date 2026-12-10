@@ -128,7 +128,16 @@ export function fogView(controls: RtsControls): FogView {
               if (root === undefined) continue;
               const show = controls.shown(e);
               if (!show) hidden++;
-              for (const child of root.children) child.visible = show;
+              // A site rises from the ground as it is built: drawn at its progress of full height, a fifth at least.
+              const b = comp === RtsBuilding ? world.get(e, RtsBuilding) : undefined;
+              const rise = b === undefined || b.done ? 1 : Math.max(0.2, b.progress);
+              for (const child of root.children) {
+                child.visible = show;
+                if (b === undefined) continue;
+                const base = (child.userData['siteBase'] ??= { y: child.position.y, sy: child.scale.y }) as { y: number; sy: number };
+                child.position.y = base.y * rise;
+                child.scale.y = base.sy * rise;
+              }
             }
           }
       };

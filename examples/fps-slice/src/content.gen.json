@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "1fcf6d6c05a103a1",
+  "hash": "32bc252615a15675",
   "kinds": {
     "action": {
       "fire": {
@@ -635,16 +635,19 @@
     "quality": {
       "high": {
         "drawDistance": 160,
+        "localShadows": 4,
         "resolutionScale": 1,
         "shadowMapSize": 2048
       },
       "low": {
         "drawDistance": 40,
+        "localShadows": 0,
         "resolutionScale": 0.75,
         "shadowMapSize": 0
       },
       "medium": {
         "drawDistance": 80,
+        "localShadows": 2,
         "resolutionScale": 1,
         "shadowMapSize": 1024
       }

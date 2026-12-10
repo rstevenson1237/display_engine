@@ -6,6 +6,7 @@ import { Vector3 } from 'three';
 import { Transform, type Entity, type World } from '../core/index.ts';
 import { type ClientPlugin, type Engine } from '../render/index.ts';
 import { type InputPlugin } from '../input/index.ts';
+import { controlLabel } from '../ui/index.ts';
 import { alive, hostile } from '../kit-common/sim/index.ts';
 import {
   Builder, Producer, RtsBuild, RtsBuilding, RtsControlsKind, RtsOrder, RtsTrain, RtsTypeKind, RtsUnit,
@@ -49,6 +50,8 @@ export interface RtsControls extends ClientPlugin {
   request(r: ControlRequest): void;
   /** True when an enemy entity may be shown to the player (it stands where the player sees). */
   shown(e: Entity): boolean;
+  /** The first key bound to an input action, as the controls screen shows it ('' when unbound). */
+  keyOf(action: string): string;
 }
 
 /** The types the selection can train (own finished producers) or build (own builders). */
@@ -153,6 +156,7 @@ export function rtsControls(input: InputPlugin, options: RtsControlsOptions = {}
     get ghost() { return ghost; },
     request(r) { requests.push(r); },
     shown,
+    keyOf(action) { return action === '' ? '' : controlLabel(input.bindings(action).keys[0] ?? ''); },
     start(focus) {
       const e = engine!;
       team = teamOfPlayer(e.world, player);

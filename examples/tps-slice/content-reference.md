@@ -98,6 +98,7 @@ Written `quality "<id>"`.
 | `resolution-scale` | a number | 1 | config | property |
 | `shadow-map-size` | a whole number | 1024 | config | property |
 | `draw-distance` | a number | 80 | config | property |
+| `local-shadows` | a whole number | 2 | config | property |
 
 ### `render-settings`
 

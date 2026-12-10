@@ -13,7 +13,7 @@ prefab "hall-torch" {
     shape "box" color="#e0862a" cast-shadow=#false {
         size 0.12 0.25 0.12
     }
-    light "point" color="#ffb066" intensity=8 range=10 decay=1.3
+    light "point" color="#ffb066" intensity=8 range=10 decay=1.3 cast-shadow=#true
 }
 // Where the hall's paths are found: its floor and walls come from the glTF scene's fixed colliders.
 prefab "hall-nav" {
@@ -28,5 +28,5 @@ prefab "vale-nav" {
 }
 // Where a dungeon file marks the stair up and down.
 prefab "stair-glow" {
-    light "point" color="#9fd0ff" intensity=3 range=5 decay=1.4
+    light "point" color="#9fd0ff" intensity=3 range=5 decay=1.4 cast-shadow=#true
 }

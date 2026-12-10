@@ -18,7 +18,7 @@ import { Blender } from './blend.ts';
 import { DebugLines } from './debug.ts';
 import { bufferSize, type DisplaySettings, type QualitySettings } from './display.ts';
 import { greyboxLoaders, shapeView } from './greybox.ts';
-import { EnvironmentView, lightView, type ShadowSwitch } from './lights.ts';
+import { EnvironmentView, lightView, pickLocalShadows, type ShadowSwitch } from './lights.ts';
 import { CameraDirector, type ControlSource } from './rigs/director.ts';
 import { type CameraPose, type TargetPose } from './rigs/rigs.ts';
 import { ViewSet, type FrameInfo, type ViewContext, type ViewType } from './views.ts';
@@ -90,6 +90,8 @@ export interface EngineStats {
   calls: number;
   triangles: number;
   contextLosses: number;
+  /** Point and spot lights drawing a shadow in the last frame. */
+  localShadows: number;
   tick: number;
   /** The drawing buffer's size in pixels. */
   buffer: [number, number];
@@ -199,7 +201,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     for (const [kind, loader] of Object.entries(p.assets?.(env) ?? {})) assets.register(kind, loader);
   }
 
-  const shadows: ShadowSwitch = { shadows: false, shadowMapSize: 0 };
+  const shadows: ShadowSwitch = { shadows: false, shadowMapSize: 0, localShadows: 0 };
   const ctx: ViewContext = { world, content, assets, scene, warn: (key, message) => assets.warnOnce(key, message) };
   const viewTypes = [shapeView, lightView(shadows), ...(plugins as ClientPlugin[]).flatMap((p) => p.views ?? [])];
   const views = new ViewSet(viewTypes, ctx);
@@ -213,6 +215,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   let level = '';
   let levelGroup: AssetGroup | undefined;
   let lost = false;
+  let localShadows = 0;
   let losses = 0;
   let disposed = false;
   let rafId = 0;
@@ -287,6 +290,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     }
     shadows.shadows = wanted;
     shadows.shadowMapSize = quality.shadowMapSize;
+    shadows.localShadows = quality.localShadows;
     camera.far = quality.drawDistance;
     camera.updateProjectionMatrix();
     orthoCamera.far = quality.drawDistance;
@@ -395,6 +399,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       views.sync(frame, (e: Entity, root) => blender.place(world, e, root, alpha));
     });
     blender.prune((e) => views.rootOf(e) !== undefined);
+    localShadows = pickLocalShadows(scene, view, shadows);
     stage('sync', frameDt);
     stage('render', frameDt);
     debug.flush();
@@ -544,6 +549,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
         calls: info.render.calls,
         triangles: info.render.triangles,
         contextLosses: losses,
+        localShadows,
         tick: world.tick,
         buffer: [renderer.domElement.width, renderer.domElement.height],
       };

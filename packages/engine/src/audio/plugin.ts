@@ -3,7 +3,7 @@
 // the world and never writes it. With no audio device it plays nothing, and nothing fails.
 
 import { Quaternion, Vector3 } from 'three';
-import { createData, Transform, type DataOf, type Entity, type EventType } from '../core/index.ts';
+import { createData, Transform, type DataOf, type Entity, type EventType, type World } from '../core/index.ts';
 import { type ClientPart, type ClientPlugin, type Engine } from '../render/index.ts';
 import { SettingKind, type UiPlugin } from '../ui/index.ts';
 import { AUDIO_KINDS, AudioSettingsKind, BUSES, CueKind, MusicKind, type Bus } from './kinds.ts';
@@ -16,6 +16,11 @@ export interface AudioOptions {
   ui?: UiPlugin;
   /** Makes the audio context. Default: the browser's `AudioContext`; none, or one that throws, disables the plugin. */
   context?: () => AudioContext | undefined;
+  /**
+   * Whether the player may hear a `sound-on` sound from this entity. Default: always. A strategy game passes its fog
+   * check, so a side does not hear the other side's units being trained in the dark.
+   */
+  hears?: (world: World, entity: Entity) => boolean;
 }
 
 export interface AudioStats {
@@ -280,7 +285,9 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
           const entity = data[f] as Entity;
           if (entity === 0 || !world.isAlive(entity)) continue;
           const on = world.get(entity, SoundOn);
-          if (on !== undefined && on.event === type.name) play(on.cue, placeOf(entity));
+          if (on === undefined || on.event !== type.name) continue;
+          if (options.hears !== undefined && !options.hears(world, entity)) continue;
+          play(on.cue, placeOf(entity));
         }
       }));
     }

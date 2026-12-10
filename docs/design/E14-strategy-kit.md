@@ -339,3 +339,23 @@ timing.
   them rebuilt.
 - `nav` still uses `Math.hypot` and kit-fps, kit-common and procgen still use `Math.sin`/`cos`; the E15 cleanup
   Robert agreed covers them. New E14 sim code uses `sameSin`, `sameCos`, `sameAtan2`, `setYaw` and `Math.sqrt`.
+
+## 12. Kit review, 2026-12-10
+
+Played from the main menu, as a person plays it, the skirmish could not be won: the browser checks had all run with
+menus off. Found and fixed:
+
+- **The command card and the minimap vanished** when play started from the menu: the ui redrew the HUD layer with
+  `replaceChildren`, deleting what kits had added to it. The ui now replaces only its own HUD cells.
+- **Builders stalled for good** when an idle unit stood between them and the site: steering skipped idle agents, so
+  they never gave way and the walker was pushed to a standstill. An idle agent with `steering` now steps aside for an
+  agent that walks into it (and ignores other idle agents, so a still crowd stays still).
+- **The opponent was invisible**: no minimap (above), red 147 m away in dark fog, and the start crystals outside the
+  hall's 13 m sight. The hall now sees 20 m and the main menu says where red is.
+- **Red's training could be heard**: `sound-on` cues fired for every side. `audioPlugin({ hears })` filters them; the
+  skirmish passes its fog check.
+- Sites now rise from the ground with their progress, and the card's buttons show their keys (`[B]`).
+- A browser check now starts from the main menu, finds the card and minimap, and has the worker at the back of the
+  group build a barracks that another worker stands in front of.
+- Shared with every game: `ui.boot({ play })` names the level that Play starts, so the landing page's level links
+  work with menus on; the kit games fill the window, keeping 960 × 600 only for checks (`?loop=manual`).
