@@ -53,6 +53,10 @@ async function open(page: Page, url: string, query = ''): Promise<void> {
 const run = (page: Page, ticks: number, each = 2): Promise<number> => call(page, (hook, [t, e]: [number, number]) => {
   const start = hook.tick();
   while (hook.tick() - start < t) hook.step(Math.min(e, t - (hook.tick() - start)));
+  // Wait for the drawing to finish: in CI's software drawing, frames queued and never waited for kept the
+  // browser busy into the next check, which then timed out opening its page.
+  const gl = document.querySelector('canvas')?.getContext('webgl2');
+  gl?.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   return hook.tick();
 }, [ticks, each] as [number, number]);
 
