@@ -5,7 +5,7 @@
 import { InvalidKdlError, parse, type Document, type Node } from '@bgotink/kdl';
 import { Quaternion, Vector3 } from 'three';
 import {
-  canonicalJson, corePlugin, fnv64, kebab, registerPlugins, t, type Plugin, type Registry, type SaveValue,
+  canonicalJson, corePlugin, fnv64, kebab, registerPlugins, setYaw, t, type Plugin, type Registry, type SaveValue,
 } from '../core/index.ts';
 import { decodeFields, placeOf, type DecodeContext, type Partial } from './decode.ts';
 import { Report, suggest, type ContentError, type ContentWarning, type Place } from './errors.ts';
@@ -373,7 +373,7 @@ function finishScene(
   scene: PendingScene, prefabs: ReadonlyMap<string, { components: ComponentsRecord }>, report: Report,
   ref: (kind: string, id: string, at: Place) => void,
 ): void {
-  const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), scene.facing);
+  const turn = setYaw(new Quaternion(), scene.facing);
   const base = new Vector3().fromArray(scene.position);
   const p = new Vector3(), q = new Quaternion();
   for (const n of scenePlacements(scene.data)) {

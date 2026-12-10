@@ -3,7 +3,7 @@
 // with the terrain; heights and slopes are read when the points are placed.
 
 import { Quaternion, Vector3 } from 'three';
-import { defineGenerator, Random, t, Transform } from '../../core/index.ts';
+import { defineGenerator, Random, sameTan, setYaw, t, Transform } from '../../core/index.ts';
 import { heightAt } from './terrain.ts';
 
 export interface ScatterResult {
@@ -52,7 +52,7 @@ export const ScatterGen = defineGenerator('scatter', {
       for (let j = Math.max(0, gz - 2); free && j <= Math.min(side - 1, gz + 2); j++) {
         for (let i = Math.max(0, gx - 2); i <= Math.min(side - 1, gx + 2); i++) {
           const k = grid[j * side + i]!;
-          if (k >= 0 && (xs[k]! - x) ** 2 + (zs[k]! - z) ** 2 < spacing * spacing) { free = false; break; }
+          if (k >= 0 && (xs[k]! - x) * (xs[k]! - x) + (zs[k]! - z) * (zs[k]! - z) < spacing * spacing) { free = false; break; }
         }
       }
       if (!free) continue;
@@ -68,7 +68,7 @@ export const ScatterGen = defineGenerator('scatter', {
       console.warn('generate "scatter" names no prefab, so it places nothing');
       return;
     }
-    const maxRise = Math.tan(Math.min(s.maxSlope, Math.PI / 2 - 1e-6));
+    const maxRise = sameTan(Math.min(s.maxSlope, Math.PI / 2 - 1e-6));
     const up = new Vector3(0, 1, 0);
     for (let i = 0; i < result.points.length / 2; i++) {
       const x = s.at.x + result.points[i * 2]!, z = s.at.z + result.points[i * 2 + 1]!;
@@ -80,7 +80,7 @@ export const ScatterGen = defineGenerator('scatter', {
       }
       world.instantiate(s.prefab, Transform.with({
         position: new Vector3(x, y ?? s.at.y, z),
-        rotation: new Quaternion().setFromAxisAngle(up, result.turns[i]!),
+        rotation: setYaw(new Quaternion(), result.turns[i]!),
       }));
     }
   },

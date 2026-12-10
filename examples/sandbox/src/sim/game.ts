@@ -1,7 +1,9 @@
 // The sandbox's rules: entities walk a patrol path. Every number lives in content/.
 
 import { Vector3 } from 'three';
-import { defineCommand, defineComponent, defineKind, defineSystem, t, Transform, type Plugin } from 'display-engine/core';
+import {
+  defineCommand, defineComponent, defineKind, defineSystem, sameAtan2, sameHypot, setYaw, t, Transform, type Plugin,
+} from 'display-engine/core';
 import { setAnimation } from 'display-engine/scene';
 import { CharacterBody } from 'display-engine/physics';
 
@@ -75,7 +77,7 @@ export const patrolSystem = defineSystem({
         p.waitLeft = p.wait;
       } else {
         tr.position.addScaledVector(toward, step / distance);
-        tr.rotation.setFromAxisAngle(UP, Math.atan2(toward.x, toward.z));
+        setYaw(tr.rotation, sameAtan2(toward.x, toward.z));
       }
       setAnimation(world, e, 'walk');
     }
@@ -91,7 +93,7 @@ export const walkSystem = defineSystem({
       const w = world.get(e, Walker)!;
       for (const c of walks) {
         if (c.player !== w.player) continue;
-        const length = Math.hypot(c.data.x, c.data.z);
+        const length = sameHypot(c.data.x, c.data.z);
         const k = length > 1 ? 1 / length : 1;
         w.dirX = c.data.x * k;
         w.dirZ = c.data.z * k;
@@ -105,7 +107,7 @@ export const walkSystem = defineSystem({
         tr.position.x += w.dirX * w.speed * dt;
         tr.position.z += w.dirZ * w.speed * dt;
       }
-      tr.rotation.setFromAxisAngle(UP, Math.atan2(w.dirX, w.dirZ));
+      setYaw(tr.rotation, sameAtan2(w.dirX, w.dirZ));
     }
   },
 });

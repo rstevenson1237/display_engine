@@ -3,7 +3,9 @@
 // with `fireWeapon` from within range; and go back to standing when it dies or stays out of sight. Numbers are in KDL.
 
 import { Vector3 } from 'three';
-import { defineComponent, defineSystem, t, Transform, type Entity, type World } from '../../core/index.ts';
+import {
+  defineComponent, defineSystem, rotateAxisAngle, sameAtan2, setYaw, t, Transform, type Entity, type World,
+} from '../../core/index.ts';
 import { NavAgent, setGoal, stopAgent } from '../../nav/index.ts';
 import { defineMachine, Hearing, Noticeable, Sight, type MachineContext } from '../../ai/index.ts';
 import { alive, Armed, Damaged, fireWeapon, Health, hostile, Team, weaponOf } from '../../kit-common/sim/index.ts';
@@ -139,7 +141,7 @@ export const fpsEnemyMachine = defineMachine('fps-enemy', {
         }
         const self = w.get(c.entity, Transform)!;
         const other = w.get(en.target, Transform)!;
-        self.rotation.setFromAxisAngle(UP, Math.atan2(other.position.x - self.position.x,
+        setYaw(self.rotation, sameAtan2(other.position.x - self.position.x,
           other.position.z - self.position.z));
         from.copy(self.position).setY(self.position.y + (w.get(c.entity, Armed)?.eye ?? 1.5));
         to.copy(other.position).setY(other.position.y + (w.get(en.target, Noticeable)?.eye ?? 1));
@@ -148,8 +150,8 @@ export const fpsEnemyMachine = defineMachine('fps-enemy', {
           // A turn about a random axis across the aim, by up to `aim-error`.
           side.crossVectors(dir, UP);
           if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
-          side.normalize().applyAxisAngle(dir, w.random() * Math.PI * 2);
-          dir.applyAxisAngle(side, en.aimError * w.random()).normalize();
+          rotateAxisAngle(side.normalize(), dir, w.random() * Math.PI * 2);
+          rotateAxisAngle(dir, side, en.aimError * w.random()).normalize();
         }
         fireWeapon(w, c.entity, from, dir);
         return undefined;

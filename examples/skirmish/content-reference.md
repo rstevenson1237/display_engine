@@ -400,7 +400,7 @@ Written `screen "<id>"`.
 | `item › type` | one of "button", "setting", "binding", "heading", "label", "bar" | "button" | config | property, or argument 1 |
 | `item › text` | the id of a text | "" | config | property |
 | `item › target` | text | "" | config | property |
-| `item › do` | one of "none", "open", "back", "resume", "play", "restart", "menu", "reset-bindings", "reset-settings", "event" | "none" | config | property |
+| `item › do` | one of "none", "open", "back", "resume", "play", "restart", "menu", "reset-bindings", "reset-settings", "event", "save", "load" | "none" | config | property |
 | `item › value` | text | "" | config | property |
 | `item › anchor` | one of "top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right", "center" | "top-left" | config | property |
 
@@ -414,7 +414,7 @@ Written `hud "<id>"`.
 | `item › type` | one of "button", "setting", "binding", "heading", "label", "bar" | "button" | config | property, or argument 1 |
 | `item › text` | the id of a text | "" | config | property |
 | `item › target` | text | "" | config | property |
-| `item › do` | one of "none", "open", "back", "resume", "play", "restart", "menu", "reset-bindings", "reset-settings", "event" | "none" | config | property |
+| `item › do` | one of "none", "open", "back", "resume", "play", "restart", "menu", "reset-bindings", "reset-settings", "event", "save", "load" | "none" | config | property |
 | `item › value` | text | "" | config | property |
 | `item › anchor` | one of "top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right", "center" | "top-left" | config | property |
 

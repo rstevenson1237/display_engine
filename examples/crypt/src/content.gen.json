@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "7f25abfa16ca4279",
+  "hash": "027fa4f4774ee786",
   "kinds": {
     "action": {
       "back": {
@@ -1767,7 +1767,7 @@
                   0,
                   1,
                   0,
-                  6.123233995736766e-17
+                  6.12323399538461e-17
                 ]
               }
             },
@@ -2347,6 +2347,18 @@
             "type": "button"
           },
           {
+            "do": "save",
+            "target": "quick",
+            "text": "pause-save",
+            "type": "button"
+          },
+          {
+            "do": "load",
+            "target": "quick",
+            "text": "pause-load",
+            "type": "button"
+          },
+          {
             "do": "open",
             "target": "settings",
             "text": "main-settings",
@@ -2688,6 +2700,7 @@
       "hud-enemies": "Keepers left: {enemies}",
       "hud-items": "Carrying: {items}",
       "item-crypt-key": "the vault key",
+      "load-failed": "Not loaded: {reason}",
       "loading-title": "Descending",
       "main-controls": "Controls",
       "main-play": "Enter the crypt",
@@ -2696,12 +2709,16 @@
       "main-title": "The Crypt",
       "name-caster": "Caster",
       "name-ghoul": "Ghoul",
+      "pause-load": "Load game",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
+      "pause-save": "Save game",
       "pause-title": "Paused",
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
+      "save-done": "Game saved.",
+      "save-failed": "Not saved: {reason}",
       "setting-captions": "Captions for sounds",
       "setting-fire-toggle": "Press once to keep firing",
       "setting-quality": "Graphics quality",

@@ -6,6 +6,8 @@ import { Color } from 'three';
 import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
 import { findByName, type CompiledContent, LevelAnchors, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
+import { saveSlots } from 'display-engine/save';
+import { replayPanel, saveCheckHooks } from 'display-engine/debug';
 import { createEngine, type ClientPlugin, type Engine, type RigState } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { physicsOf, physicsPlugin } from 'display-engine/physics';
@@ -20,7 +22,7 @@ import { findPlayer, fpsControls, fpsHud, kitFps, PlayerDied, weaponView } from 
 import { content, StrategyCameras } from './content.gen.ts';
 import { depths, Escaped } from './sim/game.ts';
 import { DepthsBot, type BotSend } from './bot.ts';
-import { replayHash, SEED } from './headless.ts';
+import { HEADLESS, replayHash, SEED } from './headless.ts';
 
 interface TestHook {
   ready: boolean;
@@ -52,7 +54,9 @@ const withBot = params.get('bot') === '1';
 const startLevel = params.get('level');
 
 const input = inputPlugin();
-const ui = uiPlugin({ input });
+const saves = saveSlots({ game: HEADLESS.id });
+const panel = replayPanel({ game: HEADLESS.id });
+const ui = uiPlugin({ input, saves });
 const audio = audioPlugin({ ui });
 const controls = fpsControls(input);
 const labels = worldLabels({ ui });
@@ -151,7 +155,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, nav, aiPlugin(), procgen, kitCommon, kitFps, depths, art, input, follow, controls,
+    plugins: [scenePlugin, saves, panel, physics, nav, aiPlugin(), procgen, kitCommon, kitFps, depths, art, input, follow, controls,
       botDriver, hud, ui, labels, audio, weaponSounds(audio), weapon],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -176,6 +180,7 @@ async function start(): Promise<void> {
     noteLevel();
     report(engine);
   };
+  Object.assign(hook, saveCheckHooks(engine, saves, panel));
   hook.loadLevel = async (id) => {
     await engine.loadLevel(id);
     noteLevel();

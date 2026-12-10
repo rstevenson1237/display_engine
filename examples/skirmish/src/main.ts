@@ -6,6 +6,8 @@ import { Vector3 } from 'three';
 import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
 import { type CompiledContent, LevelLoaded, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
+import { saveSlots } from 'display-engine/save';
+import { replayPanel, saveCheckHooks } from 'display-engine/debug';
 import { createEngine, type ClientPlugin, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { physicsPlugin } from 'display-engine/physics';
@@ -20,7 +22,7 @@ import {
   groundAt, rtsHud, rtsMinimap, rtsOverlay, sideOf, stockOf,
 } from 'display-engine/kit-rts';
 import { content } from './content.gen.ts';
-import { replayHash, SEED } from './headless.ts';
+import { HEADLESS, replayHash, SEED } from './headless.ts';
 
 interface TestHook {
   ready: boolean;
@@ -46,7 +48,9 @@ const menus = params.get('menus') === null ? !manual : params.get('menus') === '
 const level = params.get('level') ?? content.game.startLevel!;
 
 const input = inputPlugin();
-const ui = uiPlugin({ input });
+const saves = saveSlots({ game: HEADLESS.id });
+const panel = replayPanel({ game: HEADLESS.id });
+const ui = uiPlugin({ input, saves });
 const audio = audioPlugin({ ui });
 const controls = rtsControls(input);
 const overlay = rtsOverlay(controls);
@@ -138,7 +142,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, nav, aiPlugin(), procgenPlugin(), kitCommon, kitRts, input, follow, controls, hud, ui,
+    plugins: [scenePlugin, saves, panel, physics, nav, aiPlugin(), procgenPlugin(), kitCommon, kitRts, input, follow, controls, hud, ui,
       overlay, fog, minimap, audio],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -165,6 +169,7 @@ async function start(): Promise<void> {
     engine.advance(ticks, alpha);
     report(engine);
   };
+  Object.assign(hook, saveCheckHooks(engine, saves, panel));
   hook.screenOf = (x, z) => {
     const p = engine.screenPoint(new Vector3(x, groundAt(engine.world, x, z) ?? 0, z));
     return p.z < -1 || p.z > 1 ? null : { x: r(p.x), y: r(p.y) };

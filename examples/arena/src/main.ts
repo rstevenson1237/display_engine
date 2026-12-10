@@ -7,6 +7,8 @@ import { Vector3 } from 'three';
 import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
 import { type CompiledContent, reloadContent } from 'display-engine/content';
 import { scenePlugin, ThirdPersonCameraKind } from 'display-engine/scene';
+import { saveSlots } from 'display-engine/save';
+import { replayPanel, saveCheckHooks } from 'display-engine/debug';
 import { createEngine, rightOf, type ClientPlugin, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { CharacterBody, physicsOf, physicsPlugin } from 'display-engine/physics';
@@ -21,7 +23,7 @@ import {
 } from 'display-engine/kit-tps';
 import { content } from './content.gen.ts';
 import { Arena, arena, ArenaWon, WaveCleared, wavesOf } from './sim/game.ts';
-import { replayHash, SEED } from './headless.ts';
+import { HEADLESS, replayHash, SEED } from './headless.ts';
 
 interface TestHook {
   ready: boolean;
@@ -44,7 +46,9 @@ const menus = params.get('menus') === null ? !manual : params.get('menus') === '
 const withBot = params.get('bot') === '1';
 
 const input = inputPlugin();
-const ui = uiPlugin({ input });
+const saves = saveSlots({ game: HEADLESS.id });
+const panel = replayPanel({ game: HEADLESS.id });
+const ui = uiPlugin({ input, saves });
 const audio = audioPlugin({ ui });
 const controls = tpsControls(input);
 const labels = worldLabels({ ui });
@@ -193,7 +197,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, nav, ai, kitCommon, kitTps, arena, input, follow, botDriver, controls, hud, arenaHud,
+    plugins: [scenePlugin, saves, panel, physics, nav, ai, kitCommon, kitTps, arena, input, follow, botDriver, controls, hud, arenaHud,
       ui, labels, audio, artgenPlugin(), cameraWatch],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -221,6 +225,7 @@ async function start(): Promise<void> {
     engine.advance(ticks, alpha);
     report(engine);
   };
+  Object.assign(hook, saveCheckHooks(engine, saves, panel));
   hook.recording = () => ({ tick: engine.world.tick, hash: engine.sim.hash(), records: engine.sim.recording() });
   hook.replay = () => replayHash(engine.sim.recording(), engine.world.tick);
   if (import.meta.hot) {

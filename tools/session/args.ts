@@ -7,7 +7,8 @@ export type Command =
   | { name: 'examples' }
   | { name: 'screenshot'; example: string; out: string; width: number; height: number; build: boolean }
   | { name: 'checks'; skipAccept: boolean }
-  | { name: 'content'; build: boolean };
+  | { name: 'content'; build: boolean }
+  | { name: 'replay'; bundle: string; example: string | undefined };
 
 export const USAGE = `Usage: npm run session -- <command> [options]
 
@@ -21,6 +22,10 @@ Commands:
       --no-build               Serve the last build instead of building again.
   content                      Check every game's KDL content and print each error as file:line:column CODE message.
       --build                  Also write the generated files and content references.
+  replay <bundle.json>         Play a replay bundle (made with the debug panel, ?debug=1) in the game's headless sim
+                               and print one JSON line: ticks, hash, expected hash, whether it matched. Exit code 1
+                               when it did not.
+      --example <name>         The example to play it in (default: the game the bundle names).
   checks                       Run every check a phase must pass, in order, and print one line per check.
       --skip-accept            Leave out the browser checks.
   help                         Show this text.
@@ -41,6 +46,7 @@ export function parseCommand(argv: string[]): Command {
         'no-build': { type: 'boolean', default: false },
         'skip-accept': { type: 'boolean', default: false },
         build: { type: 'boolean', default: false },
+        example: { type: 'string' },
         help: { type: 'boolean', short: 'h', default: false },
       },
     });
@@ -73,6 +79,9 @@ export function parseCommand(argv: string[]): Command {
     case 'content':
       expectArgs(name, rest, 0);
       return { name, build: values.build };
+    case 'replay':
+      expectArgs(name, rest, 1);
+      return { name, bundle: rest[0]!, example: values.example };
     default:
       throw new UsageError(`Unknown command "${name}". Run "npm run session -- help" for the list.`);
   }

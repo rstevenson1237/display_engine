@@ -1,8 +1,8 @@
 // The generated content reference (PLAN.md 6.3 step 5, data contract 7.2 test 14): every registered kind, component,
 // level block, generator, event and action, with each field's KDL name, type, default and how it is written.
 
-import { Euler, Quaternion } from 'three';
-import { kebab, type Field, type Registry, type Schema } from '../core/index.ts';
+import { type Quaternion } from 'three';
+import { kebab, sameAtan2, type Field, type Registry, type Schema } from '../core/index.ts';
 import { isMulti, typeName } from './decode.ts';
 import { GameKind, LanguageKind, LevelKind, PrefabKind } from './kinds.ts';
 
@@ -21,8 +21,7 @@ function defaultText(field: Field<unknown>): string {
     case 'color': return `"#${(v as number).toString(16).padStart(6, '0')}"`;
     case 'vec2': case 'vec3': return (field.save(v, 'default') as number[]).map(round).join(' ');
     case 'rot': {
-      const e = new Euler().setFromQuaternion(v as Quaternion, 'YXZ');
-      return [e.x, e.y, e.z].map((r) => round(r * 180 / Math.PI)).join(' ');
+      return eulerYXZ(v as Quaternion).map((r) => round(r * 180 / Math.PI)).join(' ');
     }
     case 'entity': return '(none)';
     case 'list': return (v as unknown[]).length === 0 ? '(empty)' : JSON.stringify(field.save(v, 'default'));
@@ -97,4 +96,15 @@ export function contentReference(registry: Registry, title = 'display-engine'): 
   out.push('## Actions', '', 'Actions go in the body of an `on` rule. An entity is a level name, or `@field` for an entity field of the event.', '');
   for (const a of registry.actions.values()) out.push(`### \`${a.name}\``, '', ...table(a.schema, a.args));
   return `${out.join('\n').trimEnd()}\n`;
+}
+
+/** A quaternion's angles in radians, applied y, then x, then z, as three.js's Euler order 'YXZ' gives them. */
+function eulerYXZ(q: Quaternion): [number, number, number] {
+  const { x, y, z, w } = q;
+  const m13 = 2 * (x * z + w * y), m23 = 2 * (y * z - w * x), m33 = 1 - 2 * (x * x + y * y);
+  const m21 = 2 * (x * y + w * z), m22 = 1 - 2 * (x * x + z * z), m31 = 2 * (x * z - w * y), m11 = 1 - 2 * (y * y + z * z);
+  const s = Math.min(1, Math.max(-1, -m23));
+  const ax = sameAtan2(s, Math.sqrt(1 - s * s));
+  if (Math.abs(m23) < 0.9999999) return [ax, sameAtan2(m13, m33), sameAtan2(m21, m22)];
+  return [ax, sameAtan2(-m31, m11), 0];
 }

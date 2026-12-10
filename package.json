@@ -35,6 +35,7 @@
     "accept:depths": "playwright test --trace off tests/accept/depths.spec.ts",
     "accept:arena": "playwright test --trace off tests/accept/arena.spec.ts",
     "accept:skirmish": "playwright test --trace off tests/accept/skirmish.spec.ts",
+    "accept:saves": "playwright test --trace off tests/accept/saves.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts",
     "pages:build": "node tools/pages/build.ts"

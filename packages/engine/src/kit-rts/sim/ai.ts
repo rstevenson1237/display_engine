@@ -64,7 +64,7 @@ function findSpot(world: World, type: string, x: number, z: number): { x: number
     for (let k = 0; k < 16; k++) {
       const a = (k / 16) * Math.PI * 2;
       const sx = x + sameSin(a) * r, sz = z + sameCos(a) * r;
-      spots.push({ x: sx, z: sz, d: (sx - mx) ** 2 + (sz - mz) ** 2 });
+      spots.push({ x: sx, z: sz, d: (sx - mx) * (sx - mx) + (sz - mz) * (sz - mz) });
     }
     spots.sort((a, b) => a.d - b.d);
     for (const s of spots) {
@@ -83,7 +83,7 @@ function nearestEnemy(world: World, team: string, x: number, z: number): Entity 
       const side = sideOf(world, e);
       if (side === team || side === '' || !alive(world, e)) continue;
       const p = pos(world, e);
-      const d = (p.x - x) ** 2 + (p.z - z) ** 2;
+      const d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
       if (d < bestD) { bestD = d; best = e; }
     }
     if (best !== 0) return best;
@@ -172,7 +172,7 @@ export function aiThink(world: World, sideEntity: Entity): void {
       const enemy = nearestEnemy(world, team, bp.x, bp.z);
       if (enemy === 0 || !world.has(enemy, RtsUnit)) continue;
       const ep = pos(world, enemy);
-      if ((ep.x - bp.x) ** 2 + (ep.z - bp.z) ** 2 > ai.defend ** 2) continue;
+      if ((ep.x - bp.x) * (ep.x - bp.x) + (ep.z - bp.z) * (ep.z - bp.z) > ai.defend * ai.defend) continue;
       orderUnits(world, team, waiting, { order: 'attack-move', x: ep.x, z: ep.z });
       return;
     }

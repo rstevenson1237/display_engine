@@ -4,7 +4,7 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineEvent, defineResource, defineSystem, t, Transform, type Plugin,
+  defineCommand, defineComponent, defineEvent, defineResource, defineSystem, sameCos, sameHypot, sameSin, setYaw, t, Transform, type Plugin,
 } from 'display-engine/core';
 import { CharacterBody, physicsOf } from 'display-engine/physics';
 
@@ -64,7 +64,7 @@ export const walkSystem = defineSystem({
       const w = world.get(e, Walker)!;
       for (const c of walks) {
         if (c.player !== w.player) continue;
-        const length = Math.hypot(c.data.x, c.data.z);
+        const length = sameHypot(c.data.x, c.data.z);
         const k = length > 1 ? 1 / length : 1;
         w.dirX = c.data.x * k;
         w.dirZ = c.data.z * k;
@@ -87,10 +87,10 @@ export const fireSystem = defineSystem({
       s.wait = s.cooldown;
       s.shots += 1;
       const tr = world.get(e, Transform)!;
-      tr.rotation.setFromAxisAngle(UP, c.data.yaw + Math.PI);
+      setYaw(tr.rotation, c.data.yaw + Math.PI);
       eye.copy(tr.position).setY(tr.position.y + s.eyeHeight);
-      const cp = Math.cos(c.data.pitch);
-      aim.set(-Math.sin(c.data.yaw) * cp, Math.sin(c.data.pitch), -Math.cos(c.data.yaw) * cp);
+      const cp = sameCos(c.data.pitch);
+      aim.set(-sameSin(c.data.yaw) * cp, sameSin(c.data.pitch), -sameCos(c.data.yaw) * cp);
       const hit = physicsOf(world).ray(eye, aim, s.range, { exclude: e });
       const target = hit === null ? undefined : world.get(hit.entity, Target);
       const point = hit === null ? eye.clone().addScaledVector(aim, s.range) : hit.point.clone();

@@ -3,7 +3,9 @@
 // more than `crowd` of a team swing at one target at once, and the rest wait at `space` metres. Numbers are in KDL.
 
 import { Vector3 } from 'three';
-import { defineComponent, defineSystem, setYaw, t, Transform, type Entity, type World } from '../../core/index.ts';
+import {
+  defineComponent, defineSystem, sameHypot, setYaw, t, Transform, type Entity, type World,
+} from '../../core/index.ts';
 import { NavAgent, setGoal, stopAgent } from '../../nav/index.ts';
 import { Brain, defineMachine, Sight, type MachineContext } from '../../ai/index.ts';
 import { alive, Damaged, Health, hostile, Team } from '../../kit-common/sim/index.ts';
@@ -38,7 +40,7 @@ const stunned = (c: MachineContext): boolean => (c.world.get(c.entity, Melee)?.s
 
 function flat(world: World, a: Entity, b: Entity): number {
   const pa = world.get(a, Transform)!.position, pb = world.get(b, Transform)!.position;
-  return Math.hypot(pa.x - pb.x, pa.z - pb.z);
+  return sameHypot(pa.x - pb.x, pa.z - pb.z);
 }
 
 /** Stops the agent where it stands, with no speed left to turn it. */

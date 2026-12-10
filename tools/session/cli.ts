@@ -5,7 +5,9 @@
 //   npm run session -- help
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { playBundle, readBundle, type HeadlessGame } from 'display-engine/core';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 import { CHROMIUM_ARGS } from '../harness/browser.ts';
@@ -25,6 +27,8 @@ async function run(cmd: Command): Promise<number> {
       return screenshot(cmd);
     case 'checks':
       return checks(cmd.skipAccept);
+    case 'replay':
+      return replay(cmd);
     case 'content':
       return spawnSync('npm', ['run', '--silent', cmd.build ? 'content:build' : 'content:check'], { cwd: repoRoot, stdio: 'inherit' }).status ?? 1;
   }
@@ -46,6 +50,21 @@ async function screenshot(cmd: Extract<Command, { name: 'screenshot' }>): Promis
     await browser.close();
     await served.close();
   }
+}
+
+async function replay(cmd: Extract<Command, { name: 'replay' }>): Promise<number> {
+  const bundle = readBundle(JSON.parse(readFileSync(path.resolve(process.cwd(), cmd.bundle), 'utf8')) as unknown);
+  const example = cmd.example ?? bundle.game;
+  if (!listExamples().includes(example)) throw new UsageError(`No example "${example}". Run "npm run session -- examples".`);
+  const entry = path.join(repoRoot, 'examples', example, 'src', 'headless.ts');
+  if (!existsSync(entry)) throw new UsageError(`The example "${example}" has no src/headless.ts, so it cannot replay.`);
+  const { HEADLESS } = await import(pathToFileURL(entry).href) as { HEADLESS: HeadlessGame };
+  const result = playBundle(await HEADLESS.create(), bundle);
+  console.log(JSON.stringify({
+    game: example, from: bundle.start.tick, ticks: result.tick - bundle.start.tick, hash: result.hash,
+    expected: bundle.end.hash, matches: result.matches, firstMismatch: result.firstMismatch,
+  }));
+  return result.matches ? 0 : 1;
 }
 
 function checks(skipAccept: boolean): number {

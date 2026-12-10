@@ -5,7 +5,8 @@ import { CORE_COMPONENTS } from './components.ts';
 import { type CommandRecord } from './commands.ts';
 import { registerPlugins, type Plugin, type Registry } from './plugin.ts';
 import { orderSystems, TICK_STAGES, type FrameStage, type Stage, type System } from './schedule.ts';
-import { canonicalJson, fnv64, loadWorld, saveWorld, SNAPSHOT_FORMAT, type Snapshot } from './snapshot.ts';
+import { canonicalJson, fnv64, loadWorld, saveWorld, type Snapshot } from './snapshot.ts';
+import { migrateSnapshot, type MigrationNotes } from './migrate.ts';
 import { loadData, type CommandType, type DataOf, type EventType, type Schema } from './schema.ts';
 import { World } from './world.ts';
 
@@ -26,6 +27,21 @@ export interface SimOptions {
   tickRate?: number;
 }
 
+/** How `sim.restore` treats a snapshot made with other content (E15 design note 2.3). */
+export interface RestoreOptions {
+  /**
+   * `same` (default): the snapshot's content hash must match, and every saved name must be defined. For replays.
+   * `changed`: another content hash is allowed, and names no plugin defines are dropped. For saved games.
+   */
+  content?: 'same' | 'changed';
+}
+
+/** What a restore did. */
+export interface RestoreReport extends MigrationNotes {
+  /** True when the snapshot was made with other content than the sim runs. */
+  contentChanged: boolean;
+}
+
 export interface SendOptions {
   /** The player who sent the command. Default 0. */
   player?: number;
@@ -44,8 +60,15 @@ export interface Sim {
   on<S extends Schema>(type: EventType<S>, listener: (event: DataOf<S>) => void): () => void;
   /** The whole game as plain data. Only between ticks. */
   snapshot(): Snapshot;
-  /** Replaces the game with a snapshot. */
-  restore(snapshot: Snapshot): void;
+  /** Replaces the game with a snapshot, migrating it to today's versions first. */
+  restore(snapshot: Snapshot, options?: RestoreOptions): RestoreReport;
+  /**
+   * While false, `send` drops commands instead of queueing them (counted in `dropped`); `replay` still queues. Playing a
+   * replay in the page turns it off so live input cannot change the run. Default true.
+   */
+  liveInput: boolean;
+  /** Commands `send` dropped while `liveInput` was off. */
+  readonly dropped: number;
   /** The FNV-1a 64-bit hash of the snapshot as canonical JSON, as 16 hexadecimal digits. */
   hash(): string;
   /** Every command sent to this sim, as `[tick, player, command name, data]`. */
@@ -78,6 +101,7 @@ export function createSim(options: SimOptions = {}): Sim {
   const tickStages: (readonly System[])[] = TICK_STAGES.map((s) => order.get(s) ?? []);
   const listeners = new Map<string, ((event: unknown) => void)[]>();
   let inTick = false;
+  let dropped = 0;
 
   const notify = (): void => {
     const fresh = world.eventLog.takeFresh();
@@ -116,10 +140,14 @@ export function createSim(options: SimOptions = {}): Sim {
       for (let i = 0; i < n; i++) runOne();
     },
 
+    liveInput: true,
+    get dropped() { return dropped; },
+
     send(type, data, sendOptions = {}) {
       if (!registry.commands.has(type.name)) {
         throw new Error(`command ${type.name} is not registered: add it to a plugin's commands`);
       }
+      if (!sim.liveInput) { dropped++; return; }
       world.commandQueue.send(type, data, sendOptions.player ?? 0, inTick ? world.tick + 1 : world.tick);
     },
 
@@ -142,21 +170,23 @@ export function createSim(options: SimOptions = {}): Sim {
       return snap;
     },
 
-    restore(snapshot) {
+    restore(given, restoreOptions = {}) {
       if (inTick) throw new Error('sim.restore is only possible between ticks');
-      if (snapshot.format !== SNAPSHOT_FORMAT) {
-        throw new Error(`cannot restore: snapshot format ${snapshot.format}, this engine reads ${SNAPSHOT_FORMAT}`);
-      }
+      const lenient = restoreOptions.content === 'changed';
       const contentHash = contentHashNow();
-      if (snapshot.content !== contentHash) {
-        throw new Error(`cannot restore: the snapshot was made with content ${snapshot.content || '(none)'}, `
+      const contentChanged = given.content !== contentHash;
+      if (contentChanged && !lenient) {
+        throw new Error(`cannot restore: the snapshot was made with content ${given.content || '(none)'}, `
           + `this sim runs ${contentHash || '(none)'}`);
       }
+      const { snapshot, notes } = migrateSnapshot(given, registry, lenient ? 'drop' : 'error');
       loadWorld(world, registry, snapshot);
       for (const p of plugins) {
         if (p.load !== undefined && snapshot.plugins[p.name] !== undefined) p.load(sim, snapshot.plugins[p.name]);
       }
-      for (const p of plugins) p.restored?.(sim);
+      const report: RestoreReport = { contentChanged, ...notes };
+      for (const p of plugins) p.restored?.(sim, report);
+      return report;
     },
 
     hash() {
@@ -173,7 +203,7 @@ export function createSim(options: SimOptions = {}): Sim {
         if (type === undefined) throw new Error(`cannot replay command "${name}": no plugin defines it`);
         const next = inTick ? world.tick + 1 : world.tick;
         if (tick < next) throw new Error(`cannot replay command "${name}" for tick ${tick}: that tick has started`);
-        world.commandQueue.send(type, loadData(type.schema, json, `command ${name}`), player, tick);
+        world.commandQueue.schedule(type, loadData(type.schema, json, `command ${name}`), player, tick);
       }
     },
 

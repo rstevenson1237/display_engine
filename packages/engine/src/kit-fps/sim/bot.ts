@@ -5,7 +5,9 @@
 // same commands. Tests run it every tick, a page once a frame.
 
 import { Vector3 } from 'three';
-import { Transform, type CommandType, type Entity, type Schema, type World } from '../../core/index.ts';
+import {
+  sameAtan2, sameHypot, Transform, type CommandType, type Entity, type Schema, type World,
+} from '../../core/index.ts';
 import { findByName, LevelAnchors, LevelState } from '../../content/index.ts';
 import { physicsOf } from '../../physics/index.ts';
 import { navOf, type GridPoint } from '../../nav/index.ts';
@@ -88,7 +90,7 @@ export class FpsBot {
       this.#plan(world, at, goal);
       this.#level = level;
     }
-    if (Math.hypot(goal.x - at.x, goal.z - at.z) <= this.#o.near * 2) {
+    if (sameHypot(goal.x - at.x, goal.z - at.z) <= this.#o.near * 2) {
       this.state = 'arrived';
       this.#walk(send, 0, 0);
       return;
@@ -109,7 +111,7 @@ export class FpsBot {
 
     while (this.#at < this.#path.length) {
       const p = this.#path[this.#at]!;
-      if (Math.hypot(p.x - at.x, p.z - at.z) <= this.#o.near) { this.#at++; continue; }
+      if (sameHypot(p.x - at.x, p.z - at.z) <= this.#o.near) { this.#at++; continue; }
       this.state = 'walking';
       this.#walkTo(send, at, p.x, p.z);
       return;
@@ -142,15 +144,15 @@ export class FpsBot {
 
   #aimAt(p: Vector3, lift: number): void {
     to.copy(p).setY(p.y + lift).sub(eye);
-    this.yaw = Math.atan2(-to.x, -to.z);
-    this.pitch = Math.atan2(to.y, Math.hypot(to.x, to.z));
+    this.yaw = sameAtan2(-to.x, -to.z);
+    this.pitch = sameAtan2(to.y, sameHypot(to.x, to.z));
   }
 
   #walkTo(send: BotSend, at: Vector3, x: number, z: number): void {
     const dx = x - at.x, dz = z - at.z;
-    const d = Math.hypot(dx, dz);
+    const d = sameHypot(dx, dz);
     if (d < 1e-6) { this.#walk(send, 0, 0); return; }
-    this.yaw = Math.atan2(-dx, -dz);
+    this.yaw = sameAtan2(-dx, -dz);
     this.pitch = 0;
     this.#walk(send, dx / d, dz / d);
   }

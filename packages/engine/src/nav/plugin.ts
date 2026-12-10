@@ -3,8 +3,7 @@
 
 import { Vector3 } from 'three';
 import {
-  createData, defineResource, defineSystem, Origin, t, Transform, type Entity, type Plugin, type Sim, type World,
-  sameAtan2, setYaw,
+  createData, defineResource, defineSystem, fnv64, Origin, sameAtan2, sameCos, sameHypot, sameSin, setYaw, t, Transform, type Entity, type Plugin, type Sim, type World,
 } from '../core/index.ts';
 import { ContentRef, defineAction } from '../content/index.ts';
 import { DungeonMap, dungeonPlan, Grounds } from '../procgen/gen/index.ts';
@@ -56,18 +55,30 @@ export class NavState {
     return undefined;
   }
 
+  /** What a bake depends on: the solids, the areas, dungeon maps and terrain. */
+  #keyOf(world: World, list = solids(world, this.ctx)): string {
+    const terrains = this.ctx.hasTerrain ? [...world.resource(Grounds).keys()].join(',') : '';
+    const dungeons = this.ctx.hasTerrain ? world.query(DungeonMap).entities().filter((e) => world.get(e, DungeonMap)!.navCell > 0) : [];
+    return `${solidsKey(list)}#${world.query(NavGridArea).entities().join(',')}#${dungeons.join(',')}`
+      + `#${world.query(NavMeshArea).entities().join(',')}#${terrains}`;
+  }
+
+  /** True when the world's areas and solids are the ones the last bake saved in `NavVersions`. */
+  bakedNow(world: World): boolean {
+    return world.resource(NavVersions).baked === fnv64(this.#keyOf(world));
+  }
+
   /** Bakes every area now if anything changed. Systems call it; tests may too. */
   bake(world: World): void {
     const list = solids(world, this.ctx);
-    const terrains = this.ctx.hasTerrain ? [...world.resource(Grounds).keys()].join(',') : '';
-    const dungeons = this.ctx.hasTerrain ? world.query(DungeonMap).entities().filter((e) => world.get(e, DungeonMap)!.navCell > 0) : [];
-    const key = `${solidsKey(list)}#${world.query(NavGridArea).entities().join(',')}#${dungeons.join(',')}`
-      + `#${world.query(NavMeshArea).entities().join(',')}#${terrains}`;
+    const key = this.#keyOf(world, list);
     if (!this.dirty && key === this.#key) return;
+    const dungeons = this.ctx.hasTerrain ? world.query(DungeonMap).entities().filter((e) => world.get(e, DungeonMap)!.navCell > 0) : [];
     this.dirty = false;
     this.#key = key;
     // Fresh grids start at version 0, so the saved versions start over too.
     world.resource(NavVersions).grids = [];
+    world.resource(NavVersions).baked = fnv64(key);
     for (const g of this.grids.values()) this.flows.forget(g);
     this.grids.clear();
     for (const m of this.meshes.values()) m.dispose();
@@ -170,6 +181,12 @@ export const navBakeSystem = defineSystem({
  */
 export const NavVersions = defineResource('NavVersions', {
   grids: t.list(t.struct({ area: t.entity(), version: t.int(0) })),
+  /**
+   * The hash of what the last bake depended on. A game saved after its areas or solids changed but before the next
+   * bake, as a replay that starts as a level loads is, bakes in its first tick after a restore too, as the unbroken run
+   * did (E15).
+   */
+  baked: t.str('').state(),
 });
 
 /** Marks the cells each obstacle covers; with `bump`, a grid whose cover changed counts a new version. */
@@ -197,7 +214,7 @@ function coverObstacles(world: World, nav: NavState, bump: boolean): void {
         for (let cx = cx0; cx <= cx1; cx++) {
           const i = cz * grid.width + cx;
           const dx = grid.centerX(i) - p.x, dz = grid.centerZ(i) - p.z;
-          const inside = box ? Math.abs(dx) <= hx && Math.abs(dz) <= hz : Math.hypot(dx, dz) <= r;
+          const inside = box ? Math.abs(dx) <= hx && Math.abs(dz) <= hz : sameHypot(dx, dz) <= r;
           if (inside) cover[i] = cover[i]! + 1;
         }
       }
@@ -294,7 +311,7 @@ export const navFollowSystem = defineSystem({
       if (!a.moving) { a.wanted.set(0, 0, 0); continue; }
       if (a.replan) { a.wanted.set(0, 0, 0); continue; }
       const p = world.get(e, Transform)!.position;
-      const toGoal = Math.hypot(a.goal.x - p.x, a.goal.z - p.z);
+      const toGoal = sameHypot(a.goal.x - p.x, a.goal.z - p.z);
       if (toGoal <= a.arrive) { arrive(world, e); continue; }
       const slow = Math.min(1, toGoal / Math.max(1e-6, a.speed * 0.3));
       if (a.mode === 'flow') {
@@ -311,7 +328,7 @@ export const navFollowSystem = defineSystem({
           const near = grid.nearestOpen(own);
           if (near < 0 || near === own) { fail(world, e); continue; }
           const dx = grid.centerX(near) - p.x, dz = grid.centerZ(near) - p.z;
-          const len = Math.hypot(dx, dz) || 1;
+          const len = sameHypot(dx, dz) || 1;
           dir.x = dx / len; dir.z = dz / len;
         }
         a.wanted.set(dir.x * a.speed * slow, 0, dir.z * a.speed * slow);
@@ -320,11 +337,11 @@ export const navFollowSystem = defineSystem({
       // Path and mesh agents: move past waypoints that are close, then head for the next.
       const reach = Math.max(a.radius, a.speed * dt);
       while (a.waypoint < a.path.length - 1
-        && Math.hypot(a.path[a.waypoint]!.x - p.x, a.path[a.waypoint]!.z - p.z) <= reach) a.waypoint++;
+        && sameHypot(a.path[a.waypoint]!.x - p.x, a.path[a.waypoint]!.z - p.z) <= reach) a.waypoint++;
       const target = a.path[a.waypoint];
       if (target === undefined) { fail(world, e); continue; }
       const dx = target.x - p.x, dz = target.z - p.z;
-      const len = Math.hypot(dx, dz);
+      const len = sameHypot(dx, dz);
       if (a.waypoint === a.path.length - 1 && len <= a.arrive) {
         // The end of a partial path: stop there. A complete path ends at the goal and arrives above.
         stopAgent(world, e);
@@ -349,13 +366,13 @@ export const navMoveSystem = defineSystem({
       const v = a.velocity;
       if (a.accel > 0) {
         const dx = a.wanted.x - v.x, dy = a.wanted.y - v.y, dz = a.wanted.z - v.z;
-        const len = Math.hypot(dx, dy, dz), max = a.accel * dt;
+        const len = sameHypot(dx, dy, dz), max = a.accel * dt;
         if (len <= max) v.copy(a.wanted);
         else v.set(v.x + (dx / len) * max, v.y + (dy / len) * max, v.z + (dz / len) * max);
       } else {
         v.copy(a.wanted);
       }
-      const flat = Math.hypot(v.x, v.z);
+      const flat = sameHypot(v.x, v.z);
       if (flat > a.speed) { v.x *= a.speed / flat; v.z *= a.speed / flat; }
       const tr = world.get(e, Transform)!;
       const body = hasBody ? world.get(e, CharacterBody) : undefined;
@@ -444,8 +461,8 @@ export const navDebugSystem = defineSystem({
       const p = world.get(e, Transform)!.position, r = world.get(e, NavObstacle)!.radius;
       for (let k = 0; k < 16; k++) {
         const t0 = (k / 16) * Math.PI * 2, t1 = ((k + 1) / 16) * Math.PI * 2;
-        line(a.set(p.x + Math.sin(t0) * r, p.y + lift, p.z + Math.cos(t0) * r),
-          b.set(p.x + Math.sin(t1) * r, p.y + lift, p.z + Math.cos(t1) * r), 0xe0a030);
+        line(a.set(p.x + sameSin(t0) * r, p.y + lift, p.z + sameCos(t0) * r),
+          b.set(p.x + sameSin(t1) * r, p.y + lift, p.z + sameCos(t1) * r), 0xe0a030);
       }
     }
   },
@@ -530,6 +547,7 @@ export async function navPlugin(): Promise<NavPlugin> {
       nav.flows.clear();
       const versions = sim.world.resource(NavVersions).grids.map((r) => ({ ...r }));
       nav.dirty = true;
+      if (!nav.bakedNow(sim.world)) return;
       nav.bake(sim.world);
       sim.world.resource(NavVersions).grids = versions;
       // The obstacles as they stood, and each grid's version as saved, so no agent sees a change that did not happen.

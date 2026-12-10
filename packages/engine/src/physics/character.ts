@@ -3,7 +3,7 @@
 // Rapier: the physics world hands it a caster.
 
 import { Vector3 } from 'three';
-import { sameCos, type DataOf } from '../core/index.ts';
+import { sameCos, sameHypot, type DataOf } from '../core/index.ts';
 import { type CharacterBody } from './components.ts';
 
 export type CharacterData = DataOf<(typeof CharacterBody)['schema']>;
@@ -165,8 +165,8 @@ export function stepCharacter(caster: CharacterCaster, body: CharacterData, feet
       const down = caster.cast(s.stepped, DOWN, rise + body.stepHeight + skin);
       if (down !== null) {
         const groundY = walkable(down, s.stepped);
-        const plainGone = Math.hypot(s.plain.x - s.start.x, s.plain.z - s.start.z);
-        const steppedGone = Math.hypot(s.stepped.x - s.start.x, s.stepped.z - s.start.z);
+        const plainGone = sameHypot(s.plain.x - s.start.x, s.plain.z - s.start.z);
+        const steppedGone = sameHypot(s.stepped.x - s.start.x, s.stepped.z - s.start.z);
         if (groundY !== null && groundY - s.start.y <= body.stepHeight + skin && steppedGone > plainGone + 1e-4) {
           s.stepped.y -= drop(down);
           s.plain.copy(s.stepped);

@@ -1,6 +1,6 @@
 // Reload during development (data contract 5.8): apply newly compiled content to a running sim, between ticks.
 
-import { Origin, type Entity, type Sim } from '../core/index.ts';
+import { Origin, type Component, type Entity, type Sim, type World } from '../core/index.ts';
 import { hasEntityField, type Partial } from './decode.ts';
 import { type CompiledContent, type ComponentsRecord, type PrefabRecord } from './kinds.ts';
 import { LevelState, loadLevel } from './level.ts';
@@ -70,15 +70,35 @@ export function reloadContent(sim: Sim, next: CompiledContent): ReloadResult {
         world.add(e, c, loadComponent(c, now as Partial, resolve));
         continue;
       }
-      const fresh = loadComponent(c, now as Partial, () => 0) as Record<string, unknown>;
-      for (const [key, field] of Object.entries(c.schema)) {
-        if (field.isState) continue;
-        if (field.kind === 'struct' || field.kind === 'list' || field.kind === 'maybe') {
-          if (hasEntityField({ [key]: field })) continue;
-        }
-        live[key] = fresh[key];
-      }
+      writeConfig(c, live, now as Partial);
     }
   }
   return result;
+}
+
+/** Writes a component's config fields from built content data; state fields and entity references stay. */
+function writeConfig(c: Component, live: Record<string, unknown>, built: Partial): void {
+  const fresh = loadComponent(c, built, () => 0) as Record<string, unknown>;
+  for (const [key, field] of Object.entries(c.schema)) {
+    if (field.isState) continue;
+    if (field.kind === 'struct' || field.kind === 'list' || field.kind === 'maybe') {
+      if (hasEntityField({ [key]: field })) continue;
+    }
+    live[key] = fresh[key];
+  }
+}
+
+/**
+ * After restoring a save made with other content (E15 design note 2.3): fits the level state's rule lists to the
+ * level's rules today, keeping the flags of the rules that remain. Live entities keep the values they were saved with:
+ * a config field may have been set by code that spawned the entity, which no content records, so today's prefabs
+ * apply to entities made from now on.
+ */
+export function fitLevelState(world: World): void {
+  const { content } = contentOf(world);
+  const state = world.resource(LevelState);
+  const level = state.level === '' ? undefined : content.level(state.level);
+  if (level === undefined) return;
+  state.fired = level.rules.map((_, i) => state.fired[i] ?? false);
+  state.enabled = level.rules.map((r, i) => (i < state.enabled.length ? state.enabled[i]! : r.enabled));
 }

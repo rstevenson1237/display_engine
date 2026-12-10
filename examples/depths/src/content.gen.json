@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "0ec6660f77eb7f85",
+  "hash": "9aa18dce6010f9c2",
   "kinds": {
     "action": {
       "back": {
@@ -1362,7 +1362,7 @@
                   0,
                   1,
                   0,
-                  6.123233995736766e-17
+                  6.12323399538461e-17
                 ]
               }
             },
@@ -2829,6 +2829,18 @@
             "type": "button"
           },
           {
+            "do": "save",
+            "target": "quick",
+            "text": "pause-save",
+            "type": "button"
+          },
+          {
+            "do": "load",
+            "target": "quick",
+            "text": "pause-load",
+            "type": "button"
+          },
+          {
             "do": "open",
             "target": "settings",
             "text": "main-settings",
@@ -3347,6 +3359,7 @@
       "hud-charges": "Wand: {ammo}",
       "hud-enemies": "Ghouls near: {enemies}",
       "hud-items": "Carrying: {items}",
+      "load-failed": "Not loaded: {reason}",
       "loading-title": "Descending",
       "main-controls": "Controls",
       "main-play": "Descend",
@@ -3354,12 +3367,16 @@
       "main-story": "Three levels down, each built from a map: a crypt from a dungeon file, twenty rooms from a seed, and a hall from a 3D scene. Find the way out of each.",
       "main-title": "The Depths",
       "name-ghoul": "Ghoul",
+      "pause-load": "Load game",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
+      "pause-save": "Save game",
       "pause-title": "Paused",
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
+      "save-done": "Game saved.",
+      "save-failed": "Not saved: {reason}",
       "setting-captions": "Captions for sounds",
       "setting-fire-toggle": "Press once to keep firing",
       "setting-quality": "Graphics quality",

@@ -174,6 +174,13 @@ export function rtsControls(input: InputPlugin, options: RtsControlsOptions = {}
     client(e) {
       engine = e;
       return {
+        // A loaded save or a replay brings other entities: the selection and the groups named the old ones (E15).
+        restored() {
+          team = teamOfPlayer(e.world, player);
+          selection = [];
+          groups.clear();
+          mode = { kind: 'normal' };
+        },
         frameStart(dt) {
           clock += dt;
           const w = e.world;

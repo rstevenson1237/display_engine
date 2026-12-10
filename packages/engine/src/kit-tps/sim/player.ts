@@ -4,7 +4,7 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineSystem, sameAtan2, setYaw, t, Transform, wrapAngle as wrap, type Entity, type World,
+  defineCommand, defineComponent, defineSystem, sameAtan2, sameHypot, setYaw, t, Transform, wrapAngle as wrap, type Entity, type World,
 } from '../../core/index.ts';
 import { CharacterBody } from '../../physics/index.ts';
 import { alive, Died, Health, hostile, PlayerDied } from '../../kit-common/sim/index.ts';
@@ -51,7 +51,7 @@ function candidates(world: World, player: Entity, range: number): { e: Entity; d
   for (const e of world.query(Health, Transform)) {
     if (e === player || !alive(world, e) || !hostile(world, player, e)) continue;
     const p = world.get(e, Transform)!.position;
-    const d = Math.hypot(p.x - at.x, p.z - at.z);
+    const d = sameHypot(p.x - at.x, p.z - at.z);
     if (d <= range) out.push({ e, d, p });
   }
   return out;
@@ -90,7 +90,7 @@ export const tpsMoveSystem = defineSystem({
       if (!p.placed) { p.facing = headingOf(world, e); p.placed = true; }
       for (const c of moves) {
         if (c.player !== p.player) continue;
-        const length = Math.hypot(c.data.x, c.data.z);
+        const length = sameHypot(c.data.x, c.data.z);
         const k = length > 1 ? 1 / length : 1;
         p.dirX = c.data.x * k;
         p.dirZ = c.data.z * k;

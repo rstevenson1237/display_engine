@@ -6,16 +6,22 @@ import { type CommandsSave } from './commands.ts';
 import { type RandomState } from './random.ts';
 import { loadData, saveData, type DataOf, type SaveValue, type Schema } from './schema.ts';
 import { type Registry } from './plugin.ts';
+import { currentVersions } from './migrate.ts';
 import { type Store, type World } from './world.ts';
 
 /** The snapshot format number. A change to the shape below adds 1. */
-export const SNAPSHOT_FORMAT = 1;
+export const SNAPSHOT_FORMAT = 2;
 
 /** A whole game as plain data that `JSON.stringify` can write. */
 export interface Snapshot {
   format: number;
   /** The hash of the content the game was running. */
   content: string;
+  /**
+   * Schema versions above 1, keyed `component:<name>`, `resource:<name>`, `command:<name>` and `plugin:<name>`. Missing
+   * means version 1. Added in format 2 (E15).
+   */
+  versions: Record<string, number>;
   tick: number;
   random: Record<string, RandomState>;
   entities: EntitiesSave;
@@ -54,6 +60,7 @@ export function saveWorld(world: World, registry: Registry, content: string): Sn
   return {
     format: SNAPSHOT_FORMAT,
     content,
+    versions: currentVersions(registry),
     tick: world.tick,
     random: world.streams.save(),
     entities: world.entitiesAlloc.save(),

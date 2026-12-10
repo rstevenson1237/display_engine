@@ -4,7 +4,7 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineEvent, defineResource, defineSystem, t, Transform, type Plugin,
+  defineCommand, defineComponent, defineEvent, defineResource, defineSystem, sameAtan2, sameHypot, setYaw, t, Transform, type Plugin,
 } from 'display-engine/core';
 import { CharacterBody, Trigger } from 'display-engine/physics';
 
@@ -49,7 +49,7 @@ export const runSystem = defineSystem({
       const r = world.get(e, Runner)!;
       for (const c of walks) {
         if (c.player !== r.player) continue;
-        const length = Math.hypot(c.data.x, c.data.z);
+        const length = sameHypot(c.data.x, c.data.z);
         const k = length > 1 ? 1 / length : 1;
         r.dirX = c.data.x * k;
         r.dirZ = c.data.z * k;
@@ -57,7 +57,7 @@ export const runSystem = defineSystem({
       const body = world.get(e, CharacterBody)!;
       body.move.set(r.dirX * r.speed, 0, r.dirZ * r.speed);
       if (jumps.some((c) => c.player === r.player)) body.jump = true;
-      if (r.dirX !== 0 || r.dirZ !== 0) world.get(e, Transform)!.rotation.setFromAxisAngle(UP, Math.atan2(r.dirX, r.dirZ));
+      if (r.dirX !== 0 || r.dirZ !== 0) setYaw(world.get(e, Transform)!.rotation, sameAtan2(r.dirX, r.dirZ));
     }
   },
 });

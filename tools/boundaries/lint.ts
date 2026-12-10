@@ -10,7 +10,7 @@
 import ts from 'typescript';
 import path from 'node:path';
 import {
-  BANNED_GLOBALS, BANNED_MATH, ENGINE_AREAS, KITS, LAYERS, THREE_MATHS, type Area, type Layer,
+  BANNED_GLOBALS, BANNED_MATH, BANNED_METHODS, ENGINE_AREAS, KITS, LAYERS, SAME_MATHS_FILES, THREE_MATHS, type Area, type Layer,
 } from './config.ts';
 
 export interface SourceFile {
@@ -24,7 +24,7 @@ export interface Violation {
   line: number;
   column: number;
   rule: 'unknown-module' | 'layer' | 'sim-imports-client' | 'kit-to-kit' | 'cross-package' | 'sim-global'
-    | 'sim-three' | 'sim-module-state';
+    | 'sim-three' | 'sim-module-state' | 'sim-maths';
   message: string;
 }
 
@@ -96,6 +96,7 @@ export function lintFile(file: SourceFile): Violation[] {
   }
 
   const simRules = place.sim && !isTestFile(file.path);
+  const sameMathsFile = SAME_MATHS_FILES.has(file.path);
 
   // Imports and re-exports.
   const checkSpecifier = (node: ts.Node, specifier: string, clause?: ts.ImportClause): void => {
@@ -159,8 +160,21 @@ export function lintFile(file: SourceFile): Violation[] {
         }
       }
       if (ts.isPropertyAccessExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'Math'
-        && !declared.has('Math') && Object.hasOwn(BANNED_MATH, node.name.text)) {
-        report(node, 'sim-global', `simulation code may not use Math.${node.name.text}: ${BANNED_MATH[node.name.text]}`);
+        && !declared.has('Math') && Object.hasOwn(BANNED_MATH, node.name.text)
+        && !(sameMathsFile && node.name.text !== 'random')) {
+        report(node, node.name.text === 'random' ? 'sim-global' : 'sim-maths',
+          `simulation code may not use Math.${node.name.text}: ${BANNED_MATH[node.name.text]}`);
+      }
+      if (!sameMathsFile && ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+        && Object.hasOwn(BANNED_METHODS, node.expression.name.text)) {
+        const name = node.expression.name.text;
+        report(node.expression.name, 'sim-maths', `simulation code may not call .${name}(): three.js uses Math.sin or`
+          + ` Math.atan2 inside, which Node and browsers round differently. Use ${BANNED_METHODS[name]} from display-engine/core`);
+      }
+      if (!sameMathsFile && ts.isBinaryExpression(node) && (node.operatorToken.kind === ts.SyntaxKind.AsteriskAsteriskToken
+        || node.operatorToken.kind === ts.SyntaxKind.AsteriskAsteriskEqualsToken)) {
+        report(node.operatorToken, 'sim-maths', 'simulation code may not use **: Node and browsers may round powers'
+          + ' differently. Multiply instead (x * x)');
       }
       if (ts.isVariableStatement(node) && node.parent === sf
         && (node.declarationList.flags & (ts.NodeFlags.Let | ts.NodeFlags.Const)) !== ts.NodeFlags.Const) {

@@ -2,7 +2,7 @@
 // units, gathering and depositing, and standing new things on the ground.
 
 import { Vector3 } from 'three';
-import { defineSystem, Transform, type Entity, type World } from '../../core/index.ts';
+import { defineSystem, sameTan, Transform, type Entity, type World } from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { NavAgent, NavObstacle, navOf, NavRef, setGoal, stopAgent } from '../../nav/index.ts';
 import { alive, Health, Team } from '../../kit-common/sim/index.ts';
@@ -56,7 +56,7 @@ export function canPlace(world: World, type: string, x: number, z: number): Plac
     const h = groundAt(world, cx!, cz!) ?? 0;
     lo = Math.min(lo, h); hi = Math.max(hi, h); sum += h;
   }
-  if (hi - lo > MAX_RISE || hi - lo > Math.tan(s.slope) * Math.min(size.x, size.z)) return { ok: false, reason: 'slope' };
+  if (hi - lo > MAX_RISE || hi - lo > sameTan(s.slope) * Math.min(size.x, size.z)) return { ok: false, reason: 'slope' };
   for (const e of world.query(RtsBuilding, Transform)) {
     if (!alive(world, e)) continue;
     const p = world.get(e, Transform)!.position;
@@ -212,7 +212,7 @@ export function nearestNode(world: World, resource: string, x: number, z: number
     const node = world.get(n, ResourceNode)!;
     if (node.amount <= 0 || (resource !== '' && node.resource !== resource)) continue;
     const p = world.get(n, Transform)!.position;
-    const d = Math.sqrt((p.x - x) ** 2 + (p.z - z) ** 2);
+    const d = Math.sqrt((p.x - x) * (p.x - x) + (p.z - z) * (p.z - z));
     if (d < bestD) { bestD = d; best = n; }
   }
   return best;

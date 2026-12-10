@@ -3,7 +3,7 @@
 // sweeps each tick so it never passes through a wall.
 
 import { Quaternion, Vector3 } from 'three';
-import { defineSystem, Transform, type Entity, type World } from '../../core/index.ts';
+import { defineSystem, rotateAxisAngle, sameCos, sameSin, Transform, type Entity, type World } from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { physicsOf } from '../../physics/index.ts';
 import { Armed, Projectile, Shot, WeaponKind } from './components.ts';
@@ -43,8 +43,8 @@ function scatter(world: World, dir: Vector3, spread: number, out: Vector3): Vect
   const around = world.random() * Math.PI * 2;
   side.crossVectors(dir, Math.abs(dir.y) > 0.99 ? FORWARD : UP).normalize();
   up.crossVectors(side, dir).normalize();
-  side.multiplyScalar(Math.cos(around)).addScaledVector(up, Math.sin(around));
-  return out.applyAxisAngle(side, angle).normalize();
+  side.multiplyScalar(sameCos(around)).addScaledVector(up, sameSin(around));
+  return rotateAxisAngle(out, side, angle).normalize();
 }
 
 /**

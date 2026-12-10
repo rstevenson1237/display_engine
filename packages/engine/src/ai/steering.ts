@@ -1,7 +1,7 @@
 // Steering and separation (docs/design/E10-navigation-and-ai.md section 3.1). Runs between nav's `nav-follow`, which
 // sets each agent's wanted velocity from its path, and `nav-move`, which applies it.
 
-import { defineComponent, SpatialHash, t, Transform, type Entity, type World } from '../core/index.ts';
+import { defineComponent, sameHypot, SpatialHash, t, Transform, type Entity, type World } from '../core/index.ts';
 import { arrive, NavAgent } from '../nav/index.ts';
 
 /** Keeps an agent apart from others and lets a crowd stop round its goal. Needs a `nav-agent`. */
@@ -61,7 +61,7 @@ export function steer(world: World, scratch: SteerScratch): void {
     const key = `${a.goal.x},${a.goal.z}`;
     const count = (crowds.get(key) ?? 0) + 1;
     const disc = a.arrive + spacing * (Math.sqrt((count * 1.6) / Math.PI) + 0.5);
-    const inDisc = Math.hypot(a.goal.x - p.x, a.goal.z - p.z) <= disc;
+    const inDisc = sameHypot(a.goal.x - p.x, a.goal.z - p.z) <= disc;
     hash.near(p.x, p.z, reachMax, (other: Entity, d2, ox, oz) => {
       if (other === e || stop) return;
       const b = world.get(other, NavAgent)!;

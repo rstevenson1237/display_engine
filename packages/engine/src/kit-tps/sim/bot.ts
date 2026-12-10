@@ -4,7 +4,7 @@
 // same commands; tests run it every tick, a page once a frame.
 
 import {
-  sameAtan2, Transform, wrapAngle as wrap, type CommandType, type Entity, type Schema, type World,
+  sameAtan2, sameHypot, Transform, wrapAngle as wrap, type CommandType, type Entity, type Schema, type World,
 } from '../../core/index.ts';
 import { findByName } from '../../content/index.ts';
 import { CharacterBody } from '../../physics/index.ts';
@@ -62,7 +62,7 @@ export class TpsBot {
       const a = attackOf(world, e)!;
       const q = world.get(e, Transform)!.position;
       const dx = at.x - q.x, dz = at.z - q.z;
-      const d = Math.hypot(dx, dz);
+      const d = sameHypot(dx, dz);
       if (d - radius > a.reach + this.#o.margin) continue;
       const off = Math.abs(wrap(sameAtan2(dx, dz) - world.get(e, Melee)!.aim));
       if (off > a.arc / 2 + 0.6) continue;
@@ -70,11 +70,11 @@ export class TpsBot {
       az += dz / Math.max(d, 1e-3);
       threats++;
     }
-    if (threats > 0 && Math.hypot(ax, az) > 1e-3) {
+    if (threats > 0 && sameHypot(ax, az) > 1e-3) {
       if (!this.#dodging) this.counts.dodges++;
       this.#dodging = true;
       this.state = 'dodging';
-      const length = Math.hypot(ax, az);
+      const length = sameHypot(ax, az);
       this.#walk(send, ax / length, az / length);
       return;
     }
@@ -84,7 +84,7 @@ export class TpsBot {
     if (nearest === 0) {
       this.state = 'waiting';
       const [hx, hz] = this.#o.home;
-      const d = Math.hypot(hx - at.x, hz - at.z);
+      const d = sameHypot(hx - at.x, hz - at.z);
       if (d > 0.5) this.#walk(send, (hx - at.x) / d, (hz - at.z) / d);
       else this.#walk(send, 0, 0);
       return;
@@ -100,7 +100,7 @@ export class TpsBot {
     const target = p.target !== 0 && alive(world, p.target) ? p.target : nearest;
     const q = world.get(target, Transform)!.position;
     this.yaw = headingTo(at, q) - Math.PI;
-    const d = Math.hypot(q.x - at.x, q.z - at.z);
+    const d = sameHypot(q.x - at.x, q.z - at.z);
     const reach = attackOf(world, player)?.reach ?? 1.5;
     const targetRadius = world.get(target, CharacterBody)?.radius ?? 0;
     if (d - targetRadius > reach * 0.75) {
@@ -124,7 +124,7 @@ export class TpsBot {
     for (const e of world.query(TpsEnemy, Transform)) {
       if (!alive(world, e) || world.get(e, Health)?.dead === true) continue;
       const q = world.get(e, Transform)!.position;
-      const d = Math.hypot(q.x - at.x, q.z - at.z);
+      const d = sameHypot(q.x - at.x, q.z - at.z);
       if (d < bestD) { best = e; bestD = d; }
     }
     return best;

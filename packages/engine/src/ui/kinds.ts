@@ -45,14 +45,17 @@ export const SettingKind = defineKind('setting', {
 
 export const ITEM_TYPES = ['button', 'setting', 'binding', 'heading', 'label', 'bar'] as const;
 export const ITEM_DOES = [
-  'none', 'open', 'back', 'resume', 'play', 'restart', 'menu', 'reset-bindings', 'reset-settings', 'event',
+  'none', 'open', 'back', 'resume', 'play', 'restart', 'menu', 'reset-bindings', 'reset-settings', 'event', 'save', 'load',
 ] as const;
 export const ANCHORS = ['top-left', 'top', 'top-right', 'bottom-left', 'bottom', 'bottom-right', 'center'] as const;
 
 const item = t.struct({
   type: t.oneOf(...ITEM_TYPES),
   text: t.ref('text', ''),
-  /** A screen for `open`, a setting for `setting`, an action or axis for `binding`, a level for `play`, an event name. */
+  /**
+   * A screen for `open`, a setting for `setting`, an action or axis for `binding`, a level for `play`, an event name,
+   * or a save slot for `save` and `load` (E15; default `quick`).
+   */
   target: t.str(''),
   do: t.oneOf(...ITEM_DOES),
   /** The reactive value a `bar` shows (0 to 1). */

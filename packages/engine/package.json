@@ -22,6 +22,8 @@
     "./procgen/serve": "./src/procgen/serve.ts",
     "./ui": "./src/ui/index.ts",
     "./audio": "./src/audio/index.ts",
+    "./save": "./src/save/index.ts",
+    "./debug": "./src/debug/index.ts",
     "./nav": "./src/nav/index.ts",
     "./ai": "./src/ai/index.ts",
     "./kit-common/sim": "./src/kit-common/sim/index.ts",

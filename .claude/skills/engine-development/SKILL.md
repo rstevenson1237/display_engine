@@ -180,9 +180,23 @@ not the sim. The page lists `rtsControls(input)`, `rtsHud(ui, controls)` before 
 sim state; only the view reads it. `examples/skirmish` is the whole game; its `battle` level is the fifty-a-side
 performance scene.
 
-**Angles in simulation code:** `Math.sin`, `cos`, `atan2`, `acos` and `exp` round differently in Node and Chromium, so a
-browser recording can replay to another hash in Node. In sim code use `sameSin`, `sameCos`, `sameAtan2`, `wrapAngle`
-and `setYaw` from `display-engine/core` instead, and `setYaw(q, angle)` instead of `setFromAxisAngle`.
+## Saves and replays
+
+From E15 (docs/design/E15-save-load-replay.md). A game example's `src/headless.ts` exports `HEADLESS` (`id`, `seed`,
+`create()`: the page's sim plugins, no level). The page makes `saveSlots({ game: HEADLESS.id })` and
+`replayPanel({ game: HEADLESS.id })`, lists both in `plugins`, passes `saves` to `uiPlugin`, and adds
+`saveCheckHooks(engine, saves, panel)` to its test hook. Menu buttons `do="save"`/`do="load" target="<slot>"` need the
+text ids `save-done`, `save-failed`, `load-failed`. `engine.recorder` restarts at every `engine.loadLevel` and
+`engine.restore`; `?debug=1` shows the panel, which downloads a bundle; `npm run session -- replay <file>` plays it in
+Node. A client part that holds entity ids clears them in `restored()`. When a component's saved shape changes, give it
+`version` and a `migrate` step instead of breaking old saves. `tools/session/replay.test.ts` lists every game: add new
+ones there.
+
+**Angles in simulation code:** `Math.sin`, `cos`, `atan2`, `exp`, `hypot` and the other inexact functions round
+differently in Node and Chromium, so a browser recording can replay to another hash in Node. The boundary lint
+(`sim-maths`) rejects them, `**`, and three.js methods that use them (`setFromAxisAngle`, `applyAxisAngle`,
+`setFromEuler`, `slerp`, `angleTo`...). Use `sameSin`, `sameCos`, `sameTan`, `sameAtan2`, `sameHypot`, `wrapAngle`,
+`setYaw`, `setAxisAngle`, `rotateAxisAngle` and `setEulerYXZ` from `display-engine/core`.
 
 ## Add a browser check
 
@@ -203,8 +217,8 @@ Drawing in this environment and in CI is WebGL 2 in software (SwiftShader). The 
 ## The session tool
 
 `npm run session -- help`. Today: `examples`, `screenshot <example>` (saves `.session/<example>.png` and prints the hook's
-`info` as JSON) and `checks`. Later phases add commands to `tools/session/args.ts` and `cli.ts`: content checks (E2),
-running a level for some ticks, replays (E15) and the benchmark (E16).
+`info` as JSON), `content`, `replay <bundle.json>` (E15) and `checks`. Later phases add commands to
+`tools/session/args.ts` and `cli.ts`: running a level for some ticks and the benchmark (E16).
 
 ## Mistakes to avoid
 
