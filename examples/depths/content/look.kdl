@@ -1,0 +1,8 @@
+// Effects (E16): sparks where a shot lands.
+particles "sparks" count=14 max=2048 life=0.35 life-spread=0.3 speed=3.5 speed-spread=0.4 spread=70 gravity=-8 size=0.06 size-end=0.015 color="#ffe0a0" color-end="#ff5020" blend="add"
+effect "impact" particles="sparks"
+
+// The pack's flame flickers over each of the hall's torches.
+effect "flicker" sprite="lamp-flicker" loop=#true scale=0.6 {
+    offset 0 0.3 0
+}

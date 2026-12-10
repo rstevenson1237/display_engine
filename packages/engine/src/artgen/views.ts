@@ -1,14 +1,20 @@
 // The views for `ArtModel` and `ArtSprite` (docs/design/E3-render-and-art.md sections 6 and 8.1).
 
-import { Euler, Object3D, Quaternion, Vector3, type AnimationMixer, type Skeleton, type SkinnedMesh } from 'three';
+import {
+  Euler, Matrix4, Object3D, Quaternion, Vector3, type AnimationMixer, type Material, type Mesh, type Skeleton,
+  type SkinnedMesh,
+} from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { billboardAngle, riggedModel, type RiggedModel } from 'artgen-runtime/three';
 import { type ArtSprite as RuntimeSprite } from 'artgen-runtime';
 import { placeholderMesh, type AssetStore, type Handle } from '../assets/index.ts';
 import { loadData, type Entity } from '../core/index.ts';
 import { type Partial } from '../content/index.ts';
-import { ArtModel, ArtSprite, ModelKind, PackKind, SpriteKind } from '../scene/index.ts';
-import { animationTime, ClipClock, type FrameInfo, type View, type ViewContext, type ViewType } from '../render/index.ts';
+import { ArtModel, ArtSprite, ModelKind, PackKind, Recolor, SpriteKind } from '../scene/index.ts';
+import {
+  animationTime, ClipClock, INSTANCED, PaletteSwap, type BatchSlot, type FrameInfo, type StandIn, type View,
+  type ViewContext, type ViewType,
+} from '../render/index.ts';
 import { type AnyPack, type LoadedModel } from './loaders.ts';
 import { generatedModelKey, modelRequestOf, prefabModelRequest } from './generated.ts';
 
@@ -28,6 +34,39 @@ function disposeSkeletons(root: Object3D): void {
   const skeletons = new Set<Skeleton>();
   root.traverse((o) => { if ((o as SkinnedMesh).isSkinnedMesh) skeletons.add((o as SkinnedMesh).skeleton); });
   for (const s of skeletons) s.dispose();
+}
+
+/** A mesh of a model whose material may be swapped for a palette copy: its own material, kept to put back. */
+interface Swappable {
+  mesh: Mesh;
+  source: Material;
+  swap: PaletteSwap;
+}
+
+/** Every single-material mesh under `root`, ready to recolour. */
+function swappables(root: Object3D, ctx: ViewContext): Swappable[] {
+  const out: Swappable[] = [];
+  root.traverse((o) => {
+    const mesh = o as Mesh;
+    if (mesh.isMesh !== true || Array.isArray(mesh.material)) return;
+    out.push({ mesh, source: mesh.material as Material, swap: new PaletteSwap(ctx.palettes) });
+  });
+  return out;
+}
+
+/** Whether an object is a mesh of a model's first level of detail (or the model has none). */
+function firstLevel(o: Object3D, root: Object3D): boolean {
+  for (let at: Object3D | null = o; at !== null && at !== root; at = at.parent) {
+    if (/_LOD[1-9]\d*$/.test(at.name)) return false;
+  }
+  return true;
+}
+
+/** One batched mesh of a static model: its anchor under the view and its slot (E16 design note 1.1). */
+interface BatchedPart {
+  anchor: Object3D;
+  slot: BatchSlot;
+  swap: PaletteSwap;
 }
 
 class PlaceholderPart {
@@ -62,9 +101,20 @@ class ModelView implements View {
   #placeholder: PlaceholderPart | undefined;
   #building = false;
   readonly #clock = new ClipClock();
+  #swaps: Swappable[] = [];
+  #parts: BatchedPart[] | undefined;
+  /** Past this distance (metres, times the entity's scale) the stand-in draws instead; 0 never (E16). */
+  readonly #standInAt: number;
+  readonly #standInSize: number;
+  #standIn: { value: StandIn; anchor: Object3D; slot: BatchSlot; swap: PaletteSwap } | undefined;
+  #far = false;
+  readonly #ctx: ViewContext;
+  readonly #entity: Entity;
 
   constructor(ctx: ViewContext, e: Entity) {
     this.#store = ctx.assets;
+    this.#ctx = ctx;
+    this.#entity = e;
     const data = ctx.world.get(e, ArtModel)!;
     this.#id = data.model;
     this.object.name = `model ${data.model}`;
@@ -84,6 +134,8 @@ class ModelView implements View {
     } else {
       ctx.warn(`model:${data.model}`, `model ${data.model} has no file yet: drawing a placeholder`);
     }
+    this.#standInAt = data.standIn;
+    this.#standInSize = data.standInSize;
     const size = record?.bounds.max.clone().sub(record.bounds.min) ?? null;
     this.#placeholder = new PlaceholderPart(ctx.assets, size?.x || 0.5, record?.height ?? 1, size?.z || 0.5);
     this.object.add(this.#placeholder.object);
@@ -93,13 +145,21 @@ class ModelView implements View {
     const data = ctx.world.get(e, ArtModel)!;
     this.object.scale.setScalar(data.scale);
     const loaded = this.#handle?.value;
-    if (loaded !== undefined && this.#rig === undefined && this.#plain === undefined && !this.#building) {
-      this.#build(loaded);
+    if (loaded !== undefined && this.#rig === undefined && this.#plain === undefined && this.#parts === undefined
+      && !this.#building) {
+      this.#build(loaded, data.batch);
     }
-    if (this.#rig === undefined && this.#plain === undefined) {
+    if (this.#rig === undefined && this.#plain === undefined && this.#parts === undefined) {
       this.#placeholder?.refresh();
       return;
     }
+    const recolor = ctx.world.get(e, Recolor);
+    const row = recolor === undefined ? -1 : ctx.palettes.row(recolor.palette, recolor.row);
+    for (const s of this.#swaps) s.mesh.material = s.swap.apply(s.source, recolor?.palette, row);
+    if (this.#parts !== undefined) {
+      for (const p of this.#parts) p.slot.row = row;
+    }
+    if (this.#standInFar(ctx, data.scale, frame, recolor?.palette, row)) return;
     if (this.#rig !== undefined) {
       const rig = this.#rig;
       let { state, seconds } = animationTime(ctx.world, e, frame);
@@ -113,9 +173,48 @@ class ModelView implements View {
     }
   }
 
-  #build(loaded: LoadedModel): void {
+  /**
+   * Past the model's stand-in distance, hides the model and shows its baked billboard instead (E16 design note 1.5).
+   * True while the stand-in draws, so the clip need not advance.
+   */
+  #standInFar(ctx: ViewContext, scale: number, frame: FrameInfo, palette: string | undefined, row: number): boolean {
+    const model = this.#rig?.object ?? this.#plain;
+    if (this.#standInAt <= 0 || model === undefined || ctx.standIns === undefined) return false;
+    const loaded = this.#handle?.value;
+    if (this.#standIn === undefined && loaded !== undefined) {
+      const value = ctx.standIns.acquire(this.#key, loaded.scene, this.#standInSize);
+      const anchor = new Object3D();
+      anchor.name = 'stand-in';
+      this.object.add(anchor);
+      const swap = new PaletteSwap(ctx.palettes);
+      const material = swap.apply(value.material, palette, palette === undefined ? -1 : INSTANCED);
+      const slot = ctx.batches.slot(anchor, value.geometry, material, { castShadow: false, receiveShadow: false });
+      this.#standIn = { value, anchor, slot, swap };
+    }
+    const s = this.#standIn;
+    if (s === undefined) return false;
+    this.object.getWorldPosition(nodeAt);
+    frame.camera.getWorldPosition(camAt);
+    this.#far = nodeAt.distanceTo(camAt) > this.#standInAt * scale;
+    model.visible = !this.#far;
+    s.anchor.visible = this.#far;
+    s.slot.row = row;
+    return this.#far;
+  }
+
+  /** True while the stand-in draws instead of the model (E16). */
+  get far(): boolean {
+    return this.#far;
+  }
+
+  #build(loaded: LoadedModel, batch: boolean): void {
+    if (!loaded.rigged && batch) {
+      this.#batchParts(loaded);
+      return;
+    }
     if (!loaded.rigged) {
       this.#plain = cloneSkinned(loaded.scene);
+      this.#swaps = swappables(this.#plain, this.#ctx);
       this.#swapIn(this.#plain);
       return;
     }
@@ -126,8 +225,43 @@ class ModelView implements View {
       this.#building = false;
       if (this.#handle === undefined) return; // disposed while building
       this.#rig = rig;
+      this.#swaps = swappables(rig.object, this.#ctx);
       this.#swapIn(rig.object);
     });
+  }
+
+  /**
+   * A static model drawn by batches: an anchor per mesh of its first level of detail, placed as the mesh is in the
+   * file, and an instance of the mesh's geometry and material that follows it. The materials take the palette per
+   * instance, so every row shares the batch.
+   */
+  #batchParts(loaded: LoadedModel): void {
+    const root = loaded.scene;
+    root.updateMatrixWorld(true);
+    const inverse = new Matrix4().copy(root.matrixWorld).invert();
+    const parts: BatchedPart[] = [];
+    const recolor = this.#ctx.world.isAlive(this.#entity) ? this.#ctx.world.get(this.#entity, Recolor) : undefined;
+    root.traverse((o) => {
+      const mesh = o as Mesh;
+      if (mesh.isMesh !== true || (mesh as SkinnedMesh).isSkinnedMesh === true || !mesh.visible) return;
+      if (!firstLevel(mesh, root)) return;
+      if (Array.isArray(mesh.material)) {
+        this.#ctx.warn(`model:${this.#id}:batch`, `model ${this.#id} has a mesh with several materials, which is not batched`);
+        return;
+      }
+      const anchor = new Object3D();
+      anchor.name = `batched ${mesh.name}`;
+      new Matrix4().multiplyMatrices(inverse, mesh.matrixWorld).decompose(anchor.position, anchor.quaternion, anchor.scale);
+      this.object.add(anchor);
+      const swap = new PaletteSwap(this.#ctx.palettes);
+      const material = swap.apply(mesh.material, recolor?.palette, recolor === undefined ? -1 : INSTANCED);
+      const slot = this.#ctx.batches.slot(anchor, mesh.geometry, material,
+        { castShadow: mesh.castShadow, receiveShadow: mesh.receiveShadow });
+      parts.push({ anchor, slot, swap });
+    });
+    this.#parts = parts;
+    this.#placeholder?.release(this.#store);
+    this.#placeholder = undefined;
   }
 
   #swapIn(object: Object3D): void {
@@ -143,7 +277,12 @@ class ModelView implements View {
 
   /** True once the model, not its greybox, is drawn. */
   get drawn(): boolean {
-    return this.#rig !== undefined || this.#plain !== undefined;
+    return this.#rig !== undefined || this.#plain !== undefined || this.#parts !== undefined;
+  }
+
+  /** True when batches draw the model (E16). */
+  get batched(): boolean {
+    return this.#parts !== undefined;
   }
 
   /** Index of the level of detail shown, or -1. */
@@ -156,6 +295,24 @@ class ModelView implements View {
   }
 
   dispose(): void {
+    for (const s of this.#swaps) {
+      s.mesh.material = s.source;
+      s.swap.release();
+    }
+    this.#swaps = [];
+    for (const p of this.#parts ?? []) {
+      p.slot.release();
+      p.swap.release();
+      p.anchor.removeFromParent();
+    }
+    this.#parts = undefined;
+    if (this.#standIn !== undefined) {
+      this.#standIn.slot.release();
+      this.#standIn.swap.release();
+      this.#standIn.anchor.removeFromParent();
+      this.#ctx.standIns?.release(this.#standIn.value);
+      this.#standIn = undefined;
+    }
     // The geometry and textures belong to the shared file; only this copy's mixer and objects go.
     if (this.#rig !== undefined) {
       const mixer: AnimationMixer = this.#rig.mixer;
@@ -183,6 +340,7 @@ class SpriteView implements View {
   #placeholder: PlaceholderPart | undefined;
   readonly #clock = new ClipClock();
   readonly #lit: boolean;
+  #ppm = 32;
 
   constructor(ctx: ViewContext, e: Entity) {
     this.#store = ctx.assets;
@@ -196,6 +354,7 @@ class SpriteView implements View {
     }
     const ppm = record !== undefined && ctx.content.has(PackKind, record.pack)
       ? ctx.content.get(PackKind, record.pack).pixelsPerMetre : 32;
+    this.#ppm = ppm;
     const w = (record?.size.x ?? 32) / ppm, h = (record?.size.y ?? 32) / ppm;
     this.#placeholder = new PlaceholderPart(ctx.assets, w, h, 0.05);
     this.object.add(this.#placeholder.object);
@@ -240,6 +399,21 @@ class SpriteView implements View {
       this.object.getWorldPosition(nodeAt);
       sprite.node.rotation.y = Math.atan2(camAt.x - nodeAt.x, camAt.z - nodeAt.z);
     }
+  }
+
+  /**
+   * Where a named anchor of this frame (`hand`, `head`…) is in the world, seen from `camera`: the sprite faces the
+   * camera, so the anchor's pixels run along the camera's right and up (E16 design note 1.4). Undefined when the frame
+   * has no such anchor or the sprite has not loaded.
+   */
+  anchorAt(name: string, camera: Object3D, out: Vector3): Vector3 | undefined {
+    const at = this.#sprite?.anchor(name);
+    if (at === undefined) return undefined;
+    this.#sprite!.node.getWorldPosition(out);
+    camera.getWorldQuaternion(quat);
+    camAt.set(1, 0, 0).applyQuaternion(quat).multiplyScalar(at.x / this.#ppm);
+    nodeAt.set(0, 1, 0).applyQuaternion(quat).multiplyScalar(-at.y / this.#ppm);
+    return out.add(camAt).add(nodeAt);
   }
 
   /** The facing shown now, such as `sw`. */

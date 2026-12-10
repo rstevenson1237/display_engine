@@ -24,6 +24,8 @@
     "./audio": "./src/audio/index.ts",
     "./save": "./src/save/index.ts",
     "./debug": "./src/debug/index.ts",
+    "./effects/sim": "./src/effects/sim/index.ts",
+    "./effects": "./src/effects/index.ts",
     "./nav": "./src/nav/index.ts",
     "./ai": "./src/ai/index.ts",
     "./kit-common/sim": "./src/kit-common/sim/index.ts",

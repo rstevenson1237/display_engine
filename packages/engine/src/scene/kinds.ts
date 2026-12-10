@@ -47,6 +47,36 @@ export const QualityKind = defineKind('quality', {
   localShadows: t.int(2),
   /** Pixels a side of a lamp's shadow map; a point light draws six. Smaller than the sun's, since lamps reach metres. */
   localShadowSize: t.int(256),
+  /** Metres across the sun's shadow box, which follows the point the camera looks at (E16 design note 1.6). */
+  shadowDistance: t.num(30),
+  /** Lamp shadows are redrawn every this many frames, staggered between lamps. 1 redraws them every frame. */
+  localShadowEvery: t.int(1),
+});
+
+/**
+ * Colour by palette (E16 design note 1.2): a texel or material colour equal to a key draws as that key's colour in the
+ * entity's row. Up to 8 keys and 8 rows; each row lists one colour per key.
+ */
+export const PaletteKind = defineKind('palette', {
+  keys: t.list(t.color(), { each: 'key' }),
+  rows: t.list(t.struct({ name: t.str(), colors: t.list(t.color()) }, { args: ['name', 'colors'] }),
+    { each: 'row' }),
+});
+
+/**
+ * What a frame and a tick may cost (E16 design note 1.7). The record named after the level applies, else `default`.
+ * The debug overlay shows the frame against it, and the checks hold every game to it.
+ */
+export const BudgetKind = defineKind('budget', {
+  /** Draw calls a frame. */
+  calls: t.int(400),
+  triangles: t.int(500000),
+  /** Textures alive on the graphics card. */
+  textures: t.int(64),
+  /** Milliseconds a tick may take on average. */
+  tickMs: t.num(8),
+  /** Milliseconds a frame may take on a real graphics card: the overlay's target, never checked here. */
+  frameMs: t.num(16.7),
 });
 
 /** Render settings. The engine layer has one record, `default`; a game record of the same id replaces it. */
@@ -77,4 +107,6 @@ export const Environment = defineLevelBlock('environment', {
   }, { args: ['color'] })),
 });
 
-export const SCENE_KINDS = [ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind];
+export const SCENE_KINDS = [
+  ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind, PaletteKind, BudgetKind,
+];

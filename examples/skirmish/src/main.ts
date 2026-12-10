@@ -7,7 +7,8 @@ import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
 import { type CompiledContent, LevelLoaded, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { saveSlots } from 'display-engine/save';
-import { replayPanel, saveCheckHooks } from 'display-engine/debug';
+import { budgetOverlay, replayPanel, saveCheckHooks } from 'display-engine/debug';
+import { effectsPlugin } from 'display-engine/effects';
 import { createEngine, type ClientPlugin, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { physicsPlugin } from 'display-engine/physics';
@@ -43,6 +44,10 @@ const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warning
 (globalThis as { __engineTest?: TestHook }).__engineTest = hook;
 
 const params = new URLSearchParams(location.search);
+/** What a frame may cost (E16): `?debug=1` shows it; checks read it from the hook. */
+const budgets = budgetOverlay();
+/** Muzzle flashes, sparks and flickers (E16). */
+const effects = effectsPlugin({ sees: (_world, e) => controls.shown(e) });
 const manual = params.get('loop') === 'manual';
 const menus = params.get('menus') === null ? !manual : params.get('menus') === '1';
 const level = params.get('level') ?? content.game.startLevel!;
@@ -134,6 +139,8 @@ function report(engine: Engine): void {
     ui: { state: ui.state, screens: [...ui.screens], captions: [...ui.captions] },
     audio: audio.stats(),
     stats: engine.stats(),
+    budget: budgets.state ?? null,
+    effects: effects.stats(),
   };
 }
 
@@ -144,7 +151,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, saves, panel, physics, nav, aiPlugin(), procgenPlugin(), kitCommon, kitRts, input, follow, controls, hud, ui,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgenPlugin(), kitCommon, kitRts, input, follow, controls, hud, ui,
       overlay, fog, minimap, audio],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',

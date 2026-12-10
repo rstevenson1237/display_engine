@@ -2,6 +2,7 @@
 // follows a death is a level rule or a listener, except removing a dead entity after its `linger` seconds.
 
 import { defineSystem, type Entity, type World } from '../../core/index.ts';
+import { Recolor } from '../../scene/index.ts';
 import { Damaged, Died, Health, Team } from './components.ts';
 
 /** True when `a` and `b` are on different teams, or either has none. An entity is never hostile to itself. */
@@ -65,6 +66,21 @@ export const corpsesSystem = defineSystem({
       if (!h.dead || h.linger < 0) continue;
       h.left -= dt;
       if (h.left <= 0) world.despawn(e);
+    }
+  },
+});
+
+/**
+ * Team colours (E16 design note 2): an entity that is recoloured with no row of its own draws in its team's row. Runs
+ * in the last stage a game may use, so a unit trained or spawned this tick has its row before it is drawn.
+ */
+export const teamColorsSystem = defineSystem({
+  name: 'team-colors',
+  stage: 'rules',
+  run(world) {
+    for (const e of world.query(Recolor, Team)) {
+      const r = world.get(e, Recolor)!;
+      if (r.row === '') r.row = world.get(e, Team)!.name;
     }
   },
 });

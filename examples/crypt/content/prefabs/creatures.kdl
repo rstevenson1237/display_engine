@@ -10,6 +10,9 @@ prefab "player" {
     collector
     noticeable eye=1.5
     sound-on "damaged" cue="player-hurt"
+    effects {
+        on "shot" "impact" field="shooter" at="point"
+    }
 }
 // Ghouls rush in and claw.
 prefab "ghoul" {

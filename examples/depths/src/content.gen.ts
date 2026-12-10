@@ -36,6 +36,11 @@ export const Axis2s = {
 } as const;
 export type Axis2Id = keyof typeof Axis2s;
 
+export const Budgets = {
+  "default": "default",
+} as const;
+export type BudgetId = keyof typeof Budgets;
+
 export const CameraSettings = {
   "default": "default",
 } as const;
@@ -79,6 +84,12 @@ export const Displays = {
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
+
+export const Effects = {
+  "flicker": "flicker",
+  "impact": "impact",
+} as const;
+export type EffectId = keyof typeof Effects;
 
 export const FirstPersonCameras = {
   "eyes": "eyes",
@@ -134,6 +145,11 @@ export const Packs = {
   "main": "main",
 } as const;
 export type PackId = keyof typeof Packs;
+
+export const Particles = {
+  "sparks": "sparks",
+} as const;
+export type ParticlesId = keyof typeof Particles;
 
 export const Prefabs = {
   "door": "door",

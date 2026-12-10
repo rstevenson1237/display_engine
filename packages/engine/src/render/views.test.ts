@@ -5,6 +5,8 @@ import { compileContent, loadContent } from '../content/index.ts';
 import { createAssetStore } from '../assets/index.ts';
 import { Hidden, scenePlugin, Shape } from '../scene/index.ts';
 import { ViewSet, type ViewContext, type ViewType } from './views.ts';
+import { Batches } from './batch.ts';
+import { Palettes } from './palette.ts';
 
 const Glow = defineComponent('Glow', { level: t.num(1) });
 
@@ -28,6 +30,7 @@ function setup() {
   });
   const ctx: ViewContext = {
     world: sim.world, content, assets: createAssetStore(), scene, warn: () => {},
+    batches: new Batches(scene), palettes: new Palettes(content, () => {}),
   };
   const views = new ViewSet([counting('shape', [Shape]), counting('glow', [Glow, Shape])], ctx);
   const frame = { tick: 0, alpha: 0, dt: 1 / 60, camera: new PerspectiveCamera() };

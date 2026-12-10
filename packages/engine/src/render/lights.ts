@@ -11,6 +11,11 @@ import { type View, type ViewContext, type ViewType } from './views.ts';
 
 type ShadowMap = NonNullable<PointLight['shadow']['map']>;
 
+const fitAhead = new Vector3();
+const fitCentre = new Vector3();
+const fitSide = new Vector3();
+const fitUp = new Vector3();
+
 /** Whether lights may cast shadows now: set by the quality. */
 export interface ShadowSwitch {
   shadows: boolean;
@@ -19,6 +24,12 @@ export interface ShadowSwitch {
   localShadows: number;
   /** Pixels a side of a point or spot light's shadow map. */
   localShadowSize: number;
+  /** Metres across the sun's shadow box (E16). */
+  shadowDistance?: number;
+  /** Lamp shadows are redrawn every this many frames, staggered (E16). */
+  localShadowEvery?: number;
+  /** Frames drawn so far, for staggering lamp shadow redraws. */
+  frame?: number;
   /** Shadow maps no light holds now, kept to hand to the next light that gets a shadow (`releaseShadowMap`). */
   spare?: ShadowMap[];
 }
@@ -81,9 +92,17 @@ export function pickLocalShadows(scene: Object3D, camera: Camera, shadows: Shado
     wanting.push({ light, d: light.getWorldPosition(at).distanceToSquared(eye) });
   });
   wanting.sort((a, b) => a.d - b.d);
+  const every = Math.max(1, shadows.localShadowEvery ?? 1);
+  const frame = shadows.frame ?? 0;
   wanting.forEach((w, i) => {
-    if (i < shadows.localShadows) { giveShadowMap(w.light, shadows); w.light.castShadow = true; }
-    else dropShadow(w.light, shadows);
+    if (i < shadows.localShadows) {
+      const fresh = w.light.shadow.map === null || !w.light.castShadow;
+      giveShadowMap(w.light, shadows);
+      w.light.castShadow = true;
+      // Redrawn every n-th frame, lamps taking turns, unless the light has just been given a map (E16 design note 1.6).
+      w.light.shadow.autoUpdate = every === 1;
+      if (every > 1) w.light.shadow.needsUpdate = fresh || (frame + i) % every === 0;
+    } else dropShadow(w.light, shadows);
   });
   return Math.min(wanting.length, shadows.localShadows);
 }
@@ -251,7 +270,8 @@ export class EnvironmentView {
 
   /** Applies the level's environment block when the level or the content changed. */
   update(content: Content, level: string, shadows: ShadowSwitch, camera: Camera): void {
-    const key = `${content.hash}|${level}|${shadows.shadows}|${shadows.shadowMapSize}|${this.drawDistance}`;
+    const key = `${content.hash}|${level}|${shadows.shadows}|${shadows.shadowMapSize}|${shadows.shadowDistance}|`
+      + `${this.drawDistance}`;
     if (key !== this.#key) {
       this.#key = key;
       const record = level === '' ? undefined : content.level(level)?.blocks['environment'];
@@ -261,12 +281,42 @@ export class EnvironmentView {
       this.#sky.position.copy(camera.position);
       this.#sky.scale.setScalar(this.drawDistance * 0.9);
     }
-    if (this.#sun.parent !== null) {
-      // Keep the sun's shadow box around the camera.
-      this.#sun.target.position.copy(camera.position);
-      this.#sun.position.copy(camera.position).sub(this.#sunDirection.clone().multiplyScalar(20));
-      this.#sun.target.updateMatrixWorld();
+    if (this.#sun.parent !== null) this.#fitSun(camera, shadows);
+  }
+
+  /**
+   * Keeps the sun's shadow box around what the camera looks at (E16 design note 1.6): centred half the shadow distance
+   * along the view, `shadow-distance` across, and moved in whole shadow texels so its edges do not crawl as the camera
+   * moves.
+   */
+  #fitSun(camera: Camera, shadows: ShadowSwitch): void {
+    const across = Math.max(1, shadows.shadowDistance ?? 30);
+    camera.getWorldDirection(fitAhead);
+    camera.getWorldPosition(fitCentre).addScaledVector(fitAhead, across / 2);
+    if (shadows.shadows && shadows.shadowMapSize > 0) {
+      // Snap the centre to the shadow map's texels, measured across the light's view.
+      const texel = across / shadows.shadowMapSize;
+      fitSide.set(0, 1, 0).cross(this.#sunDirection);
+      if (fitSide.lengthSq() < 1e-6) fitSide.set(1, 0, 0);
+      fitSide.normalize();
+      fitUp.crossVectors(this.#sunDirection, fitSide).normalize();
+      const a = Math.round(fitCentre.dot(fitSide) / texel) * texel;
+      const b = Math.round(fitCentre.dot(fitUp) / texel) * texel;
+      const c = fitCentre.dot(this.#sunDirection);
+      fitCentre.copy(fitSide).multiplyScalar(a).addScaledVector(fitUp, b).addScaledVector(this.#sunDirection, c);
+      const cam = this.#sun.shadow.camera;
+      const half = across / 2;
+      if (cam.right !== half || cam.far !== across * 3) {
+        cam.left = cam.bottom = -half;
+        cam.right = cam.top = half;
+        cam.near = 0.5;
+        cam.far = across * 3;
+        cam.updateProjectionMatrix();
+      }
     }
+    this.#sun.target.position.copy(fitCentre);
+    this.#sun.position.copy(fitCentre).addScaledVector(this.#sunDirection, -across * 1.5);
+    this.#sun.target.updateMatrixWorld();
   }
 
   #apply(env: EnvironmentData, shadows: ShadowSwitch): void {
@@ -303,12 +353,8 @@ export class EnvironmentView {
         this.#sun.shadow.mapSize.set(shadows.shadowMapSize, shadows.shadowMapSize);
         this.#sun.shadow.map?.dispose();
         this.#sun.shadow.map = null;
-        const cam = this.#sun.shadow.camera;
-        cam.left = cam.bottom = -15;
-        cam.right = cam.top = 15;
-        cam.near = 0.5;
-        cam.far = 60;
-        cam.updateProjectionMatrix();
+        // The box is sized each frame by `#fitSun`.
+        this.#sun.shadow.camera.right = 0;
       }
       scene.add(this.#sun, this.#sun.target);
     }

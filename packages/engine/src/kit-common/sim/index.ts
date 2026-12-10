@@ -5,7 +5,7 @@ export {
   Health, Team, Armed, Arsenal, WeaponSwitched, Projectile, Collector, Pickup, Zone, Door, Spawner, WorldLabel,
   WeaponKind, Damaged, Died, Shot, PickedUp, ZoneEntered, DoorOpened, DoorLocked, Spawned, PlayerDied, KIT_COMMON_COMPONENTS, KIT_COMMON_EVENTS,
 } from './components.ts';
-export { damage, guard, heal, hostile, alive, corpsesSystem } from './health.ts';
+export { damage, guard, heal, hostile, alive, corpsesSystem, teamColorsSystem } from './health.ts';
 export {
   fireWeapon, weaponOf, ammoOf, weaponsSystem, projectilesSystem, carriedWeapons, switchWeapon, nextWeapon, giveWeapon,
 } from './weapons.ts';

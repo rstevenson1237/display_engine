@@ -1,0 +1,12 @@
+// Team colours and effects (E16). Each unit type's body colour is a key of the palette; a unit draws its team's row.
+palette "teams" {
+    key "#d8c890" "#b8bcc8" "#a8c890"
+    row "blue" "#9ab4e8" "#5a8cf0" "#78a0e0"
+    row "red" "#e8a89a" "#f06a5a" "#e08878"
+}
+
+// A short flash at the weapon when a unit or tower fires.
+particles "muzzle" count=6 max=1024 life=0.18 life-spread=0.3 speed=3 spread=30 gravity=0 size=0.22 size-end=0.05 color="#fff0b0" color-end="#ff8030" blend="add"
+effect "muzzle" particles="muzzle" {
+    offset 0 1.2 0.4
+}

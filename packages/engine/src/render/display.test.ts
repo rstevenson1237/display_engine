@@ -3,7 +3,8 @@ import { bufferSize } from './display.ts';
 
 const pixel = { internalHeight: 200, maxPixelRatio: 1, antialias: false };
 const smooth = { internalHeight: 0, maxPixelRatio: 2, antialias: true };
-const medium = { resolutionScale: 1, shadowMapSize: 1024, drawDistance: 80, localShadows: 2, localShadowSize: 256 };
+const medium = { resolutionScale: 1, shadowMapSize: 1024, drawDistance: 80, localShadows: 2, localShadowSize: 256,
+  shadowDistance: 30, localShadowEvery: 1 };
 
 describe('bufferSize', () => {
   it('keeps the pixel profile 200 pixels high whatever the canvas', () => {

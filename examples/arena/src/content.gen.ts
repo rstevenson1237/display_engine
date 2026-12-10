@@ -38,6 +38,11 @@ export const Axis2s = {
 } as const;
 export type Axis2Id = keyof typeof Axis2s;
 
+export const Budgets = {
+  "default": "default",
+} as const;
+export type BudgetId = keyof typeof Budgets;
+
 export const CameraSettings = {
   "default": "default",
 } as const;
@@ -78,6 +83,11 @@ export const Displays = {
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
+
+export const Effects = {
+  "hit": "hit",
+} as const;
+export type EffectId = keyof typeof Effects;
 
 export const Flows = {
   "default": "default",
@@ -121,6 +131,11 @@ export const Musics = {
   "pit-drone": "pit-drone",
 } as const;
 export type MusicId = keyof typeof Musics;
+
+export const Particles = {
+  "hit": "hit",
+} as const;
+export type ParticlesId = keyof typeof Particles;
 
 export const Prefabs = {
   "brazier": "brazier",

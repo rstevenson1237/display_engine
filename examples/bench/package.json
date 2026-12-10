@@ -1,0 +1,16 @@
+{
+  "name": "example-bench",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The E16 benchmark page: fixed scenes drawn at each quality, reporting frame times as text to copy back.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "display-engine": "0.0.0",
+    "three": "0.187.0"
+  }
+}

@@ -10,6 +10,7 @@ import { aiPlugin } from 'display-engine/ai';
 import { audioContent } from 'display-engine/audio';
 import { procgenContent } from 'display-engine/procgen/gen';
 import { kitCommon } from 'display-engine/kit-common/sim';
+import { effectsContent } from 'display-engine/effects/sim';
 import { kitRts } from 'display-engine/kit-rts/sim';
 import { content } from './content.gen.ts';
 
@@ -20,7 +21,7 @@ export const SEED = 14;
 export async function createGameSim(): Promise<Sim> {
   return createSim({
     content,
-    plugins: [scenePlugin, await physicsPlugin(), await navPlugin(), aiPlugin(), audioContent, procgenContent, kitCommon,
+    plugins: [scenePlugin, await physicsPlugin(), await navPlugin(), aiPlugin(), audioContent, procgenContent, effectsContent, kitCommon,
       kitRts],
     seed: SEED,
     tickRate: content.game.tickRate,

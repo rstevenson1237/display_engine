@@ -1,0 +1,4 @@
+// What a frame and a tick of this game may cost (E16 design note 1.7): measured at its start, with room to spare. The
+// browser checks hold draw calls, triangles and textures; the Node tests hold the mean tick.
+// Each skinned warden has a bone texture of its own on the graphics card, hence the textures.
+budget "default" calls=80 triangles=40000 textures=48 tick-ms=4 frame-ms=16.7

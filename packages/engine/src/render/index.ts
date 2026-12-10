@@ -17,3 +17,7 @@ export {
   type CameraPose, type TargetPose, type RigInput, type RigState, type RigSettings, type Probe,
 } from './rigs/rigs.ts';
 export { Shake, noise, type ShakeSettings } from './rigs/shake.ts';
+export { Batches, type BatchSlot, type BatchOptions } from './batch.ts';
+export { Palettes, INSTANCED, PALETTE_KEYS, PALETTE_ROWS } from './palette.ts';
+export { PaletteSwap } from './greybox.ts';
+export { StandIns, STAND_IN_HEADINGS, type StandIn } from './stand-in.ts';

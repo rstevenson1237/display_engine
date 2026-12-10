@@ -8,7 +8,8 @@ export type Command =
   | { name: 'screenshot'; example: string; out: string; width: number; height: number; build: boolean }
   | { name: 'checks'; skipAccept: boolean }
   | { name: 'content'; build: boolean }
-  | { name: 'replay'; bundle: string; example: string | undefined };
+  | { name: 'replay'; bundle: string; example: string | undefined }
+  | { name: 'bench'; frames: number | undefined; build: boolean };
 
 export const USAGE = `Usage: npm run session -- <command> [options]
 
@@ -26,6 +27,10 @@ Commands:
                                and print one JSON line: ticks, hash, expected hash, whether it matched. Exit code 1
                                when it did not.
       --example <name>         The example to play it in (default: the game the bundle names).
+  bench                        Run the benchmark page (E16) in headless Chromium and print its results. Software
+                               drawing makes the numbers meaningless: run the published page on real hardware.
+      --frames <n>             Frames timed per scene and quality (default: the page's, 240).
+      --no-build               Serve the last build instead of building again.
   checks                       Run every check a phase must pass, in order, and print one line per check.
       --skip-accept            Leave out the browser checks.
   help                         Show this text.
@@ -47,6 +52,7 @@ export function parseCommand(argv: string[]): Command {
         'skip-accept': { type: 'boolean', default: false },
         build: { type: 'boolean', default: false },
         example: { type: 'string' },
+        frames: { type: 'string' },
         help: { type: 'boolean', short: 'h', default: false },
       },
     });
@@ -82,6 +88,12 @@ export function parseCommand(argv: string[]): Command {
     case 'replay':
       expectArgs(name, rest, 1);
       return { name, bundle: rest[0]!, example: values.example };
+    case 'bench':
+      expectArgs(name, rest, 0);
+      return {
+        name, build: !values['no-build'],
+        frames: values.frames === undefined ? undefined : positiveInt('--frames', values.frames, 240),
+      };
     default:
       throw new UsageError(`Unknown command "${name}". Run "npm run session -- help" for the list.`);
   }

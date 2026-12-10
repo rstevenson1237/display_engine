@@ -7,7 +7,8 @@ import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
 import { findByName, type CompiledContent, LevelAnchors, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { saveSlots } from 'display-engine/save';
-import { replayPanel, saveCheckHooks } from 'display-engine/debug';
+import { budgetOverlay, replayPanel, saveCheckHooks } from 'display-engine/debug';
+import { effectsPlugin } from 'display-engine/effects';
 import { createEngine, type ClientPlugin, type Engine, type RigState } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { physicsOf, physicsPlugin } from 'display-engine/physics';
@@ -47,6 +48,10 @@ const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warning
 (globalThis as { __engineTest?: TestHook }).__engineTest = hook;
 
 const params = new URLSearchParams(location.search);
+/** What a frame may cost (E16): `?debug=1` shows it; checks read it from the hook. */
+const budgets = budgetOverlay();
+/** Muzzle flashes, sparks and flickers (E16). */
+const effects = effectsPlugin();
 const manual = params.get('loop') === 'manual';
 /** The main menu and the flow: on for people, off for checks unless they ask. */
 const menus = params.get('menus') === null ? !manual : params.get('menus') === '1';
@@ -146,6 +151,8 @@ function report(engine: Engine): void {
     hud: ui.values.all(),
     bodies: physicsOf(world).bodies,
     stats: engine.stats(),
+    budget: budgets.state ?? null,
+    effects: effects.stats(),
   };
 }
 
@@ -156,7 +163,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, saves, panel, physics, nav, aiPlugin(), procgen, kitCommon, kitFps, depths, art, input, follow, controls,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgen, kitCommon, kitFps, depths, art, input, follow, controls,
       botDriver, hud, ui, labels, audio, weaponSounds(audio), weapon],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',

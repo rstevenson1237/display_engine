@@ -1,0 +1,5 @@
+// Effects (E16): a burst of sparks on whoever a swing strikes.
+particles "hit" count=18 max=2048 life=0.4 life-spread=0.3 speed=3 speed-spread=0.4 spread=80 gravity=-7 size=0.08 size-end=0.02 color="#fff0c0" color-end="#ff6030" blend="add"
+effect "hit" particles="hit" {
+    offset 0 1.2 0
+}

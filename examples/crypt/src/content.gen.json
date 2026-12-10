@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "f5d323684cd88eb3",
+  "hash": "e966f5e3e4b94eec",
   "kinds": {
     "action": {
       "back": {
@@ -133,6 +133,15 @@
           "LeftStick"
         ],
         "scale": 1
+      }
+    },
+    "budget": {
+      "default": {
+        "calls": 200,
+        "frameMs": 16.7,
+        "textures": 16,
+        "tickMs": 4,
+        "triangles": 20000
       }
     },
     "camera-settings": {
@@ -807,6 +816,21 @@
         "antialias": true,
         "internalHeight": 0,
         "maxPixelRatio": 2
+      }
+    },
+    "effect": {
+      "impact": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "sparks",
+        "scale": 1,
+        "sprite": ""
       }
     },
     "first-person-camera": {
@@ -1788,6 +1812,30 @@
         "volume": 0.45
       }
     },
+    "particles": {
+      "sparks": {
+        "blend": "add",
+        "color": 16769184,
+        "colorEnd": 16732192,
+        "count": 14,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -8,
+        "life": 0.35,
+        "lifeSpread": 0.3,
+        "max": 2048,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.06,
+        "sizeEnd": 0.015,
+        "speed": 3.5,
+        "speedSpread": 0.4,
+        "spread": 1.2217304763960306
+      }
+    },
     "prefab": {
       "altar": {
         "children": [],
@@ -2113,6 +2161,16 @@
             "radius": 0.3
           },
           "Collector": {},
+          "Effects": {
+            "on": [
+              {
+                "at": "point",
+                "effect": "impact",
+                "event": "shot",
+                "field": "shooter"
+              }
+            ]
+          },
           "FpsPlayer": {
             "camera": "eyes",
             "reach": 2.4,
@@ -2202,23 +2260,29 @@
     "quality": {
       "high": {
         "drawDistance": 160,
+        "localShadowEvery": 1,
         "localShadowSize": 512,
         "localShadows": 4,
         "resolutionScale": 1,
+        "shadowDistance": 50,
         "shadowMapSize": 2048
       },
       "low": {
         "drawDistance": 40,
+        "localShadowEvery": 2,
         "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 0.75,
+        "shadowDistance": 30,
         "shadowMapSize": 0
       },
       "medium": {
         "drawDistance": 80,
+        "localShadowEvery": 1,
         "localShadowSize": 256,
         "localShadows": 2,
         "resolutionScale": 1,
+        "shadowDistance": 30,
         "shadowMapSize": 1024
       }
     },

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "def829671a713b13",
+  "hash": "5e15d52e5b98d056",
   "kinds": {
     "action": {
       "back": {
@@ -177,6 +177,15 @@
           "LeftStick"
         ],
         "scale": 1
+      }
+    },
+    "budget": {
+      "default": {
+        "calls": 200,
+        "frameMs": 16.7,
+        "textures": 16,
+        "tickMs": 6,
+        "triangles": 200000
       }
     },
     "camera-settings": {
@@ -851,6 +860,34 @@
         "antialias": true,
         "internalHeight": 0,
         "maxPixelRatio": 2
+      }
+    },
+    "effect": {
+      "flicker": {
+        "anchor": "",
+        "every": 0,
+        "loop": true,
+        "offset": [
+          0,
+          0.3,
+          0
+        ],
+        "particles": "",
+        "scale": 0.6,
+        "sprite": "lamp-flicker"
+      },
+      "impact": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "sparks",
+        "scale": 1,
+        "sprite": ""
       }
     },
     "first-person-camera": {
@@ -2346,6 +2383,30 @@
         "pixelsPerMetre": 24
       }
     },
+    "particles": {
+      "sparks": {
+        "blend": "add",
+        "color": 16769184,
+        "colorEnd": 16732192,
+        "count": 14,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -8,
+        "life": 0.35,
+        "lifeSpread": 0.3,
+        "max": 2048,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.06,
+        "sizeEnd": 0.015,
+        "speed": 3.5,
+        "speedSpread": 0.4,
+        "spread": 1.2217304763960306
+      }
+    },
     "prefab": {
       "door": {
         "children": [],
@@ -2531,6 +2592,11 @@
       "hall-torch": {
         "children": [],
         "components": {
+          "Effects": {
+            "always": [
+              "flicker"
+            ]
+          },
           "Light": {
             "castShadow": true,
             "color": 16756838,
@@ -2624,6 +2690,16 @@
             "radius": 0.3
           },
           "Collector": {},
+          "Effects": {
+            "on": [
+              {
+                "at": "point",
+                "effect": "impact",
+                "event": "shot",
+                "field": "shooter"
+              }
+            ]
+          },
           "FpsPlayer": {
             "camera": "eyes",
             "reach": 2.4,
@@ -2740,23 +2816,29 @@
     "quality": {
       "high": {
         "drawDistance": 160,
+        "localShadowEvery": 1,
         "localShadowSize": 512,
         "localShadows": 4,
         "resolutionScale": 1,
+        "shadowDistance": 50,
         "shadowMapSize": 2048
       },
       "low": {
         "drawDistance": 40,
+        "localShadowEvery": 2,
         "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 0.75,
+        "shadowDistance": 30,
         "shadowMapSize": 0
       },
       "medium": {
         "drawDistance": 80,
+        "localShadowEvery": 1,
         "localShadowSize": 256,
         "localShadows": 2,
         "resolutionScale": 1,
+        "shadowDistance": 30,
         "shadowMapSize": 1024
       }
     },

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "generator": "artgen 0.14.0",
+  "models": [
+    {
+      "id": "warden",
+      "file": "warden.rigged.glb",
+      "version": "base.v3",
+      "rigged": true,
+      "clips": {
+        "idle": {
+          "duration": 2,
+          "loop": true
+        },
+        "walk": {
+          "duration": 0.5,
+          "loop": true
+        },
+        "attack": {
+          "duration": 0.5,
+          "loop": false
+        },
+        "hurt": {
+          "duration": 0.25,
+          "loop": false
+        }
+      },
+      "height": 1.686,
+      "bounds": [
+        -0.37597798347473144,
+        -0.06509166598320007,
+        -0.20412526845932005,
+        0.37597798347473144,
+        1.621032371520996,
+        0.18535070657730102
+      ],
+      "lods": [
+        0,
+        6.74,
+        20.23
+      ]
+    }
+  ]
+}

@@ -100,6 +100,8 @@ Written `quality "<id>"`.
 | `draw-distance` | a number | 80 | config | property |
 | `local-shadows` | a whole number | 2 | config | property |
 | `local-shadow-size` | a whole number | 256 | config | property |
+| `shadow-distance` | a number | 30 | config | property |
+| `local-shadow-every` | a whole number | 1 | config | property |
 
 ### `render-settings`
 
@@ -109,6 +111,29 @@ Written `render-settings "<id>"`.
 |---|---|---|---|---|
 | `quality` | the id of a quality | "medium" | config | property |
 | `snap-distance` | a number | 2 | config | property |
+
+### `palette`
+
+Written `palette "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `keys` | a list of a colour written "#rrggbb" | (empty) | config | one `key` child node per item |
+| `rows` | a list of a child node | (empty) | config | one `row` child node per item |
+| `row › name` | text | "" | config | property, or argument 1 |
+| `row › colors` | a list of a colour written "#rrggbb" | (empty) | config | child node, or argument 2 |
+
+### `budget`
+
+Written `budget "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `calls` | a whole number | 400 | config | property |
+| `triangles` | a whole number | 500000 | config | property |
+| `textures` | a whole number | 64 | config | property |
+| `tick-ms` | a number | 8 | config | property |
+| `frame-ms` | a number | 16.7 | config | property |
 
 ### `first-person-camera`
 
@@ -541,6 +566,43 @@ Written `wave "<id>"`.
 | `group › gate` | text | "" | config | property |
 | `group › every` | a number | 1 | config | property |
 
+### `particles`
+
+Written `particles "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `count` | a whole number | 16 | config | property |
+| `max` | a whole number | 1024 | config | property |
+| `life` | a number | 0.6 | config | property |
+| `life-spread` | a number | 0.25 | config | property |
+| `speed` | a number | 3 | config | property |
+| `speed-spread` | a number | 0.3 | config | property |
+| `direction` | 3 numbers | 0 1 0 | config | child node |
+| `spread` | an angle in degrees | 45 | config | property |
+| `radius` | a number | 0 | config | property |
+| `gravity` | a number | -9.8 | config | property |
+| `size` | a number | 0.1 | config | property |
+| `size-end` | a number | 0.02 | config | property |
+| `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `color-end` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `opacity` | a number | 1 | config | property |
+| `blend` | one of "add", "normal" | "add" | config | property |
+
+### `effect`
+
+Written `effect "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `particles` | the id of a particles | "" | config | property |
+| `sprite` | the id of a sprite | "" | config | property |
+| `anchor` | text | "" | config | property |
+| `offset` | 3 numbers | 0 0 0 | config | child node |
+| `loop` | #true or #false | #false | config | property |
+| `every` | a number | 0 | config | property |
+| `scale` | a number | 1 | config | property |
+
 ### `weapon-view`
 
 Written `weapon-view "<id>"`.
@@ -601,6 +663,7 @@ No fields.
 | `color` | a colour written "#rrggbb" | "#a0a0a0" | config | property |
 | `cast-shadow` | #true or #false | #true | config | property |
 | `receive-shadow` | #true or #false | #true | config | property |
+| `batch` | #true or #false | #false | config | property |
 
 ### `art-model` (ArtModel)
 
@@ -613,6 +676,9 @@ No fields.
 | `params` | a list of a child node | (empty) | config | one `param` child node per item |
 | `param › name` | text | "" | config | property, or argument 1 |
 | `param › value` | a number | 0 | config | property, or argument 2 |
+| `batch` | #true or #false | #false | config | property |
+| `stand-in` | a number | 0 | config | property |
+| `stand-in-size` | a whole number | 64 | config | property |
 
 ### `art-sprite` (ArtSprite)
 
@@ -648,6 +714,13 @@ No fields.
 | `decay` | a number | 2 | config | property |
 | `angle` | an angle in degrees | 30 | config | property |
 | `cast-shadow` | #true or #false | #false | config | property |
+
+### `recolor` (Recolor)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `palette` | the id of a palette | "" | config | property, or argument 1 |
+| `row` | text | "" | state | property |
 
 ### `hidden` (Hidden)
 
@@ -978,6 +1051,17 @@ No fields.
 | `name` | text | "" | config | property, or argument 1 |
 | `inset` | a number | 0 | config | property |
 
+### `effects` (Effects)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `on` | a list of a child node | (empty) | config | one `on` child node per item |
+| `on › event` | text | "" | config | property, or argument 1 |
+| `on › effect` | the id of a effect | "" | config | property, or argument 2 |
+| `on › field` | text | "" | config | property |
+| `on › at` | text | "" | config | property |
+| `always` | a list of the id of a effect | (empty) | config | one `always` child node per item |
+
 ### `fps-player` (FpsPlayer)
 
 | Name | Type | Default | Kind | Written as |
@@ -1284,6 +1368,14 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 |---|---|---|---|---|
 | `waves` | an entity's name | (none) | state | property |
 
+### `effect-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `effect` | text | "" | config | property |
+| `entity` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
 ### `escaped`
 
 No fields.
@@ -1408,3 +1500,11 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 |---|---|---|---|---|
 | `entity` | an entity's name | (none) | state | property, or argument 1 |
 | `amount` | a number | 10 | config | property |
+
+### `spawn-effect`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `effect` | the id of a effect | "" | config | property, or argument 1 |
+| `entity` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |

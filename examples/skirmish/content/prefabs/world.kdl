@@ -1,7 +1,7 @@
 // The skirmish's buildings, crystal fields, sides and map (E14 design note 5).
 
 prefab "hall" {
-    shape "box" color="#8c8478" {
+    shape "box" color="#8c8478" batch=#true {
         size 7 3.2 7
     }
     rts-building type="hall" sight=20 height=3.6 {
@@ -15,7 +15,7 @@ prefab "hall" {
     sound-on "built" cue="built"
 }
 prefab "barracks" {
-    shape "box" color="#7a6a5c" {
+    shape "box" color="#7a6a5c" batch=#true {
         size 5 2.6 5
     }
     rts-building type="barracks" sight=10 height=3 {
@@ -29,7 +29,7 @@ prefab "barracks" {
 }
 // A tower: a defensive building that fires at the nearest hostile in range.
 prefab "tower" {
-    shape "cylinder" color="#8a8072" {
+    shape "cylinder" color="#8a8072" batch=#true {
         size 2.2 4.2 2.2
     }
     rts-building type="tower" sight=12 height=4.6 {
@@ -38,9 +38,12 @@ prefab "tower" {
     rts-armed weapon="bolt"
     health hp=500 max=500 linger=3
     sound-on "rts-fired" cue="rifle"
+    effects {
+        on "rts-fired" "muzzle" field="attacker"
+    }
 }
 prefab "crystals" {
-    shape "cylinder" color="#40c8b0" {
+    shape "cylinder" color="#40c8b0" batch=#true {
         size 1.6 1.3 1.6
     }
     resource-node "crystal" amount=1200 radius=0.9

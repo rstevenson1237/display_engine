@@ -9,11 +9,12 @@ import { uiContent } from 'display-engine/ui';
 import { navContent } from 'display-engine/nav';
 import { aiContent } from 'display-engine/ai';
 import { kitCommonContent } from 'display-engine/kit-common/sim';
+import { effectsContent } from 'display-engine/effects/sim';
 import { kitRtsContent } from 'display-engine/kit-rts/sim';
 
 export default defineContentConfig({
   title: 'skirmish',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_RTS_CONTENT, 'content'],
   plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, navContent, aiContent,
-    kitCommonContent, kitRtsContent],
+    kitCommonContent, effectsContent, kitRtsContent],
 });
