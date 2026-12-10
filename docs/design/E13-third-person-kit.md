@@ -4,7 +4,8 @@
   attacks timed from clip data, enemy behaviour and a HUD) and a small arena game with waves of enemies built on it.
 - **For:** The session that builds E13, and the phases that reuse its parts: E14 (the strategy kit, which shares
   `kit-common`), E15 (replays, which grow from this phase's replay check) and E16 (effects on swings and hits).
-- **Version:** 1, 2026-12-10. A short note: the plan marks E13 as a Sonnet phase with no Opus design step.
+- **Version:** 1, 2026-12-10. A short note: the plan marks E13 as a Sonnet phase with no Opus design step. Status: built
+  2026-12-10 (sections 7 to 9).
 - **Read first:** [the plan](../PLAN.md) sections 5.4 and phase E13, [the E11 design](E11-first-person-kit.md)
   sections 1 to 3 (the kit pattern this phase copies), [the E4 design](E4-input-and-cameras.md) section 3 (rigs) and
   [the E6 findings](../findings/E6.md) section 4.
@@ -37,8 +38,8 @@ half beside it (`display-engine/kit-tps`). Five decisions shape it:
 ### 2.1. Components, records and commands
 
 ```kdl
-melee-attack "blade" damage=25 reach=1.9 arc=140 window=0.35 0.6 cooldown=0.15 duration=0.6
-melee-attack "club" damage=14 reach=1.7 arc=100 window=0.55 0.75 cooldown=0.2 duration=0.9
+melee-attack "blade" damage=25 reach=1.9 arc=110 hit-from=0.3 hit-to=0.6 cooldown=0.3
+melee-attack "club" damage=12 reach=1.7 arc=100 hit-from=0.5 hit-to=0.75 cooldown=0.3
 
 prefab "hero" {
     art-model "warden"
@@ -64,7 +65,7 @@ prefab "grunt" {
 |---|---|
 | `tps-player` | `camera` ref (a `third-person-camera`), `speed` m/s, `turn-rate` degrees a second (how fast the body turns to face its way), `swing-speed` (fraction of speed while swinging), `lock-range` m, `relock` bool, `player` int; state the walking direction, `facing` yaw and `target` entity |
 | `melee` | `attack` ref (a `melee-attack`), `hurt` s (stagger length with no `hurt` clip), `stagger` bool (hits interrupt its swings; default true); state `swing` s into the swing (-1: none), `length` s, `wait` s, `stun` s, `struck` list of entities |
-| `melee-attack` record | `damage`; `reach` m from the attacker's centre to the target's; `arc` degrees across the facing; `height` m (where the hit is tested); `window` two fractions of the swing; `cooldown` s after it; `clip` (default `attack`); `duration` s (with no clip); `lunge` m/s forward during the window |
+| `melee-attack` record | `damage`; `reach` m from the attacker's centre to the target's; `arc` degrees across the facing; `height` m (the most height between the two); `hit-from` and `hit-to`, fractions of the swing; `cooldown` s after it; `clip` (default `attack`); `duration` s (with no clip) |
 | `tps-enemy` | `notice` m, `repath` s, `rest` s between swings plus up to `rest-jitter` s from the seeded random numbers, `crowd` (most of its team swinging at one target at once), `space` m (where it waits when the crowd is full); state `target`, `left` s |
 | Commands | `tps-move { x z }` (world space, length up to 1), `tps-jump`, `tps-attack`, `tps-lock { yaw }` (toggles) |
 | Events | `swing { entity attack }`, `struck { attacker target amount }`, `staggered { entity }`; `player-died` moves from `kit-fps` to `kit-common`, now that two kits raise it |
@@ -150,3 +151,51 @@ brute that cannot be staggered. Clearing the third raises `arena-won`.
 - Combos, dodge rolls, blocking and ranged attacks for the player. Enemies may still carry a kit-common weapon.
 - Root motion: movement comes from the character body, never from the clip.
 - A wave or encounter module shared by games: the arena keeps its own until a second game wants it.
+
+## 7. What was built
+
+| Part | Where |
+|---|---|
+| `kit-tps`'s sim half: `tps-player`, `melee`, `tps-enemy`, the `melee-attack` table, the four commands, the `swing`, `struck` and `staggered` events, `meleeAttack`, `stagger`, `clipLength`, `lockTarget`, `swingThreatens`, the `tps-move`, `tps-actions`, `melee`, `tps-lock`, `tps-deaths` and `tps-enemy-alarm` systems, the `tps-enemy` machine, and the scripted player `TpsBot` | `packages/engine/src/kit-tps/sim/` (`display-engine/kit-tps/sim`) |
+| `kit-tps`'s view half: `tpsControls` (with the camera lock), `tpsHud` (values and the lock marker) | `kit-tps/controls.ts`, `hud.ts` (`display-engine/kit-tps`) |
+| The third-person rig's lock: `RigInput.lock`, `CameraDirector.lockOn` and `locked`, `third-person-camera lock-ease`; the `.de-lock-marker` style | `render/rigs/`, `scene/cameras.ts`, `ui/dom.ts` |
+| `player-died` in `kit-common`, raised by both kits | `kit-common/sim/components.ts` |
+| Angle maths that gives the same bits in every engine: `sameSin`, `sameCos`, `sameAtan2`, `wrapAngle`, `setYaw`; used by kit-tps, the arena, nav's facing, ai's sight cone and the character body's slope limit | `core/same-maths.ts` (`display-engine/core`) |
+| The arena: one octagonal pit, four pillars, four gates, three waves (`wave` records), grunts and a brute, all drawing image_tools' warden model as fixture art; eight cues with captions, music, menus, a HUD and English text; a page with `?bot=1` and `?menus=` that checks the camera's clearance every frame | `examples/arena/` |
+| Node checks: 5 for kit-tps, 1 for the rig's lock, 3 for the same maths, and the arena's play-through (the bot wins all three waves, is hurt and survives; same hash twice; a replayed recording and a save restored halfway end in the same hash) | `kit-tps/sim/kit-tps.test.ts`, `render/rigs/rigs.test.ts`, `core/same-maths.test.ts`, `examples/arena/src/play.test.ts` |
+| The browser check: the bot wins in the page with the camera clear on every frame (over 1,000 frames), its recording replays to the same hash in the page and in Node, labels, the HUD and the lock marker follow, "Fight again" restarts; Q locks on and the camera turns to the target and ignores sideways mouse, a swing lands; a full orbit against the south wall and against a pillar never puts the camera in or behind a solid; Escape pauses; the picture `arena-start.png` | `tests/accept/arena.spec.ts` (`npm run accept:arena`) |
+
+All of section 5 passes, and all 20 checks are green.
+
+## 8. Where it differs from the design
+
+- **Node and Chromium disagree on `Math.sin`, `Math.cos`, `Math.atan2`, `Math.acos` and `Math.exp`.** On 20,000 random
+  arguments, Node 22 and Chromium 158 gave different last bits for 3 to 17 per cent of them (`sqrt` and `hypot`
+  agreed). The arena's first page recording replayed in Node to a different hash: the player's facing, from
+  `Math.atan2`, differed in its last bit on tick 583. The fix is new: `core/same-maths.ts`, built from fdlibm's
+  polynomials and only exact operations, and kit-tps, the arena, nav's facing, ai's sight cone and the character
+  body's slope limit now use it. With it, a whole page play-through (2,800 ticks) replays tick for tick in Node.
+- **The window is two fields,** `hit-from` and `hit-to`, since a KDL property holds one value. `lunge` was left out.
+- **Reach is measured to the target's edge:** its character body's radius is taken off the distance.
+- **A staggered enemy rests a quarter of `rest`,** not all of it, so a hit buys the player time without ending the
+  enemy's attack for long. The `melee` system also keeps the `idle` and `walk` clips while a fighter does not swing.
+- **The scripted player reacts 0.15 s into a swing** (`react`), as a person would. Reacting on the swing's first tick,
+  it was never hit, which proved nothing about the threat. Its few lock commands are expected: a dead target's lock
+  passes to the next nearest by itself.
+- **The arena's walls are closed;** the gates are dark arches, and enemies appear a metre inside them. The wave state
+  resets on `level-loaded`, since resources outlive a level load.
+- **The camera check is the page's own client part,** not an engine hook: it repeats the rig's pivot from the rig's
+  state and casts a thin ball to the drawn camera, and tests a small sphere at the camera for solids.
+
+## 9. What was not done
+
+- **Other simulation code still calls `Math.sin`, `Math.cos` and `Math.atan2`:** kit-fps (facing, enemy aim, its bot),
+  kit-common's weapon spread, the procgen generators (scatter, dungeon, plan), the slices' and the sandbox's game
+  rules, and three.js's `setFromAxisAngle` and `setFromEuler`. The crypt's and depths' browser replays still match,
+  but by the luck of their arguments. A boundary-lint rule against these functions in simulation folders, and moving
+  those uses to `same-maths`, belongs with replays in E15.
+- Combos, dodge rolls, blocking and ranged attacks for the player; switching the lock between targets without letting
+  go; root motion.
+- Camera collision on the very first frame (E6 findings): still open. The page's check starts at tick 1.
+- The fighters all draw the warden, told apart by size and labels; no models of their own.
+- No gamepad check in the browser. A shared wave or encounter module.
