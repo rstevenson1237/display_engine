@@ -3,7 +3,7 @@
 // so every picture comes from fixed steps and no clock.
 
 import { type Page } from '@playwright/test';
-import { expect, test, waitForHook } from './fixtures.ts';
+import { expect, mouseLook, test, waitForHook } from './fixtures.ts';
 
 test.use({ exampleName: 'sandbox' });
 
@@ -100,6 +100,12 @@ test('mouse movement turns the follow rig (mouse look)', async ({ page, example 
   await page.mouse.move(box.x + 300, box.y + 300);
   await step(page, 0);
   await page.mouse.move(box.x + 400, box.y + 300);
+  // The play context asks for pointer lock, and a real mouse that moves before the lock is taken turns nothing.
+  const unlocked = await step(page, 1);
+  expect(unlocked.input.look.dx).toBe(0);
+  expect(unlocked.camera.yaw).toBe(before.camera.yaw);
+  // Under the lock it would; a check cannot hold the lock headless, so it sends the move as a script does.
+  await mouseLook(page, 100, 0);
   const turned = await step(page, 1);
   expect(turned.input.look.dx).toBeGreaterThan(0);
   // Mouse right turns right: the yaw goes down.
