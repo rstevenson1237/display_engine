@@ -6,7 +6,7 @@
   `atan2`, `exp` and the rest, and the boundary lint keeps it off.
 - **For:** The session that builds E15, and the phases after it: E16 (the debug overlay grows from this phase's debug
   panel) and E17 (the game scaffold wires saves the way the examples do).
-- **Version:** 1, 2026-12-10. Status: designed 2026-12-10.
+- **Version:** 1, 2026-12-10. Status: designed and built 2026-12-10 (sections 9 to 11).
 - **Read first:** [the plan](../PLAN.md) sections 6.4, 9.1 and phase E15; [the data contract](E1-E2-data-contract.md)
   sections 4.6 (commands and recordings), 4.9 (snapshots), 4.10 (the sim) and 5.8 (reload); [the E13 design](E13-third-person-kit.md)
   section 8 (why Node and Chromium disagree on `Math.sin`).
@@ -266,3 +266,67 @@ not.
 3. Headless entries and the Node replay check for every game. Commit.
 4. Engine restore, save slots, menus, the debug panel, the session tool (section 4). Commit.
 5. The browser check, closing notes, the skill's section.
+
+## 9. What was built
+
+| Part | Files |
+|---|---|
+| Same maths: `sameTan`, `sameHypot`, `setAxisAngle`, `rotateAxisAngle`, `setEulerYXZ`; every simulation use moved to them (kits, nav, ai, physics, procgen, content's rotations and `t.rot`, the slices', sandbox's and arena's rules); the lint rule `sim-maths` | `core/same-maths.ts`, `tools/boundaries/config.ts` and `lint.ts` |
+| Versions and migration: `version` and `migrate` on components, resources and commands, `saveVersion` and `migrateSave` on plugins, snapshot format 2 with `versions`, `migrateSnapshot` | `core/schema.ts`, `core/plugin.ts`, `core/migrate.ts`, `core/snapshot.ts` |
+| `sim.restore(snapshot, { content })` returning a report, `liveInput` and `dropped`, replayed commands held until their tick | `core/sim.ts`, `core/commands.ts` |
+| Save files and replay bundles: `makeSave`, `readSave`, `loadSave`, `Recorder`, `playBundle`, `readBundle`, `HeadlessGame` | `core/save.ts`, `core/replay.ts` |
+| After a restore with other content, the level's rule flags fitted to today's rules | `content/reload.ts` (`fitLevelState`), `content/plugin.ts` |
+| `engine.restore`, `engine.recorder` (marked at every page level load and restore, checkpoints every two seconds of ticks), `engine.stopAt`, `ClientPart.levelLoaded` and `restored` | `render/engine.ts` |
+| Save slots in `localStorage` | `save/index.ts` (`display-engine/save`) |
+| Menu buttons `do="save"` and `do="load"`, captions `save-done`, `save-failed`, `load-failed` | `ui/kinds.ts`, `ui/plugin.ts` |
+| The replay panel (`?debug=1`) and `saveCheckHooks` for browser checks | `debug/index.ts` (`display-engine/debug`) |
+| `npm run session -- replay <bundle.json>` | `tools/session/args.ts`, `cli.ts` |
+| `HEADLESS` in all seven games; every game page has slots, the panel and the check hooks; the four menu games have Save and Load on the pause screen | `examples/*/src/headless.ts`, `main.ts`, `content/ui/screens.kdl` |
+| The strategy controls forget the selection and groups after a restore | `kit-rts/controls.ts` |
+| Nav bakes after a restore exactly when the unbroken run would | `nav/plugin.ts` (`NavVersions.baked`) |
+
+Checks:
+
+| Check | File |
+|---|---|
+| 8 core checks: definitions refuse missing steps; component, resource, command and plugin migrations from a format 1 snapshot, and the game runs on the same; newer versions and unknown names; content changes; save files; the recorder and bundles (no doubled pending commands, a changed command found at its checkpoint, seed, rate and content refused); live input | `core/save.test.ts` |
+| Same maths against three.js, and the lint rule | `core/same-maths.test.ts`, `tools/boundaries/lint.test.ts` |
+| Save slots: save, list, load, remove, damaged and full storage, other content | `save/save.test.ts` |
+| Every game (crypt, depths, arena, skirmish and the three slices): a bundle marked part way replays through JSON to the same hash at every checkpoint and the end; a save through JSON loads into a fresh sim and continues to the same state. The crypt with a retuned ghoul loads an old save | `tools/session/replay.test.ts` |
+| Browser, every game: play, save to a slot, play on; reload, load, send the same commands, same hash. The crypt: a bundle made in the page replays from the command line and in the panel to "matched" while keys are held; the pause menu saves and loads, and Load is disabled with nothing saved | `tests/accept/saves.spec.ts` (`npm run accept:saves`) |
+
+## 10. Where it differs from the design
+
+- **Saves made with other content keep their live values.** The design wrote today's config fields over live
+  entities, as reload does. Building it showed two problems: a config field may be set by the code that spawned the
+  entity (a unit's team, a projectile's damage), which no content records; and kit-common's `Health.hp` is config
+  that changes in play, so a loaded ghoul came back healed. Live entities now keep what was saved; entities made
+  afterwards take today's prefabs; only the level's rule flags are fitted.
+- **`sim.replay` holds commands until their tick.** It used to queue them all at once, so a replaying sim's snapshot
+  held commands the original had not been sent yet, and every checkpoint hash differed although the end matched.
+  Commands now wait outside the snapshot and are sent as their tick starts, in record order, with the same sequence
+  numbers.
+- **A snapshot taken as a level loads restored differently.** Nav bakes on the first tick after a load; a restore baked
+  at once, so the grid's obstacle versions differed from tick 1 and a page replay from a level-load mark failed at its
+  first checkpoint. `NavVersions` now keeps the hash of what the last bake depended on, and a restore bakes at once
+  only when the world still matches it.
+- **The slot methods are `saveGame` and `loadGame`.** `save` and `load` are the plugin hooks for state kept outside the
+  world, and the slots object is a plugin: the sim would have called `save(sim)` on it.
+- **`engine.stopAt` is new.** The page's playback stops on each checkpoint tick to compare hashes; the host runs no tick
+  past it.
+- **The browser check serves its own examples.** The shared fixture serves one example per file, and this file checks
+  seven. The slices are driven by keys and the mouse, the bots drive the crypt, depths and arena, and the skirmish
+  gets two queued orders while its computer opponent plays.
+- **The lint rule is named `sim-maths`** and covers `Math.<inexact>`, `**` and the three.js methods. Content's rotation
+  decoding moved to `setEulerYXZ`, so seven generated content files changed in their last digits.
+- The slices' pages take their seed from `HEADLESS`, and the tools' TypeScript settings gained `DOM.Iterable`, since
+  the replay check type-checks engine code through the examples.
+
+## 11. What was not done
+
+- Rewriting live entities' tuning from changed content (section 10); migrating KDL source files.
+- Autosave, thumbnails, cloud saves; seeking or fast playback in the page (the command line plays at full speed).
+- Saves and the panel in the sandbox, smoke and content-demo examples, which are demos rather than games.
+- A key to open the debug panel: it opens from the address, as keys go through input actions.
+- `Health.hp` and other kit fields that change in play are still config, so a content reload in development resets
+  them. Marking them `.state()` is a small follow-up.
