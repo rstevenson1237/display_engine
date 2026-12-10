@@ -4,7 +4,7 @@
 
 import { Vector3 } from 'three';
 import {
-  defineComponent, defineEvent, defineKind, defineSystem, sameAtan2, sameCos, sameSin, t, Transform, type Entity, type World,
+  defineComponent, defineEvent, defineKind, defineSystem, sameAtan2, sameCos, sameHypot, sameSin, t, Transform, type Entity, type World,
 } from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { Animator, ArtModel, ModelKind } from '../../scene/index.ts';
@@ -157,7 +157,7 @@ function strike(world: World, e: Entity): void {
     const q = world.get(target, Transform)!.position;
     if (Math.abs(q.y - p.y) > a.height) continue;
     const dx = q.x - p.x, dz = q.z - p.z;
-    const d = Math.hypot(dx, dz);
+    const d = sameHypot(dx, dz);
     if (d - radiusOf(world, target) > a.reach) continue;
     if (d > 1e-3 && (dx * fx + dz * fz) / d < least) continue;
     m.struck.push(target);
@@ -192,7 +192,7 @@ export const meleeSystem = defineSystem({
         const body = world.get(e, CharacterBody);
         const a = world.get(e, Animator);
         if (a !== undefined && (a.state === 'idle' || a.state === 'walk')) {
-          const moving = body !== undefined && Math.hypot(body.move.x, body.move.z) > 0.2;
+          const moving = body !== undefined && sameHypot(body.move.x, body.move.z) > 0.2;
           const state = moving ? 'walk' : 'idle';
           if (a.state !== state) restart(world, e, state);
         }

@@ -73,9 +73,16 @@ export const BANNED_GLOBALS: Record<string, string> = {
   crypto: 'crypto random numbers make runs differ: use the seeded random stream',
 };
 
+const SAME_MATHS_WHY = 'Node and browsers round it differently, so a browser recording replays to another state in Node:'
+  + ' use sameSin, sameCos, sameTan, sameAtan2 or sameHypot from display-engine/core (E13, E15)';
+
 /** `Math.<name>` calls that simulation code may not make. */
 export const BANNED_MATH: Record<string, string> = {
   random: 'unseeded random numbers make runs differ: use the seeded random stream from the sim',
+  ...Object.fromEntries([
+    'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'sinh', 'cosh', 'tanh', 'asinh', 'acosh', 'atanh', 'exp',
+    'expm1', 'log', 'log1p', 'log2', 'log10', 'pow', 'cbrt', 'hypot',
+  ].map((name) => [name, SAME_MATHS_WHY])),
 };
 
 /** The three.js names simulation code may import: the maths classes, which run in Node. */
@@ -84,3 +91,32 @@ export const THREE_MATHS = new Set([
   'Plane', 'Quaternion', 'Ray', 'Sphere', 'Spherical', 'SphericalHarmonics3', 'Triangle', 'Vector2', 'Vector3',
   'Vector4',
 ]);
+
+/**
+ * Methods that call inexact `Math` functions inside three.js. The lint has no types, so the method name is enough.
+ * Each line says what to use instead, from `display-engine/core`.
+ */
+export const BANNED_METHODS: Record<string, string> = {
+  setFromAxisAngle: 'setYaw or setAxisAngle',
+  setFromEuler: 'setEulerYXZ',
+  applyAxisAngle: 'rotateAxisAngle',
+  applyEuler: 'setEulerYXZ then applyQuaternion',
+  makeRotationX: 'setAxisAngle then makeRotationFromQuaternion',
+  makeRotationY: 'setYaw then makeRotationFromQuaternion',
+  makeRotationZ: 'setAxisAngle then makeRotationFromQuaternion',
+  makeRotationAxis: 'setAxisAngle then makeRotationFromQuaternion',
+  makeRotationFromEuler: 'setEulerYXZ then makeRotationFromQuaternion',
+  setFromQuaternion: 'sameAtan2 on the quaternion\'s parts',
+  angleTo: 'sameAtan2 of the cross and dot products',
+  slerp: 'a normalised lerp, or setAxisAngle',
+  slerpQuaternions: 'a normalised lerp, or setAxisAngle',
+  rotateTowards: 'setAxisAngle',
+  setFromSphericalCoords: 'sameSin and sameCos',
+  setFromCylindricalCoords: 'sameSin and sameCos',
+  setFromSpherical: 'sameSin and sameCos',
+  setFromCylindrical: 'sameSin and sameCos',
+  rotateAround: 'sameSin and sameCos',
+};
+
+/** Files that implement the same maths, and so may use the functions they replace for exact cases. */
+export const SAME_MATHS_FILES = new Set(['packages/engine/src/core/same-maths.ts']);

@@ -1,7 +1,9 @@
 // Sight and hearing (docs/design/E10-navigation-and-ai.md section 3.4).
 
 import { Vector3 } from 'three';
-import { defineComponent, defineEvent, sameCos, t, Transform, type Entity, type World } from '../core/index.ts';
+import {
+  defineComponent, defineEvent, sameCos, sameHypot, t, Transform, type Entity, type World,
+} from '../core/index.ts';
 import { defineAction } from '../content/index.ts';
 
 const deg = (d: number): number => (d * Math.PI) / 180;
@@ -69,13 +71,13 @@ export function canSee(world: World, entity: Entity, target: Entity, clear: Line
   eye.copy(from.position).setY(from.position.y + s.eye);
   aim.copy(to.position).setY(to.position.y + n.eye);
   const dx = aim.x - eye.x, dy = aim.y - eye.y, dz = aim.z - eye.z;
-  const d = Math.hypot(dx, dy, dz);
+  const d = sameHypot(dx, dy, dz);
   if (d > s.range) return false;
   if (d > 1e-6) {
     forward.set(0, 0, 1).applyQuaternion(from.rotation);
-    const flat = Math.hypot(dx, dz);
+    const flat = sameHypot(dx, dz);
     // The cone is judged on the ground plane, so looking up or down a stair does not hide a target.
-    if (flat > 1e-6 && (forward.x * dx + forward.z * dz) / (flat * Math.hypot(forward.x, forward.z) || 1) < sameCos(s.fov / 2)) {
+    if (flat > 1e-6 && (forward.x * dx + forward.z * dz) / (flat * sameHypot(forward.x, forward.z) || 1) < sameCos(s.fov / 2)) {
       return false;
     }
   }

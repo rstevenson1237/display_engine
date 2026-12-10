@@ -5,7 +5,7 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineEvent, defineKind, defineResource, defineSystem, t, Transform, type Plugin,
+  defineCommand, defineComponent, defineEvent, defineKind, defineResource, defineSystem, sameAtan2, setYaw, t, Transform, type Plugin,
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 
@@ -107,7 +107,7 @@ export const moveSystem = defineSystem({
         continue;
       }
       tr.position.addScaledVector(toward, step / distance);
-      tr.rotation.setFromAxisAngle(UP, Math.atan2(toward.x, toward.z));
+      setYaw(tr.rotation, sameAtan2(toward.x, toward.z));
     }
   },
 });

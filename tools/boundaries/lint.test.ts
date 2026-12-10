@@ -94,6 +94,25 @@ describe('simulation rules', () => {
     expect(v[3]!.message).toContain('seeded random stream');
   });
 
+  it('bans inexact Math functions, ** and three.js methods that use them, except in same-maths itself', () => {
+    const v = lint(core, [
+      'export function f(q: any, v: any, x: number) {',
+      '  q.setFromAxisAngle(v, x);',
+      '  v.applyAxisAngle(v, Math.sin(x));',
+      '  return Math.hypot(x, x) + x ** 2 + Math.sqrt(x) + Math.floor(x);',
+      '}',
+    ].join('\n'));
+    expect(v.map((x) => [x.rule, x.line])).toEqual([
+      ['sim-maths', 2], ['sim-maths', 3], ['sim-maths', 3], ['sim-maths', 4], ['sim-maths', 4],
+    ]);
+    expect(v[0]!.message).toContain('setYaw or setAxisAngle');
+    expect(v[2]!.message).toContain('sameSin');
+    expect(rules('packages/engine/src/core/same-maths.ts', 'export const a = (y: number, x: number) => Math.atan2(y, x);'))
+      .toEqual([]);
+    expect(rules('packages/engine/src/core/same-maths.ts', 'export const r = () => Math.random();')).toEqual(['sim-global']);
+    expect(rules('packages/engine/src/render/x.ts', 'export const s = (x: number) => Math.sin(x) ** 2;')).toEqual([]);
+  });
+
   it('bans browser objects', () => {
     expect(rules(core, `export const w = window.innerWidth;`)).toEqual(['sim-global']);
     expect(rules(core, `export const el = () => document.body;`)).toEqual(['sim-global']);

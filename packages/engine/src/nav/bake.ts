@@ -2,7 +2,7 @@
 // colliders and generated terrain; writes nothing to the world.
 
 import { Matrix4, Vector3 } from 'three';
-import { worldTransform, type DataOf, type Entity, type World } from '../core/index.ts';
+import { sameTan, worldTransform, type DataOf, type Entity, type World } from '../core/index.ts';
 import { Collider, RigidBody } from '../physics/components.ts';
 import { Shape } from '../scene/index.ts';
 import { DungeonMap, dungeonPlan, groundSolidAt, heightAt } from '../procgen/gen/index.ts';
@@ -117,7 +117,7 @@ export function bakeGrid(world: World, ctx: BakeContext, area: DataOf<(typeof Na
   const width = Math.max(1, Math.round(area.size.x / area.cell));
   const depth = Math.max(1, Math.round(area.size.y / area.cell));
   const grid = new NavGrid(width, depth, area.cell, at.x - (width * area.cell) / 2, at.z - (depth * area.cell) / 2, at.y);
-  const maxRise = Math.tan(area.maxSlope) * area.cell;
+  const maxRise = sameTan(area.maxSlope) * area.cell;
   const p0 = new Vector3(), p1 = new Vector3();
 
   if (ctx.hasTerrain) {

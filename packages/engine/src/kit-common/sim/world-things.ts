@@ -2,7 +2,7 @@
 // react to who comes near. Pickups and zones read the physics module's `trigger` events from their sensors.
 
 import { Vector3 } from 'three';
-import { defineSystem, t, Transform, type Entity, type World } from '../../core/index.ts';
+import { defineSystem, sameCos, sameSin, t, Transform, type Entity, type World } from '../../core/index.ts';
 import { contentOf, defineAction } from '../../content/index.ts';
 import { Trigger } from '../../physics/index.ts';
 import { NavObstacle } from '../../nav/index.ts';
@@ -135,8 +135,8 @@ export const spawnersSystem = defineSystem({
       at.copy(world.get(e, Transform)!.position);
       if (s.spread > 0) {
         const a = world.random() * Math.PI * 2, r = s.spread * Math.sqrt(world.random());
-        at.x += Math.cos(a) * r;
-        at.z += Math.sin(a) * r;
+        at.x += sameCos(a) * r;
+        at.z += sameSin(a) * r;
       }
       const made = world.instantiate(s.prefab, Transform.with({ position: at.clone() }));
       world.emit(Spawned, { spawner: e, entity: made });

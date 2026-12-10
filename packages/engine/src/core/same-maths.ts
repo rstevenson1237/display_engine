@@ -4,7 +4,7 @@
 // which IEEE 754 makes exact everywhere, with fdlibm's coefficients. They are accurate to about 1e-15. Simulation code
 // that turns an angle into a position or a rotation, or a direction into an angle, uses them.
 
-import { type Quaternion } from 'three';
+import { Quaternion, type Vector3 } from 'three';
 
 const PIO2_HI = 1.57079632673412561417e+00;
 const PIO2_LO = 6.07710050650619224932e-11;
@@ -109,4 +109,42 @@ export function wrapAngle(a: number): number {
 /** Sets a quaternion to a turn of `angle` radians about +y, the same in every engine. Returns it. */
 export function setYaw(q: Quaternion, angle: number): Quaternion {
   return q.set(0, sameSin(angle / 2), 0, sameCos(angle / 2));
+}
+
+/** The tangent of x radians, the same in every engine. */
+export function sameTan(x: number): number {
+  return sameSin(x) / sameCos(x);
+}
+
+/** The length of (x, y) or (x, y, z) from `Math.sqrt`, which IEEE 754 makes exact, in place of the inexact hypot. */
+export function sameHypot(x: number, y: number, z = 0): number {
+  return Math.sqrt(x * x + y * y + z * z);
+}
+
+/** Sets a quaternion to a turn of `angle` radians about a unit `axis`, the same in every engine. Returns it. */
+export function setAxisAngle(q: Quaternion, axis: { x: number; y: number; z: number }, angle: number): Quaternion {
+  const s = sameSin(angle / 2);
+  return q.set(axis.x * s, axis.y * s, axis.z * s, sameCos(angle / 2));
+}
+
+const TURN = new Quaternion();
+
+/** Turns a vector `angle` radians about a unit `axis`, the same in every engine. Returns it. */
+export function rotateAxisAngle(v: Vector3, axis: { x: number; y: number; z: number }, angle: number): Vector3 {
+  return v.applyQuaternion(setAxisAngle(TURN, axis, angle));
+}
+
+/**
+ * Sets a quaternion from angles in radians applied y, then x, then z (three.js's Euler order 'YXZ', as `t.rot` and
+ * KDL rotations use), the same in every engine. Returns it.
+ */
+export function setEulerYXZ(q: Quaternion, x: number, y: number, z: number): Quaternion {
+  const c1 = sameCos(x / 2), c2 = sameCos(y / 2), c3 = sameCos(z / 2);
+  const s1 = sameSin(x / 2), s2 = sameSin(y / 2), s3 = sameSin(z / 2);
+  return q.set(
+    s1 * c2 * c3 + c1 * s2 * s3,
+    c1 * s2 * c3 - s1 * c2 * s3,
+    c1 * c2 * s3 - s1 * s2 * c3,
+    c1 * c2 * c3 + s1 * s2 * s3,
+  );
 }

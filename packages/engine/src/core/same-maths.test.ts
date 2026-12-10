@@ -2,8 +2,10 @@
 
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { Quaternion, Vector3 } from 'three';
-import { sameAtan2, sameCos, sameSin, setYaw, wrapAngle } from './same-maths.ts';
+import { Euler, Quaternion, Vector3 } from 'three';
+import {
+  rotateAxisAngle, sameAtan2, sameCos, sameHypot, sameSin, sameTan, setAxisAngle, setEulerYXZ, setYaw, wrapAngle,
+} from './same-maths.ts';
 
 describe('same maths', () => {
   it('agrees with Math to about 1e-15 over many turns', () => {
@@ -30,10 +32,26 @@ describe('same maths', () => {
     expect(q.angleTo(r)).toBeLessThan(1e-12);
   });
 
+  it('gives tan, hypot, axis turns and YXZ angles as three.js does, to the last few bits', () => {
+    for (let i = -50; i <= 50; i++) {
+      const a = i * 0.0617;
+      expect(sameTan(a)).toBeCloseTo(Math.tan(a), 13);
+      expect(sameHypot(a, 2 * a, 3)).toBeCloseTo(Math.hypot(a, 2 * a, 3), 14);
+      const axis = new Vector3(Math.sin(i), 1, Math.cos(i * 3)).normalize();
+      const q = setAxisAngle(new Quaternion(), axis, a * 3);
+      expect(q.angleTo(new Quaternion().setFromAxisAngle(axis, a * 3))).toBeLessThan(1e-7);
+      const v = rotateAxisAngle(new Vector3(1, 2, 3), axis, a);
+      expect(v.distanceTo(new Vector3(1, 2, 3).applyAxisAngle(axis, a))).toBeLessThan(1e-13);
+      const e = setEulerYXZ(new Quaternion(), a, a * 2, -a / 2);
+      const f = new Quaternion().setFromEuler(new Euler(a, a * 2, -a / 2, 'YXZ'));
+      for (const k of ['x', 'y', 'z', 'w'] as const) expect(e[k]).toBeCloseTo(f[k], 14);
+    }
+  });
+
   it('uses no inexact Math function', () => {
     const source = readFileSync(new URL('./same-maths.ts', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
     const used = new Set([...source.matchAll(/Math\.(\w+)/g)].map((m) => m[1]));
     // atan2 only for zeros and infinities, whose results the standard fixes.
-    expect([...used].sort()).toEqual(['PI', 'abs', 'atan2', 'floor', 'round']);
+    expect([...used].sort()).toEqual(['PI', 'abs', 'atan2', 'floor', 'round', 'sqrt']);
   });
 });

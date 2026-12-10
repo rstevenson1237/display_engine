@@ -26,5 +26,5 @@ export {
   compileContent, compileRegistry, contentJson, contentTs, sortKeys,
   type SourceFile, type ContentLayer, type CompileResult, type CompileOptions,
 } from './compile.ts';
-export { reloadContent, type ReloadResult } from './reload.ts';
+export { refreshFromContent, reloadContent, type ReloadResult } from './reload.ts';
 export { contentReference } from './reference.ts';

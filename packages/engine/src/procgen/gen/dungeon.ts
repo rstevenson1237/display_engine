@@ -7,7 +7,9 @@ import { Quaternion, Vector3 } from 'three';
 import {
   fitDungeon, floorGrid, generateDungeon, layoutDungeon, newDungeon, parseDungeon, type DungeonSpec,
 } from 'artgen-mapgen/dungeon/index.js';
-import { defineComponent, defineGenerator, Name, Origin, t, Transform, type World } from '../../core/index.ts';
+import {
+  defineComponent, defineGenerator, Name, Origin, sameAtan2, sameCos, sameSin, setYaw, t, Transform, type World,
+} from '../../core/index.ts';
 import { contentOf, instantiatePrefab, LevelAnchors, type ComponentsRecord } from '../../content/index.ts';
 import { KitKind, piecesOf } from './kit.ts';
 import { planDungeon, snapDoor } from './plan.ts';
@@ -115,7 +117,7 @@ export const DungeonGen = defineGenerator('dungeon', {
       let best = -1, bestD = Infinity;
       for (let i = 0; i < cells.length; i++) {
         if (cells[i] !== owner) continue;
-        const d = (i % grid.cols - cx) ** 2 + (Math.floor(i / grid.cols) - cy) ** 2;
+        const d = (i % grid.cols - cx) * (i % grid.cols - cx) + (Math.floor(i / grid.cols) - cy) * (Math.floor(i / grid.cols) - cy);
         if (d < bestD) { bestD = d; best = i; }
       }
       return best < 0
@@ -208,7 +210,7 @@ function placeBuilt(world: World, result: DungeonResult, s: DungeonSettings, see
         console.warn(`dungeon: no prefab "${prefab}" for its doors, so door-${i + 1} is left open`);
         return;
       }
-      const q = new Quaternion().setFromAxisAngle(UP, d.yaw);
+      const q = setYaw(new Quaternion(), d.yaw);
       const overrides: ComponentsRecord = {
         Transform: { position: [s.at.x + d.x, s.at.y, s.at.z + d.z], rotation: [q.x, q.y, q.z, q.w] },
         [Name.name]: { value: `door-${i + 1}` },
@@ -227,7 +229,7 @@ function placeBuilt(world: World, result: DungeonResult, s: DungeonSettings, see
     if (map === undefined || map.prefab === '') continue;
     cellPoint(result, cell, s.at, sym.x, sym.y, at);
     const a = (sym.angle * Math.PI) / 180;
-    const q = new Quaternion().setFromAxisAngle(UP, Math.atan2(-Math.cos(a), -Math.sin(a)));
+    const q = setYaw(new Quaternion(), sameAtan2(-sameCos(a), -sameSin(a)));
     instantiatePrefab(world, map.prefab, {
       spawnOverrides: { Transform: { position: [at.x, at.y, at.z], rotation: [q.x, q.y, q.z, q.w] } },
     });

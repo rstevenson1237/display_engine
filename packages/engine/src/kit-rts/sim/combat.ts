@@ -118,7 +118,7 @@ export const combatSystem = defineSystem({
       // An idle unit gives up a chase that has led it far from where it stood.
       if (mode === 'idle' && u.homed) {
         const hx = p.x - u.home.x, hz = p.z - u.home.z;
-        if (hx * hx + hz * hz > (u.sight * 2) ** 2) { u.target = 0; continue; }
+        if (hx * hx + hz * hz > (u.sight * 2) * (u.sight * 2)) { u.target = 0; continue; }
       }
       u.busy = 'chase';
       if (u.chase <= 0 || !agent.moving) {

@@ -2,7 +2,9 @@
 // drawing. State machines and behaviour trees are systems the game lists itself (machine.ts, behaviour.ts).
 
 import { Vector3 } from 'three';
-import { defineResource, defineSystem, Transform, type Plugin, type World } from '../core/index.ts';
+import {
+  defineResource, defineSystem, sameAtan2, sameCos, sameSin, Transform, type Plugin, type World,
+} from '../core/index.ts';
 import { NavRef } from '../nav/index.ts';
 import { PhysicsRef } from '../physics/plugin.ts';
 import { Behaviour } from './behaviour.ts';
@@ -87,12 +89,12 @@ export const aiDebugSystem = defineSystem({
       const s = world.get(e, Sight)!;
       const tr = world.get(e, Transform)!;
       a.copy(tr.position).setY(tr.position.y + s.eye);
-      const yaw = Math.atan2(f.set(0, 0, 1).applyQuaternion(tr.rotation).x, f.z);
+      const yaw = sameAtan2(f.set(0, 0, 1).applyQuaternion(tr.rotation).x, f.z);
       const color = s.seen.length > 0 ? 0xff5050 : 0x60d0ff;
       let prev: Vector3 | undefined;
       for (let k = 0; k <= 12; k++) {
         const ang = yaw - s.fov / 2 + (s.fov * k) / 12;
-        b.set(a.x + Math.sin(ang) * s.range, a.y, a.z + Math.cos(ang) * s.range);
+        b.set(a.x + sameSin(ang) * s.range, a.y, a.z + sameCos(ang) * s.range);
         if (k === 0 || k === 12) line(a, b, color);
         if (prev !== undefined) line(prev, b, color);
         prev = b.clone();

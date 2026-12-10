@@ -4,7 +4,7 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineSystem, t, Transform, type Entity, type World,
+  defineCommand, defineComponent, defineSystem, sameCos, sameHypot, sameSin, setYaw, t, Transform, type Entity, type World,
 } from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { FirstPersonCameraKind } from '../../scene/index.ts';
@@ -47,8 +47,8 @@ export function eyeHeight(world: World, player: Entity): number {
 
 /** The unit vector a yaw and pitch look along. */
 export function aimOf(yaw: number, pitch: number, out = new Vector3()): Vector3 {
-  const cp = Math.cos(pitch);
-  return out.set(-Math.sin(yaw) * cp, Math.sin(pitch), -Math.cos(yaw) * cp);
+  const cp = sameCos(pitch);
+  return out.set(-sameSin(yaw) * cp, sameSin(pitch), -sameCos(yaw) * cp);
 }
 
 const dead = (world: World, e: Entity): boolean => world.get(e, Health)?.dead === true;
@@ -64,7 +64,7 @@ export const fpsMoveSystem = defineSystem({
       const body = world.get(e, CharacterBody)!;
       for (const c of moves) {
         if (c.player !== p.player) continue;
-        const length = Math.hypot(c.data.x, c.data.z);
+        const length = sameHypot(c.data.x, c.data.z);
         const k = length > 1 ? 1 / length : 1;
         p.dirX = c.data.x * k;
         p.dirZ = c.data.z * k;
@@ -82,7 +82,7 @@ export const fpsMoveSystem = defineSystem({
 /** Turns the player to the command's yaw and finds its eye and aim. */
 function face(world: World, e: Entity, yaw: number, pitch: number): void {
   const tr = world.get(e, Transform)!;
-  tr.rotation.setFromAxisAngle(UP, yaw + Math.PI);
+  setYaw(tr.rotation, yaw + Math.PI);
   eye.copy(tr.position).setY(tr.position.y + eyeHeight(world, e));
   aimOf(yaw, pitch, aim);
 }

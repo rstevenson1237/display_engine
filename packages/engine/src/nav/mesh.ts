@@ -4,7 +4,7 @@
 import { Vector3 } from 'three';
 import { getNavMeshPositionsAndIndices, init, NavMeshQuery, type NavMesh } from '@recast-navigation/core';
 import { generateSoloNavMesh } from '@recast-navigation/generators';
-import { type DataOf } from '../core/index.ts';
+import { sameHypot, type DataOf } from '../core/index.ts';
 import { type NavMeshArea } from './components.ts';
 
 /** Loads Recast's WebAssembly. Safe to call more than once. */
@@ -67,7 +67,7 @@ export class MeshNav {
     if (!result.success || result.path.length === 0) return null;
     const points = result.path.map((p) => new Vector3(p.x, p.y, p.z));
     const last = points[points.length - 1]!;
-    const complete = Math.hypot(last.x - to.x, last.z - to.z) <= arrive && Math.abs(last.y - to.y) <= 1;
+    const complete = sameHypot(last.x - to.x, last.z - to.z) <= arrive && Math.abs(last.y - to.y) <= 1;
     // Detour starts the path at the start point itself.
     if (points.length > 1 && points[0]!.distanceTo(from) < 1e-3) points.shift();
     return { points, complete };

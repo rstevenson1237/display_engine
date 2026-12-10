@@ -2,9 +2,9 @@
 // action. The result is plain JSON in the save format of section 3.1, holding only the fields the node wrote. Entity
 // fields hold the entity's name, resolved when the entity is created.
 
-import { Euler, Quaternion } from 'three';
+import { Quaternion } from 'three';
 import { getLocation, type Entry, type Node } from '@bgotink/kdl';
-import { kebab, type Field, type SaveValue, type Schema } from '../core/index.ts';
+import { kebab, setEulerYXZ, type Field, type SaveValue, type Schema } from '../core/index.ts';
 import { suggest, type Place, type Report } from './errors.ts';
 
 /** Partial data as JSON: only the fields a node wrote. */
@@ -137,7 +137,7 @@ export function decodeScalar(
 /** Turns three angles in degrees, applied y then x then z, into a quaternion as saved: [x, y, z, w]. */
 export function rotationFromDegrees(x: number, y: number, z: number): number[] {
   const d = Math.PI / 180;
-  const q = new Quaternion().setFromEuler(new Euler(x * d, y * d, z * d, 'YXZ'));
+  const q = setEulerYXZ(new Quaternion(), x * d, y * d, z * d);
   return [q.x, q.y, q.z, q.w].map((n) => (n === 0 ? 0 : n));
 }
 

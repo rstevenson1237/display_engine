@@ -32,6 +32,9 @@ export class CommandQueue {
   #pending: Pending[] = [];
   #current = new Map<string, Delivered<unknown>[]>();
   #recording: CommandRecord[] = [];
+  /** Replayed commands not yet sent, in record order. Sent at the start of their tick, so a snapshot or hash taken
+   * during a replay matches the original run's, where they had not been sent yet either (E15). Not saved. */
+  #scheduled: { tick: number; player: number; type: CommandType; data: unknown }[] = [];
 
   /** Queues a command for delivery in tick `tick`, and adds it to the recording. */
   send<S extends Schema>(type: CommandType<S>, data: Partial<DataOf<S>>, player: number, tick: number): void {
@@ -42,9 +45,26 @@ export class CommandQueue {
     this.#recording.push([tick, player, type.name, saved]);
   }
 
+  /** Holds a replayed command until its tick starts, then sends it as `send` would. */
+  schedule<S extends Schema>(type: CommandType<S>, data: Partial<DataOf<S>>, player: number, tick: number): void {
+    this.#scheduled.push({ tick, player, type: type as CommandType, data });
+  }
+
+  /** Replayed commands still waiting for their tick. */
+  get scheduled(): number {
+    return this.#scheduled.length;
+  }
+
   /** Makes the commands for `tick` readable, ordered by player then send order. */
   deliver(tick: number): void {
     this.#current.clear();
+    if (this.#scheduled.length > 0) {
+      const due = this.#scheduled.filter((c) => c.tick <= tick);
+      if (due.length > 0) {
+        this.#scheduled = this.#scheduled.filter((c) => c.tick > tick);
+        for (const c of due) this.send(c.type, c.data as Partial<DataOf<Schema>>, c.player, c.tick);
+      }
+    }
     const due = this.#pending.filter((c) => c.tick === tick);
     if (due.length === 0) return;
     this.#pending = this.#pending.filter((c) => c.tick !== tick);
@@ -82,6 +102,7 @@ export class CommandQueue {
 
   load(save: CommandsSave, types: ReadonlyMap<string, CommandType>): void {
     this.#seq = save.seq;
+    this.#scheduled = [];
     this.#current.clear();
     this.#pending = save.pending.map(([tick, player, seq, name, json]) => {
       const type = types.get(name);

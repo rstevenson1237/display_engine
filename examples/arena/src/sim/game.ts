@@ -4,8 +4,7 @@
 
 import { Quaternion, Vector3 } from 'three';
 import {
-  defineComponent, defineEvent, defineKind, defineResource, defineSystem, sameAtan2, setYaw, t, Transform, type Entity,
-  type Plugin, type World,
+  defineComponent, defineEvent, defineKind, defineResource, defineSystem, sameAtan2, sameHypot, setYaw, t, Transform, type Entity, type Plugin, type World,
 } from 'display-engine/core';
 import { contentOf, LevelLoaded } from 'display-engine/content';
 import { alive, PlayerDied } from 'display-engine/kit-common/sim';
@@ -57,7 +56,7 @@ function gateAt(world: World, name: string): Vector3 {
   for (const e of world.query(ArenaGate, Transform)) {
     if (world.get(e, ArenaGate)!.name !== name) continue;
     const p = world.get(e, Transform)!.position;
-    const d = Math.hypot(p.x, p.z);
+    const d = sameHypot(p.x, p.z);
     return d > 1 ? new Vector3(p.x * (1 - 1 / d), 0, p.z * (1 - 1 / d)) : new Vector3(p.x, 0, p.z);
   }
   throw new Error(`the arena has no gate "${name}"`);

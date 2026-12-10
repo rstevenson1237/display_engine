@@ -6,7 +6,7 @@ import {
 } from './schema.ts';
 import { type Entity } from './entity.ts';
 import { type System } from './schedule.ts';
-import { type Sim } from './sim.ts';
+import { type RestoreReport, type Sim } from './sim.ts';
 import { type World } from './world.ts';
 
 /** What an action's `run` gets besides its data: a way to find the entities a rule names. */
@@ -52,8 +52,15 @@ export interface Plugin {
   save?(sim: Sim): unknown;
   /** Reads back what `save` returned. */
   load?(sim: Sim, data: unknown): void;
-  /** Runs after every restore, once every plugin's `load` has run: rebuild what a save does not hold. */
-  restored?(sim: Sim): void;
+  /** The version of what `save` returns. Default 1 (E15 design note 2.1). */
+  saveVersion?: number;
+  /** Steps that bring an older `save` result up one version, by the version they start from. */
+  migrateSave?: Record<number, (data: unknown) => unknown>;
+  /**
+   * Runs after every restore, once every plugin's `load` has run: rebuild what a save does not hold. The report says
+   * whether the save was made with other content, and what migration did.
+   */
+  restored?(sim: Sim, report: RestoreReport): void;
 }
 
 /** Everything the plugins registered, in plugin order then list order. */

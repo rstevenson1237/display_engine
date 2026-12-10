@@ -3,7 +3,8 @@
 // A schema is a record of fields. One schema gives the type in code, the default data, the save format and, from E2,
 // the way the data is written in a KDL file. The list of field kinds is closed: there is no "any", map or union type.
 
-import { Euler, Quaternion, Vector2, Vector3 } from 'three';
+import { Quaternion, Vector2, Vector3 } from 'three';
+import { setEulerYXZ } from './same-maths.ts';
 import type { World } from './world.ts';
 
 /** The closed list of field kinds (data contract 3.1). */
@@ -291,7 +292,7 @@ export const t = {
   vec3: (x = 0, y = 0, z = 0) => new Field<Vector3>('vec3', new Vector3(x, y, z), vec3Codec),
   /** A three.js `Quaternion`. The default is given as angles in radians about x, y and z, applied y, then x, then z. */
   rot: (x = 0, y = 0, z = 0) =>
-    new Field<Quaternion>('rot', new Quaternion().setFromEuler(new Euler(x, y, z, 'YXZ')), rotCodec),
+    new Field<Quaternion>('rot', setEulerYXZ(new Quaternion(), x, y, z), rotCodec),
   /** An entity id, or 0 for none. Always a state field. */
   entity: () => new Field<number>('entity', 0, intCodec),
   /** The id of a record of a content kind. */
@@ -343,15 +344,43 @@ export interface Component<S extends Schema = Schema> {
   readonly args: readonly string[];
   /** False for data rebuilt from other data, which saves leave out. */
   readonly saved: boolean;
+  /** The saved data's version: 1, or higher once the schema changed in a way old saves need help with (E15). */
+  readonly version: number;
+  /** Steps that bring saved data of an older version up one version, by the version they start from. */
+  readonly migrate: Readonly<Record<number, Migration>>;
   /** Initial data for `world.spawn`, with the named fields overridden. */
   with(data?: Partial<DataOf<S>>): ComponentInit<S>;
   /** Default data with the named fields overridden. */
   create(data?: Partial<DataOf<S>>): DataOf<S>;
 }
 
-export interface ComponentOptions {
+/** Turns saved data (JSON, not memory values) of one version into the next version's (E15 design note 2). */
+export type Migration = (data: { [key: string]: SaveValue }) => { [key: string]: SaveValue };
+
+/** A version and the steps up to it, for a component, a resource or a command. */
+export interface VersionOptions {
+  /** A whole number from 1. Default 1. */
+  version?: number;
+  /** One step for each version from 1 up to `version - 1`, keyed by the version it starts from. */
+  migrate?: Record<number, Migration>;
+}
+
+export interface ComponentOptions extends VersionOptions {
   args?: string[];
   saved?: boolean;
+}
+
+/** Checks a version and its steps, and returns them filled. Throws, naming the missing step. */
+export function checkVersion(what: string, options: VersionOptions): { version: number; migrate: Record<number, Migration> } {
+  const version = options.version ?? 1;
+  if (!Number.isInteger(version) || version < 1) throw new Error(`${what}: version must be a whole number from 1, not ${version}`);
+  const migrate = options.migrate ?? {};
+  for (let v = 1; v < version; v++) {
+    if (typeof migrate[v] !== 'function') {
+      throw new Error(`${what} is version ${version} but has no migrate step from version ${v}: add migrate: { ${v}: (old) => ... }`);
+    }
+  }
+  return { version, migrate };
 }
 
 /** Defines a component. Its KDL node name is its name in kebab case: `CharacterBody` is `character-body`. */
@@ -365,6 +394,7 @@ Component<S> {
     schema,
     args,
     saved: options.saved ?? true,
+    ...checkVersion(`component ${name}`, options),
     with: (data) => ({ type: 'init', component, data }),
     create: (data) => createData(schema, data),
   };
@@ -388,11 +418,14 @@ export interface CommandType<S extends Schema = Schema> {
   readonly type: 'command';
   readonly name: string;
   readonly schema: S;
+  /** The version of saved commands (pending ones in a snapshot): see `Component.version`. */
+  readonly version: number;
+  readonly migrate: Readonly<Record<number, Migration>>;
 }
 
 /** Defines a command type. */
-export function defineCommand<S extends Schema>(name: string, schema: S): CommandType<S> {
-  return { type: 'command', name, schema };
+export function defineCommand<S extends Schema>(name: string, schema: S, options: VersionOptions = {}): CommandType<S> {
+  return { type: 'command', name, schema, ...checkVersion(`command ${name}`, options) };
 }
 
 /** A resource: one shared value per world. A resource with a schema is saved; one made by a function is not. */
@@ -401,6 +434,9 @@ export interface Resource<T = unknown> {
   readonly name: string;
   /** The schema, for a saved resource. */
   readonly schema: Schema | undefined;
+  /** The saved data's version: see `Component.version`. */
+  readonly version: number;
+  readonly migrate: Readonly<Record<number, Migration>>;
   /** Makes the starting value. */
   create(): T;
 }
@@ -409,11 +445,11 @@ export interface Resource<T = unknown> {
  * Defines a resource. Give a schema for game state, which is saved: `defineResource('Score', { kills: t.int() })`.
  * Give a function for a value rebuilt at start-up and not saved, such as a cache.
  */
-export function defineResource<S extends Schema>(name: string, schema: S): Resource<DataOf<S>>;
+export function defineResource<S extends Schema>(name: string, schema: S, options?: VersionOptions): Resource<DataOf<S>>;
 export function defineResource<T>(name: string, create: () => T): Resource<T>;
-export function defineResource(name: string, source: Schema | (() => unknown)): Resource {
-  if (typeof source === 'function') return { type: 'resource', name, schema: undefined, create: source };
-  return { type: 'resource', name, schema: source, create: () => createData(source) };
+export function defineResource(name: string, source: Schema | (() => unknown), options: VersionOptions = {}): Resource {
+  if (typeof source === 'function') return { type: 'resource', name, schema: undefined, version: 1, migrate: {}, create: source };
+  return { type: 'resource', name, schema: source, ...checkVersion(`resource ${name}`, options), create: () => createData(source) };
 }
 
 /** A content kind: named records in KDL files. E2 reads and checks them. */

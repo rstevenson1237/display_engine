@@ -2,7 +2,7 @@
 // placed pieces, doors and solid boxes. Pure, so physics, navigation and the view each read the same plan. Planned
 // once per result and kit, and kept in an unsaved resource.
 
-import { defineResource, type Entity, type World } from '../../core/index.ts';
+import { defineResource, sameAtan2, sameHypot, type Entity, type World } from '../../core/index.ts';
 import { contentOf, Generated } from '../../content/index.ts';
 import { hash2 } from './noise.ts';
 import { KitKind, piecesOf, type KitData } from './kit.ts';
@@ -80,7 +80,7 @@ export function planDungeon(r: DungeonResult, kit: KitData, seed: number, option
         // An edge between two floors is visited from both cells: place it once, from the room's side.
         if (other >= 0 && !ownsEdge(r, x, y, nx, ny)) return;
         const ex = cx(x) + (dx * c) / 2, ez = cz(y) + (dy * c) / 2;
-        const yaw = Math.atan2(-dx, -dy);
+        const yaw = sameAtan2(-dx, -dy);
         const along: 'x' | 'z' = dx === 0 ? 'x' : 'z';
         const lineX = along === 'x' ? x : Math.max(x, nx);
         const lineY = along === 'x' ? Math.max(y, ny) : y;
@@ -148,7 +148,7 @@ export function snapDoor(r: DungeonResult, x: number, y: number): { x: number; y
         const b = at(cx + dx, cy + dy);
         if (b < 0 || b === a) continue;
         const mx = cx + 0.5 + dx / 2, my = cy + 0.5 + dy / 2;
-        const d = Math.hypot(mx - x, my - y);
+        const d = sameHypot(mx - x, my - y);
         if (d < bestD - 1e-9) { bestD = d; best = { x: cx, y: cy, side }; }
       }
     }
