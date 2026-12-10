@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "75cca153dbbd0824",
+  "hash": "b4590eefc324edc4",
   "kinds": {
     "action": {
       "order": {
@@ -107,6 +107,7 @@
     },
     "level": {
       "field": {
+        "anchors": [],
         "blocks": {
           "environment": {
             "ambient": {

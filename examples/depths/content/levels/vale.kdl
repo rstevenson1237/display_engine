@@ -1,0 +1,41 @@
+// A vale from an artgen terrain map (docs/design/E12-levels-from-maps.md section 4): the heights follow the map's
+// elevation, the ground is drawn from its tile grid, and deep water and rock block paths. Four walkers cross it from
+// the west edge to the east, around the rise under the keep.
+level "vale" {
+    environment background="#b8cfe2" {
+        ambient "#b0c0d8" intensity=0.9
+        sun "#fff4e0" intensity=1.3 {
+            direction 0.5 -0.7 0.4
+        }
+    }
+    generate "terrain-map" map="maps/keep.map.json" cell=2 height=12 {
+        tile "grass" sprite="linoleum"
+    }
+    spawn "vale-nav"
+    spawn "walker" name="walker-1" {
+        at -54 0 -6
+    }
+    spawn "walker" name="walker-2" {
+        at -54 0 -2
+    }
+    spawn "walker" name="walker-3" {
+        at -54 0 2
+    }
+    spawn "walker" name="walker-4" {
+        at -54 0 6
+    }
+    on "level-loaded" {
+        nav-goal "walker-1" {
+            at 50 0 -4
+        }
+        nav-goal "walker-2" {
+            at 50 0 -1
+        }
+        nav-goal "walker-3" {
+            at 50 0 2
+        }
+        nav-goal "walker-4" {
+            at 50 0 5
+        }
+    }
+}

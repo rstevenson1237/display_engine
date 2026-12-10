@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "336814890747e7a0",
+  "hash": "e60cebb69ef97d3a",
   "kinds": {
     "game": {
       "": {
@@ -17,6 +17,7 @@
     },
     "level": {
       "yard": {
+        "anchors": [],
         "blocks": {},
         "generate": [],
         "rules": [

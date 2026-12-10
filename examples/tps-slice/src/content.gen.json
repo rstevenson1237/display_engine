@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "c19a3d9d0a16614f",
+  "hash": "8a93320187452665",
   "kinds": {
     "action": {
       "jump": {
@@ -101,6 +101,7 @@
     },
     "level": {
       "course": {
+        "anchors": [],
         "blocks": {
           "environment": {
             "ambient": {

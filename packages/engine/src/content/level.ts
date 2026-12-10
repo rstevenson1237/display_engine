@@ -4,7 +4,7 @@
 import { Vector3 } from 'three';
 import { type Node } from '@bgotink/kdl';
 import {
-  defineEvent, defineResource, Name, Origin, t, Transform, type Entity, type Registry, type SaveValue, type World,
+  defineComponent, defineEvent, defineResource, Name, Origin, t, Transform, type Entity, type Registry, type SaveValue, type World,
 } from '../core/index.ts';
 import { decodeFields, placeOf, rotationFromDegrees, type DecodeContext } from './decode.ts';
 import { suggest } from './errors.ts';
@@ -29,7 +29,12 @@ export const LevelState = defineResource('LevelState', {
   })).state(),
   /** A level that `load-level` asked for, loaded at the end of the rules stage. */
   request: t.str().state(),
+  /** The anchor that `load-level … at=` named, where persisting entities stand. */
+  requestAt: t.str().state(),
 });
+
+/** Keeps an entity, and its children, through a level change (E12 design note 2.5). */
+export const Persist = defineComponent('Persist', {});
 
 /**
  * Named places that generators publish, such as `room-3`. Not saved: generators publish them again after a restore
@@ -38,7 +43,7 @@ export const LevelState = defineResource('LevelState', {
 export const LevelAnchors = defineResource('LevelAnchors', () => new Map<string, Vector3>());
 
 /** Raised when a level has loaded and its spawns exist. */
-export const LevelLoaded = defineEvent('level-loaded', { level: t.str() });
+export const LevelLoaded = defineEvent('level-loaded', { level: t.str(), from: t.str() });
 
 const SPAWN_PROPS = {
   name: t.maybe(t.str()), count: t.int(1), anchor: t.maybe(t.str()), columns: t.int(0), spacing: t.num(0),
@@ -156,23 +161,63 @@ export function spawnFromRecord(
  * system the entity changes are queued like any other. Generators run before the spawns, so a spawn can stand at an
  * anchor they publish (E7 design note 3.2).
  */
-export function loadLevel(world: World, id: string): void {
+export function loadLevel(world: World, id: string, options: { at?: string } = {}): void {
   const { content } = contentOf(world);
   const level = content.level(id);
   if (level === undefined) throw new Error(`no level "${id}" in the content. Known: ${content.ids('level').join(', ') || '(none)'}`);
-  for (const e of world.query(Origin).entities().slice()) world.despawn(e);
+  const kept = world.query(Persist).entities().slice();
+  for (const e of world.query(Origin).entities().slice()) if (!world.has(e, Persist)) world.despawn(e);
 
   const state = world.resource(LevelState);
+  const from = state.level;
   state.level = id;
   state.fired = level.rules.map(() => false);
   state.enabled = level.rules.map((r) => r.enabled);
   state.timers = [];
   state.request = '';
-  world.resource(LevelAnchors).clear();
+  state.requestAt = '';
+  publishHandAnchors(world, id);
   runLevelGenerators(world, id);
 
-  const names = new Map<string, Entity>();
+  const keptNames = new Map<string, Entity>();
+  for (const e of kept) {
+    const name = world.get(e, Name)?.value;
+    if (name !== undefined && name !== '') keptNames.set(name, e);
+  }
+  const names = new Map<string, Entity>(keptNames);
   for (const s of level.spawns) if (s.name !== null && !names.has(s.name)) names.set(s.name, world.reserve());
-  level.spawns.forEach((s, i) => spawnFromRecord(world, s, i, names));
-  world.emit(LevelLoaded, { level: id });
+  level.spawns.forEach((s, i) => {
+    const keep = s.name === null ? undefined : keptNames.get(s.name);
+    if (keep === undefined) spawnFromRecord(world, s, i, names);
+    else if (options.at === undefined) placeAt(world, keep, spawnPosition(world, s));
+  });
+  if (options.at !== undefined) {
+    const anchor = world.resource(LevelAnchors).get(options.at);
+    if (anchor === undefined) console.warn(`load-level "${id}": no anchor "${options.at}", so kept entities stay where they were`);
+    else {
+      kept.forEach((e, i) => {
+        const [dx, dz] = gridOffset({ count: kept.length, columns: 0, spacing: 1 }, i);
+        placeAt(world, e, [anchor.x + dx, anchor.y, anchor.z + dz]);
+      });
+    }
+  }
+  world.emit(LevelLoaded, { level: id, from });
+}
+
+/** Publishes a level's hand-placed anchors. Generators run after, so an anchor they publish wins. */
+export function publishHandAnchors(world: World, id: string): void {
+  const level = contentOf(world).content.level(id);
+  const anchors = world.resource(LevelAnchors);
+  for (const a of level?.anchors ?? []) anchors.set(a.name, new Vector3(a.at[0], a.at[1], a.at[2]));
+}
+
+/** Where a spawn record's first entity would stand. */
+function spawnPosition(world: World, record: SpawnRecord): number[] {
+  const at = (record.components[Transform.name]?.['position'] as number[] | undefined) ?? [0, 0, 0];
+  const anchor = record.anchor === null ? undefined : world.resource(LevelAnchors).get(record.anchor);
+  return anchor === undefined ? at : [anchor.x + at[0]!, anchor.y + at[1]!, anchor.z + at[2]!];
+}
+
+function placeAt(world: World, e: Entity, p: readonly number[]): void {
+  world.get(e, Transform)?.position.set(p[0]!, p[1]!, p[2]!);
 }

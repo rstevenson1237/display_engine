@@ -16,6 +16,8 @@ export interface DecodeContext {
   readonly report: Report;
   /** Notes a content reference, checked once every record is known. */
   ref(kind: string, id: string, at: Place): void;
+  /** Reads a data file for a `file` field (E12 design note 2.1): its parsed data, or undefined after reporting. */
+  readData?(path: string, at: Place): SaveValue | undefined;
 }
 
 /** The place of a parsed element, or the start of the file when the parser kept none. */
@@ -56,6 +58,7 @@ export function typeName(field: Field<unknown>): string {
     case 'list': return `a list of ${typeName(field.info.item!)}`;
     case 'struct': return 'a child node';
     case 'maybe': return `${typeName(field.info.item!)} or #null`;
+    case 'file': return 'the path of a data file';
   }
 }
 
@@ -113,6 +116,15 @@ export function decodeScalar(
       if (typeof value !== 'string') return wrong();
       ctx.ref(field.info.refKind!, value, at);
       return value;
+    }
+    case 'file': {
+      if (typeof value !== 'string') return wrong();
+      if (ctx.readData === undefined) {
+        ctx.report.error(at, 'E-MISSING-FILE', `${label} names the file "${value}", but this compile reads no files`);
+        return undefined;
+      }
+      const data = ctx.readData(value, at);
+      return data === undefined ? undefined : { path: value, data };
     }
     case 'maybe':
       if (value === null) return null;

@@ -1,0 +1,33 @@
+// A hall imported from a glTF scene (docs/design/E12-levels-from-maps.md section 5): its floor, walls and pillars are
+// the scene's meshes, which name the `solid` prefab; its door, torches and pressure plate are scene nodes that name
+// prefabs. The rule below opens the door when the player steps on the plate; there is no level code.
+level "hall" {
+    environment background="#0a0908" {
+        fog "#0a0908" near=8 far=30
+        ambient "#9098b0" intensity=1.8
+    }
+    anchor "start" {
+        at 0 0 6
+    }
+    anchor "plate" {
+        at 3 0 4
+    }
+    anchor "far" {
+        at 0 0 -6
+    }
+    scene "hall"
+    spawn "hall-nav"
+    spawn "player" name="player" anchor="start" {
+        facing 180
+    }
+    spawn "exit" name="exit" anchor="far"
+
+    on "zone-entered" zone="plate" once=#true {
+        open-door "hall-door"
+        play-sound "door-grind"
+    }
+    on "zone-entered" zone="exit" once=#true {
+        play-sound "exit-chime"
+        emit "escaped"
+    }
+}

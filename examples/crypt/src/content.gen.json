@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "ec3e8b227d8a9359",
+  "hash": "7f25abfa16ca4279",
   "kinds": {
     "action": {
       "back": {
@@ -906,6 +906,7 @@
     },
     "level": {
       "crypt": {
+        "anchors": [],
         "blocks": {
           "environment": {
             "ambient": {

@@ -7,5 +7,7 @@ export {
   WorkerPool, defaultWorkers, type GenJob, type GeneratorJob, type RecipeJob, type GenReply, type GenOutput, type WorkerLike,
 } from './pool.ts';
 export { serveGenerators } from './serve.ts';
-export { terrainView, dungeonView, terrainGeometry, dungeonBlocks } from './views.ts';
+export { terrainView, dungeonView, kitPieceView, terrainGeometry, dungeonBlocks } from './views.ts';
+export { KitPieces, KitPieceView, kitModelKey, piecesFromModel } from './kit-view.ts';
+export { groundTexture, groundTileKeys, GROUND_MAX } from './ground.ts';
 export * from './gen/index.ts';

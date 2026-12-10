@@ -2,7 +2,7 @@
 
 import { type Plugin } from '../core/index.ts';
 import { CORE_KINDS, type CompiledContent } from './kinds.ts';
-import { LevelAnchors, LevelLoaded, LevelState } from './level.ts';
+import { LevelAnchors, LevelLoaded, LevelState, Persist, publishHandAnchors } from './level.ts';
 import { Generated, GenerateStats, republishLevel } from './generate.ts';
 import { CORE_ACTIONS, levelChangeSystem, rulesSystem } from './rules.ts';
 import { Content, ContentRef, instantiatePrefab } from './store.ts';
@@ -11,6 +11,7 @@ import { Content, ContentRef, instantiatePrefab } from './store.ts';
 export const contentPluginBase: Plugin = {
   name: 'content',
   kinds: CORE_KINDS,
+  components: [Persist],
   resources: [ContentRef, LevelState, LevelAnchors, Generated, GenerateStats],
   events: [LevelLoaded],
   actions: CORE_ACTIONS,
@@ -29,6 +30,7 @@ export function contentPluginFor(content: Content): Plugin {
     },
     restored(sim) {
       sim.world.resource(LevelAnchors).clear();
+      publishHandAnchors(sim.world, sim.world.resource(LevelState).level);
       republishLevel(sim.world, sim.world.resource(LevelState).level);
     },
   };

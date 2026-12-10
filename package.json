@@ -12,7 +12,7 @@
     "examples/*"
   ],
   "scripts": {
-    "check": "tsc -p packages/engine && tsc -p examples/smoke && tsc -p examples/content-demo && tsc -p examples/sandbox && tsc -p examples/fps-slice && tsc -p examples/tps-slice && tsc -p examples/rts-slice && tsc -p examples/crypt && tsc -p tools && tsc -p tests",
+    "check": "tsc -p packages/engine && tsc -p examples/smoke && tsc -p examples/content-demo && tsc -p examples/sandbox && tsc -p examples/fps-slice && tsc -p examples/tps-slice && tsc -p examples/rts-slice && tsc -p examples/crypt && tsc -p examples/depths && tsc -p tools && tsc -p tests",
     "test": "vitest run",
     "content:check": "node packages/engine/src/content/dev/cli.ts check && node packages/engine/src/artgen/dev/cli.ts check",
     "content:build": "node packages/engine/src/content/dev/cli.ts build",
@@ -32,6 +32,7 @@
     "accept:audio": "playwright test --trace off tests/accept/audio.spec.ts",
     "accept:nav": "playwright test --trace off tests/accept/nav.spec.ts",
     "accept:crypt": "playwright test --trace off tests/accept/crypt.spec.ts",
+    "accept:depths": "playwright test --trace off tests/accept/depths.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts",
     "pages:build": "node tools/pages/build.ts"

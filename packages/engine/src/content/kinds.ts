@@ -87,6 +87,8 @@ export interface LevelRecord {
   generate: GenerateRecord[];
   spawns: SpawnRecord[];
   rules: RuleRecord[];
+  /** Hand-placed anchors (E12 design note 2.2), published before the level's generators run. */
+  anchors: { name: string; at: number[] }[];
 }
 
 /** The whole compiled content: `content.gen.json`. */

@@ -1,0 +1,7 @@
+// The player's eyes. The kit fires and uses from this rig's eye height, so the shot leaves from where the camera is.
+first-person-camera "eyes" look="look" eye-height=1.55 fov=75 look-speed=0.15
+// Over the vale, where units walk across the terrain map. The medium quality draws 80 m, so it stays within that.
+strategy-camera "vale" move="move" distance=70 min-distance=30 max-distance=75 pitch=62 pan-speed=0.8 {
+    bounds-min -66 -66
+    bounds-max 66 66
+}

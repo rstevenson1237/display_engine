@@ -59,7 +59,7 @@ test('a dungeon generated in the browser matches the same seed generated in Node
   const info = await stepHook<Info>(page, 1);
   expect(info.procgen.results).toEqual(nodeResults('dungeon', 1));
   expect(Object.keys(info.procgen.anchors).sort()).toEqual(
-    ['entrance', ...Array.from({ length: 8 }, (_, i) => `room-${i + 1}`)].sort());
+    ['entrance', 'far', ...Array.from({ length: 8 }, (_, i) => [`room-${i + 1}`, `room:r${i + 1}`]).flat()].sort());
   await expect(page.locator('canvas')).toHaveScreenshot('procgen-dungeon.png');
 });
 

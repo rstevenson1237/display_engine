@@ -1,0 +1,4 @@
+// The fixture sprite pack's scale (its one tile draws the vale's grass), and the hall's glTF scene, which
+// recipes/hall-scene.ts writes.
+pack "main" pixels-per-metre=24 normals=#true
+model "hall" file="scenes/hall.glb"

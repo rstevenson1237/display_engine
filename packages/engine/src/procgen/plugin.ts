@@ -8,7 +8,7 @@ import { GenCache, type StorageLike } from './cache.ts';
 import { decodeResult } from './gen/codec.ts';
 import { procgenContent } from './gen/index.ts';
 import { defaultWorkers, WorkerPool, type WorkerLike } from './pool.ts';
-import { dungeonView, terrainView } from './views.ts';
+import { dungeonView, kitPieceView, terrainView } from './views.ts';
 
 export interface ProcgenOptions {
   /** Makes one worker. Default: the engine's own entry, which serves the engine's generators. */
@@ -63,7 +63,7 @@ export function procgenPlugin(options: ProcgenOptions = {}): ProcgenPlugin {
   let last: ProcgenClient | undefined;
   const plugin: ProcgenPlugin = {
     ...procgenContent,
-    views: [terrainView, dungeonView],
+    views: [terrainView, dungeonView, kitPieceView],
     get last() { return last; },
     client(engine) {
       const cache = new GenCache({

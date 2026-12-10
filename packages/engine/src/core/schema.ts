@@ -9,7 +9,7 @@ import type { World } from './world.ts';
 /** The closed list of field kinds (data contract 3.1). */
 export type FieldKind =
   | 'num' | 'int' | 'bool' | 'str' | 'oneOf' | 'angle' | 'color' | 'vec2' | 'vec3' | 'rot' | 'entity' | 'ref'
-  | 'list' | 'struct' | 'maybe';
+  | 'list' | 'struct' | 'maybe' | 'file';
 
 /** A value as it is written in a save: plain JSON. */
 export type SaveValue = number | boolean | string | null | SaveValue[] | { [key: string]: SaveValue };
@@ -173,6 +173,25 @@ const rotCodec: Codec<Quaternion> = {
   },
 };
 
+/** A data file read by the content compiler (E12 design note 2.1): its path and its parsed data. */
+export interface FileData {
+  readonly path: string;
+  readonly data: SaveValue;
+}
+
+const fileCodec: Codec<FileData | null> = {
+  // File data is read-only once compiled, so copies share it.
+  clone: (v) => v,
+  save: (v) => (v === null ? null : { path: v.path, data: v.data }),
+  load: (j, path) => {
+    if (j === null) return null;
+    if (typeof j !== 'object' || Array.isArray(j) || typeof j['path'] !== 'string' || !('data' in j)) {
+      throw new Error(`cannot load ${path}: expected a file's path and data`);
+    }
+    return { path: j['path'], data: j['data']! };
+  },
+};
+
 function listCodec<T>(item: Field<T>): Codec<T[]> {
   return {
     clone: (v) => v.map((x) => item.clone(x)),
@@ -289,6 +308,11 @@ export const t = {
     checkArgs('struct', fields, args);
     return new Field<DataOf<S>>('struct', createData(fields), structCodec(fields), { fields, args });
   },
+  /**
+   * A data file: written in KDL as a path, compiled to the file's parsed data (E12 design note 2.1). For kinds and
+   * generator settings; a component holding one would put the whole file in every save.
+   */
+  file: () => new Field<FileData | null>('file', null, fileCodec),
   /** A value or null. */
   maybe: <T>(item: Field<T>, value: T | null = null) =>
     new Field<T | null>('maybe', value, maybeCodec(item), { item: item as Field<unknown> }),

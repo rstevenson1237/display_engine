@@ -1,0 +1,46 @@
+// The depths' sounds, generated from these numbers when they first play (docs/design/E9-audio.md). Cues with a caption
+// show it while they play.
+
+cue "wand-fire" bus="effects" volume=0.4 spatial=#true voices=3 {
+    synth wave="saw" pitch=1200 slide=-900 attack=0.002 decay=0.16 cutoff=4200
+    synth wave="sine" pitch=2400 slide=-1800 attack=0.002 decay=0.1 volume=0.4
+    vary pitch=0.05
+}
+cue "claw" bus="effects" volume=0.5 spatial=#true voices=3 {
+    synth wave="noise" pitch=900 slide=-700 attack=0.002 decay=0.09 cutoff=3000
+    vary pitch=0.12 volume=0.2
+}
+cue "ember-cast" bus="effects" volume=0.45 spatial=#true voices=2 {
+    synth wave="noise" pitch=220 slide=180 attack=0.02 decay=0.3 cutoff=1600
+    synth wave="sine" pitch=180 slide=120 attack=0.02 decay=0.25 volume=0.5
+}
+cue "ghoul-hurt" bus="effects" volume=0.55 spatial=#true voices=3 {
+    synth wave="noise" attack=0.01 decay=0.18 pitch=180 slide=-60
+    synth wave="square" pitch=120 slide=-40 attack=0.01 decay=0.16 volume=0.4 cutoff=900
+    vary pitch=0.1 volume=0.15
+}
+cue "player-hurt" bus="effects" volume=0.5 voices=2 {
+    synth wave="sine" pitch=200 slide=-90 attack=0.005 decay=0.2
+    synth wave="noise" pitch=300 slide=-200 attack=0.002 decay=0.1 volume=0.4
+}
+cue "key-pickup" bus="effects" volume=0.45 voices=1 caption="caption-key" {
+    synth wave="triangle" pitch=990 attack=0.002 decay=0.12
+    synth wave="triangle" pitch=1320 delay=0.08 attack=0.002 decay=0.2
+}
+cue "flask" bus="effects" volume=0.4 voices=1 caption="caption-flask" {
+    synth wave="sine" pitch=520 slide=260 attack=0.01 decay=0.3
+}
+cue "door-grind" bus="effects" volume=0.6 spatial=#true near=2 far=30 voices=1 caption="caption-door" {
+    synth wave="noise" pitch=70 attack=0.05 hold=0.9 decay=0.3 cutoff=700
+    synth wave="square" pitch=48 attack=0.05 hold=0.9 decay=0.3 volume=0.3 cutoff=400
+}
+cue "locked" bus="effects" volume=0.45 voices=1 caption="caption-locked" {
+    synth wave="square" pitch=140 attack=0.003 decay=0.08 cutoff=1200 repeat=2 gap=0.06
+}
+cue "exit-chime" bus="effects" volume=0.5 voices=1 caption="caption-exit" {
+    synth wave="sine" pitch=660 attack=0.005 decay=0.6
+    synth wave="sine" pitch=990 delay=0.12 attack=0.005 decay=0.6 volume=0.7
+    synth wave="sine" pitch=1320 delay=0.24 attack=0.005 decay=0.8 volume=0.5
+}
+
+music "crypt-drone" cue="hum" volume=0.45 fade=2

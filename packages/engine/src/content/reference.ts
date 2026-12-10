@@ -28,6 +28,7 @@ function defaultText(field: Field<unknown>): string {
     case 'list': return (v as unknown[]).length === 0 ? '(empty)' : JSON.stringify(field.save(v, 'default'));
     case 'struct': return '(see fields)';
     case 'maybe': return v === null ? '#null' : JSON.stringify(field.save(v, 'default'));
+    case 'file': return '(none)';
   }
 }
 

@@ -549,6 +549,10 @@ Written `weapon-view "<id>"`.
 | `spawn` | a whole number | -1 | config | property |
 | `seed` | a whole number | 0 | config | property |
 
+### `persist` (Persist)
+
+No fields.
+
 ### `shape` (Shape)
 
 | Name | Type | Default | Kind | Written as |
@@ -910,6 +914,7 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `level` | text | "" | config | property |
+| `from` | text | "" | config | property |
 
 ### `collision`
 
@@ -1131,6 +1136,7 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `level` | the id of a level | "" | config | property, or argument 1 |
+| `at` | text | "" | config | property |
 
 ### `play-sound`
 

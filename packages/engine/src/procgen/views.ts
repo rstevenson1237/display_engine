@@ -3,11 +3,18 @@
 
 import {
   BoxGeometry, BufferAttribute, BufferGeometry, Color, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, Object3D,
+  type Texture,
 } from 'three';
 import { Generated } from '../content/index.ts';
 import { type ViewType } from '../render/index.ts';
+import { type Handle } from '../assets/index.ts';
 import { DungeonMap, type DungeonResult } from './gen/dungeon.ts';
 import { Terrain, type TerrainResult } from './gen/terrain.ts';
+import { Ground, type TerrainMapResult } from './gen/terrain-map.ts';
+import { KitKind, KitPiece } from './gen/kit.ts';
+import { dungeonPlan } from './gen/plan.ts';
+import { groundTexture, groundTileKeys } from './ground.ts';
+import { KitPieces, KitPieceView } from './kit-view.ts';
 
 /** A terrain's mesh: the heightfield's grid, split as Rapier splits it, coloured from low to high. */
 export function terrainGeometry(r: TerrainResult, low: number, high: number): BufferGeometry {
@@ -15,6 +22,7 @@ export function terrainGeometry(r: TerrainResult, low: number, high: number): Bu
   const step = r.size / r.cells;
   const positions = new Float32Array(n * n * 3);
   const colors = new Float32Array(n * n * 3);
+  const uvs = new Float32Array(n * n * 2);
   let top = 0;
   for (const h of r.heights) top = Math.max(top, h);
   const a = new Color(low), b = new Color(high), c = new Color();
@@ -25,6 +33,7 @@ export function terrainGeometry(r: TerrainResult, low: number, high: number): Bu
       positions.set([x * step - r.size / 2, h, z * step - r.size / 2], i * 3);
       c.copy(a).lerp(b, top > 0 ? h / top : 0);
       colors.set([c.r, c.g, c.b], i * 3);
+      uvs.set([x / r.cells, z / r.cells], i * 2);
     }
   }
   const index = new Uint32Array(r.cells * r.cells * 6);
@@ -39,6 +48,7 @@ export function terrainGeometry(r: TerrainResult, low: number, high: number): Bu
   const g = new BufferGeometry();
   g.setAttribute('position', new BufferAttribute(positions, 3));
   g.setAttribute('color', new BufferAttribute(colors, 3));
+  g.setAttribute('uv', new BufferAttribute(uvs, 2));
   g.setIndex(new BufferAttribute(index, 1));
   g.computeVertexNormals();
   g.computeBoundingSphere();
@@ -58,15 +68,34 @@ export const terrainView: ViewType = {
       return { object, dispose() {} };
     }
     const geometry = terrainGeometry(result, data.low, data.high);
-    const material = new MeshLambertMaterial({ vertexColors: true });
+    const ground = ctx.world.get(e, Ground);
+    const tiles = (result as Partial<TerrainMapResult>).tiles === undefined || ground === undefined ? undefined
+      : groundTileKeys(ground, ctx.content);
+    const material = new MeshLambertMaterial({ vertexColors: tiles === undefined });
     const mesh = new Mesh(geometry, material);
     mesh.receiveShadow = true;
     object.add(mesh);
+    // Ground from a tile grid: the picture is made once every bound tile has loaded or failed.
+    const handles = new Map<string, Handle<Texture>>();
+    for (const [cls, key] of tiles ?? []) handles.set(cls, ctx.assets.acquire<Texture>(key));
+    let texture: Texture | undefined;
+    object.userData['ground'] = () => texture !== undefined;
     return {
       object,
+      update() {
+        if (tiles === undefined || texture !== undefined) return;
+        if ([...handles.values()].some((h) => h.value === undefined && !h.failed)) return;
+        const loaded = new Map<string, Texture>();
+        for (const [cls, h] of handles) if (h.value !== undefined) loaded.set(cls, h.value);
+        texture = groundTexture(result as TerrainMapResult, ground!, loaded);
+        material.map = texture;
+        material.needsUpdate = true;
+      },
       dispose() {
         geometry.dispose();
         material.dispose();
+        texture?.dispose();
+        for (const h of handles.values()) ctx.assets.release(h);
       },
     };
   },
@@ -102,6 +131,10 @@ export const dungeonView: ViewType = {
       ctx.warn(`dungeon:${data.key}`, `dungeon ${data.key} has no cells in the results store, so it is not drawn`);
       return { object, dispose() {} };
     }
+    // Built from a kit (E12): its planned pieces, instanced.
+    const plan = dungeonPlan(ctx.world, e);
+    if (plan !== undefined) return new KitPieces(ctx, data.kit, plan.pieces);
+    if (data.kit !== '') ctx.warn(`dungeon:${data.key}:kit`, `dungeon ${data.key}: no kit "${data.kit}", so it is drawn as greybox blocks`);
     const { floors, walls } = dungeonBlocks(result);
     const box = new BoxGeometry(1, 1, 1);
     const floorMaterial = new MeshLambertMaterial({ color: data.floor });
@@ -136,5 +169,19 @@ export const dungeonView: ViewType = {
         wallMaterial.dispose();
       },
     };
+  },
+};
+
+/** One kit piece at an entity: a dungeon's door, which rises with the entity (E12 design note 3.4). */
+export const kitPieceView: ViewType = {
+  name: 'kit-piece',
+  needs: [KitPiece],
+  create(ctx, e) {
+    const data = ctx.world.get(e, KitPiece)!;
+    if (!ctx.content.has(KitKind, data.kit)) {
+      ctx.warn(`kit-piece:${data.kit}`, `kit-piece names no kit "${data.kit}", so it is not drawn`);
+      return { object: new Object3D(), dispose() {} };
+    }
+    return new KitPieceView(ctx, data.kit, data.piece);
   },
 };

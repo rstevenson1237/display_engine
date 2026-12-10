@@ -1,0 +1,26 @@
+// A crypt from an artgen dungeon file (docs/design/E12-levels-from-maps.md section 3): five rooms joined by arches, a
+// door and a secret door, drawn with the crypt kit. The player starts at the entrance; the exit waits in the room
+// farthest from it by walking, and leads down to the next level.
+level "file" {
+    environment background="#07070a" {
+        fog "#07070a" near=6 far=26
+        ambient "#8088a0" intensity=1.1
+    }
+    generate "dungeon" map="maps/m-crypts.dungeon.json" kit="crypt-kit" {
+        symbol "stairs-up" prefab="stair-glow"
+        symbol "stairs-down" prefab="stair-glow"
+    }
+    spawn "player" name="player" anchor="entrance"
+    spawn "exit" name="exit" anchor="far"
+
+    on "level-loaded" from="" {
+        play-music "crypt-drone"
+    }
+    on "door-opened" {
+        play-sound "door-grind" entity="@door"
+    }
+    on "zone-entered" zone="exit" {
+        play-sound "exit-chime"
+        load-level "seeded" at="entrance"
+    }
+}

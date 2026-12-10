@@ -179,9 +179,12 @@ DataOf<S> {
  * the ids are returned at once. Entity names resolve to `self`, `parent`, each `child`, the names the spawn supplies,
  * then any entity with that `Name`. A name that matches nothing becomes 0.
  */
+const EMPTY_PREFAB: PrefabRecord = { components: {}, children: [] };
+
 export function instantiatePrefab(world: World, prefabId: string, options: InstantiateOptions = {}): Entity {
   const { content, registry } = contentOf(world);
-  const record = content.prefab(prefabId);
+  // A scene's drawing spawn names no prefab (E12 design note 5).
+  const record = prefabId === '' ? EMPTY_PREFAB : content.prefab(prefabId);
   if (record === undefined) {
     throw new Error(`no prefab "${prefabId}" in the content. Known: ${content.ids('prefab').join(', ') || '(none)'}`);
   }

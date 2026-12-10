@@ -1,0 +1,857 @@
+{
+  "format": 1,
+  "generator": "artgen 0.15.0",
+  "generation": 1,
+  "direction": {
+    "theme": {
+      "pitch": "Torchdeep - an isometric, turn-based dungeon crawler. A small party pushes down through torch-lit crypts, fighting skeleton knights in tight tactical rooms and looting iron-banded chests. Cold blue-grey stone, warm torchlight, glints of gold.",
+      "mood": [
+        "grim",
+        "torchlit",
+        "cold stone",
+        "tactical"
+      ],
+      "era": "dark fantasy",
+      "notes": "P6 benchmark direction: the iso-dungeon (torchdeep) palette and line, all views"
+    },
+    "camera": {
+      "light": [
+        -1,
+        -1,
+        1
+      ],
+      "directions": 8,
+      "pixelScale": 3,
+      "view": "iso",
+      "iso": {
+        "tile": [
+          32,
+          16
+        ]
+      },
+      "oblique": {
+        "frontRatio": 0.5
+      }
+    },
+    "scale": {
+      "character": [
+        24,
+        32
+      ],
+      "prop": [
+        32,
+        32
+      ],
+      "tile": [
+        32,
+        16
+      ],
+      "effect": [
+        24,
+        24
+      ],
+      "large": [
+        48,
+        48
+      ],
+      "proportions": {
+        "headRatio": 0.32
+      }
+    },
+    "palette": {
+      "shadow": {
+        "color": "#091511",
+        "alpha": 0.35
+      },
+      "materials": {
+        "cloth": "cloth",
+        "skin": "skin",
+        "hair": "hair",
+        "leather": "leather",
+        "metal": "metal",
+        "steel": "metal",
+        "wood": "wood",
+        "stone": "stone",
+        "dirt": "dirt",
+        "ground": "dirt",
+        "grass": "grass",
+        "foliage": "grass",
+        "accent": "accent",
+        "gold": "accent",
+        "glow": "glow",
+        "fx": "glow"
+      },
+      "perKindMax": {
+        "character": 19,
+        "creature": 19,
+        "prop": 16,
+        "tile": 10,
+        "effect": 6
+      },
+      "perKind": {
+        "character": [
+          "skin",
+          "hair",
+          "cloth",
+          "leather",
+          "metal",
+          "accent"
+        ],
+        "creature": [
+          "skin",
+          "hair",
+          "cloth",
+          "leather",
+          "grass",
+          "accent"
+        ],
+        "prop": [
+          "wood",
+          "metal",
+          "stone",
+          "leather",
+          "accent"
+        ],
+        "tile": [
+          "dirt",
+          "grass",
+          "stone"
+        ],
+        "effect": [
+          "accent",
+          "glow"
+        ]
+      },
+      "source": "generated",
+      "maxColors": 31,
+      "ramps": {
+        "skin": [
+          "#a4a38f",
+          "#7a765d",
+          "#474234"
+        ],
+        "hair": [
+          "#66695b",
+          "#36392f",
+          "#0a0b09"
+        ],
+        "cloth": [
+          "#708384",
+          "#445254",
+          "#1b2022"
+        ],
+        "leather": [
+          "#717564",
+          "#414538",
+          "#11120f"
+        ],
+        "metal": [
+          "#969a9d",
+          "#686c6f",
+          "#3c3e40"
+        ],
+        "wood": [
+          "#7c816c",
+          "#4b5140",
+          "#1b1e17"
+        ],
+        "stone": [
+          "#7f8790",
+          "#515862",
+          "#25292e"
+        ],
+        "dirt": [
+          "#636468",
+          "#363739",
+          "#0a0a0a"
+        ],
+        "grass": [
+          "#676a61",
+          "#383b34",
+          "#0a0b09"
+        ],
+        "accent": [
+          "#d8784a",
+          "#b0402a",
+          "#5e1a14"
+        ],
+        "glow": [
+          "#f0b088",
+          "#d84418"
+        ]
+      },
+      "outline": "#131615"
+    },
+    "line": {
+      "outer": "dark",
+      "inner": "selective",
+      "weight": 1
+    },
+    "shading": {
+      "bands": 3,
+      "hueShift": 12,
+      "dither": "none",
+      "highlight": "sparing",
+      "aa": false
+    },
+    "detail": {
+      "density": "low",
+      "minFeaturePx": 2
+    },
+    "pipeline": {
+      "revisionPasses": 3,
+      "finishPass": true,
+      "raster": {
+        "directMaxPx": 32,
+        "ss": 8
+      },
+      "procedural": [
+        "dither"
+      ],
+      "finish": {
+        "allow": [
+          "patch",
+          "fix",
+          "fx",
+          "light",
+          "outline"
+        ]
+      }
+    },
+    "effects": {
+      "fps": 12,
+      "maxFrames": 8,
+      "palette": [
+        "glow",
+        "accent"
+      ]
+    },
+    "anchors": [],
+    "rules": {
+      "do": [
+        "read the unit's facing at 1x",
+        "keep floor tiles low-contrast so units pop"
+      ],
+      "dont": [
+        "saturated greens",
+        "pure black fills"
+      ]
+    },
+    "id": "p6-bench",
+    "version": 1,
+    "status": "locked",
+    "background": "#1e1e1f"
+  },
+  "directionHash": "aef772aff6631f9a",
+  "recipes": {
+    "crypt-kit": {
+      "id": "crypt-kit",
+      "kind": "kit",
+      "brief": {
+        "id": "crypt-kit",
+        "kind": "kit",
+        "view": "fp",
+        "size": [
+          96,
+          72
+        ],
+        "states": [
+          "idle",
+          "open"
+        ],
+        "directions": 1,
+        "anims": {
+          "open": {
+            "frames": 4,
+            "loop": false
+          }
+        },
+        "kit": {
+          "cell": 2,
+          "height": 3,
+          "wall": 0.4,
+          "floor": 0.2,
+          "pieces": [
+            "floor",
+            "wall",
+            "post",
+            "doorway",
+            "door",
+            "doorway-double",
+            "door-double",
+            "arch",
+            "stairs-down",
+            "ceiling"
+          ],
+          "variants": {
+            "floor": 3,
+            "wall": 3
+          }
+        },
+        "mesh": {
+          "look": "pbr"
+        },
+        "notes": "A4d benchmark: the kit template as it comes — a stone crypt's modular pieces in one .kit.glb",
+        "review": {
+          "scale": 4,
+          "sym": "none",
+          "label": "A4d: crypt kit (sample room + .kit.glb)"
+        }
+      },
+      "module": "modules/crypt-kit.56a74a73.js",
+      "version": "base.v1",
+      "sourceHash": "56a74a7321bf7254",
+      "status": "approved",
+      "can": [
+        "kit"
+      ],
+      "params": {},
+      "model": {
+        "height": 6.4,
+        "bounds": [
+          -0.9999423027038574,
+          -3.200000047683716,
+          -1.0000731945037842,
+          39.999942779541016,
+          3.2000222206115723,
+          1.0000731945037842
+        ],
+        "clips": {
+          "idle": {
+            "duration": 2,
+            "loop": true
+          },
+          "open": {
+            "duration": 0.5,
+            "loop": false,
+            "events": {
+              "open": 0.466667
+            }
+          }
+        },
+        "lods": [
+          0
+        ],
+        "game": {
+          "collision": {
+            "shape": "none"
+          },
+          "sockets": [],
+          "pieces": {
+            "floor": [
+              {
+                "shape": "box",
+                "size": [
+                  1.999885,
+                  0.200044,
+                  1.999885
+                ],
+                "centre": [
+                  0,
+                  -0.1,
+                  0
+                ]
+              }
+            ],
+            "floor_2": [
+              {
+                "shape": "box",
+                "size": [
+                  1.999885,
+                  0.200044,
+                  1.999885
+                ],
+                "centre": [
+                  0,
+                  -0.1,
+                  0
+                ]
+              }
+            ],
+            "floor_3": [
+              {
+                "shape": "box",
+                "size": [
+                  1.999884,
+                  0.200044,
+                  1.999885
+                ],
+                "centre": [
+                  0,
+                  -0.1,
+                  0
+                ]
+              }
+            ],
+            "wall": [
+              {
+                "shape": "box",
+                "size": [
+                  1.999863,
+                  3.000098,
+                  0.399811
+                ],
+                "centre": [
+                  0,
+                  1.5,
+                  0
+                ]
+              }
+            ],
+            "wall_2": [
+              {
+                "shape": "box",
+                "size": [
+                  1.999863,
+                  3.000098,
+                  0.399811
+                ],
+                "centre": [
+                  0,
+                  1.5,
+                  0
+                ]
+              }
+            ],
+            "wall_3": [
+              {
+                "shape": "box",
+                "size": [
+                  1.999863,
+                  3.000098,
+                  0.399811
+                ],
+                "centre": [
+                  0,
+                  1.5,
+                  0
+                ]
+              }
+            ],
+            "post": [
+              {
+                "shape": "box",
+                "size": [
+                  0.600018,
+                  3.000098,
+                  0.196676
+                ],
+                "centre": [
+                  0,
+                  1.5,
+                  -0.201672
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.600018,
+                  3.000098,
+                  0.196676
+                ],
+                "centre": [
+                  0,
+                  1.5,
+                  0.201672
+                ]
+              }
+            ],
+            "doorway": [
+              {
+                "shape": "box",
+                "size": [
+                  0.500079,
+                  2.999908,
+                  0.400177
+                ],
+                "centre": [
+                  -0.750024,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.500079,
+                  2.999908,
+                  0.400177
+                ],
+                "centre": [
+                  0.750024,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.775,
+                  0.19375,
+                  0.400177
+                ],
+                "centre": [
+                  0,
+                  2.46875,
+                  0
+                ]
+              }
+            ],
+            "door": [
+              {
+                "shape": "box",
+                "size": [
+                  0.899969,
+                  2.050173,
+                  0.149836
+                ],
+                "centre": [
+                  0.45,
+                  1.025,
+                  0
+                ],
+                "part": "door_leaf"
+              }
+            ],
+            "doorway-double": [
+              {
+                "shape": "box",
+                "size": [
+                  0.250134,
+                  2.999908,
+                  0.400177
+                ],
+                "centre": [
+                  -0.874997,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.250134,
+                  2.999908,
+                  0.400177
+                ],
+                "centre": [
+                  0.874997,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.1625,
+                  0.19375,
+                  0.400177
+                ],
+                "centre": [
+                  0,
+                  2.46875,
+                  0
+                ]
+              }
+            ],
+            "door-double": [
+              {
+                "shape": "box",
+                "size": [
+                  0.67493,
+                  2.050173,
+                  0.149836
+                ],
+                "centre": [
+                  0.337498,
+                  1.025,
+                  0
+                ],
+                "part": "door-double_l"
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.67493,
+                  2.050173,
+                  0.149836
+                ],
+                "centre": [
+                  -0.337498,
+                  1.025,
+                  0
+                ],
+                "part": "door-double_r"
+              }
+            ],
+            "arch": [
+              {
+                "shape": "box",
+                "size": [
+                  0.499945,
+                  2.999881,
+                  0.399826
+                ],
+                "centre": [
+                  -0.750024,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.499945,
+                  2.999881,
+                  0.399826
+                ],
+                "centre": [
+                  0.750024,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.941187,
+                  1.220696,
+                  0.399826
+                ],
+                "centre": [
+                  0,
+                  2.389593,
+                  0
+                ]
+              }
+            ],
+            "stairs-down": [
+              {
+                "shape": "box",
+                "size": [
+                  0.891739,
+                  3.199959,
+                  2.000146
+                ],
+                "centre": [
+                  -0.554204,
+                  -1.60002,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0,
+                  3.199959,
+                  2.000146
+                ],
+                "centre": [
+                  1.000073,
+                  -1.60002,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.108408,
+                  2.224959,
+                  1.666785
+                ],
+                "centre": [
+                  0.445869,
+                  -1.11252,
+                  0.166681
+                ]
+              }
+            ],
+            "ceiling": [
+              {
+                "shape": "box",
+                "size": [
+                  1.999884,
+                  0.200044,
+                  1.999885
+                ],
+                "centre": [
+                  0,
+                  3.1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "kit": {
+        "cell": 2,
+        "height": 3,
+        "wall": 0.4,
+        "floor": 0.2,
+        "pieces": [
+          {
+            "name": "floor",
+            "kind": "floor",
+            "variant": 1,
+            "origin": "cell centre, top of the floor at y = 0",
+            "leaves": []
+          },
+          {
+            "name": "floor_2",
+            "kind": "floor",
+            "variant": 2,
+            "origin": "cell centre, top of the floor at y = 0",
+            "leaves": []
+          },
+          {
+            "name": "floor_3",
+            "kind": "floor",
+            "variant": 3,
+            "origin": "cell centre, top of the floor at y = 0",
+            "leaves": []
+          },
+          {
+            "name": "wall",
+            "kind": "wall",
+            "variant": 1,
+            "origin": "edge midpoint at y = 0, spanning x across the cell, thickness centred on z = 0, room side +z",
+            "leaves": []
+          },
+          {
+            "name": "wall_2",
+            "kind": "wall",
+            "variant": 2,
+            "origin": "edge midpoint at y = 0, spanning x across the cell, thickness centred on z = 0, room side +z",
+            "leaves": []
+          },
+          {
+            "name": "wall_3",
+            "kind": "wall",
+            "variant": 3,
+            "origin": "edge midpoint at y = 0, spanning x across the cell, thickness centred on z = 0, room side +z",
+            "leaves": []
+          },
+          {
+            "name": "post",
+            "kind": "post",
+            "variant": 1,
+            "origin": "grid corner at y = 0",
+            "leaves": []
+          },
+          {
+            "name": "doorway",
+            "kind": "doorway",
+            "variant": 1,
+            "origin": "as wall, with an opening",
+            "leaves": []
+          },
+          {
+            "name": "door",
+            "kind": "door",
+            "variant": 1,
+            "origin": "as wall; the leaf turns on a hinge at the opening's edge",
+            "leaves": [
+              {
+                "name": "door_leaf",
+                "parent": "door",
+                "kind": "hinge",
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ],
+                "limits": [
+                  0,
+                  100
+                ],
+                "radius": null,
+                "pivot": [
+                  -0.45,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doorway-double",
+            "kind": "doorway-double",
+            "variant": 1,
+            "origin": "as wall, with a double opening",
+            "leaves": []
+          },
+          {
+            "name": "door-double",
+            "kind": "door-double",
+            "variant": 1,
+            "origin": "as wall; two leaves on hinges at the opening's edges",
+            "leaves": [
+              {
+                "name": "door-double_l",
+                "parent": "door-double",
+                "kind": "hinge",
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ],
+                "limits": [
+                  0,
+                  100
+                ],
+                "radius": null,
+                "pivot": [
+                  -0.7,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "door-double_r",
+                "parent": "door-double",
+                "kind": "hinge",
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ],
+                "limits": [
+                  -100,
+                  0
+                ],
+                "radius": null,
+                "pivot": [
+                  0.7,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "arch",
+            "kind": "arch",
+            "variant": 1,
+            "origin": "as wall, with an opening and no door",
+            "leaves": []
+          },
+          {
+            "name": "stairs-down",
+            "kind": "stairs-down",
+            "variant": 1,
+            "origin": "as floor, descending one storey toward -z",
+            "leaves": []
+          },
+          {
+            "name": "ceiling",
+            "kind": "ceiling",
+            "variant": 1,
+            "origin": "cell centre at y = 0 (as floor); the slab hangs with its underside at y = height, facing down",
+            "leaves": []
+          }
+        ]
+      }
+    }
+  }
+}

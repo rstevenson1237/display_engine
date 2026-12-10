@@ -1,0 +1,3377 @@
+{
+  "format": 1,
+  "hash": "0ec6660f77eb7f85",
+  "kinds": {
+    "action": {
+      "back": {
+        "context": "menu",
+        "keys": [
+          "Escape"
+        ],
+        "pad": [
+          "B"
+        ]
+      },
+      "fire": {
+        "context": "play",
+        "keys": [
+          "Mouse0",
+          "KeyF"
+        ],
+        "pad": [
+          "RightTrigger"
+        ]
+      },
+      "jump": {
+        "context": "play",
+        "keys": [
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      },
+      "pause": {
+        "context": "play",
+        "keys": [
+          "Escape",
+          "KeyP"
+        ],
+        "pad": [
+          "Start"
+        ]
+      },
+      "ui-accept": {
+        "context": "menu",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      },
+      "ui-down": {
+        "context": "menu",
+        "keys": [
+          "ArrowDown",
+          "KeyS"
+        ],
+        "pad": [
+          "DPadDown"
+        ]
+      },
+      "ui-left": {
+        "context": "menu",
+        "keys": [
+          "ArrowLeft",
+          "KeyA"
+        ],
+        "pad": [
+          "DPadLeft"
+        ]
+      },
+      "ui-right": {
+        "context": "menu",
+        "keys": [
+          "ArrowRight",
+          "KeyD"
+        ],
+        "pad": [
+          "DPadRight"
+        ]
+      },
+      "ui-up": {
+        "context": "menu",
+        "keys": [
+          "ArrowUp",
+          "KeyW"
+        ],
+        "pad": [
+          "DPadUp"
+        ]
+      },
+      "use": {
+        "context": "play",
+        "keys": [
+          "KeyE"
+        ],
+        "pad": [
+          "X"
+        ]
+      }
+    },
+    "audio-settings": {
+      "default": {
+        "captionTime": 2.5,
+        "sampleRate": 44100,
+        "voices": 24
+      }
+    },
+    "axis2": {
+      "look": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [],
+        "mouse": "move",
+        "pad": [
+          "RightStick"
+        ],
+        "scale": 1
+      },
+      "move": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyW",
+          "KeyS",
+          "KeyA",
+          "KeyD"
+        ],
+        "mouse": "none",
+        "pad": [
+          "LeftStick"
+        ],
+        "scale": 1
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
+    "cue": {
+      "alarm": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.01,
+            "cutoff": 2600,
+            "decay": 0.05,
+            "gap": 0.12,
+            "hold": 0.18,
+            "pitch": 620,
+            "repeat": 3,
+            "vibrato": 0.04,
+            "vibratoRate": 9,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.45
+      },
+      "chime": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "pitch": 880,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.55,
+            "delay": 0.09,
+            "pitch": 1320,
+            "volume": 0.6,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "claw": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 3000,
+            "decay": 0.09,
+            "pitch": 900,
+            "slide": -700,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.12,
+          "volume": 0.2
+        },
+        "voices": 3,
+        "volume": 0.5
+      },
+      "door-grind": {
+        "bus": "effects",
+        "caption": "caption-door",
+        "far": 30,
+        "near": 2,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.05,
+            "cutoff": 700,
+            "decay": 0.3,
+            "hold": 0.9,
+            "pitch": 70,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.05,
+            "cutoff": 400,
+            "decay": 0.3,
+            "hold": 0.9,
+            "pitch": 48,
+            "volume": 0.3,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.6
+      },
+      "ember-cast": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.02,
+            "cutoff": 1600,
+            "decay": 0.3,
+            "pitch": 220,
+            "slide": 180,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.02,
+            "decay": 0.25,
+            "pitch": 180,
+            "slide": 120,
+            "volume": 0.5,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.45
+      },
+      "exit-chime": {
+        "bus": "effects",
+        "caption": "caption-exit",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "pitch": 660,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "delay": 0.12,
+            "pitch": 990,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.8,
+            "delay": 0.24,
+            "pitch": 1320,
+            "volume": 0.5,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "explosion": {
+        "bus": "effects",
+        "caption": "",
+        "far": 60,
+        "near": 2,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.9,
+            "hold": 0.05,
+            "pitch": 60,
+            "slide": -35,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.25,
+            "pitch": 600,
+            "slide": -500,
+            "volume": 0.5,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.1
+        },
+        "voices": 3,
+        "volume": 0.9
+      },
+      "flask": {
+        "bus": "effects",
+        "caption": "caption-flask",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.01,
+            "decay": 0.3,
+            "pitch": 520,
+            "slide": 260,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.4
+      },
+      "ghoul-hurt": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.01,
+            "decay": 0.18,
+            "pitch": 180,
+            "slide": -60,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.01,
+            "cutoff": 900,
+            "decay": 0.16,
+            "pitch": 120,
+            "slide": -40,
+            "volume": 0.4,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.15
+        },
+        "voices": 3,
+        "volume": 0.55
+      },
+      "hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 400,
+            "slide": -300,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 1200,
+            "decay": 0.09,
+            "pitch": 140,
+            "slide": -80,
+            "volume": 0.5,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.15
+        },
+        "voices": 4,
+        "volume": 0.6
+      },
+      "hum": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110.6,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 220,
+            "vibrato": 0.004,
+            "vibratoRate": 0.5,
+            "volume": 0.15,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "jump": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "cutoff": 2400,
+            "decay": 0.14,
+            "pitch": 220,
+            "slide": 380,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.05
+        },
+        "voices": 2,
+        "volume": 0.35
+      },
+      "key-pickup": {
+        "bus": "effects",
+        "caption": "caption-key",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 990,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.2,
+            "delay": 0.08,
+            "pitch": 1320,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.45
+      },
+      "land": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.16,
+            "pitch": 90,
+            "slide": -40,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 70,
+            "slide": -30,
+            "volume": 0.8,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.15
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "laser": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 5000,
+            "decay": 0.18,
+            "pitch": 1400,
+            "slide": -1100,
+            "wave": "saw"
+          }
+        ],
+        "vary": {
+          "pitch": 0.06
+        },
+        "voices": 4,
+        "volume": 0.35
+      },
+      "locked": {
+        "bus": "effects",
+        "caption": "caption-locked",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.003,
+            "cutoff": 1200,
+            "decay": 0.08,
+            "gap": 0.06,
+            "pitch": 140,
+            "repeat": 2,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.45
+      },
+      "pickup": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.07,
+            "pitch": 880,
+            "wave": "square"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.12,
+            "delay": 0.06,
+            "pitch": 1320,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "player-hurt": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.2,
+            "pitch": 200,
+            "slide": -90,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 300,
+            "slide": -200,
+            "volume": 0.4,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "step": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 1800,
+            "decay": 0.06,
+            "pitch": 160,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.15,
+          "volume": 0.25
+        },
+        "voices": 4,
+        "volume": 0.3
+      },
+      "ui-accept": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.06,
+            "pitch": 660,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.09,
+            "delay": 0.05,
+            "pitch": 990,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-back": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 660,
+            "slide": -260,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-move": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.05,
+            "pitch": 660,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.25
+      },
+      "wand-fire": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 4200,
+            "decay": 0.16,
+            "pitch": 1200,
+            "slide": -900,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 2400,
+            "slide": -1800,
+            "volume": 0.4,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0.05
+        },
+        "voices": 3,
+        "volume": 0.4
+      }
+    },
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "first-person-camera": {
+      "eyes": {
+        "eyeHeight": 1.55,
+        "fov": 75,
+        "look": "look",
+        "lookSpeed": 0.002617993877991494,
+        "move": "",
+        "near": 0.05,
+        "pitchMax": 1.4835298641951802,
+        "pitchMin": -1.4835298641951802,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "",
+        "zoomStep": 1
+      }
+    },
+    "flow": {
+      "default": {
+        "accept": "ui-accept",
+        "back": "back",
+        "context": "menu",
+        "down": "ui-down",
+        "hud": "play",
+        "left": "ui-left",
+        "loading": "loading",
+        "menu": "main",
+        "pause": "pause",
+        "pauseAction": "pause",
+        "play": "",
+        "right": "ui-right",
+        "soundAccept": "ui-accept",
+        "soundBack": "ui-back",
+        "soundMove": "ui-move",
+        "up": "ui-up",
+        "waiting": "controls-waiting"
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "file",
+        "tickRate": 60,
+        "title": "Depths"
+      }
+    },
+    "hud": {
+      "play": {
+        "items": [
+          {
+            "anchor": "bottom-left",
+            "type": "bar",
+            "value": "health"
+          },
+          {
+            "anchor": "bottom-right",
+            "text": "hud-charges",
+            "type": "label"
+          },
+          {
+            "anchor": "top-left",
+            "text": "hud-enemies",
+            "type": "label"
+          },
+          {
+            "anchor": "top-right",
+            "text": "hud-items",
+            "type": "label"
+          },
+          {
+            "anchor": "center",
+            "text": "crosshair",
+            "type": "label"
+          }
+        ]
+      }
+    },
+    "input-context": {
+      "menu": {
+        "active": false,
+        "blocks": true,
+        "pointerLock": false
+      },
+      "play": {
+        "active": true,
+        "blocks": false,
+        "pointerLock": true
+      }
+    },
+    "kit": {
+      "crypt-kit": {
+        "cell": 2,
+        "colors": {
+          "door": 5913892,
+          "floor": 7170660,
+          "wall": 4867648
+        },
+        "doorHeight": 2.372,
+        "doorWidth": 1,
+        "floor": 0.2,
+        "height": 3,
+        "model": "crypt-kit",
+        "pieces": [
+          "floor",
+          "floor_2",
+          "floor_3",
+          "wall",
+          "wall_2",
+          "wall_3",
+          "post",
+          "doorway",
+          "door",
+          "doorway-double",
+          "door-double",
+          "arch",
+          "stairs-down",
+          "ceiling"
+        ],
+        "wall": 0.4
+      }
+    },
+    "language": {
+      "en": {}
+    },
+    "level": {
+      "file": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8423584,
+              "intensity": 1.1
+            },
+            "background": 460554,
+            "fog": {
+              "color": 460554,
+              "far": 26,
+              "near": 6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "dungeon",
+            "settings": {
+              "kit": "crypt-kit",
+              "map": {
+                "data": {
+                  "cols": 44,
+                  "corridors": [
+                    {
+                      "doors": [
+                        "arch",
+                        "arch"
+                      ],
+                      "from": {
+                        "room": "r1"
+                      },
+                      "to": {
+                        "room": "r2"
+                      }
+                    },
+                    {
+                      "doors": [
+                        null,
+                        null
+                      ],
+                      "from": {
+                        "room": "r2"
+                      },
+                      "to": {
+                        "room": "r3"
+                      }
+                    },
+                    {
+                      "doors": [
+                        "door",
+                        null
+                      ],
+                      "from": {
+                        "room": "r2"
+                      },
+                      "to": {
+                        "room": "r4"
+                      }
+                    },
+                    {
+                      "doors": [
+                        null,
+                        "secret"
+                      ],
+                      "from": {
+                        "room": "r5"
+                      },
+                      "to": {
+                        "room": "r3"
+                      }
+                    },
+                    {
+                      "doors": [
+                        null,
+                        null
+                      ],
+                      "from": {
+                        "room": "r1"
+                      },
+                      "to": {
+                        "at": [
+                          20,
+                          30.5
+                        ]
+                      }
+                    },
+                    {
+                      "doors": [
+                        null,
+                        null
+                      ],
+                      "from": {
+                        "room": "r4"
+                      },
+                      "to": {
+                        "at": [
+                          22,
+                          1
+                        ]
+                      }
+                    },
+                    {
+                      "doors": [
+                        null,
+                        null
+                      ],
+                      "from": {
+                        "room": "r5"
+                      },
+                      "to": {
+                        "at": [
+                          -2,
+                          31
+                        ]
+                      }
+                    }
+                  ],
+                  "id": "m-crypts",
+                  "overlay": {
+                    "labels": [
+                      {
+                        "kind": "note",
+                        "text": "up to M.2",
+                        "x": 20,
+                        "y": 29.5
+                      },
+                      {
+                        "kind": "note",
+                        "text": "up to M.10",
+                        "x": 22,
+                        "y": 0
+                      },
+                      {
+                        "kind": "note",
+                        "text": "down to L.5",
+                        "x": -2,
+                        "y": 32
+                      }
+                    ],
+                    "symbols": [
+                      {
+                        "angle": 180,
+                        "kind": "stairs-up",
+                        "x": 20,
+                        "y": 30.5
+                      },
+                      {
+                        "angle": 90,
+                        "kind": "stairs-down",
+                        "x": -2,
+                        "y": 31
+                      }
+                    ]
+                  },
+                  "rooms": [
+                    {
+                      "h": 1,
+                      "id": "r1",
+                      "label": "M.6 The Crypt Stair",
+                      "number": 6,
+                      "shape": "rect",
+                      "w": 8,
+                      "x": 28,
+                      "y": 30
+                    },
+                    {
+                      "h": 4,
+                      "id": "r2",
+                      "label": "M.7 The Ossuary",
+                      "number": 7,
+                      "shape": "rect",
+                      "w": 12,
+                      "x": 26,
+                      "y": 14
+                    },
+                    {
+                      "h": 4,
+                      "id": "r3",
+                      "label": "M.8 The Makers' Niches",
+                      "number": 8,
+                      "shape": "rect",
+                      "w": 14,
+                      "x": 2,
+                      "y": 14
+                    },
+                    {
+                      "h": 6,
+                      "id": "r4",
+                      "label": "M.9 The Priests' Tomb",
+                      "number": 9,
+                      "shape": "rect",
+                      "w": 6,
+                      "x": 29,
+                      "y": -2
+                    },
+                    {
+                      "h": 2,
+                      "id": "r5",
+                      "label": "M.13 The Passage Landing",
+                      "number": 13,
+                      "shape": "rect",
+                      "w": 2,
+                      "x": -3,
+                      "y": 24
+                    }
+                  ],
+                  "rows": 40,
+                  "scale": {
+                    "perCell": 5,
+                    "unit": "ft"
+                  },
+                  "seed": 1,
+                  "style": {
+                    "sharedWalls": false
+                  },
+                  "title": "M Crypts",
+                  "version": 2
+                },
+                "path": "maps/m-crypts.dungeon.json"
+              },
+              "symbols": [
+                {
+                  "kind": "stairs-up",
+                  "prefab": "stair-glow"
+                },
+                {
+                  "kind": "stairs-down",
+                  "prefab": "stair-glow"
+                }
+              ]
+            }
+          }
+        ],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "play-music",
+                "data": {
+                  "track": "crypt-drone"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "level-loaded",
+            "filters": {
+              "from": ""
+            },
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "door-grind",
+                  "entity": "@door"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "door-opened",
+            "filters": {},
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "exit-chime"
+                }
+              },
+              {
+                "action": "load-level",
+                "data": {
+                  "at": "entrance",
+                  "level": "seeded"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "zone-entered",
+            "filters": {
+              "zone": "exit"
+            },
+            "name": null,
+            "once": false
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": "entrance",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "player",
+            "prefab": "player",
+            "spacing": 0
+          },
+          {
+            "anchor": "far",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "exit",
+            "prefab": "exit",
+            "spacing": 0
+          }
+        ]
+      },
+      "hall": {
+        "anchors": [
+          {
+            "at": [
+              0,
+              0,
+              6
+            ],
+            "name": "start"
+          },
+          {
+            "at": [
+              3,
+              0,
+              4
+            ],
+            "name": "plate"
+          },
+          {
+            "at": [
+              0,
+              0,
+              -6
+            ],
+            "name": "far"
+          }
+        ],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 9476272,
+              "intensity": 1.8
+            },
+            "background": 657672,
+            "fog": {
+              "color": 657672,
+              "far": 30,
+              "near": 8
+            }
+          }
+        },
+        "generate": [],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "open-door",
+                "data": {
+                  "door": "hall-door"
+                }
+              },
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "door-grind"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "zone-entered",
+            "filters": {
+              "zone": "plate"
+            },
+            "name": null,
+            "once": true
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "exit-chime"
+                }
+              },
+              {
+                "action": "emit",
+                "data": {
+                  "event": "escaped",
+                  "fields": {}
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "zone-entered",
+            "filters": {
+              "zone": "exit"
+            },
+            "name": null,
+            "once": true
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "hall-nav",
+            "spacing": 0
+          },
+          {
+            "anchor": "start",
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "player",
+            "spacing": 0
+          },
+          {
+            "anchor": "far",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "exit",
+            "prefab": "exit",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -0.1,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  12,
+                  0.2,
+                  16
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  -0.1,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -1.5,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  12.4,
+                  3,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.5,
+                  -8
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -1.5,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  12.4,
+                  3,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  1.5,
+                  8
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -1.5,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  0.4,
+                  3,
+                  16
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -6,
+                  1.5,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -1.5,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  0.4,
+                  3,
+                  16
+                ]
+              },
+              "Transform": {
+                "position": [
+                  6,
+                  1.5,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -1.5,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  5.3,
+                  3,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3.35,
+                  1.5,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -1.5,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  5.3,
+                  3,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  3.35,
+                  1.5,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -0.3,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  1.4,
+                  0.6,
+                  0.4
+                ]
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  2.7,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -1.5,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  0.6,
+                  3,
+                  0.6
+                ]
+              },
+              "Transform": {
+                "position": [
+                  -3,
+                  1.5,
+                  -4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Collider": {
+                "offset": [
+                  0,
+                  -1.5,
+                  0
+                ],
+                "shape": "box",
+                "size": [
+                  0.6,
+                  3,
+                  0.6
+                ]
+              },
+              "Transform": {
+                "position": [
+                  3,
+                  1.5,
+                  -4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "solid",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": "hall-door",
+            "prefab": "hall-door",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  3,
+                  0,
+                  4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              "Zone": {
+                "name": "plate"
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "trigger",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -5.6,
+                  2.2,
+                  4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hall-torch",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  5.6,
+                  2.2,
+                  -4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hall-torch",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "ArtModel": {
+                "model": "hall"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "",
+            "spacing": 0
+          }
+        ]
+      },
+      "seeded": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8423584,
+              "intensity": 1.1
+            },
+            "background": 460554,
+            "fog": {
+              "color": 460554,
+              "far": 26,
+              "near": 6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "dungeon",
+            "settings": {
+              "cols": 64,
+              "kit": "crypt-kit",
+              "rooms": 20,
+              "rows": 48,
+              "seed": 12
+            }
+          }
+        ],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "door-grind",
+                  "entity": "@door"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "door-opened",
+            "filters": {},
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "exit-chime"
+                }
+              },
+              {
+                "action": "load-level",
+                "data": {
+                  "at": "start",
+                  "level": "hall"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "zone-entered",
+            "filters": {
+              "zone": "exit"
+            },
+            "name": null,
+            "once": false
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": "entrance",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "player",
+            "prefab": "player",
+            "spacing": 0
+          },
+          {
+            "anchor": "far",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "exit",
+            "prefab": "exit",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-6",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "ghoul-1",
+            "prefab": "ghoul",
+            "spacing": 0
+          },
+          {
+            "anchor": "room-14",
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "ghoul-2",
+            "prefab": "ghoul",
+            "spacing": 0
+          }
+        ]
+      },
+      "vale": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11583704,
+              "intensity": 0.9
+            },
+            "background": 12111842,
+            "sun": {
+              "color": 16774368,
+              "direction": [
+                0.5,
+                -0.7,
+                0.4
+              ],
+              "intensity": 1.3
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "terrain-map",
+            "settings": {
+              "cell": 2,
+              "height": 12,
+              "map": {
+                "data": {
+                  "cols": 66,
+                  "compass": false,
+                  "edits": [
+                    {
+                      "amount": 0.45,
+                      "op": "elevate",
+                      "origin": "tables",
+                      "shape": {
+                        "circle": [
+                          32,
+                          28,
+                          15
+                        ]
+                      }
+                    },
+                    {
+                      "op": "paint",
+                      "origin": "tables",
+                      "shape": {
+                        "poly": [
+                          0,
+                          0,
+                          66,
+                          0,
+                          66,
+                          9.5,
+                          0,
+                          9.5
+                        ]
+                      },
+                      "terrain": "forest"
+                    },
+                    {
+                      "op": "road",
+                      "origin": "tables",
+                      "points": [
+                        0,
+                        31,
+                        2,
+                        29.5,
+                        4.5,
+                        28,
+                        7,
+                        28
+                      ]
+                    }
+                  ],
+                  "gen": {
+                    "feature": 14,
+                    "land": "inland",
+                    "moisture": 0.55,
+                    "relief": 0.3,
+                    "rivers": 0,
+                    "roughness": 0.4,
+                    "sea": 0.02,
+                    "simplify": 2
+                  },
+                  "grid": {
+                    "coords": false,
+                    "size": 1,
+                    "type": "square"
+                  },
+                  "id": "a-sheet",
+                  "legend": false,
+                  "overlay": {
+                    "labels": [],
+                    "symbols": []
+                  },
+                  "preset": "local",
+                  "rows": 54,
+                  "scale": {
+                    "perCell": 10,
+                    "unit": "ft"
+                  },
+                  "scaleBar": false,
+                  "seed": 11,
+                  "topo": {
+                    "interval": 5,
+                    "labels": false,
+                    "majorEvery": 4,
+                    "maxElevation": 40,
+                    "unit": "ft"
+                  },
+                  "version": 1
+                },
+                "path": "maps/keep.map.json"
+              },
+              "tiles": [
+                {
+                  "class": "grass",
+                  "sprite": "linoleum"
+                }
+              ]
+            }
+          }
+        ],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "nav-goal",
+                "data": {
+                  "at": [
+                    50,
+                    0,
+                    -4
+                  ],
+                  "entity": "walker-1"
+                }
+              },
+              {
+                "action": "nav-goal",
+                "data": {
+                  "at": [
+                    50,
+                    0,
+                    -1
+                  ],
+                  "entity": "walker-2"
+                }
+              },
+              {
+                "action": "nav-goal",
+                "data": {
+                  "at": [
+                    50,
+                    0,
+                    2
+                  ],
+                  "entity": "walker-3"
+                }
+              },
+              {
+                "action": "nav-goal",
+                "data": {
+                  "at": [
+                    50,
+                    0,
+                    5
+                  ],
+                  "entity": "walker-4"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "level-loaded",
+            "filters": {},
+            "name": null,
+            "once": false
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "vale-nav",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -54,
+                  0,
+                  -6
+                ]
+              }
+            },
+            "count": 1,
+            "name": "walker-1",
+            "prefab": "walker",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -54,
+                  0,
+                  -2
+                ]
+              }
+            },
+            "count": 1,
+            "name": "walker-2",
+            "prefab": "walker",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -54,
+                  0,
+                  2
+                ]
+              }
+            },
+            "count": 1,
+            "name": "walker-3",
+            "prefab": "walker",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -54,
+                  0,
+                  6
+                ]
+              }
+            },
+            "count": 1,
+            "name": "walker-4",
+            "prefab": "walker",
+            "spacing": 0
+          }
+        ]
+      }
+    },
+    "model": {
+      "crypt-kit": {
+        "bounds": {
+          "max": [
+            39.999943,
+            3.200022,
+            1.000073
+          ],
+          "min": [
+            -0.999942,
+            -3.2,
+            -1.000073
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.5,
+            "loop": false,
+            "state": "open"
+          }
+        ],
+        "file": "",
+        "height": 6.4,
+        "lods": [
+          0
+        ],
+        "rigged": true,
+        "variants": 0
+      },
+      "hall": {
+        "bounds": {
+          "max": [
+            0.5,
+            1,
+            0.5
+          ],
+          "min": [
+            -0.5,
+            0,
+            -0.5
+          ]
+        },
+        "clips": [],
+        "file": "scenes/hall.glb",
+        "height": 1,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      }
+    },
+    "music": {
+      "crypt-drone": {
+        "cue": "hum",
+        "fade": 2,
+        "file": "",
+        "loop": true,
+        "volume": 0.45
+      }
+    },
+    "pack": {
+      "main": {
+        "normals": true,
+        "pixelsPerMetre": 24
+      }
+    },
+    "prefab": {
+      "door": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Door": {
+            "lift": 2.3,
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          },
+          "Shape": {
+            "color": 5913892,
+            "kind": "box",
+            "size": [
+              1.2,
+              2.4,
+              0.2
+            ]
+          }
+        }
+      },
+      "door-locked": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Door": {
+            "lift": 2.3,
+            "lockedBy": "key",
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          },
+          "Shape": {
+            "color": 4864558,
+            "kind": "box",
+            "size": [
+              1.2,
+              2.4,
+              0.2
+            ]
+          }
+        }
+      },
+      "exit": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "sensor": true,
+            "shape": "box",
+            "size": [
+              1.8,
+              2,
+              1.8
+            ]
+          },
+          "Light": {
+            "color": 8454080,
+            "decay": 1.2,
+            "intensity": 4,
+            "kind": "point",
+            "range": 6
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 8380592,
+            "kind": "cylinder",
+            "size": [
+              1.8,
+              0.05,
+              1.8
+            ]
+          },
+          "Zone": {
+            "name": "exit",
+            "once": true,
+            "team": "player"
+          }
+        }
+      },
+      "ghoul": {
+        "children": [],
+        "components": {
+          "Armed": {
+            "eye": 1.4,
+            "weapon": "claws"
+          },
+          "Brain": {
+            "machine": "fps-enemy"
+          },
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 1.75,
+            "radius": 0.3
+          },
+          "FpsEnemy": {
+            "aimError": 0.06981317007977318,
+            "alert": 10,
+            "giveUp": 5
+          },
+          "Health": {
+            "hp": 90,
+            "linger": 1.2,
+            "max": 90
+          },
+          "Hearing": {
+            "range": 16
+          },
+          "NavAgent": {
+            "accel": 20,
+            "mode": "path",
+            "radius": 0.3,
+            "speed": 3.4
+          },
+          "Shape": {
+            "color": 8231530,
+            "kind": "capsule",
+            "size": [
+              0.6,
+              1.75,
+              0.6
+            ]
+          },
+          "Sight": {
+            "every": 3,
+            "eye": 1.55,
+            "fov": 2.443460952792061,
+            "range": 12
+          },
+          "SoundOn": {
+            "cue": "ghoul-hurt",
+            "event": "damaged"
+          },
+          "Team": {
+            "name": "crypt"
+          },
+          "WorldLabel": {
+            "bar": true,
+            "height": 2.1,
+            "range": 18,
+            "text": "name-ghoul"
+          }
+        }
+      },
+      "hall-door": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Door": {
+            "lift": 2.3,
+            "lockedBy": "seal",
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          },
+          "Shape": {
+            "color": 5913892,
+            "kind": "box",
+            "size": [
+              1.2,
+              2.4,
+              0.2
+            ]
+          }
+        }
+      },
+      "hall-nav": {
+        "children": [],
+        "components": {
+          "NavGrid": {
+            "cell": 0.4,
+            "radius": 0.3,
+            "size": [
+              12,
+              16
+            ]
+          }
+        }
+      },
+      "hall-torch": {
+        "children": [],
+        "components": {
+          "Light": {
+            "color": 16756838,
+            "decay": 1.3,
+            "intensity": 8,
+            "kind": "point",
+            "range": 10
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 14714410,
+            "kind": "box",
+            "size": [
+              0.12,
+              0.25,
+              0.12
+            ]
+          }
+        }
+      },
+      "kit-door": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "shape": "box",
+            "size": [
+              1,
+              2.1,
+              0.2
+            ]
+          },
+          "Door": {
+            "lift": 2.2,
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          }
+        }
+      },
+      "kit-door-locked": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "shape": "box",
+            "size": [
+              1,
+              2.1,
+              0.2
+            ]
+          },
+          "Door": {
+            "lift": 2.2,
+            "lockedBy": "key",
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          }
+        }
+      },
+      "marker": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 13676608,
+            "kind": "box",
+            "size": [
+              0.2,
+              1,
+              0.2
+            ]
+          }
+        }
+      },
+      "player": {
+        "children": [],
+        "components": {
+          "Armed": {
+            "weapon": "wand"
+          },
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 1.7,
+            "jumpSpeed": 5,
+            "radius": 0.3
+          },
+          "Collector": {},
+          "FpsPlayer": {
+            "camera": "eyes",
+            "reach": 2.4,
+            "speed": 4
+          },
+          "Health": {
+            "hp": 100,
+            "max": 100
+          },
+          "Light": {
+            "color": 16763016,
+            "decay": 1.2,
+            "intensity": 10,
+            "kind": "point",
+            "range": 12
+          },
+          "Noticeable": {
+            "eye": 1.5
+          },
+          "Persist": {},
+          "SoundOn": {
+            "cue": "player-hurt",
+            "event": "damaged"
+          },
+          "Team": {
+            "name": "player"
+          }
+        }
+      },
+      "solid": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "shape": "box",
+            "size": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "stair-glow": {
+        "children": [],
+        "components": {
+          "Light": {
+            "color": 10473727,
+            "decay": 1.4,
+            "intensity": 3,
+            "kind": "point",
+            "range": 5
+          }
+        }
+      },
+      "trigger": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "sensor": true,
+            "shape": "box",
+            "size": [
+              2,
+              2,
+              2
+            ]
+          },
+          "Zone": {
+            "name": "trigger"
+          }
+        }
+      },
+      "vale-nav": {
+        "children": [],
+        "components": {
+          "NavGrid": {
+            "cell": 1,
+            "maxSlope": 0.6108652381980153,
+            "radius": 0.4,
+            "size": [
+              132,
+              132
+            ]
+          }
+        }
+      },
+      "walker": {
+        "children": [],
+        "components": {
+          "NavAgent": {
+            "mode": "path",
+            "radius": 0.4,
+            "speed": 6
+          },
+          "Shape": {
+            "color": 13672512,
+            "kind": "capsule",
+            "size": [
+              0.8,
+              1.8,
+              0.8
+            ]
+          }
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 160,
+        "resolutionScale": 1,
+        "shadowMapSize": 2048
+      },
+      "low": {
+        "drawDistance": 40,
+        "resolutionScale": 0.75,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 80,
+        "resolutionScale": 1,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    },
+    "screen": {
+      "controls": {
+        "items": [
+          {
+            "target": "move",
+            "text": "action-move",
+            "type": "binding"
+          },
+          {
+            "target": "fire",
+            "text": "action-fire",
+            "type": "binding"
+          },
+          {
+            "target": "use",
+            "text": "action-use",
+            "type": "binding"
+          },
+          {
+            "target": "jump",
+            "text": "action-jump",
+            "type": "binding"
+          },
+          {
+            "target": "pause",
+            "text": "action-pause",
+            "type": "binding"
+          },
+          {
+            "do": "reset-bindings",
+            "text": "controls-reset",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "controls-title"
+      },
+      "died": {
+        "items": [
+          {
+            "text": "died-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "died-title"
+      },
+      "escaped": {
+        "items": [
+          {
+            "text": "escaped-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "escaped-title"
+      },
+      "loading": {
+        "items": [
+          {
+            "type": "bar",
+            "value": "progress"
+          }
+        ],
+        "layer": "menu",
+        "title": "loading-title"
+      },
+      "main": {
+        "items": [
+          {
+            "text": "main-story",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "text": "main-play",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "main-title"
+      },
+      "pause": {
+        "items": [
+          {
+            "do": "resume",
+            "text": "pause-resume",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "pause-title"
+      },
+      "settings": {
+        "items": [
+          {
+            "text": "settings-display",
+            "type": "heading"
+          },
+          {
+            "target": "quality",
+            "type": "setting"
+          },
+          {
+            "target": "interface-scale",
+            "type": "setting"
+          },
+          {
+            "text": "settings-sound",
+            "type": "heading"
+          },
+          {
+            "target": "volume-master",
+            "type": "setting"
+          },
+          {
+            "target": "volume-music",
+            "type": "setting"
+          },
+          {
+            "target": "volume-effects",
+            "type": "setting"
+          },
+          {
+            "text": "settings-access",
+            "type": "heading"
+          },
+          {
+            "target": "reduced-motion",
+            "type": "setting"
+          },
+          {
+            "target": "captions",
+            "type": "setting"
+          },
+          {
+            "target": "fire-toggle",
+            "type": "setting"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "settings-title"
+      }
+    },
+    "setting": {
+      "captions": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "captions",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-captions",
+        "type": "toggle",
+        "value": 1
+      },
+      "fire-toggle": {
+        "actions": [
+          "fire"
+        ],
+        "bus": "",
+        "choice": "",
+        "effect": "hold-toggle",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-fire-toggle",
+        "type": "toggle",
+        "value": 0
+      },
+      "interface-scale": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "interface-scale",
+        "max": 1.5,
+        "min": 0.75,
+        "options": [],
+        "step": 0.25,
+        "text": "setting-scale",
+        "type": "range",
+        "value": 1
+      },
+      "quality": {
+        "actions": [],
+        "bus": "",
+        "choice": "medium",
+        "effect": "quality",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "low",
+            "text": "quality-low"
+          },
+          {
+            "id": "medium",
+            "text": "quality-medium"
+          },
+          {
+            "id": "high",
+            "text": "quality-high"
+          }
+        ],
+        "step": 0.1,
+        "text": "setting-quality",
+        "type": "choice",
+        "value": 0
+      },
+      "reduced-motion": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "reduced-motion",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-reduced-motion",
+        "type": "toggle",
+        "value": 0
+      },
+      "volume-effects": {
+        "actions": [],
+        "bus": "effects",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-effects",
+        "type": "range",
+        "value": 1
+      },
+      "volume-master": {
+        "actions": [],
+        "bus": "master",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-master",
+        "type": "range",
+        "value": 1
+      },
+      "volume-music": {
+        "actions": [],
+        "bus": "music",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-music",
+        "type": "range",
+        "value": 0.7
+      }
+    },
+    "sprite": {
+      "ghoul": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 8,
+        "kind": "creature",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle",
+          "walk"
+        ]
+      },
+      "iron-bed": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "iv-stand": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "lamp-flicker": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "effect",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "linoleum": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "tile",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "orderly": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "character",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "pill-bottle": {
+        "anchor": [
+          8,
+          15
+        ],
+        "facings": 1,
+        "kind": "ui-icon",
+        "pack": "main",
+        "size": [
+          16,
+          16
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "rat": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "creature",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "ward-wall": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "texture",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "wheelchair": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      }
+    },
+    "strategy-camera": {
+      "vale": {
+        "boundsMax": [
+          66,
+          66
+        ],
+        "boundsMin": [
+          -66,
+          -66
+        ],
+        "distance": 70,
+        "fov": 50,
+        "look": "",
+        "lookSpeed": 0.003490658503988659,
+        "maxDistance": 75,
+        "minDistance": 30,
+        "move": "move",
+        "near": 0.05,
+        "panSpeed": 0.8,
+        "pitch": 1.0821041362364843,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "",
+        "zoomStep": 1
+      }
+    },
+    "theme": {
+      "default": {
+        "accent": 14263361,
+        "accentText": 1511946,
+        "background": 657672,
+        "focus": 9425151,
+        "font": "Georgia, serif",
+        "muted": 12103067,
+        "panel": 1775636,
+        "radius": 4,
+        "size": 16,
+        "text": 15525596
+      }
+    },
+    "weapon": {
+      "claws": {
+        "ammo": -1,
+        "cooldown": 0.9,
+        "damage": 8,
+        "loudness": 0,
+        "mode": "hitscan",
+        "pellets": 1,
+        "projectile": "",
+        "range": 1.7,
+        "sound": "claw",
+        "speed": 10,
+        "spread": 0
+      },
+      "wand": {
+        "ammo": -1,
+        "cooldown": 0.5,
+        "damage": 34,
+        "loudness": 18,
+        "mode": "hitscan",
+        "pellets": 1,
+        "projectile": "",
+        "range": 30,
+        "sound": "wand-fire",
+        "speed": 10,
+        "spread": 0.010471975511965976
+      }
+    },
+    "weapon-view": {
+      "wand": {
+        "bob": 0.018,
+        "kick": 0.07,
+        "offset": [
+          0.28,
+          -0.3,
+          -0.62
+        ],
+        "parts": [
+          {
+            "color": 7031338,
+            "shape": "cylinder",
+            "size": [
+              0.03,
+              0.5,
+              0.03
+            ],
+            "turn": [
+              90,
+              0,
+              0
+            ]
+          },
+          {
+            "at": [
+              0,
+              0,
+              -0.2
+            ],
+            "color": 12094010,
+            "shape": "cylinder",
+            "size": [
+              0.05,
+              0.06,
+              0.05
+            ],
+            "turn": [
+              90,
+              0,
+              0
+            ]
+          },
+          {
+            "at": [
+              0,
+              0,
+              -0.3
+            ],
+            "color": 10477823,
+            "glow": true,
+            "shape": "sphere",
+            "size": [
+              0.08,
+              0.08,
+              0.08
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "text": {
+    "en": {
+      "action-fire": "Cast",
+      "action-jump": "Jump",
+      "action-move": "Walk",
+      "action-pause": "Pause",
+      "action-use": "Use",
+      "caption-door": "[Stone grinds open]",
+      "caption-exit": "[Fresh air]",
+      "caption-flask": "[You drink. Warmth returns]",
+      "caption-key": "[A key chimes]",
+      "caption-locked": "[Locked. Something else must open it]",
+      "common-back": "Back",
+      "controls-reset": "Reset to the defaults",
+      "controls-title": "Controls",
+      "controls-waiting": "Press a key",
+      "crosshair": "+",
+      "died-body": "The depths keep you.",
+      "died-title": "You fell",
+      "end-again": "Try again",
+      "end-menu": "Main menu",
+      "escaped-body": "The hall door gives onto a stair, and the stair onto the night air.",
+      "escaped-title": "You escaped",
+      "hud-charges": "Wand: {ammo}",
+      "hud-enemies": "Ghouls near: {enemies}",
+      "hud-items": "Carrying: {items}",
+      "loading-title": "Descending",
+      "main-controls": "Controls",
+      "main-play": "Descend",
+      "main-settings": "Settings",
+      "main-story": "Three levels down, each built from a map: a crypt from a dungeon file, twenty rooms from a seed, and a hall from a 3D scene. Find the way out of each.",
+      "main-title": "The Depths",
+      "name-ghoul": "Ghoul",
+      "pause-quit": "Quit to the main menu",
+      "pause-resume": "Resume",
+      "pause-title": "Paused",
+      "quality-high": "High",
+      "quality-low": "Low",
+      "quality-medium": "Medium",
+      "setting-captions": "Captions for sounds",
+      "setting-fire-toggle": "Press once to keep firing",
+      "setting-quality": "Graphics quality",
+      "setting-reduced-motion": "Reduce motion",
+      "setting-scale": "Interface size",
+      "setting-volume-effects": "Effects volume",
+      "setting-volume-master": "Overall volume",
+      "setting-volume-music": "Music volume",
+      "settings-access": "Accessibility",
+      "settings-display": "Display",
+      "settings-sound": "Sound",
+      "settings-title": "Settings"
+    }
+  }
+}

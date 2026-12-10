@@ -142,6 +142,19 @@ and a nav agent. The page lists `fpsControls(input)`, `fpsHud(ui)` before the ui
 `examples/crypt` is the whole game; its scripted player (`src/bot.ts`) and `headless.ts` show how a check plays and
 replays a game.
 
+## Levels from maps and scenes
+
+From E12 (docs/design/E12-levels-from-maps.md). `generate "dungeon" map="maps/x.dungeon.json" kit="<kit>"` builds a
+first-person level from an artgen dungeon file (leave out `map` and give `seed`/`rooms` for one from a seed); the `kit`
+record comes from `npm run art:sync` for a recipe that `can` `kit`, and walls, colliders, doors (`door-N`) and a nav
+grid follow. `generate "terrain-map" map=… { tile "<class>" sprite=… }` builds terrain whose ground is drawn from the
+map's tile grid. A `t.file()` path is read at build time from the content layers, then `public/assets`; a `scene
+"<model>"` reads `models/<file>` and spawns each node that names a prefab (`@<prefab>` or `extras.prefab`). Builders
+publish anchors (`entrance`, `far`, `room-N`, `door-N`); hand ones are `anchor "<name>" { at … }`. Move between levels
+with the rule action `load-level "<id>" at="<anchor>"`; entities with `persist` go along. Content configs list
+`KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…). `FpsBot` (`kit-fps/sim`) walks a
+level to an anchor for checks. `examples/depths` shows all of it.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

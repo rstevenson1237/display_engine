@@ -1,0 +1,16 @@
+// The depths' settings. Only changed values are saved.
+
+setting "quality" type="choice" effect="quality" choice="medium" text="setting-quality" {
+    option "low" text="quality-low"
+    option "medium" text="quality-medium"
+    option "high" text="quality-high"
+}
+setting "interface-scale" type="range" effect="interface-scale" value=1 min=0.75 max=1.5 step=0.25 text="setting-scale"
+setting "volume-master" type="range" effect="volume" bus="master" value=1 min=0 max=1 step=0.1 text="setting-volume-master"
+setting "volume-music" type="range" effect="volume" bus="music" value=0.7 min=0 max=1 step=0.1 text="setting-volume-music"
+setting "volume-effects" type="range" effect="volume" bus="effects" value=1 min=0 max=1 step=0.1 text="setting-volume-effects"
+setting "captions" type="toggle" effect="captions" value=1 text="setting-captions"
+setting "reduced-motion" type="toggle" effect="reduced-motion" text="setting-reduced-motion"
+setting "fire-toggle" type="toggle" effect="hold-toggle" text="setting-fire-toggle" {
+    actions "fire"
+}

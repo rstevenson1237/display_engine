@@ -5,7 +5,7 @@ import { Matrix4, Vector3 } from 'three';
 import { worldTransform, type DataOf, type Entity, type World } from '../core/index.ts';
 import { Collider, RigidBody } from '../physics/components.ts';
 import { Shape } from '../scene/index.ts';
-import { heightAt } from '../procgen/gen/index.ts';
+import { DungeonMap, dungeonPlan, groundSolidAt, heightAt } from '../procgen/gen/index.ts';
 import { NavGrid } from './grid.ts';
 import { type NavGridArea } from './components.ts';
 
@@ -62,6 +62,21 @@ export function solids(world: World, ctx: BakeContext): Solid[] {
     }
     out.push({ entity: e, matrix, inverse: matrix.clone().invert(), center, half, plane, min, max });
   }
+  // A dungeon built from a kit: its plan's boxes (E12 design note 3.3).
+  if (ctx.hasTerrain) {
+    for (const e of world.query(DungeonMap)) {
+      const plan = dungeonPlan(world, e);
+      if (plan === undefined) continue;
+      const matrix = worldTransform(world, e);
+      const inverse = matrix.clone().invert();
+      for (const b of plan.solids) {
+        const center = new Vector3(b.cx, b.cy, b.cz), half = new Vector3(b.hx, b.hy, b.hz);
+        const min = new Vector3().subVectors(center, half).applyMatrix4(matrix);
+        const max = new Vector3().addVectors(center, half).applyMatrix4(matrix);
+        out.push({ entity: e, matrix, inverse, center, half, plane: false, min: min.clone().min(max), max: max.max(min) });
+      }
+    }
+  }
   return out;
 }
 
@@ -109,6 +124,8 @@ export function bakeGrid(world: World, ctx: BakeContext, area: DataOf<(typeof Na
     for (let i = 0; i < grid.size; i++) {
       const h = heightAt(world, grid.centerX(i), grid.centerZ(i));
       if (h !== undefined) grid.ground[i] = h;
+      // Ground whose tile class blocks movement: deep water, rock (E12 design note 4).
+      if (groundSolidAt(world, grid.centerX(i), grid.centerZ(i))) grid.cost[i] = 0;
     }
     for (let i = 0; i < grid.size; i++) {
       const cx = i % width, cz = (i - cx) / width;
