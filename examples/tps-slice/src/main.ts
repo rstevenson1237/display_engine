@@ -6,7 +6,7 @@ import { ENGINE_VERSION, Transform } from 'display-engine/core';
 import { findByName, type CompiledContent, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { saveSlots } from 'display-engine/save';
-import { replayPanel, saveCheckHooks } from 'display-engine/debug';
+import { budgetOverlay, replayPanel, saveCheckHooks } from 'display-engine/debug';
 import { createEngine, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { CharacterBody, physicsOf, physicsPlugin } from 'display-engine/physics';
@@ -29,6 +29,8 @@ const manual = new URLSearchParams(location.search).get('loop') === 'manual';
 const input = inputPlugin();
 const saves = saveSlots({ game: HEADLESS.id });
 const panel = replayPanel({ game: HEADLESS.id });
+/** What a frame may cost (E16): `?debug=1` shows it; checks read it from the hook. */
+const budgets = budgetOverlay();
 
 const controls = controlsPlugin(input);
 const r = (n: number): number => Math.round(n * 1000) / 1000;
@@ -57,6 +59,7 @@ function report(engine: Engine): void {
     beacon: findByName(world, 'beacon') !== 0,
     bodies: physicsOf(world).bodies,
     stats: engine.stats(),
+    budget: budgets.state ?? null,
   };
 }
 
@@ -65,7 +68,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, saves, panel, physics, game, input, controls],
+    plugins: [scenePlugin, budgets, saves, panel, physics, game, input, controls],
     seed: HEADLESS.seed,
     loop: manual ? 'manual' : 'auto',
     warn: (m) => { hook.warnings!.push(m); console.warn(m); },

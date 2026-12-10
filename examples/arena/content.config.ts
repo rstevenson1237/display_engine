@@ -8,12 +8,13 @@ import { uiContent } from 'display-engine/ui';
 import { navContent } from 'display-engine/nav';
 import { aiContent } from 'display-engine/ai';
 import { kitCommonContent } from 'display-engine/kit-common/sim';
+import { effectsContent } from 'display-engine/effects/sim';
 import { kitTpsContent } from 'display-engine/kit-tps/sim';
 
 export default defineContentConfig({
   title: 'arena',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_COMMON_CONTENT, KIT_TPS_CONTENT, 'content', 'art.gen'],
-  plugins: [scenePlugin, physicsContent, inputContent, uiContent, audioContent, navContent, aiContent, kitCommonContent,
+  plugins: [scenePlugin, physicsContent, inputContent, uiContent, audioContent, navContent, aiContent, kitCommonContent, effectsContent,
     kitTpsContent],
   art: { exportDir: 'public/assets' },
 });

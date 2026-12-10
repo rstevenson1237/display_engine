@@ -1,0 +1,44 @@
+// 2,000 crates and barrels: batched, then the same one draw call each.
+level "props" {
+    environment background="#1a1d24" {
+        ambient "#b0b8c8" intensity=0.7
+        sun "#fff1dc" intensity=1.6 {
+            direction -0.4 -1 -0.5
+        }
+    }
+    spawn "ground"
+    spawn "crate" count=1000 columns=40 spacing=2 {
+        at -39 0 -10
+    }
+    spawn "barrel" count=1000 columns=40 spacing=2 {
+        at -38 0 -9
+    }
+    spawn "eye" name="eye" {
+        at 0 14 26
+        transform {
+            rotation -32 0 0
+        }
+    }
+}
+
+level "props-unbatched" {
+    environment background="#1a1d24" {
+        ambient "#b0b8c8" intensity=0.7
+        sun "#fff1dc" intensity=1.6 {
+            direction -0.4 -1 -0.5
+        }
+    }
+    spawn "ground"
+    spawn "crate-alone" count=1000 columns=40 spacing=2 {
+        at -39 0 -10
+    }
+    spawn "barrel-alone" count=1000 columns=40 spacing=2 {
+        at -38 0 -9
+    }
+    spawn "eye" name="eye" {
+        at 0 14 26
+        transform {
+            rotation -32 0 0
+        }
+    }
+}

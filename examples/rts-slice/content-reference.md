@@ -56,8 +56,6 @@ Written `model "<id>"`.
 | `clip › loop` | #true or #false | #true | config | property |
 | `lods` | a list of a number | (empty) | config | child node |
 | `variants` | a whole number | 0 | config | property |
-| `stand-in` | a number | 0 | config | property |
-| `stand-in-size` | a whole number | 64 | config | property |
 
 ### `sprite`
 
@@ -419,6 +417,8 @@ No fields.
 | `param › name` | text | "" | config | property, or argument 1 |
 | `param › value` | a number | 0 | config | property, or argument 2 |
 | `batch` | #true or #false | #false | config | property |
+| `stand-in` | a number | 0 | config | property |
+| `stand-in-size` | a whole number | 64 | config | property |
 
 ### `art-sprite` (ArtSprite)
 

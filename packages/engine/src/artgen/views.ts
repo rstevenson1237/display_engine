@@ -134,8 +134,8 @@ class ModelView implements View {
     } else {
       ctx.warn(`model:${data.model}`, `model ${data.model} has no file yet: drawing a placeholder`);
     }
-    this.#standInAt = record?.standIn ?? 0;
-    this.#standInSize = record?.standInSize ?? 64;
+    this.#standInAt = data.standIn;
+    this.#standInSize = data.standInSize;
     const size = record?.bounds.max.clone().sub(record.bounds.min) ?? null;
     this.#placeholder = new PlaceholderPart(ctx.assets, size?.x || 0.5, record?.height ?? 1, size?.z || 0.5);
     this.object.add(this.#placeholder.object);

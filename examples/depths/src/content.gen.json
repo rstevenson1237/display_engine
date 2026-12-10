@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "bfa5d287cc2896d4",
+  "hash": "5e15d52e5b98d056",
   "kinds": {
     "action": {
       "back": {
@@ -181,11 +181,11 @@
     },
     "budget": {
       "default": {
-        "calls": 400,
+        "calls": 200,
         "frameMs": 16.7,
-        "textures": 64,
-        "tickMs": 8,
-        "triangles": 500000
+        "textures": 16,
+        "tickMs": 6,
+        "triangles": 200000
       }
     },
     "camera-settings": {
@@ -860,6 +860,34 @@
         "antialias": true,
         "internalHeight": 0,
         "maxPixelRatio": 2
+      }
+    },
+    "effect": {
+      "flicker": {
+        "anchor": "",
+        "every": 0,
+        "loop": true,
+        "offset": [
+          0,
+          0.3,
+          0
+        ],
+        "particles": "",
+        "scale": 0.6,
+        "sprite": "lamp-flicker"
+      },
+      "impact": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "sparks",
+        "scale": 1,
+        "sprite": ""
       }
     },
     "first-person-camera": {
@@ -2317,8 +2345,6 @@
           0
         ],
         "rigged": true,
-        "standIn": 0,
-        "standInSize": 64,
         "variants": 0
       },
       "hall": {
@@ -2339,8 +2365,6 @@
         "height": 1,
         "lods": [],
         "rigged": false,
-        "standIn": 0,
-        "standInSize": 64,
         "variants": 0
       }
     },
@@ -2357,6 +2381,30 @@
       "main": {
         "normals": true,
         "pixelsPerMetre": 24
+      }
+    },
+    "particles": {
+      "sparks": {
+        "blend": "add",
+        "color": 16769184,
+        "colorEnd": 16732192,
+        "count": 14,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -8,
+        "life": 0.35,
+        "lifeSpread": 0.3,
+        "max": 2048,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.06,
+        "sizeEnd": 0.015,
+        "speed": 3.5,
+        "speedSpread": 0.4,
+        "spread": 1.2217304763960306
       }
     },
     "prefab": {
@@ -2544,6 +2592,11 @@
       "hall-torch": {
         "children": [],
         "components": {
+          "Effects": {
+            "always": [
+              "flicker"
+            ]
+          },
           "Light": {
             "castShadow": true,
             "color": 16756838,
@@ -2637,6 +2690,16 @@
             "radius": 0.3
           },
           "Collector": {},
+          "Effects": {
+            "on": [
+              {
+                "at": "point",
+                "effect": "impact",
+                "event": "shot",
+                "field": "shooter"
+              }
+            ]
+          },
           "FpsPlayer": {
             "camera": "eyes",
             "reach": 2.4,

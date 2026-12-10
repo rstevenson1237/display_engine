@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "a73c5fb863fe46ea",
+  "hash": "a13401696f2aa7bf",
   "kinds": {
     "action": {
       "attack": {
@@ -179,11 +179,11 @@
     },
     "budget": {
       "default": {
-        "calls": 400,
+        "calls": 80,
         "frameMs": 16.7,
-        "textures": 64,
-        "tickMs": 8,
-        "triangles": 500000
+        "textures": 48,
+        "tickMs": 4,
+        "triangles": 40000
       }
     },
     "camera-settings": {
@@ -782,6 +782,21 @@
         "antialias": true,
         "internalHeight": 0,
         "maxPixelRatio": 2
+      }
+    },
+    "effect": {
+      "hit": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          1.2,
+          0
+        ],
+        "particles": "hit",
+        "scale": 1,
+        "sprite": ""
       }
     },
     "flow": {
@@ -1531,8 +1546,6 @@
           20.23
         ],
         "rigged": true,
-        "standIn": 0,
-        "standInSize": 64,
         "variants": 0
       }
     },
@@ -1543,6 +1556,30 @@
         "file": "",
         "loop": true,
         "volume": 0.4
+      }
+    },
+    "particles": {
+      "hit": {
+        "blend": "add",
+        "color": 16773312,
+        "colorEnd": 16736304,
+        "count": 18,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -7,
+        "life": 0.4,
+        "lifeSpread": 0.3,
+        "max": 2048,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.08,
+        "sizeEnd": 0.02,
+        "speed": 3,
+        "speedSpread": 0.4,
+        "spread": 1.3962634015954636
       }
     },
     "prefab": {
@@ -1585,6 +1622,15 @@
             "gravityScale": 1.6,
             "height": 2.2,
             "radius": 0.5
+          },
+          "Effects": {
+            "on": [
+              {
+                "effect": "hit",
+                "event": "struck",
+                "field": "target"
+              }
+            ]
           },
           "Health": {
             "hp": 150,
@@ -1772,6 +1818,15 @@
             "height": 1.55,
             "radius": 0.35
           },
+          "Effects": {
+            "on": [
+              {
+                "effect": "hit",
+                "event": "struck",
+                "field": "target"
+              }
+            ]
+          },
           "Health": {
             "hp": 75,
             "linger": 1.5,
@@ -1821,6 +1876,15 @@
             "height": 1.7,
             "jumpSpeed": 5.5,
             "radius": 0.3
+          },
+          "Effects": {
+            "on": [
+              {
+                "effect": "hit",
+                "event": "struck",
+                "field": "target"
+              }
+            ]
           },
           "Health": {
             "hp": 100,

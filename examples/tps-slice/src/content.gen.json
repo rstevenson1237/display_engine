@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "d82581b4d15bc803",
+  "hash": "e9996425f97a11f3",
   "kinds": {
     "action": {
       "jump": {
@@ -55,11 +55,11 @@
     },
     "budget": {
       "default": {
-        "calls": 400,
+        "calls": 80,
         "frameMs": 16.7,
-        "textures": 64,
-        "tickMs": 8,
-        "triangles": 500000
+        "textures": 8,
+        "tickMs": 2,
+        "triangles": 10000
       }
     },
     "camera-settings": {

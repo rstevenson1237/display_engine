@@ -1,14 +1,15 @@
 // E16 tests in Node (docs/design/E16-effects-and-performance.md section 5): effect and particle records, the spawn-effect
-// action, palettes and team rows, and budgets. Drawing is covered by tests/accept/effects.spec.ts.
+// action, palettes and team rows (which kit-common sets), and budgets. Here because the team rows are kit-common's;
+// drawing is covered by tests/accept/effects.spec.ts.
 
 import { describe, expect, it } from 'vitest';
-import { createSim } from '../core/index.ts';
-import { findByName, loadLevel } from '../content/index.ts';
-import { compileOrThrow } from '../content/fixtures.ts';
-import { BudgetKind, PaletteKind, QualityKind, Recolor, scenePlugin } from '../scene/index.ts';
-import { kitCommonContent } from '../kit-common/sim/index.ts';
-import { teamColorsSystem } from '../kit-common/sim/health.ts';
-import { EffectKind, EffectRequested, Effects, ParticlesKind, effectsContent } from './sim/index.ts';
+import { createSim } from '../../core/index.ts';
+import { findByName, loadLevel } from '../../content/index.ts';
+import { compileOrThrow } from '../../content/fixtures.ts';
+import { BudgetKind, PaletteKind, QualityKind, Recolor, scenePlugin } from '../../scene/index.ts';
+import { kitCommonContent } from './plugin.ts';
+import { teamColorsSystem } from './health.ts';
+import { EffectKind, EffectRequested, Effects, ParticlesKind, effectsContent } from '../../effects/sim/index.ts';
 
 const files = {
   'game.kdl': 'game title="Effects"',
@@ -64,7 +65,7 @@ describe('effects in the sim', () => {
     sim.tick();
     expect(asked).toEqual(['muzzle gun 0,0,0', 'muzzle point 1,2,3']);
     const fx = sim.world.get(findByName(sim.world, 'gun'), Effects)!;
-    expect(fx.on).toEqual([{ event: 'fired', effect: 'muzzle' }]);
+    expect(fx.on).toEqual([{ event: 'fired', effect: 'muzzle', field: '', at: '' }]);
     expect(fx.always).toEqual(['flicker']);
   });
 });

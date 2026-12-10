@@ -1,0 +1,1394 @@
+{
+  "format": 1,
+  "hash": "6c94f8a027c17451",
+  "kinds": {
+    "bench-scene": {
+      "field": {
+        "level": "field",
+        "note": "160 m of ground, 1,000 rocks and trees under the sun's shadow",
+        "order": 6,
+        "qualities": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "lamps": {
+        "level": "lamps",
+        "note": "a hall with eight shadowed lamps: 0, 2, 4 and 8 lamp shadows, and every other frame",
+        "order": 5,
+        "qualities": [
+          "lamps-0",
+          "lamps-2",
+          "lamps-4",
+          "lamps-8",
+          "lamps-4-every-2"
+        ]
+      },
+      "particles": {
+        "level": "particles",
+        "note": "about 20,000 live shader particles",
+        "order": 4,
+        "qualities": [
+          "medium"
+        ]
+      },
+      "props": {
+        "level": "props",
+        "note": "2,000 crates and barrels in batches",
+        "order": 1,
+        "qualities": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "props-unbatched": {
+        "level": "props-unbatched",
+        "note": "the same 2,000, one draw call each",
+        "order": 2,
+        "qualities": [
+          "medium"
+        ]
+      },
+      "units": {
+        "level": "units",
+        "note": "200 walking wardens in two team colours; stand-ins past 30 m",
+        "order": 3,
+        "qualities": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    },
+    "bench-settings": {
+      "default": {
+        "frames": 240,
+        "warmup": 60
+      }
+    },
+    "budget": {
+      "default": {
+        "calls": 300,
+        "frameMs": 16.7,
+        "textures": 48,
+        "tickMs": 8,
+        "triangles": 1500000
+      },
+      "props-unbatched": {
+        "calls": 2500,
+        "frameMs": 16.7,
+        "textures": 48,
+        "tickMs": 8,
+        "triangles": 1500000
+      },
+      "units": {
+        "calls": 300,
+        "frameMs": 16.7,
+        "textures": 256,
+        "tickMs": 8,
+        "triangles": 1500000
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "effect": {
+      "flicker": {
+        "anchor": "",
+        "every": 0,
+        "loop": true,
+        "offset": [
+          0,
+          0.2,
+          0
+        ],
+        "particles": "",
+        "scale": 1,
+        "sprite": "lamp-flicker"
+      },
+      "fountain": {
+        "anchor": "",
+        "every": 0.1,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "fountain",
+        "scale": 1,
+        "sprite": ""
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "props",
+        "tickRate": 30,
+        "title": "Benchmark"
+      }
+    },
+    "level": {
+      "field": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 12634328,
+              "intensity": 0.7
+            },
+            "background": 9087176,
+            "fog": {
+              "color": 9087176,
+              "far": 150,
+              "near": 40
+            },
+            "sun": {
+              "color": 16773596,
+              "direction": [
+                -0.5,
+                -1,
+                -0.4
+              ],
+              "intensity": 1.8
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "ground",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 30,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 600,
+            "name": null,
+            "prefab": "rock",
+            "spacing": 4.7
+          },
+          {
+            "anchor": null,
+            "columns": 20,
+            "components": {
+              "Transform": {
+                "position": [
+                  3.5,
+                  0,
+                  3.5
+                ]
+              }
+            },
+            "count": 400,
+            "name": null,
+            "prefab": "tree",
+            "spacing": 7.1
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  6,
+                  40
+                ],
+                "rotation": [
+                  -0.10452846326765347,
+                  0,
+                  0,
+                  0.9945218953682734
+                ]
+              }
+            },
+            "count": 1,
+            "name": "eye",
+            "prefab": "eye",
+            "spacing": 0
+          }
+        ]
+      },
+      "lamps": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 5267584,
+              "intensity": 0.15
+            },
+            "background": 329224
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "ground",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 10,
+            "components": {
+              "Transform": {
+                "position": [
+                  1,
+                  0,
+                  -20
+                ]
+              }
+            },
+            "count": 10,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 2
+          },
+          {
+            "anchor": null,
+            "columns": 10,
+            "components": {
+              "Transform": {
+                "position": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 10,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 2
+          },
+          {
+            "anchor": null,
+            "columns": 6,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 12,
+            "name": null,
+            "prefab": "pillar",
+            "spacing": 3.6
+          },
+          {
+            "anchor": null,
+            "columns": 8,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -9
+                ]
+              }
+            },
+            "count": 16,
+            "name": null,
+            "prefab": "crate-alone",
+            "spacing": 2.2
+          },
+          {
+            "anchor": null,
+            "columns": 4,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  2.6,
+                  -10
+                ]
+              }
+            },
+            "count": 8,
+            "name": null,
+            "prefab": "lamp",
+            "spacing": 5
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  2.4,
+                  -1.5
+                ],
+                "rotation": [
+                  -0.10452846326765347,
+                  0,
+                  0,
+                  0.9945218953682734
+                ]
+              }
+            },
+            "count": 1,
+            "name": "eye",
+            "prefab": "eye",
+            "spacing": 0
+          }
+        ]
+      },
+      "one-unit": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11581640,
+              "intensity": 0.8
+            },
+            "background": 1711396,
+            "sun": {
+              "color": 16773596,
+              "direction": [
+                -0.4,
+                -1,
+                -0.5
+              ],
+              "intensity": 1.5
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "ground",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -6
+                ]
+              }
+            },
+            "count": 1,
+            "name": "one",
+            "prefab": "warden-blue",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  2,
+                  0
+                ],
+                "rotation": [
+                  -0.08715574274765817,
+                  0,
+                  0,
+                  0.9961946980917454
+                ]
+              }
+            },
+            "count": 1,
+            "name": "eye",
+            "prefab": "eye",
+            "spacing": 0
+          }
+        ]
+      },
+      "particles": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11581640,
+              "intensity": 0.5
+            },
+            "background": 790036
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "ground",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 5,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -12
+                ]
+              }
+            },
+            "count": 20,
+            "name": null,
+            "prefab": "fountain",
+            "spacing": 6
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  10,
+                  14
+                ],
+                "rotation": [
+                  -0.20791169081775934,
+                  0,
+                  0,
+                  0.9781476007338056
+                ]
+              }
+            },
+            "count": 1,
+            "name": "eye",
+            "prefab": "eye",
+            "spacing": 0
+          }
+        ]
+      },
+      "props": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11581640,
+              "intensity": 0.7
+            },
+            "background": 1711396,
+            "sun": {
+              "color": 16773596,
+              "direction": [
+                -0.4,
+                -1,
+                -0.5
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "ground",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 40,
+            "components": {
+              "Transform": {
+                "position": [
+                  -39,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1000,
+            "name": null,
+            "prefab": "crate",
+            "spacing": 2
+          },
+          {
+            "anchor": null,
+            "columns": 40,
+            "components": {
+              "Transform": {
+                "position": [
+                  -38,
+                  0,
+                  -9
+                ]
+              }
+            },
+            "count": 1000,
+            "name": null,
+            "prefab": "barrel",
+            "spacing": 2
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  14,
+                  26
+                ],
+                "rotation": [
+                  -0.27563735581699916,
+                  0,
+                  0,
+                  0.9612616959383188
+                ]
+              }
+            },
+            "count": 1,
+            "name": "eye",
+            "prefab": "eye",
+            "spacing": 0
+          }
+        ]
+      },
+      "props-unbatched": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11581640,
+              "intensity": 0.7
+            },
+            "background": 1711396,
+            "sun": {
+              "color": 16773596,
+              "direction": [
+                -0.4,
+                -1,
+                -0.5
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "ground",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 40,
+            "components": {
+              "Transform": {
+                "position": [
+                  -39,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1000,
+            "name": null,
+            "prefab": "crate-alone",
+            "spacing": 2
+          },
+          {
+            "anchor": null,
+            "columns": 40,
+            "components": {
+              "Transform": {
+                "position": [
+                  -38,
+                  0,
+                  -9
+                ]
+              }
+            },
+            "count": 1000,
+            "name": null,
+            "prefab": "barrel-alone",
+            "spacing": 2
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  14,
+                  26
+                ],
+                "rotation": [
+                  -0.27563735581699916,
+                  0,
+                  0,
+                  0.9612616959383188
+                ]
+              }
+            },
+            "count": 1,
+            "name": "eye",
+            "prefab": "eye",
+            "spacing": 0
+          }
+        ]
+      },
+      "units": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11581640,
+              "intensity": 0.8
+            },
+            "background": 1711396,
+            "sun": {
+              "color": 16773596,
+              "direction": [
+                -0.4,
+                -1,
+                -0.5
+              ],
+              "intensity": 1.5
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "ground",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 10,
+            "components": {
+              "Transform": {
+                "position": [
+                  -17,
+                  0,
+                  -22
+                ]
+              }
+            },
+            "count": 100,
+            "name": null,
+            "prefab": "warden-blue",
+            "spacing": 3.2
+          },
+          {
+            "anchor": null,
+            "columns": 10,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  -22
+                ]
+              }
+            },
+            "count": 100,
+            "name": null,
+            "prefab": "warden-red",
+            "spacing": 3.2
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  9,
+                  6
+                ],
+                "rotation": [
+                  -0.1908089953765448,
+                  0,
+                  0,
+                  0.981627183447664
+                ]
+              }
+            },
+            "count": 1,
+            "name": "eye",
+            "prefab": "eye",
+            "spacing": 0
+          }
+        ]
+      }
+    },
+    "model": {
+      "warden": {
+        "bounds": {
+          "max": [
+            0.375978,
+            1.621032,
+            0.185351
+          ],
+          "min": [
+            -0.375978,
+            -0.065092,
+            -0.204125
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.5,
+            "loop": true,
+            "state": "walk"
+          },
+          {
+            "duration": 0.5,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.25,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "warden.rigged.glb",
+        "height": 1.686,
+        "lods": [
+          0,
+          6.74,
+          20.23
+        ],
+        "rigged": true,
+        "variants": 0
+      }
+    },
+    "pack": {
+      "main": {
+        "normals": true,
+        "pixelsPerMetre": 24
+      }
+    },
+    "palette": {
+      "teams": {
+        "keys": [
+          5008245,
+          7701128
+        ],
+        "rows": [
+          {
+            "colors": [
+              3104720,
+              7311336
+            ],
+            "name": "blue"
+          },
+          {
+            "colors": [
+              12597802,
+              14711386
+            ],
+            "name": "red"
+          }
+        ]
+      }
+    },
+    "particles": {
+      "fountain": {
+        "blend": "add",
+        "color": 10543359,
+        "colorEnd": 2121983,
+        "count": 40,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -6,
+        "life": 2,
+        "lifeSpread": 0.2,
+        "max": 24000,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.12,
+        "sizeEnd": 0.04,
+        "speed": 6,
+        "speedSpread": 0.25,
+        "spread": 0.3141592653589793
+      }
+    },
+    "prefab": {
+      "barrel": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 6967360,
+            "kind": "cylinder",
+            "size": [
+              0.8,
+              1.1,
+              0.8
+            ]
+          }
+        }
+      },
+      "barrel-alone": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 6967360,
+            "kind": "cylinder",
+            "size": [
+              0.8,
+              1.1,
+              0.8
+            ]
+          }
+        }
+      },
+      "crate": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 10123856,
+            "kind": "box",
+            "size": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "crate-alone": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 10123856,
+            "kind": "box",
+            "size": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "eye": {
+        "children": [],
+        "components": {}
+      },
+      "fountain": {
+        "children": [],
+        "components": {
+          "Effects": {
+            "always": [
+              "fountain"
+            ]
+          },
+          "Shape": {
+            "batch": true,
+            "color": 6318200,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              0.4,
+              0.6
+            ]
+          }
+        }
+      },
+      "ground": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "castShadow": false,
+            "color": 4872762,
+            "kind": "plane",
+            "size": [
+              160,
+              0,
+              160
+            ]
+          }
+        }
+      },
+      "lamp": {
+        "children": [],
+        "components": {
+          "Effects": {
+            "always": [
+              "flicker"
+            ]
+          },
+          "Light": {
+            "castShadow": true,
+            "color": 16756838,
+            "decay": 1.3,
+            "intensity": 6,
+            "kind": "point",
+            "range": 9
+          },
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 16767136,
+            "kind": "sphere",
+            "size": [
+              0.25,
+              0.25,
+              0.25
+            ]
+          }
+        }
+      },
+      "pillar": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 6973024,
+            "kind": "box",
+            "size": [
+              0.8,
+              4,
+              0.8
+            ]
+          }
+        }
+      },
+      "rock": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 8026738,
+            "kind": "sphere",
+            "size": [
+              1.4,
+              0.9,
+              1.2
+            ]
+          }
+        }
+      },
+      "tree": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 3103274,
+            "kind": "cone",
+            "size": [
+              2,
+              4.5,
+              2
+            ]
+          }
+        }
+      },
+      "wall": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "color": 5920336,
+            "kind": "box",
+            "size": [
+              2,
+              4,
+              0.5
+            ]
+          }
+        }
+      },
+      "warden": {
+        "children": [],
+        "components": {
+          "Animator": {
+            "state": "walk"
+          },
+          "ArtModel": {
+            "model": "warden",
+            "standIn": 30
+          },
+          "Marcher": {
+            "radius": 2,
+            "speed": 1.4
+          }
+        }
+      },
+      "warden-blue": {
+        "children": [],
+        "components": {
+          "Animator": {
+            "state": "walk"
+          },
+          "ArtModel": {
+            "model": "warden",
+            "standIn": 30
+          },
+          "Marcher": {
+            "radius": 2,
+            "speed": 1.4
+          },
+          "Recolor": {
+            "palette": "teams",
+            "row": "blue"
+          }
+        }
+      },
+      "warden-red": {
+        "children": [],
+        "components": {
+          "Animator": {
+            "state": "walk"
+          },
+          "ArtModel": {
+            "model": "warden",
+            "standIn": 30
+          },
+          "Marcher": {
+            "radius": 2,
+            "speed": 1.4
+          },
+          "Recolor": {
+            "palette": "teams",
+            "row": "red"
+          }
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 160,
+        "localShadowEvery": 1,
+        "localShadowSize": 512,
+        "localShadows": 4,
+        "resolutionScale": 1,
+        "shadowDistance": 50,
+        "shadowMapSize": 2048
+      },
+      "lamps-0": {
+        "drawDistance": 80,
+        "localShadowEvery": 1,
+        "localShadowSize": 256,
+        "localShadows": 0,
+        "resolutionScale": 1,
+        "shadowDistance": 30,
+        "shadowMapSize": 1024
+      },
+      "lamps-2": {
+        "drawDistance": 80,
+        "localShadowEvery": 1,
+        "localShadowSize": 256,
+        "localShadows": 2,
+        "resolutionScale": 1,
+        "shadowDistance": 30,
+        "shadowMapSize": 1024
+      },
+      "lamps-4": {
+        "drawDistance": 80,
+        "localShadowEvery": 1,
+        "localShadowSize": 256,
+        "localShadows": 4,
+        "resolutionScale": 1,
+        "shadowDistance": 30,
+        "shadowMapSize": 1024
+      },
+      "lamps-4-every-2": {
+        "drawDistance": 80,
+        "localShadowEvery": 2,
+        "localShadowSize": 256,
+        "localShadows": 4,
+        "resolutionScale": 1,
+        "shadowDistance": 30,
+        "shadowMapSize": 1024
+      },
+      "lamps-8": {
+        "drawDistance": 80,
+        "localShadowEvery": 1,
+        "localShadowSize": 256,
+        "localShadows": 8,
+        "resolutionScale": 1,
+        "shadowDistance": 30,
+        "shadowMapSize": 1024
+      },
+      "low": {
+        "drawDistance": 40,
+        "localShadowEvery": 2,
+        "localShadowSize": 256,
+        "localShadows": 0,
+        "resolutionScale": 0.75,
+        "shadowDistance": 30,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 80,
+        "localShadowEvery": 1,
+        "localShadowSize": 256,
+        "localShadows": 2,
+        "resolutionScale": 1,
+        "shadowDistance": 30,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    },
+    "sprite": {
+      "ghoul": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 8,
+        "kind": "creature",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle",
+          "walk"
+        ]
+      },
+      "iron-bed": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "iv-stand": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "lamp-flicker": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "effect",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "linoleum": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "tile",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "orderly": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "character",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "pill-bottle": {
+        "anchor": [
+          8,
+          15
+        ],
+        "facings": 1,
+        "kind": "ui-icon",
+        "pack": "main",
+        "size": [
+          16,
+          16
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "rat": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "creature",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "ward-wall": {
+        "anchor": [
+          16,
+          16
+        ],
+        "facings": 1,
+        "kind": "texture",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      },
+      "wheelchair": {
+        "anchor": [
+          16,
+          31
+        ],
+        "facings": 1,
+        "kind": "prop",
+        "pack": "main",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle"
+        ]
+      }
+    }
+  },
+  "text": {}
+}

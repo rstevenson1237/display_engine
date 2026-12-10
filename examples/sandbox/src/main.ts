@@ -6,6 +6,7 @@ import { Vector3 } from 'three';
 import { ENGINE_VERSION, Transform } from 'display-engine/core';
 import { findByName, Generated, LevelAnchors, type CompiledContent, reloadContent } from 'display-engine/content';
 import { ArtModel, scenePlugin } from 'display-engine/scene';
+import { budgetOverlay } from 'display-engine/debug';
 import { createEngine, type Engine } from 'display-engine/render';
 import { artgenPlugin, type ModelView, type SpriteView } from 'display-engine/artgen';
 import { inputPlugin } from 'display-engine/input';
@@ -50,6 +51,8 @@ const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warning
 (globalThis as { __engineTest?: TestHook }).__engineTest = hook;
 
 const params = new URLSearchParams(location.search);
+/** What a frame may cost (E16): `?debug=1` shows it; checks read it from the hook. */
+const budgets = budgetOverlay();
 /** The levels where the player walks and the camera follows (E4, E5, E10). */
 const WALKING_LEVELS = new Set(['cameras', 'room', 'patrol']);
 /** The levels that show nav and ai debug lines (E10 design note 5). */
@@ -260,6 +263,7 @@ function report(engine: Engine): void {
     webgl2: gl instanceof WebGL2RenderingContext,
     level: engine.level,
     stats: engine.stats(),
+    budget: budgets.state ?? null,
     timings: engine.timings,
     warden: model === undefined ? null : {
       clip: model.clip, lod: model.lod, at: at ? [at.x, at.y, at.z] : null,
@@ -290,7 +294,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, nav, aiPlugin(), procgen, game, guards, art, input, navDebug, ...(withUi ? [hudValues, ui as UiPlugin] : []), audio, controls],
+    plugins: [scenePlugin, budgets, physics, nav, aiPlugin(), procgen, game, guards, art, input, navDebug, ...(withUi ? [hudValues, ui as UiPlugin] : []), audio, controls],
     seed: 1,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,

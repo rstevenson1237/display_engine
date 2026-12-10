@@ -1,0 +1,42 @@
+// 200 wardens walking circles, a hundred a side. The far rows are past the stand-in distance.
+level "units" {
+    environment background="#1a1d24" {
+        ambient "#b0b8c8" intensity=0.8
+        sun "#fff1dc" intensity=1.5 {
+            direction -0.4 -1 -0.5
+        }
+    }
+    spawn "ground"
+    spawn "warden-blue" count=100 columns=10 spacing=3.2 {
+        at -17 0 -22
+    }
+    spawn "warden-red" count=100 columns=10 spacing=3.2 {
+        at 17 0 -22
+    }
+    spawn "eye" name="eye" {
+        at 0 9 6
+        transform {
+            rotation -22 0 0
+        }
+    }
+}
+
+// One warden, near: the texture count to compare the two hundred against.
+level "one-unit" {
+    environment background="#1a1d24" {
+        ambient "#b0b8c8" intensity=0.8
+        sun "#fff1dc" intensity=1.5 {
+            direction -0.4 -1 -0.5
+        }
+    }
+    spawn "ground"
+    spawn "warden-blue" name="one" {
+        at 0 0 -6
+    }
+    spawn "eye" name="eye" {
+        at 0 2 0
+        transform {
+            rotation -10 0 0
+        }
+    }
+}

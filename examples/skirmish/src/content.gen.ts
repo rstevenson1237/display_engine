@@ -93,6 +93,11 @@ export const Displays = {
 } as const;
 export type DisplayId = keyof typeof Displays;
 
+export const Effects = {
+  "muzzle": "muzzle",
+} as const;
+export type EffectId = keyof typeof Effects;
+
 export const Flows = {
   "default": "default",
 } as const;
@@ -120,6 +125,16 @@ export const Levels = {
   "skirmish": "skirmish",
 } as const;
 export type LevelId = keyof typeof Levels;
+
+export const Palettes = {
+  "teams": "teams",
+} as const;
+export type PaletteId = keyof typeof Palettes;
+
+export const Particles = {
+  "muzzle": "muzzle",
+} as const;
+export type ParticlesId = keyof typeof Particles;
 
 export const Prefabs = {
   "barracks": "barracks",

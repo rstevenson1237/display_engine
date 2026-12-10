@@ -13,13 +13,6 @@ export const ModelKind = defineKind('model', {
   lods: t.list(t.num()),
   /** How many variants the recipe is approved for (`vary.variants` in artgen's recipe bundle). 0: variant 0 only. */
   variants: t.int(0),
-  /**
-   * Past this many metres from the camera the model draws as a billboard baked from it (E16 design note 1.5); 0 never.
-   * A game sets it on the record `art:sync` wrote by replacing the record in a later layer.
-   */
-  standIn: t.num(0),
-  /** Pixels a side of each of the stand-in's eight baked headings. */
-  standInSize: t.int(64),
 });
 
 /** A sprite in an artgen pack, written by `art:sync`. Sizes are in pixels. */

@@ -28,6 +28,13 @@ export const ArtModel = defineComponent('ArtModel', {
   params: t.list(t.struct({ name: t.str(), value: t.num() }, { args: ['name', 'value'] }), { each: 'param' }),
   /** A static model drawn in instanced batches, one per mesh of the file (E16 design note 1.1). Rigged models ignore it. */
   batch: t.bool(false),
+  /**
+   * Past this many metres from the camera (times `scale`) the model draws as a billboard baked from it, in one batch
+   * with every other distant entity of the model (E16 design note 1.5). 0 never.
+   */
+  standIn: t.num(0),
+  /** Pixels a side of each of the stand-in's eight baked headings. The first entity of a model to need one decides. */
+  standInSize: t.int(64),
 }, { args: ['model'] });
 
 /** A billboard sprite from the `sprite` kind. Facing comes from the entity's yaw and the camera. */

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "a582caa0b453c49e",
+  "hash": "b60894741260f7dc",
   "kinds": {
     "action": {
       "back": {
@@ -174,11 +174,11 @@
     },
     "budget": {
       "default": {
-        "calls": 400,
+        "calls": 60,
         "frameMs": 16.7,
-        "textures": 64,
-        "tickMs": 8,
-        "triangles": 500000
+        "textures": 24,
+        "tickMs": 4,
+        "triangles": 40000
       }
     },
     "camera-cycle": {
@@ -2366,8 +2366,6 @@
           13.5
         ],
         "rigged": false,
-        "standIn": 0,
-        "standInSize": 64,
         "variants": 64
       },
       "ghost": {
@@ -2388,8 +2386,6 @@
         "height": 1.5,
         "lods": [],
         "rigged": true,
-        "standIn": 0,
-        "standInSize": 64,
         "variants": 0
       },
       "warden": {
@@ -2435,8 +2431,6 @@
           20.23
         ],
         "rigged": true,
-        "standIn": 0,
-        "standInSize": 64,
         "variants": 0
       }
     },

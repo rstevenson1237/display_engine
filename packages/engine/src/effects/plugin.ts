@@ -228,8 +228,42 @@ export function effectsPlugin(options: EffectsOptions = {}): EffectsPlugin {
     f.sprite = undefined;
   };
 
-  /** Frees everything the last level used. Particle fields and packs come back when the next level asks. */
-  const clear = (): void => {
+  /** The packs of the sprite effects a level's spawns and rules name, through their prefabs' `effects`. */
+  const levelPacks = (id: string): Set<string> => {
+    const en = need();
+    const record = en.content.level(id);
+    const out = new Set<string>();
+    if (record === undefined) return out;
+    const effectIds = new Set<string>();
+    const fromComponents = (components: Record<string, unknown> | undefined): void => {
+      const fx = components?.['Effects'] as { on?: { effect: string }[]; always?: string[] } | undefined;
+      for (const on of fx?.on ?? []) effectIds.add(on.effect);
+      for (const a of fx?.always ?? []) effectIds.add(a);
+    };
+    const visit = (value: unknown): void => {
+      if (Array.isArray(value)) { value.forEach(visit); return; }
+      if (value === null || typeof value !== 'object') return;
+      const v = value as Record<string, unknown>;
+      if (typeof v['prefab'] === 'string') {
+        const prefab = en.content.prefab(v['prefab']);
+        fromComponents(prefab?.components as Record<string, unknown> | undefined);
+        for (const child of prefab?.children ?? []) fromComponents(child.components as Record<string, unknown>);
+      }
+      if (typeof v['effect'] === 'string') effectIds.add(v['effect']);
+      Object.values(v).forEach(visit);
+    };
+    visit(record.spawns);
+    visit(record.rules);
+    for (const e of effectIds) {
+      if (!en.content.has(EffectKind, e)) continue;
+      const sprite = en.content.get(EffectKind, e).sprite;
+      if (sprite !== '' && en.content.has(SpriteKind, sprite)) out.add(en.content.get(SpriteKind, sprite).pack);
+    }
+    return out;
+  };
+
+  /** Frees everything the last level used, except the packs in `keep`, which the next level's effects need. */
+  const clear = (keep: ReadonlySet<string> = new Set()): void => {
     for (const f of followers.values()) stopFollower(f);
     followers.clear();
     for (const p of players.values()) p.clear();
@@ -237,10 +271,15 @@ export function effectsPlugin(options: EffectsOptions = {}): EffectsPlugin {
     for (const f of fields.values()) f.dispose();
     fields.clear();
     const en = engine;
-    for (const h of packs.values()) en?.assets.release(h);
-    packs.clear();
+    for (const [id, h] of packs) {
+      if (keep.has(id)) continue;
+      en?.assets.release(h);
+      packs.delete(id);
+    }
     waiting.length = 0;
   };
+  /** Packs loaded for the level being prepared. */
+  let preloaded = new Set<string>();
 
   const api: EffectsPlugin = {
     ...effectsContent,
@@ -272,7 +311,12 @@ export function effectsPlugin(options: EffectsOptions = {}): EffectsPlugin {
             if (entity === 0 || !world.isAlive(entity)) continue;
             const fx = world.get(entity, Effects);
             if (fx === undefined) continue;
-            for (const on of fx.on) if (on.event === type.name) api.play(on.effect, entity);
+            for (const on of fx.on) {
+              if (on.event !== type.name || (on.field !== '' && on.field !== n)) continue;
+              const point = on.at === '' ? undefined : data[on.at] as Vector3 | undefined;
+              if (point === undefined) api.play(on.effect, entity);
+              else api.play(on.effect, 0, point);
+            }
           }
         }));
       }
@@ -290,8 +334,22 @@ export function effectsPlugin(options: EffectsOptions = {}): EffectsPlugin {
           const height = e.renderer.domElement.height;
           for (const f of fields.values()) f.frame(time, height);
         },
-        levelLoaded() { clear(); },
-        restored() { clear(); },
+        // Loads the packs of the level's sprite effects with the level, so its first frames show them.
+        async prepareLevel(id) {
+          preloaded = levelPacks(id);
+          const loads: Promise<unknown>[] = [];
+          for (const packId of preloaded) {
+            let h = packs.get(packId);
+            if (h === undefined) {
+              h = e.assets.acquire<AnyPack>(`pack:${packId}`);
+              packs.set(packId, h);
+            }
+            loads.push(h.ready.catch(() => undefined));
+          }
+          await Promise.all(loads);
+        },
+        levelLoaded() { clear(preloaded); preloaded = new Set(); },
+        restored() { clear(preloaded); preloaded = new Set(); },
         dispose() {
           for (const stop of stops) stop();
           clear();

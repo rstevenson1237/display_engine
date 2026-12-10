@@ -10,6 +10,9 @@ prefab "hero" {
     health hp=100 max=100
     team "hero"
     sound-on "damaged" cue="hero-hurt"
+    effects {
+        on "struck" "hit" field="target"
+    }
 }
 // Grunts come in numbers and take turns, two at a time.
 prefab "grunt" {
@@ -24,6 +27,9 @@ prefab "grunt" {
     team "pit"
     world-label text="name-grunt" height=1.9 bar=#true range=24
     sound-on "swing" cue="club-swing"
+    effects {
+        on "struck" "hit" field="target"
+    }
 }
 // The brute is slow and cannot be staggered.
 prefab "brute" {
@@ -38,4 +44,7 @@ prefab "brute" {
     team "pit"
     world-label text="name-brute" height=2.6 bar=#true range=24
     sound-on "swing" cue="maul-swing"
+    effects {
+        on "struck" "hit" field="target"
+    }
 }

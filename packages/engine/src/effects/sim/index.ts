@@ -49,9 +49,14 @@ export const EffectKind = defineKind('effect', {
   scale: t.num(1),
 });
 
-/** Plays `effect` when an event named `event` names this entity; plays each `always` effect while the entity lives. */
+/**
+ * Plays `effect` when an event named `event` names this entity, in its entity field `field` (any entity field when
+ * empty), at the entity's anchor, or at the event's point field `at` when set (a shot's `point`). Plays each `always`
+ * effect while the entity lives.
+ */
 export const Effects = defineComponent('Effects', {
-  on: t.list(t.struct({ event: t.str(), effect: t.ref('effect') }, { args: ['event', 'effect'] }), { each: 'on' }),
+  on: t.list(t.struct({ event: t.str(), effect: t.ref('effect'), field: t.str(''), at: t.str('') },
+    { args: ['event', 'effect'] }), { each: 'on' }),
   always: t.list(t.ref('effect'), { each: 'always' }),
 });
 

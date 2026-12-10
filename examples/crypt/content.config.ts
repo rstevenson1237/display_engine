@@ -8,12 +8,13 @@ import { uiContent } from 'display-engine/ui';
 import { navContent } from 'display-engine/nav';
 import { aiContent } from 'display-engine/ai';
 import { kitCommonContent } from 'display-engine/kit-common/sim';
+import { effectsContent } from 'display-engine/effects/sim';
 import { kitFpsContent } from 'display-engine/kit-fps/sim';
 import { crypt } from './src/sim/game.ts';
 
 export default defineContentConfig({
   title: 'crypt',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content'],
-  plugins: [scenePlugin, physicsContent, inputContent, uiContent, audioContent, navContent, aiContent, kitCommonContent,
+  plugins: [scenePlugin, physicsContent, inputContent, uiContent, audioContent, navContent, aiContent, kitCommonContent, effectsContent,
     kitFpsContent, crypt],
 });

@@ -34,7 +34,7 @@ event and one action that ask for an effect. Seven decisions shape it:
    origin, plus an offset. `effects { on "<event>" "<effect>" }` plays one when an event names the entity, as
    `sound-on` does; the `spawn-effect` rule action raises `effect-requested`. A looping effect (a lamp's flicker)
    is `effects { always "<effect>" }`.
-5. **Stand-ins are baked, not authored.** A `model` record's `stand-in` gives the distance past which the model is drawn
+5. **Stand-ins are baked, not authored.** `art-model … stand-in=40` gives the distance past which the model is drawn
    as a billboard. The first time a model needs one, the engine renders it from eight headings into a small atlas
    (unlit, so palette keys stay exact), and every distant entity of that model draws as one instance of one batch.
 6. **Shadows fit the view.** The sun's shadow box follows the point the camera looks at, its size is the quality's
@@ -59,7 +59,7 @@ palette "teams" {                                // PaletteKind
     row "blue" "#4a8cff" "#5a9cff"               // one colour per key; up to 8 rows
     row "red" "#ff5a4a" "#ff7a6a"
 }
-model "warden" … stand-in=40                     // ModelKind gains stand-in (metres, 0 = never) and stand-in-size (px)
+art-model "warden" stand-in=40                   // ArtModel gains stand-in (metres, 0 = never) and stand-in-size (px)
 budget "default" calls=400 triangles=500000 textures=64 tick-ms=8   // BudgetKind; a level's id overrides
 quality "medium" … shadow-distance=30 local-shadow-every=1           // QualityKind gains both
 ```

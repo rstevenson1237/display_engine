@@ -1,0 +1,85 @@
+// The benchmark's things. Every scene's camera is an entity named "eye": the page puts the camera where it stands.
+
+prefab "eye" {
+}
+
+prefab "ground" {
+    shape "plane" color="#4a5a3a" cast-shadow=#false {
+        size 160 0 160
+    }
+}
+
+prefab "crate" {
+    shape "box" color="#9a7a50" batch=#true {
+        size 1 1 1
+    }
+}
+prefab "barrel" {
+    shape "cylinder" color="#6a5040" batch=#true {
+        size 0.8 1.1 0.8
+    }
+}
+prefab "crate-alone" {
+    shape "box" color="#9a7a50" {
+        size 1 1 1
+    }
+}
+prefab "barrel-alone" {
+    shape "cylinder" color="#6a5040" {
+        size 0.8 1.1 0.8
+    }
+}
+
+prefab "warden" {
+    art-model "warden" stand-in=30
+    animator state="walk"
+    marcher radius=2 speed=1.4
+}
+prefab "warden-blue" {
+    use "warden"
+    recolor "teams" row="blue"
+}
+prefab "warden-red" {
+    use "warden"
+    recolor "teams" row="red"
+}
+
+prefab "fountain" {
+    shape "cylinder" color="#606878" batch=#true {
+        size 0.6 0.4 0.6
+    }
+    effects {
+        always "fountain"
+    }
+}
+
+prefab "wall" {
+    shape "box" color="#5a5650" batch=#true {
+        size 2 4 0.5
+    }
+}
+prefab "pillar" {
+    shape "box" color="#6a6660" batch=#true {
+        size 0.8 4 0.8
+    }
+}
+prefab "lamp" {
+    shape "sphere" color="#ffd8a0" cast-shadow=#false batch=#true {
+        size 0.25 0.25 0.25
+    }
+    light "point" color="#ffb066" intensity=6 range=9 decay=1.3 cast-shadow=#true
+    effects {
+        always "flicker"
+    }
+}
+
+prefab "rock" {
+    shape "sphere" color="#7a7a72" batch=#true {
+        size 1.4 0.9 1.2
+    }
+}
+prefab "tree" {
+    shape "cone" color="#2f5a2a" batch=#true {
+        size 2 4.5 2
+    }
+}

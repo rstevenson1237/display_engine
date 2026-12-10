@@ -197,6 +197,8 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   const canvas = options.canvas instanceof HTMLCanvasElement ? options.canvas : makeCanvas(options.canvas);
   const display: DisplaySettings = content.get(DisplayKind, content.game.profile);
   const renderer = new WebGLRenderer({ canvas, antialias: display.antialias, preserveDrawingBuffer: true });
+  // A frame's counts cover every pass drawn in it (the scene, its shadows and every overlay), so they reset once a frame.
+  renderer.info.autoReset = false;
   if (display.internalHeight > 0) canvas.style.imageRendering = 'pixelated';
   const scene = new Scene();
   const camera = new PerspectiveCamera(70, 1, 0.05, 80);
@@ -405,6 +407,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
 
   const drawFrame = (alpha: number, frameDt: number): void => {
     const start = performance.now();
+    renderer.info.reset();
     resize();
     stage('input', frameDt);
     stage('update', frameDt);

@@ -1,0 +1,596 @@
+# Content reference: bench
+
+Generated from the registered schemas by `npm run content:build`. Do not edit it by hand.
+How nodes are read is in [the data contract](../../docs/design/E1-E2-data-contract.md) section 5.2: one value is a property,
+more than one value is a child node, and fields listed as arguments may be written as arguments in order.
+Files use metres, seconds and degrees.
+
+## Kinds
+
+### `prefab`
+
+Written `prefab "<id>"`.
+
+A body of component nodes, plus `use "a" "b"`, `without "<component>"` and `child "<name>" { … }` (data contract 5.3).
+
+### `level`
+
+Written `level "<id>"`.
+
+A body of settings blocks, `generate`, `spawn` and `on` rules (data contract 5.4 and 5.5).
+
+### `language`
+
+Written `language "<id>"`.
+
+A body of `text "<id>" "<text>"` nodes. `{name}` in a text is filled by the caller (data contract 5.9).
+
+### `game`
+
+`game` has no id, and there is one. Without a `game` record every field takes its default.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `title` | text | "Untitled" | config | property |
+| `start-level` | the id of a level or #null | #null | config | property |
+| `tick-rate` | a whole number | 60 | config | property |
+| `language` | text | "en" | config | property |
+| `kits` | a list of text | (empty) | config | child node |
+| `profile` | one of "smooth", "pixel" | "smooth" | config | property |
+
+### `model`
+
+Written `model "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `file` | text | "" | config | property |
+| `rigged` | #true or #false | #false | config | property |
+| `height` | a number | 1 | config | property |
+| `bounds` | a child node | (see fields) | config | child node |
+| `bounds › min` | 3 numbers | -0.5 0 -0.5 | config | child node |
+| `bounds › max` | 3 numbers | 0.5 1 0.5 | config | child node |
+| `clips` | a list of a child node | (empty) | config | one `clip` child node per item |
+| `clip › state` | text | "" | config | property, or argument 1 |
+| `clip › duration` | a number | 1 | config | property |
+| `clip › loop` | #true or #false | #true | config | property |
+| `lods` | a list of a number | (empty) | config | child node |
+| `variants` | a whole number | 0 | config | property |
+
+### `sprite`
+
+Written `sprite "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pack` | the id of a pack | "" | config | property |
+| `kind` | text | "" | config | property |
+| `states` | a list of text | (empty) | config | child node |
+| `facings` | a whole number | 1 | config | property |
+| `size` | 2 numbers | 32 32 | config | child node |
+| `anchor` | 2 numbers | 16 32 | config | child node |
+
+### `pack`
+
+Written `pack "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pixels-per-metre` | a number | 32 | config | property |
+| `normals` | #true or #false | #false | config | property |
+
+### `display`
+
+Written `display "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `internal-height` | a whole number | 0 | config | property |
+| `max-pixel-ratio` | a number | 2 | config | property |
+| `antialias` | #true or #false | #false | config | property |
+
+### `quality`
+
+Written `quality "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `resolution-scale` | a number | 1 | config | property |
+| `shadow-map-size` | a whole number | 1024 | config | property |
+| `draw-distance` | a number | 80 | config | property |
+| `local-shadows` | a whole number | 2 | config | property |
+| `local-shadow-size` | a whole number | 256 | config | property |
+| `shadow-distance` | a number | 30 | config | property |
+| `local-shadow-every` | a whole number | 1 | config | property |
+
+### `render-settings`
+
+Written `render-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `quality` | the id of a quality | "medium" | config | property |
+| `snap-distance` | a number | 2 | config | property |
+
+### `palette`
+
+Written `palette "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `keys` | a list of a colour written "#rrggbb" | (empty) | config | one `key` child node per item |
+| `rows` | a list of a child node | (empty) | config | one `row` child node per item |
+| `row › name` | text | "" | config | property, or argument 1 |
+| `row › colors` | a list of a colour written "#rrggbb" | (empty) | config | child node, or argument 2 |
+
+### `budget`
+
+Written `budget "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `calls` | a whole number | 400 | config | property |
+| `triangles` | a whole number | 500000 | config | property |
+| `textures` | a whole number | 64 | config | property |
+| `tick-ms` | a number | 8 | config | property |
+| `frame-ms` | a number | 16.7 | config | property |
+
+### `first-person-camera`
+
+Written `first-person-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `eye-height` | a number | 1.6 | config | property |
+| `pitch-min` | an angle in degrees | -85 | config | property |
+| `pitch-max` | an angle in degrees | 85 | config | property |
+
+### `third-person-camera`
+
+Written `third-person-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `height` | a number | 1.5 | config | property |
+| `distance` | a number | 4 | config | property |
+| `min-distance` | a number | 1.5 | config | property |
+| `max-distance` | a number | 8 | config | property |
+| `shoulder` | a number | 0 | config | property |
+| `pitch` | an angle in degrees | 15 | config | property |
+| `pitch-min` | an angle in degrees | -30 | config | property |
+| `pitch-max` | an angle in degrees | 70 | config | property |
+| `lag` | a number | 0 | config | property |
+| `probe-radius` | a number | 0.2 | config | property |
+| `probe-return` | a number | 0.3 | config | property |
+| `lock-ease` | a number | 0.12 | config | property |
+
+### `strategy-camera`
+
+Written `strategy-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 50 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `distance` | a number | 20 | config | property |
+| `min-distance` | a number | 8 | config | property |
+| `max-distance` | a number | 50 | config | property |
+| `pitch` | an angle in degrees | 55 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+| `bounds-min` | 2 numbers | 0 0 | config | child node |
+| `bounds-max` | 2 numbers | 0 0 | config | child node |
+
+### `top-down-camera`
+
+Written `top-down-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `height` | a number | 15 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+
+### `isometric-camera`
+
+Written `isometric-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 45 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `pitch` | an angle in degrees | 35.264 | config | property |
+| `distance` | a number | 30 | config | property |
+| `pan-speed` | a number | 1 | config | property |
+
+### `free-camera`
+
+Written `free-camera "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fov` | a number | 70 | config | property |
+| `near` | a number | 0.05 | config | property |
+| `view-height` | a number | 0 | config | property |
+| `yaw` | an angle in degrees | 0 | config | property |
+| `look` | the id of a axis2 | "" | config | property |
+| `move` | the id of a axis2 | "" | config | property |
+| `zoom` | the id of a axis | "" | config | property |
+| `turn` | the id of a axis | "" | config | property |
+| `look-speed` | an angle in degrees | 0.2 | config | property |
+| `turn-rate` | an angle in degrees | 120 | config | property |
+| `zoom-step` | a number | 1 | config | property |
+| `speed` | a number | 6 | config | property |
+| `start` | 3 numbers | 0 2 5 | config | child node |
+| `pitch` | an angle in degrees | 0 | config | property |
+| `pitch-min` | an angle in degrees | -89 | config | property |
+| `pitch-max` | an angle in degrees | 89 | config | property |
+
+### `camera-settings`
+
+Written `camera-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `blend` | a number | 0.5 | config | property |
+| `shake-angle` | an angle in degrees | 4 | config | property |
+| `shake-offset` | a number | 0.08 | config | property |
+| `shake-frequency` | a number | 12 | config | property |
+| `shake-decay` | a number | 1.5 | config | property |
+
+### `camera-shake`
+
+Written `camera-shake "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `trauma` | a number | 0.4 | config | property |
+
+### `particles`
+
+Written `particles "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `count` | a whole number | 16 | config | property |
+| `max` | a whole number | 1024 | config | property |
+| `life` | a number | 0.6 | config | property |
+| `life-spread` | a number | 0.25 | config | property |
+| `speed` | a number | 3 | config | property |
+| `speed-spread` | a number | 0.3 | config | property |
+| `direction` | 3 numbers | 0 1 0 | config | child node |
+| `spread` | an angle in degrees | 45 | config | property |
+| `radius` | a number | 0 | config | property |
+| `gravity` | a number | -9.8 | config | property |
+| `size` | a number | 0.1 | config | property |
+| `size-end` | a number | 0.02 | config | property |
+| `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `color-end` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `opacity` | a number | 1 | config | property |
+| `blend` | one of "add", "normal" | "add" | config | property |
+
+### `effect`
+
+Written `effect "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `particles` | the id of a particles | "" | config | property |
+| `sprite` | the id of a sprite | "" | config | property |
+| `anchor` | text | "" | config | property |
+| `offset` | 3 numbers | 0 0 0 | config | child node |
+| `loop` | #true or #false | #false | config | property |
+| `every` | a number | 0 | config | property |
+| `scale` | a number | 1 | config | property |
+
+### `bench-scene`
+
+Written `bench-scene "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `level` | the id of a level | "" | config | property |
+| `order` | a whole number | 0 | config | property |
+| `qualities` | a list of the id of a quality | (empty) | config | one `quality` child node per item |
+| `note` | text | "" | config | property |
+
+### `bench-settings`
+
+Written `bench-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `warmup` | a whole number | 60 | config | property |
+| `frames` | a whole number | 240 | config | property |
+
+## Components
+
+### `transform` (Transform)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `position` | 3 numbers | 0 0 0 | state | child node |
+| `rotation` | 3 angles in degrees | 0 0 0 | state | child node |
+| `scale` | 3 numbers | 1 1 1 | state | child node |
+
+### `parent` (Parent)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+
+### `name` (Name)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `value` | text | "" | config | property, or argument 1 |
+
+### `origin` (Origin)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `prefab` | the id of a prefab | "" | config | property |
+| `spawn` | a whole number | -1 | config | property |
+| `seed` | a whole number | 0 | config | property |
+
+### `persist` (Persist)
+
+No fields.
+
+### `shape` (Shape)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane" | "box" | config | property, or argument 1 |
+| `size` | 3 numbers | 1 1 1 | config | child node |
+| `color` | a colour written "#rrggbb" | "#a0a0a0" | config | property |
+| `cast-shadow` | #true or #false | #true | config | property |
+| `receive-shadow` | #true or #false | #true | config | property |
+| `batch` | #true or #false | #false | config | property |
+
+### `art-model` (ArtModel)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `model` | the id of a model | "" | config | property, or argument 1 |
+| `scale` | a number | 1 | config | property |
+| `bake` | one of "build", "load" | "build" | config | property |
+| `vary` | #true or #false | #false | config | property |
+| `params` | a list of a child node | (empty) | config | one `param` child node per item |
+| `param › name` | text | "" | config | property, or argument 1 |
+| `param › value` | a number | 0 | config | property, or argument 2 |
+| `batch` | #true or #false | #false | config | property |
+| `stand-in` | a number | 0 | config | property |
+| `stand-in-size` | a whole number | 64 | config | property |
+
+### `art-sprite` (ArtSprite)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `sprite` | the id of a sprite | "" | config | property, or argument 1 |
+| `lit` | #true or #false | #false | config | property |
+| `variant` | a whole number | 0 | config | property |
+
+### `art-surface` (ArtSurface)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `tile` | the id of a sprite | "" | config | property, or argument 1 |
+| `tile-size` | a number | 1 | config | property |
+
+### `animator` (Animator)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `state` | text | "idle" | state | property |
+| `since` | a whole number | 0 | state | property |
+| `rate` | a number | 1 | state | property |
+
+### `light` (Light)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `kind` | one of "point", "spot", "directional" | "point" | config | property, or argument 1 |
+| `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `intensity` | a number | 1 | config | property |
+| `range` | a number | 0 | config | property |
+| `decay` | a number | 2 | config | property |
+| `angle` | an angle in degrees | 30 | config | property |
+| `cast-shadow` | #true or #false | #false | config | property |
+
+### `recolor` (Recolor)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `palette` | the id of a palette | "" | config | property, or argument 1 |
+| `row` | text | "" | state | property |
+
+### `hidden` (Hidden)
+
+No fields.
+
+### `effects` (Effects)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `on` | a list of a child node | (empty) | config | one `on` child node per item |
+| `on › event` | text | "" | config | property, or argument 1 |
+| `on › effect` | the id of a effect | "" | config | property, or argument 2 |
+| `on › field` | text | "" | config | property |
+| `on › at` | text | "" | config | property |
+| `always` | a list of the id of a effect | (empty) | config | one `always` child node per item |
+
+### `marcher` (Marcher)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `radius` | a number | 3 | config | property |
+| `speed` | a number | 1.5 | config | property |
+| `angle` | a number | 0 | state | property |
+| `centre` | 3 numbers | 0 0 0 | state | child node |
+| `started` | #true or #false | #false | state | property |
+
+## Level blocks
+
+### `environment`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `background` | a colour written "#rrggbb" or #null | #null | config | property |
+| `fog` | a child node or #null | #null | config | child node |
+| `ambient` | a child node or #null | #null | config | child node |
+| `sky` | a child node or #null | #null | config | child node |
+| `sun` | a child node or #null | #null | config | child node |
+
+## Generators
+
+Written `generate "<name>" …` in a level. Phase E7 runs them.
+
+None registered.
+
+## Events
+
+A rule `on "<event>"` may filter on any single-valued field. An entity field is compared with a level name.
+
+### `level-loaded`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `level` | text | "" | config | property |
+| `from` | text | "" | config | property |
+
+### `effect-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `effect` | text | "" | config | property |
+| `entity` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+## Actions
+
+Actions go in the body of an `on` rule. An entity is a level name, or `@field` for an entity field of the event.
+
+### `spawn`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `prefab` | the id of a prefab | "" | config | property, or argument 1 |
+| `name` | text or #null | #null | config | property |
+| `count` | a whole number | 1 | config | property |
+| `anchor` | text or #null | #null | config | property |
+| `columns` | a whole number | 0 | config | property |
+| `spacing` | a number | 0 | config | property |
+
+### `despawn`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+
+### `set`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+
+### `add`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+
+### `remove`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property, or argument 1 |
+| `component` | text | "" | config | property, or argument 2 |
+
+### `emit`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `event` | text | "" | config | property, or argument 1 |
+
+### `after`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seconds` | a number | 0 | config | property, or argument 1 |
+
+### `enable`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `rule` | text | "" | config | property, or argument 1 |
+
+### `disable`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `rule` | text | "" | config | property, or argument 1 |
+
+### `load-level`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `level` | the id of a level | "" | config | property, or argument 1 |
+| `at` | text | "" | config | property |
+
+### `spawn-effect`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `effect` | the id of a effect | "" | config | property, or argument 1 |
+| `entity` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |

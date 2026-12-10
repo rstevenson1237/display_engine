@@ -1,0 +1,50 @@
+// The benchmark (docs/design/E16-effects-and-performance.md section 4): its scenes in the order they run, the qualities
+// each is drawn at, and how many frames each is timed for. `?frames=` on the page address shortens a run for checks.
+
+bench-settings "default" warmup=60 frames=240
+
+bench-scene "props" level="props" order=1 note="2,000 crates and barrels in batches" {
+    quality "low" "medium" "high"
+}
+bench-scene "props-unbatched" level="props-unbatched" order=2 note="the same 2,000, one draw call each" {
+    quality "medium"
+}
+bench-scene "units" level="units" order=3 note="200 walking wardens in two team colours; stand-ins past 30 m" {
+    quality "low" "medium" "high"
+}
+bench-scene "particles" level="particles" order=4 note="about 20,000 live shader particles" {
+    quality "medium"
+}
+bench-scene "lamps" level="lamps" order=5 note="a hall with eight shadowed lamps: 0, 2, 4 and 8 lamp shadows, and every other frame" {
+    quality "lamps-0" "lamps-2" "lamps-4" "lamps-8" "lamps-4-every-2"
+}
+bench-scene "field" level="field" order=6 note="160 m of ground, 1,000 rocks and trees under the sun's shadow" {
+    quality "low" "medium" "high"
+}
+
+// The lamp scene's qualities: medium, with lamp shadows rationed differently.
+quality "lamps-0" resolution-scale=1 shadow-map-size=1024 draw-distance=80 local-shadows=0 local-shadow-size=256
+quality "lamps-2" resolution-scale=1 shadow-map-size=1024 draw-distance=80 local-shadows=2 local-shadow-size=256
+quality "lamps-4" resolution-scale=1 shadow-map-size=1024 draw-distance=80 local-shadows=4 local-shadow-size=256
+quality "lamps-8" resolution-scale=1 shadow-map-size=1024 draw-distance=80 local-shadows=8 local-shadow-size=256
+quality "lamps-4-every-2" resolution-scale=1 shadow-map-size=1024 draw-distance=80 local-shadows=4 local-shadow-size=256 local-shadow-every=2
+
+// Two teams on the warden: two of the six colours its texture is painted with become each side's.
+palette "teams" {
+    key "#4c6b75" "#758288"
+    row "blue" "#2f5fd0" "#6f8fe8"
+    row "red" "#c03a2a" "#e07a5a"
+}
+
+particles "fountain" count=40 max=24000 life=2 life-spread=0.2 speed=6 speed-spread=0.25 spread=18 gravity=-6 size=0.12 size-end=0.04 color="#a0e0ff" color-end="#2060ff" blend="add"
+effect "fountain" particles="fountain" every=0.1
+
+effect "flicker" sprite="lamp-flicker" loop=#true {
+    offset 0 0.2 0
+}
+
+// What each scene may cost. The unbatched props break the default on purpose: that is what they measure.
+budget "default" calls=300 triangles=1500000 textures=48 tick-ms=8 frame-ms=16.7
+budget "props-unbatched" calls=2500 triangles=1500000 textures=48 tick-ms=8 frame-ms=16.7
+// Every skinned copy has a bone texture on the graphics card; the far ones' are made once and kept.
+budget "units" calls=300 triangles=1500000 textures=256 tick-ms=8 frame-ms=16.7

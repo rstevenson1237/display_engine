@@ -1,0 +1,16 @@
+// Twenty fountains, about a thousand live particles each.
+level "particles" {
+    environment background="#0c0e14" {
+        ambient "#b0b8c8" intensity=0.5
+    }
+    spawn "ground"
+    spawn "fountain" count=20 columns=5 spacing=6 {
+        at 0 0 -12
+    }
+    spawn "eye" name="eye" {
+        at 0 10 14
+        transform {
+            rotation -24 0 0
+        }
+    }
+}

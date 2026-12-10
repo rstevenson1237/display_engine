@@ -84,6 +84,11 @@ export const Displays = {
 } as const;
 export type DisplayId = keyof typeof Displays;
 
+export const Effects = {
+  "hit": "hit",
+} as const;
+export type EffectId = keyof typeof Effects;
+
 export const Flows = {
   "default": "default",
 } as const;
@@ -126,6 +131,11 @@ export const Musics = {
   "pit-drone": "pit-drone",
 } as const;
 export type MusicId = keyof typeof Musics;
+
+export const Particles = {
+  "hit": "hit",
+} as const;
+export type ParticlesId = keyof typeof Particles;
 
 export const Prefabs = {
   "brazier": "brazier",

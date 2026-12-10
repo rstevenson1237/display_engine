@@ -1,0 +1,28 @@
+// A hall of walls and pillars lit by eight lamps that each ask for a shadow.
+level "lamps" {
+    environment background="#050608" {
+        ambient "#506080" intensity=0.15
+    }
+    spawn "ground"
+    spawn "wall" count=10 columns=10 spacing=2 {
+        at 1 0 -20
+    }
+    spawn "wall" count=10 columns=10 spacing=2 {
+        at 1 0 0
+    }
+    spawn "pillar" count=12 columns=6 spacing=3.6 {
+        at 0 0 -10
+    }
+    spawn "crate-alone" count=16 columns=8 spacing=2.2 {
+        at 0 0 -9
+    }
+    spawn "lamp" count=8 columns=4 spacing=5 {
+        at 0 2.6 -10
+    }
+    spawn "eye" name="eye" {
+        at 0 2.4 -1.5
+        transform {
+            rotation -12 0 0
+        }
+    }
+}

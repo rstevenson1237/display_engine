@@ -1,0 +1,2 @@
+// The pack's scale (art:sync names its sprites in art.gen/).
+pack "main" pixels-per-metre=24 normals=#true
