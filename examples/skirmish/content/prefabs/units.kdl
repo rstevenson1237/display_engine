@@ -10,7 +10,7 @@ prefab "worker" {
     steering
     gatherer rate=4 carry=10 reach=0.9
     builder rate=1 {
-        builds "barracks" "hall"
+        builds "barracks" "tower" "hall"
     }
     health hp=40 max=40 linger=1.5
     sound-on "trained" cue="trained"

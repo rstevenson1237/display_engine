@@ -50,6 +50,7 @@ export class CameraDirector {
   #blendLeft = 0;
   #hasPose = false;
   #lock: Vector3 | null = null;
+  readonly #nudge = { x: 0, y: 0 };
 
   constructor(content: Content) {
     this.#content = content;
@@ -135,6 +136,16 @@ export class CameraDirector {
     else state.focus.copy(point);
   }
 
+  /**
+   * Adds to the active rig's move input for the next update only, -1 to 1 on each axis, as a strategy view's edge
+   * panning does when the pointer rests at the edge of the screen (E14 review). Summed with the `move` axis and
+   * clamped to its range.
+   */
+  nudge(x: number, y: number): void {
+    this.#nudge.x += x;
+    this.#nudge.y += y;
+  }
+
   /** The locked point, or null. */
   get locked(): Readonly<Vector3> | null {
     return this.#lock;
@@ -167,6 +178,12 @@ export class CameraDirector {
 
     const input = readInput(settings, controls);
     input.lock = this.#lock;
+    if (this.#nudge.x !== 0 || this.#nudge.y !== 0) {
+      input.move = {
+        x: Math.max(-1, Math.min(1, input.move.x + this.#nudge.x)), y: Math.max(-1, Math.min(1, input.move.y + this.#nudge.y)),
+      };
+      this.#nudge.x = this.#nudge.y = 0;
+    }
     stepRig(active.kind, state, settings, input, target, dt, this.#live, this.probe);
     if (this.#blendLeft > 0) {
       this.#blendLeft = Math.max(0, this.#blendLeft - dt);

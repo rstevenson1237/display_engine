@@ -522,6 +522,23 @@ Written `weapon "<id>"`.
 | `speed` | a number | 10 | config | property |
 | `loudness` | a number | 0 | config | property |
 | `sound` | the id of a cue | "" | config | property |
+| `ready` | a number | 0.3 | config | property |
+| `text` | the id of a text | "" | config | property |
+
+### `wave`
+
+Written `wave "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `set` | text | "" | config | property |
+| `order` | a whole number | 1 | config | property |
+| `rest` | a number | 3 | config | property |
+| `groups` | a list of a child node | (empty) | config | one `group` child node per item |
+| `group › prefab` | the id of a prefab | "" | config | property, or argument 1 |
+| `group › count` | a whole number | 1 | config | property |
+| `group › gate` | text | "" | config | property |
+| `group › every` | a number | 1 | config | property |
 
 ### `rts-resource`
 
@@ -609,6 +626,7 @@ Written `rts-controls "<id>"`.
 | `cancel` | text | "cancel" | config | property |
 | `click` | a number | 6 | config | property |
 | `twice` | a number | 0.4 | config | property |
+| `edge` | a number | 10 | config | property |
 
 ### `rts-view`
 
@@ -935,6 +953,7 @@ No fields.
 | `linger` | a number | -1 | config | property |
 | `dead` | #true or #false | #false | state | property |
 | `left` | a number | 0 | state | property |
+| `guard` | a number | 0 | state | property |
 
 ### `team` (Team)
 
@@ -951,6 +970,15 @@ No fields.
 | `ammo` | a whole number | -1 | state | property |
 | `wait` | a number | 0 | state | property |
 | `shots` | a whole number | 0 | state | property |
+
+### `arsenal` (Arsenal)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `weapons` | a list of the id of a weapon | (empty) | config | one `carries` child node per item, or argument 1 |
+| `carried` | a list of text | (empty) | state | child node |
+| `ammo` | a list of a whole number | (empty) | state | child node |
+| `filled` | #true or #false | #false | state | property |
 
 ### `projectile` (Projectile)
 
@@ -1020,6 +1048,29 @@ No fields.
 | `bar` | #true or #false | #false | config | property |
 | `range` | a number | 20 | config | property |
 
+### `waves` (Waves)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `set` | text | "" | config | property |
+| `active` | #true or #false | #true | config | property |
+| `past-death` | #true or #false | #false | config | property |
+| `wave` | a whole number | 0 | state | property |
+| `phase` | one of "rest", "fight", "done", "stopped" | "rest" | state | property |
+| `left` | a number | -1 | state | property |
+| `queue` | a list of a child node | (empty) | state | child node |
+| `queue › prefab` | text | "" | config | property |
+| `queue › gate` | text | "" | config | property |
+| `queue › wait` | a number | 0 | config | property |
+| `sent` | a list of an entity's name | (empty) | state | child node |
+
+### `wave-gate` (WaveGate)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `name` | text | "" | config | property, or argument 1 |
+| `inset` | a number | 0 | config | property |
+
 ### `rts-side` (RtsSide)
 
 | Name | Type | Default | Kind | Written as |
@@ -1078,6 +1129,7 @@ No fields.
 | `weapon` | the id of a rts-weapon | "" | config | property |
 | `wait` | a number | 0 | state | property |
 | `shots` | a whole number | 0 | state | property |
+| `target` | an entity's name | (none) | state | property |
 
 ### `gatherer` (Gatherer)
 
@@ -1386,6 +1438,34 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `entity` | an entity's name | (none) | state | property |
+
+### `weapon-switched`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `entity` | an entity's name | (none) | state | property |
+| `weapon` | text | "" | config | property |
+
+### `wave-started`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `waves` | an entity's name | (none) | state | property |
+| `wave` | a whole number | 0 | config | property |
+| `of` | a whole number | 0 | config | property |
+
+### `wave-cleared`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `waves` | an entity's name | (none) | state | property |
+| `wave` | a whole number | 0 | config | property |
+
+### `waves-done`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `waves` | an entity's name | (none) | state | property |
 
 ### `rts-ordered`
 

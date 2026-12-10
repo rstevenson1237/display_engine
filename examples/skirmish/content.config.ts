@@ -1,5 +1,5 @@
 // What `npm run content:check` and the Vite plugin need for the skirmish.
-import { AUDIO_CONTENT, defineContentConfig, ENGINE_CONTENT } from 'display-engine/content/node';
+import { AUDIO_CONTENT, defineContentConfig, ENGINE_CONTENT, KIT_RTS_CONTENT } from 'display-engine/content/node';
 import { audioContent } from 'display-engine/audio';
 import { scenePlugin } from 'display-engine/scene';
 import { inputContent } from 'display-engine/input';
@@ -13,7 +13,7 @@ import { kitRtsContent } from 'display-engine/kit-rts/sim';
 
 export default defineContentConfig({
   title: 'skirmish',
-  layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content'],
+  layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_RTS_CONTENT, 'content'],
   plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, navContent, aiContent,
     kitCommonContent, kitRtsContent],
 });

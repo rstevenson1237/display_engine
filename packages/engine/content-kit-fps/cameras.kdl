@@ -1,0 +1,2 @@
+// The first-person kit's default rig: name it in `fps-player camera="eyes"`. The kit fires and uses from its eye height.
+first-person-camera "eyes" look="look" eye-height=1.6 fov=75 look-speed=0.15

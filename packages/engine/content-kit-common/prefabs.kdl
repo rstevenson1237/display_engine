@@ -63,3 +63,7 @@ prefab "marker" {
         size 0.2 1 0.2
     }
 }
+// Runs the `wave` records whose `set` is "" (a spawn may name another set). Stand it where enemies should face.
+prefab "waves" {
+    waves
+}

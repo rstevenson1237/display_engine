@@ -269,3 +269,17 @@ runs of the same commands match bit for bit, physics, navigation and AI included
 - Models from artgen recipes for the keepers and the wand: the crypt is greybox.
 - The crypt uses no spawner; spawners are checked in Node only.
 - Labels keep one size at every distance, and there is no gamepad check in the browser.
+
+## 11. Kit gaps closed, 2026-12-10
+
+From the kit review (gap report in E14 note section 12), in a second pull request:
+
+- **Carrying and switching weapons.** `arsenal "<weapon>"...` lists weapons carried beside the one `armed` holds.
+  `switchWeapon`, `nextWeapon`, `giveWeapon` and `carriedWeapons` (kit-common) keep each weapon's shots while it is
+  put away; a weapon pickup adds to the arsenal instead of replacing the weapon in hand (without an arsenal it still
+  replaces). A switched-to weapon fires after its `ready` seconds; `weapon text=` names it for the HUD, which gains
+  `weapon` and `weapons`. `fps-switch {slot, step}` and `fpsControls` read `weapon-1`..`weapon-4`, `weapon-next` and
+  `weapon-last`; `weapon-switched` is raised. The depths' player carries an ember staff (2 or Q).
+- **The kit's content layer.** `KIT_FPS_CONTENT` holds the `play` and `menu` contexts, every action and axis
+  `fpsControls` reads by default, the menu actions and an `eyes` rig. The depths lists it and keeps only its own rigs.
+- Waves, written for the arena, are now in kit-common for any kit (E13 note section 10).

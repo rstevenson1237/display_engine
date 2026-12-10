@@ -9,8 +9,9 @@ import { scenePlugin } from '../../scene/index.ts';
 import { CharacterBody, Collider, physicsPlugin } from '../../physics/index.ts';
 import { navPlugin, NavObstacle } from '../../nav/index.ts';
 import {
-  Armed, Collector, damage, Damaged, Died, Door, DoorLocked, DoorOpened, fireWeapon, Health, kitCommon, openDoor,
-  PickedUp, Projectile, Shot, Spawned, Spawner, Team, ZoneEntered,
+  Armed, Arsenal, carriedWeapons, Collector, damage, Damaged, Died, Door, DoorLocked, DoorOpened, fireWeapon,
+  giveWeapon, Health, kitCommon, nextWeapon, openDoor, PickedUp, Projectile, Shot, Spawned, Spawner, switchWeapon, Team,
+  WaveCleared, Waves, WavesDone, WaveStarted, WeaponSwitched, ZoneEntered,
 } from './index.ts';
 
 const physics = await physicsPlugin();
@@ -63,6 +64,29 @@ prefab "gate" {
     }
     door locked-by="iron-key" lift=2 time=0.5
     nav-obstacle radius=1
+}
+wave "one" set="pit" order=1 rest=1 {
+    group "dummy" count=2 gate="north" every=0.5
+}
+wave "two" set="pit" order=2 rest=0.5 {
+    group "dummy" count=1 gate="north"
+}
+wave "elsewhere" set="other" {
+    group "dummy" count=5 gate="north"
+}
+level "pit" {
+    spawn "waves" name="waves" {
+        waves set="pit"
+    }
+    spawn "gatepost" {
+        at 0 0 -10
+        wave-gate "north" inset=2
+    }
+}
+prefab "waves" {
+    waves
+}
+prefab "gatepost" {
 }
 level "yard" {
     spawn "dummy" name="dummy" {
@@ -187,6 +211,68 @@ describe('weapons', () => {
     expect(w.query(Projectile).entities()).toHaveLength(1);
     sim.tick(40);
     expect(w.query(Projectile).entities()).toHaveLength(0);
+  });
+  it('switches between carried weapons, keeping each one\'s shots, and a pickup adds a weapon', () => {
+    const sim = make();
+    const w = sim.world;
+    const me = hero(sim, v(0, 0, 0), Armed.with({ weapon: 'pistol' }), Arsenal.with({ weapons: ['shotgun'] }));
+    w.spawn(Transform.with({ position: v(0, 0, -8) }), Collider.with({ shape: 'box', size: v(20, 6, 0.5) }));
+    sim.tick();
+    const switched: string[] = [];
+    sim.on(WeaponSwitched, (e) => switched.push(e.weapon));
+    expect(carriedWeapons(w, me)).toEqual(['pistol', 'shotgun']);
+    inTick(sim, () => { expect(fireWeapon(w, me, v(0, 1.2, 0), SOUTH)).toBe(true); });
+    sim.tick(31);
+    expect(w.get(me, Armed)!.ammo).toBe(2);
+    inTick(sim, () => {
+      expect(nextWeapon(w, me, 1)).toBe('shotgun');
+      expect(nextWeapon(w, me, -1)).toBe('shotgun');
+      expect(switchWeapon(w, me, 'shotgun')).toBe(true);
+      expect(switchWeapon(w, me, 'bolt')).toBe(false); // not carried
+      expect(fireWeapon(w, me, v(0, 1.2, 0), SOUTH)).toBe(false); // readying
+    });
+    sim.tick(31);
+    inTick(sim, () => { expect(switchWeapon(w, me, 'pistol')).toBe(true); });
+    expect(w.get(me, Armed)!.ammo).toBe(2); // the pistol's shots were kept
+    inTick(sim, () => { giveWeapon(w, me, 'bolt'); });
+    expect(carriedWeapons(w, me)).toEqual(['pistol', 'shotgun', 'bolt']);
+    expect(w.get(me, Armed)!.weapon).toBe('bolt');
+    inTick(sim, () => { giveWeapon(w, me, 'pistol'); });
+    expect(w.get(me, Armed)!.ammo).toBe(5); // two kept and three more
+    sim.tick();
+    expect(switched).toEqual(['shotgun', 'pistol', 'bolt', 'pistol']);
+  });
+});
+
+describe('waves', () => {
+  it('rests, sends each group through its gate, clears each wave when its enemies die, and ends', () => {
+    const sim = make();
+    loadLevel(sim.world, 'pit');
+    const w = sim.world;
+    const director = findByName(w, 'waves');
+    const log: string[] = [];
+    sim.on(WaveStarted, (e) => log.push(`wave ${e.wave} of ${e.of}`));
+    sim.on(WaveCleared, (e) => log.push(`cleared ${e.wave}`));
+    sim.on(WavesDone, (e) => log.push(`done ${e.waves === director}`));
+    const made: Entity[] = [];
+    sim.on(Spawned, (e) => { if (e.spawner === director) made.push(e.entity); });
+    sim.tick(59);
+    expect(log).toEqual([]);
+    sim.tick(1);
+    expect(log).toEqual(['wave 1 of 2']);
+    sim.tick(31);
+    expect(made).toHaveLength(2);
+    // Two metres in from the gate, towards the waves entity, facing it.
+    expect(w.get(made[0]!, Transform)!.position.z).toBeCloseTo(-8, 6);
+    inTick(sim, () => { for (const e of made) damage(w, e, 100); });
+    sim.tick();
+    expect(log).toEqual(['wave 1 of 2', 'cleared 1']);
+    sim.tick(40);
+    expect(made).toHaveLength(3);
+    inTick(sim, () => { damage(w, made[2]!, 100); });
+    sim.tick();
+    expect(log).toEqual(['wave 1 of 2', 'cleared 1', 'wave 2 of 2', 'cleared 2', 'done true']);
+    expect(w.get(director, Waves)!.phase).toBe('done');
   });
 });
 

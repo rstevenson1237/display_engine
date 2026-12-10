@@ -10,7 +10,9 @@ import { contentOf } from '../../content/index.ts';
 import { FirstPersonCameraKind } from '../../scene/index.ts';
 import { CharacterBody, physicsOf } from '../../physics/index.ts';
 import { makeNoise } from '../../ai/index.ts';
-import { Died, Door, fireWeapon, Health, openDoor, PlayerDied, Shot, weaponOf } from '../../kit-common/sim/index.ts';
+import {
+  carriedWeapons, Died, Door, fireWeapon, Health, nextWeapon, openDoor, PlayerDied, Shot, switchWeapon, weaponOf,
+} from '../../kit-common/sim/index.ts';
 
 export { PlayerDied };
 
@@ -32,6 +34,8 @@ export const FpsJump = defineCommand('fps-jump', {});
 export const FpsFire = defineCommand('fps-fire', { yaw: t.angle(0), pitch: t.angle(0) });
 /** Uses what the aim falls on within reach, such as a door. */
 export const FpsUse = defineCommand('fps-use', { yaw: t.angle(0), pitch: t.angle(0) });
+/** Takes another carried weapon in hand: `slot` 1 for the first carried, or `step` +1 / -1 for the next or last. */
+export const FpsSwitch = defineCommand('fps-switch', { slot: t.int(0), step: t.int(0) });
 
 
 const UP = new Vector3(0, 1, 0);
@@ -94,10 +98,16 @@ export const fpsActionsSystem = defineSystem({
   run(world) {
     const fires = world.commands(FpsFire);
     const uses = world.commands(FpsUse);
-    if (fires.length === 0 && uses.length === 0) return;
+    const switches = world.commands(FpsSwitch);
+    if (fires.length === 0 && uses.length === 0 && switches.length === 0) return;
     for (const e of world.query(FpsPlayer, Transform)) {
       const p = world.get(e, FpsPlayer)!;
       if (dead(world, e)) continue;
+      for (const c of switches) {
+        if (c.player !== p.player) continue;
+        const weapon = c.data.slot > 0 ? carriedWeapons(world, e)[c.data.slot - 1] : nextWeapon(world, e, c.data.step);
+        if (weapon !== undefined && weapon !== '') switchWeapon(world, e, weapon);
+      }
       const fire = fires.find((c) => c.player === p.player);
       if (fire !== undefined) {
         face(world, e, fire.data.yaw, fire.data.pitch);

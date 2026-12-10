@@ -17,12 +17,13 @@ import { aiPlugin, Brain } from 'display-engine/ai';
 import { uiPlugin } from 'display-engine/ui';
 import { audioPlugin } from 'display-engine/audio';
 import { artgenPlugin } from 'display-engine/artgen';
-import { Damaged, Health, kitCommon, PlayerDied, worldLabels } from 'display-engine/kit-common';
+import {
+  Damaged, findWaves, Health, kitCommon, PlayerDied, WaveCleared, Waves, WavesDone, wavesOf, worldLabels,
+} from 'display-engine/kit-common';
 import {
   findTpsPlayer, kitTps, Melee, Struck, Swing, TpsBot, TpsEnemy, TpsPlayer, tpsControls, tpsHud, type TpsBotSend,
 } from 'display-engine/kit-tps';
 import { content } from './content.gen.ts';
-import { Arena, arena, ArenaWon, WaveCleared, wavesOf } from './sim/game.ts';
 import { HEADLESS, replayHash, SEED } from './headless.ts';
 
 interface TestHook {
@@ -89,7 +90,8 @@ const arenaHud: ClientPlugin = {
   name: 'arena-hud',
   client: (engine: Engine) => ({
     frameEnd() {
-      ui.values.set('wave', Math.max(1, engine.world.resource(Arena).wave));
+      const waves = findWaves(engine.world);
+      ui.values.set('wave', Math.max(1, waves === 0 ? 0 : engine.world.get(waves, Waves)!.wave));
       ui.values.set('waves', wavesOf(engine.world).length);
     },
   }),
@@ -150,7 +152,8 @@ function report(engine: Engine): void {
     dead: world.get(e, Health)?.dead ?? false,
     at: xyz(world.get(e, Transform)!.position),
   }));
-  const a = world.resource(Arena);
+  const director = findWaves(world);
+  const a = director === 0 ? { wave: 0, phase: 'rest' } : world.get(director, Waves)!;
   const locked = engine.cameras.locked;
   hook.info = {
     engine: ENGINE_VERSION,
@@ -198,7 +201,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, saves, panel, physics, nav, ai, kitCommon, kitTps, arena, input, follow, botDriver, controls, hud, arenaHud,
+    plugins: [scenePlugin, saves, panel, physics, nav, ai, kitCommon, kitTps, input, follow, botDriver, controls, hud, arenaHud,
       ui, labels, audio, artgenPlugin(), cameraWatch],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -212,7 +215,7 @@ async function start(): Promise<void> {
   engine.sim.on(Damaged, (e) => { if (isPlayer(e.entity)) hurt++; });
   engine.sim.on(WaveCleared, (e) => { cleared.push(e.wave); });
   // The end screens open over the main menu, so "Main menu" on them is a step back.
-  engine.sim.on(ArenaWon, () => { won = true; if (menus) { ui.menu(); ui.open('won'); } });
+  engine.sim.on(WavesDone, () => { won = true; if (menus) { ui.menu(); ui.open('won'); } });
   engine.sim.on(PlayerDied, () => { died = true; if (menus) { ui.menu(); ui.open('died'); } });
 
   if (menus) {

@@ -10,7 +10,7 @@ import {
   Armed, Collector, Door, DoorLocked, DoorOpened, Health, PickedUp, Pickup, Spawned, Spawner, Team, Zone, ZoneEntered,
 } from './components.ts';
 import { damage, heal } from './health.ts';
-import { ammoOf } from './weapons.ts';
+import { ammoOf, giveWeapon } from './weapons.ts';
 
 /** True when the entity's collector holds `item`. */
 export function hasItem(world: World, e: Entity, item: string): boolean {
@@ -45,11 +45,7 @@ export const pickupsSystem = defineSystem({
       taken.add(ev.sensor);
       heal(world, by, p.heal);
       const armed = world.get(by, Armed);
-      if (armed !== undefined && p.weapon !== '') {
-        armed.weapon = p.weapon;
-        armed.ammo = -1;
-        armed.wait = 0;
-      }
+      if (armed !== undefined && p.weapon !== '') giveWeapon(world, by, p.weapon);
       if (armed !== undefined && p.ammo > 0) {
         const now = ammoOf(world, by);
         if (now >= 0) armed.ammo = now + p.ammo;

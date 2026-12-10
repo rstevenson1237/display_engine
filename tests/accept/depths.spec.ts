@@ -28,6 +28,7 @@ interface Info {
   died: boolean;
   bot: string | null;
   art: { generated: number; failed: number } | null;
+  hud: Record<string, string | number>;
   bodies: number;
   stats: Stats;
 }
@@ -166,4 +167,19 @@ test('moving between levels releases what each level drew and loaded', async ({ 
   const first = await round();
   const second = await round();
   expect(second).toEqual(first);
+});
+
+test('the player switches to its second weapon with a key, and the HUD and the hand show it', async ({ page, example }) => {
+  let info = await open(page, example.url, '&level=hall');
+  info = await step(page, 2);
+  expect(info.hud['weapon']).toBe('Wand');
+  expect(info.hud['weapons']).toBe(2);
+  await page.keyboard.press('Digit2');
+  info = await step(page, 1);
+  expect(info.hud['weapon']).toBe('Ember staff');
+  expect(info.hud['ammo']).toBe(8);
+  await page.keyboard.press('KeyQ');
+  info = await step(page, 1);
+  expect(info.hud['weapon']).toBe('Wand');
+  expect(await page.locator('.de-layer-hud').textContent()).toContain('Wand: ∞');
 });

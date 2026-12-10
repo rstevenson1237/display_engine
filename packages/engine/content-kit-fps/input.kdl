@@ -1,7 +1,8 @@
-// The depths' input: walk, look, fire, use and jump in play; the menu actions in menus.
+// The first-person kit's default controls (kit review, 2026-12-10): every action and axis `fpsControls` reads by its
+// default name, and the menu actions. A game lists this layer after ENGINE_CONTENT and replaces any record by id in its
+// own layer; the names on its controls screen are its own text.
 
 input-context "play" active=#true pointer-lock=#true
-input-context "menu" blocks=#true
 
 action "fire" context="play" {
     keys "Mouse0" "KeyF"
@@ -15,6 +16,25 @@ action "jump" context="play" {
     keys "Space"
     pad "A"
 }
+action "weapon-1" context="play" {
+    keys "Digit1"
+}
+action "weapon-2" context="play" {
+    keys "Digit2"
+}
+action "weapon-3" context="play" {
+    keys "Digit3"
+}
+action "weapon-4" context="play" {
+    keys "Digit4"
+}
+action "weapon-next" context="play" {
+    keys "KeyQ"
+    pad "Y"
+}
+action "weapon-last" context="play" {
+    keys "KeyZ"
+}
 action "pause" context="play" {
     keys "Escape" "KeyP"
     pad "Start"
@@ -26,6 +46,9 @@ axis2 "move" context="play" {
 axis2 "look" context="play" mouse="move" {
     pad "RightStick"
 }
+
+// The menu context and the actions a `flow` record names to move through menus.
+input-context "menu" blocks=#true
 
 action "back" context="menu" {
     keys "Escape"

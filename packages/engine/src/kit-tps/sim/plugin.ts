@@ -5,14 +5,14 @@ import { type Plugin } from '../../core/index.ts';
 import { TpsEnemy, tpsEnemyAlarmSystem, tpsEnemyMachine } from './enemy.ts';
 import { Melee, MeleeAttackKind, meleeSystem, Staggered, Struck, Swing } from './melee.ts';
 import {
-  TpsAttack, TpsJump, TpsLock, TpsMove, TpsPlayer, tpsActionsSystem, tpsDeathsSystem, tpsLockSystem, tpsMoveSystem,
+  Dodged, TpsAttack, TpsDodge, TpsJump, TpsLock, TpsMove, TpsPlayer, tpsActionsSystem, tpsDeathsSystem, tpsLockSystem, tpsMoveSystem,
 } from './player.ts';
 
 export const kitTpsContent: Plugin = {
   name: 'kit-tps',
   components: [TpsPlayer, TpsEnemy, Melee],
-  commands: [TpsMove, TpsJump, TpsAttack, TpsLock],
-  events: [Swing, Struck, Staggered],
+  commands: [TpsMove, TpsJump, TpsAttack, TpsLock, TpsDodge],
+  events: [Swing, Struck, Staggered, Dodged],
   kinds: [MeleeAttackKind],
 };
 

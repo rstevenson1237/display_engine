@@ -1,5 +1,6 @@
 // The pit (docs/design/E13-third-person-kit.md section 4): an octagon 26 m across, four pillars, four gates. The fighter
-// starts in the middle; waves come in through the gates (content/waves.kdl).
+// starts in the middle; waves come in through the gates (content/waves.kdl), run by
+// kit-common's `waves` entity in the middle.
 //
 //              north gate
 //          ┌──────┴──────┐
@@ -64,22 +65,22 @@ level "pit" {
     spawn "gate" name="gate-north" {
         at 0 0 -12.55
         facing 0
-        arena-gate "north"
+        wave-gate "north" inset=1
     }
     spawn "gate" name="gate-east" {
         at 12.55 0 0
         facing 90
-        arena-gate "east"
+        wave-gate "east" inset=1
     }
     spawn "gate" name="gate-south" {
         at 0 0 12.55
         facing 0
-        arena-gate "south"
+        wave-gate "south" inset=1
     }
     spawn "gate" name="gate-west" {
         at -12.55 0 0
         facing 90
-        arena-gate "west"
+        wave-gate "west" inset=1
     }
     spawn "brazier" {
         at 8.5 0 8.5
@@ -93,6 +94,7 @@ level "pit" {
     spawn "brazier" {
         at -8.5 0 -8.5
     }
+    spawn "waves" name="waves"
     spawn "hero" name="player" {
         at 0 0 2
         facing 180
@@ -107,7 +109,7 @@ level "pit" {
     on "wave-cleared" {
         play-sound "wave-cleared"
     }
-    on "arena-won" once=#true {
+    on "waves-done" once=#true {
         play-sound "victory"
     }
     on "swing" entity="player" {

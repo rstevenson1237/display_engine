@@ -16,6 +16,12 @@ export const Actions = {
   "ui-right": "ui-right",
   "ui-up": "ui-up",
   "use": "use",
+  "weapon-1": "weapon-1",
+  "weapon-2": "weapon-2",
+  "weapon-3": "weapon-3",
+  "weapon-4": "weapon-4",
+  "weapon-last": "weapon-last",
+  "weapon-next": "weapon-next",
 } as const;
 export type ActionId = keyof typeof Actions;
 
@@ -146,6 +152,7 @@ export const Prefabs = {
   "trigger": "trigger",
   "vale-nav": "vale-nav",
   "walker": "walker",
+  "waves": "waves",
 } as const;
 export type PrefabId = keyof typeof Prefabs;
 
@@ -210,11 +217,13 @@ export type ThemeId = keyof typeof Themes;
 
 export const Weapons = {
   "claws": "claws",
+  "ember": "ember",
   "wand": "wand",
 } as const;
 export type WeaponId = keyof typeof Weapons;
 
 export const WeaponViews = {
+  "ember": "ember",
   "wand": "wand",
 } as const;
 export type WeaponViewId = keyof typeof WeaponViews;
@@ -225,6 +234,7 @@ export const Texts = {
   "action-move": "action-move",
   "action-pause": "action-pause",
   "action-use": "action-use",
+  "action-weapon-next": "action-weapon-next",
   "caption-door": "caption-door",
   "caption-exit": "caption-exit",
   "caption-flask": "caption-flask",
@@ -274,5 +284,7 @@ export const Texts = {
   "settings-display": "settings-display",
   "settings-sound": "settings-sound",
   "settings-title": "settings-title",
+  "weapon-ember": "weapon-ember",
+  "weapon-wand": "weapon-wand",
 } as const;
 export type TextId = keyof typeof Texts;

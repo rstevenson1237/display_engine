@@ -5,13 +5,13 @@ import { type Plugin } from '../../core/index.ts';
 import { FpsEnemy, fpsEnemyAlarmSystem, fpsEnemyMachine } from './enemy.ts';
 import { WeaponViewKind } from './kinds.ts';
 import {
-  FpsFire, FpsJump, FpsMove, FpsPlayer, FpsUse, fpsActionsSystem, fpsDeathsSystem, fpsMoveSystem, fpsNoiseSystem,
+  FpsFire, FpsJump, FpsMove, FpsPlayer, FpsSwitch, FpsUse, fpsActionsSystem, fpsDeathsSystem, fpsMoveSystem, fpsNoiseSystem,
 } from './player.ts';
 
 export const kitFpsContent: Plugin = {
   name: 'kit-fps',
   components: [FpsPlayer, FpsEnemy],
-  commands: [FpsMove, FpsJump, FpsFire, FpsUse],
+  commands: [FpsMove, FpsJump, FpsFire, FpsUse, FpsSwitch],
   kinds: [WeaponViewKind],
 };
 

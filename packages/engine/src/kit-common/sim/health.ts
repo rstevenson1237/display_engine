@@ -19,13 +19,19 @@ export function alive(world: World, e: Entity): boolean {
   return h === undefined || !h.dead;
 }
 
+/** Makes `target` take no damage for `seconds` (or longer, if it is already guarded). */
+export function guard(world: World, target: Entity, seconds: number): void {
+  const h = world.get(target, Health);
+  if (h !== undefined) h.guard = Math.max(h.guard, seconds);
+}
+
 /**
  * Takes `amount` from the target's health and raises `damaged`; on the last point marks it dead and raises `died`.
  * Returns the damage done: 0 for a dead target, one with no health, or a target on the source's own team.
  */
 export function damage(world: World, target: Entity, amount: number, source: Entity = 0): number {
   const h = world.get(target, Health);
-  if (h === undefined || h.dead || amount <= 0) return 0;
+  if (h === undefined || h.dead || amount <= 0 || h.guard > 0) return 0;
   if (source !== 0 && world.isAlive(source) && !hostile(world, source, target)) return 0;
   const done = Math.min(h.hp, amount);
   h.hp -= done;
@@ -48,13 +54,14 @@ export function heal(world: World, target: Entity, amount: number): number {
   return given;
 }
 
-/** Removes dead entities whose `linger` has run out. */
+/** Counts down guards, and removes dead entities whose `linger` has run out. */
 export const corpsesSystem = defineSystem({
   name: 'corpses',
   stage: 'after',
   run(world, dt) {
     for (const e of world.query(Health)) {
       const h = world.get(e, Health)!;
+      if (h.guard > 0) h.guard = Math.max(0, h.guard - dt);
       if (!h.dead || h.linger < 0) continue;
       h.left -= dt;
       if (h.left <= 0) world.despawn(e);

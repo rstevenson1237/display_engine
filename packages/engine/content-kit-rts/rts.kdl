@@ -1,0 +1,10 @@
+// The strategy kit's default tuning (kit review, 2026-12-10): how often fog and paths refresh, the controls' action
+// names, and how the overlay and minimap look. A game replaces any of them by writing the record "default" again.
+
+rts-settings "default" fog-every=0.25 repath=0.5 acquire=0.4 spacing=0.5 placement=1 slope=16 site-health=0.1 next-node=24
+
+rts-controls "default" select="select" order="order" add="add" queue="queue" group-set="group-set" attack-move="attack-move" stop="stop" hold="hold" cancel="cancel" click=6 twice=0.4 {
+    groups "group-1" "group-2" "group-3" "group-4"
+}
+
+rts-view "default" ring=0.16 selected-ring=0.34 bar-width=1.2 bar-height=0.14 explored=0.5 unexplored=0.88 minimap=180

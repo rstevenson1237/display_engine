@@ -334,7 +334,7 @@ timing.
 
 - artgen units and buildings, palette team colours and the 200-unit budget scene: E16.
 - Line-of-sight fog over hills, a fog-aware opponent, scouting, upgrades, supply buildings, repairing, defensive
-  buildings, edge panning with the pointer.
+  buildings, edge panning with the pointer. (Defensive buildings and edge panning: section 13.)
 - The fog mesh and minimap sample the terrain once per level; a level whose ground changes while it runs would need
   them rebuilt.
 - `nav` still uses `Math.hypot` and kit-fps, kit-common and procgen still use `Math.sin`/`cos`; the E15 cleanup
@@ -359,3 +359,20 @@ menus off. Found and fixed:
   group build a barracks that another worker stands in front of.
 - Shared with every game: `ui.boot({ play })` names the level that Play starts, so the landing page's level links
   work with menus on; the kit games fill the window, keeping 960 × 600 only for checks (`?loop=manual`).
+
+## 13. Kit gaps closed, 2026-12-10
+
+Robert chose to close every medium gap the review found, in a second pull request.
+
+- **Defensive buildings.** An `rts-armed` building fires once it is done, at the nearest hostile within its weapon's
+  range plus half its longer side (`combat.ts`, `towerFires`). It is not a unit, so it never moves or takes orders.
+  The skirmish's workers build a `tower` (key N).
+- **Edge panning.** `rts-controls edge=` (pixels, default 10; 0 turns it off): the pointer resting at a side of the
+  view moves the camera that way, through the new `engine.cameras.nudge(x, y)`, which adds to the active rig's move
+  input for one update. It stops while dragging a box and when the pointer leaves the page.
+- **The kit's content layer.** `KIT_RTS_CONTENT` (`display-engine/content/node`) holds the `play` and `menu`
+  contexts, every action `rtsControls` reads by default, the menu actions, the `overview` rig and the "default"
+  `rts-settings`, `rts-controls` and `rts-view`. A game lists it after `ENGINE_CONTENT` and replaces any record by id.
+  The skirmish now keeps only its own training and building hotkeys.
+- Not done: the names on a controls screen stay the game's text, because a later layer replaces a whole `language`
+  record, so a kit layer cannot add texts without the game losing them.

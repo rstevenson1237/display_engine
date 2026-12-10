@@ -55,6 +55,7 @@ screen "controls" title="controls-title" {
     item "binding" text="action-hold" target="hold"
     item "binding" text="action-group-set" target="group-set"
     item "binding" text="action-build-barracks" target="build-barracks"
+    item "binding" text="action-build-tower" target="build-tower"
     item "binding" text="action-train-worker" target="train-worker"
     item "binding" text="action-train-soldier" target="train-soldier"
     item "binding" text="action-train-ranger" target="train-ranger"

@@ -3,7 +3,7 @@
 // enemies' state machine.
 
 export {
-  TpsPlayer, TpsMove, TpsJump, TpsAttack, TpsLock, lockTarget, tpsMoveSystem, tpsActionsSystem, tpsLockSystem,
+  TpsPlayer, TpsMove, TpsJump, TpsAttack, TpsLock, TpsDodge, Dodged, lockTarget, switchTarget, tpsMoveSystem, tpsActionsSystem, tpsLockSystem,
   tpsDeathsSystem,
 } from './player.ts';
 export {

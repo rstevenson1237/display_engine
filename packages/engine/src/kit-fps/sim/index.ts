@@ -2,7 +2,7 @@
 // section 3.1): the player's movement, firing and use from commands, and the enemies' state machine.
 
 export {
-  FpsPlayer, FpsMove, FpsJump, FpsFire, FpsUse, PlayerDied, eyeHeight, aimOf, fpsMoveSystem, fpsActionsSystem,
+  FpsPlayer, FpsMove, FpsJump, FpsFire, FpsUse, FpsSwitch, PlayerDied, eyeHeight, aimOf, fpsMoveSystem, fpsActionsSystem,
   fpsNoiseSystem, fpsDeathsSystem,
 } from './player.ts';
 export { FpsEnemy, fpsEnemyMachine, fpsEnemyAlarmSystem, attackRange } from './enemy.ts';

@@ -140,7 +140,12 @@ camera="eyes"` takes its eye height from that rig. Enemies are `brain "fps-enemy
 and a nav agent. The page lists `fpsControls(input)`, `fpsHud(ui)` before the ui, `worldLabels({ ui })` after it,
 `weaponSounds(audio)` and `weaponView()`; something must call `controls.start()` once the level has its player.
 `examples/crypt` is the whole game; its scripted player (`src/bot.ts`) and `headless.ts` show how a check plays and
-replays a game.
+replays a game. A player with `arsenal` carries more weapons (`switchWeapon`, `giveWeapon`; keys `weapon-1`.., `weapon-next`).
+
+Each kit has a content layer of defaults: `KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` (from
+`display-engine/content/node`) hold the input contexts, the actions the kit's controls read, the menu actions and the
+kit's rig. List it after `ENGINE_CONTENT` (and `KIT_COMMON_CONTENT`) and replace records by id; controls-screen texts
+stay the game's. Waves are kit-common: `wave` records (with `set`), `wave-gate` entities and a `waves` entity.
 
 ## Levels from maps and scenes
 
@@ -165,7 +170,7 @@ camera="<third-person-camera>"`; enemies are `brain "tps-enemy"` plus `tps-enemy
 `tpsControls(input)` (moves, `attack`, `lock`, and the camera lock through `engine.cameras.lockOn`), `tpsHud(ui)`
 before the ui and `worldLabels({ ui })` after it; call `controls.start()` once the level has its player. `TpsBot`
 (`kit-tps/sim`) plays a fight for checks. `examples/arena` is the whole game; its page shows how to check the camera's
-clearance every frame.
+clearance every frame. `tps-dodge` gives a short guard (kit-common `health guard`); `tps-lock step=±1` moves a lock.
 
 ## Strategy games
 

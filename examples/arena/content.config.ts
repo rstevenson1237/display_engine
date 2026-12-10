@@ -1,5 +1,5 @@
 // What `npm run content:check`, `npm run art:sync` and the Vite plugin need for the arena.
-import { AUDIO_CONTENT, defineContentConfig, ENGINE_CONTENT } from 'display-engine/content/node';
+import { AUDIO_CONTENT, defineContentConfig, ENGINE_CONTENT, KIT_COMMON_CONTENT, KIT_TPS_CONTENT } from 'display-engine/content/node';
 import { audioContent } from 'display-engine/audio';
 import { scenePlugin } from 'display-engine/scene';
 import { inputContent } from 'display-engine/input';
@@ -9,12 +9,11 @@ import { navContent } from 'display-engine/nav';
 import { aiContent } from 'display-engine/ai';
 import { kitCommonContent } from 'display-engine/kit-common/sim';
 import { kitTpsContent } from 'display-engine/kit-tps/sim';
-import { arena } from './src/sim/game.ts';
 
 export default defineContentConfig({
   title: 'arena',
-  layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content', 'art.gen'],
+  layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_COMMON_CONTENT, KIT_TPS_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, physicsContent, inputContent, uiContent, audioContent, navContent, aiContent, kitCommonContent,
-    kitTpsContent, arena],
+    kitTpsContent],
   art: { exportDir: 'public/assets' },
 });
