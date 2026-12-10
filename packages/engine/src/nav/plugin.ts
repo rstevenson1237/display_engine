@@ -174,16 +174,26 @@ export const navObstacleSystem = defineSystem({
       if (obstacles.length === 0 && grid.version === 0) continue;
       const cover = new Uint16Array(grid.size);
       for (const e of obstacles) {
-        const p = world.get(e, Transform)!.position;
-        const r = world.get(e, NavObstacle)!.radius;
-        if (!grid.contains(p.x, p.z) && !grid.contains(p.x + r, p.z + r) && !grid.contains(p.x - r, p.z - r)) continue;
+        const tr = world.get(e, Transform)!;
+        const p = tr.position;
+        const ob = world.get(e, NavObstacle)!;
+        const box = ob.size.x > 0 && ob.size.y > 0;
+        const r = ob.radius;
+        // A box turned a quarter (or three quarters) swaps its sides.
+        const q = tr.rotation;
+        const fx = 2 * (q.x * q.z + q.w * q.y), fz = 1 - 2 * (q.x * q.x + q.y * q.y);
+        const hx = box ? (Math.abs(fx) > Math.abs(fz) ? ob.size.y : ob.size.x) / 2 : r;
+        const hz = box ? (Math.abs(fx) > Math.abs(fz) ? ob.size.x : ob.size.y) / 2 : r;
+        if (!grid.contains(p.x, p.z) && !grid.contains(p.x + hx, p.z + hz) && !grid.contains(p.x - hx, p.z - hz)) continue;
         const c = grid.cell;
-        const cx0 = Math.max(0, Math.floor((p.x - r - grid.x0) / c)), cx1 = Math.min(grid.width - 1, Math.floor((p.x + r - grid.x0) / c));
-        const cz0 = Math.max(0, Math.floor((p.z - r - grid.z0) / c)), cz1 = Math.min(grid.depth - 1, Math.floor((p.z + r - grid.z0) / c));
+        const cx0 = Math.max(0, Math.floor((p.x - hx - grid.x0) / c)), cx1 = Math.min(grid.width - 1, Math.floor((p.x + hx - grid.x0) / c));
+        const cz0 = Math.max(0, Math.floor((p.z - hz - grid.z0) / c)), cz1 = Math.min(grid.depth - 1, Math.floor((p.z + hz - grid.z0) / c));
         for (let cz = cz0; cz <= cz1; cz++) {
           for (let cx = cx0; cx <= cx1; cx++) {
             const i = cz * grid.width + cx;
-            if (Math.hypot(grid.centerX(i) - p.x, grid.centerZ(i) - p.z) <= r) cover[i] = cover[i]! + 1;
+            const dx = grid.centerX(i) - p.x, dz = grid.centerZ(i) - p.z;
+            const inside = box ? Math.abs(dx) <= hx && Math.abs(dz) <= hz : Math.hypot(dx, dz) <= r;
+            if (inside) cover[i] = cover[i]! + 1;
           }
         }
       }

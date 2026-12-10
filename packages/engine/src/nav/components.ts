@@ -53,9 +53,11 @@ export const NavAgent = defineComponent('NavAgent', {
   velocity: t.vec3().state(),
 }, { args: ['mode'] });
 
-/** Blocks the grid cells within `radius` of the entity while it stands there. */
+/** Blocks the grid cells within `radius` of the entity, or its `size` box, while it stands there. */
 export const NavObstacle = defineComponent('NavObstacle', {
   radius: t.num(0.5),
+  /** Metres along x and z: above 0, blocks this box instead of the circle, turned with the entity in quarter turns (E14). */
+  size: t.vec2(0, 0),
 });
 
 export const NavSettingsKind = defineKind('nav-settings', {

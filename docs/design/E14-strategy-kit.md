@@ -90,11 +90,11 @@ rts-settings "default" fog-every=0.25 repath=0.5 acquire=0.5 spacing=0.4 placeme
 | `rts-unit` | `type` ref (its `rts-type`), `speed` m/s (its own; the nav agent's speed changes with formations), `sight` m, `radius` m (selection, slots and range), `height` m (for health bars); *`orders`* list of `{ order x z target type queue }`, *`busy`* (what it is doing now: `idle`, `move`, `chase`, `fire`, `gather`, `build`), *`target`* entity, *`wait`* s, *`home`* point (where an `attack-move` resumes) |
 | `rts-armed` | `weapon` ref (`rts-weapon`); *`wait`* s |
 | `gatherer` | `rate` per second, `carry`, `reach` m; *`resource`*, *`held`*, *`node`* entity, *`phase`* (`to-node`, `gather`, `to-drop`) |
-| `builder` | `types` list of `rts-type` refs it may build (`build "<type>"`), `rate` (progress factor) |
+| `builder` | `types` list of `rts-type` refs it may build (`builds "<type>" …`), `rate` (progress factor) |
 | `resource-node "<resource>"` | `amount` |
 | `drop-off` | `resources` list (empty: all) |
 | `rts-building` | `size` vec2 m (the footprint), `sight` m, `radius`; *`progress`* 0..1, *`done`*, *`placed`* (the obstacle and ground height are set) |
-| `producer` | `types` list of `rts-type` refs (`train "<type>"`), `queue-limit`; *`queue`* list of type ids, *`progress`* s, *`rally`* point, *`rallied`* |
+| `producer` | `types` list of `rts-type` refs (`trains "<type>" …`), `queue-limit`; *`queue`* list of type ids, *`progress`* s, *`rally`* point, *`rallied`* |
 
 A prefab's `team` names its side. Spawned units take their producer's team; buildings take their builder's.
 
