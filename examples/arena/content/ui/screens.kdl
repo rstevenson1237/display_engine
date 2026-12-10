@@ -1,0 +1,55 @@
+// The arena's screens.
+
+screen "loading" title="loading-title" {
+    item "bar" value="progress"
+}
+
+screen "main" title="main-title" {
+    item "label" text="main-story"
+    item "button" text="main-play" do="play"
+    item "button" text="main-settings" do="open" target="settings"
+    item "button" text="main-controls" do="open" target="controls"
+}
+
+screen "pause" title="pause-title" {
+    item "button" text="pause-resume" do="resume"
+    item "button" text="main-settings" do="open" target="settings"
+    item "button" text="main-controls" do="open" target="controls"
+    item "button" text="pause-quit" do="menu"
+}
+
+screen "won" title="won-title" {
+    item "label" text="won-body"
+    item "button" text="end-again" do="restart"
+    item "button" text="end-menu" do="back"
+}
+
+screen "died" title="died-title" {
+    item "label" text="died-body"
+    item "button" text="end-again" do="restart"
+    item "button" text="end-menu" do="back"
+}
+
+screen "settings" title="settings-title" {
+    item "heading" text="settings-display"
+    item "setting" target="quality"
+    item "setting" target="interface-scale"
+    item "heading" text="settings-sound"
+    item "setting" target="volume-master"
+    item "setting" target="volume-music"
+    item "setting" target="volume-effects"
+    item "heading" text="settings-access"
+    item "setting" target="reduced-motion"
+    item "setting" target="captions"
+    item "button" text="common-back" do="back"
+}
+
+screen "controls" title="controls-title" {
+    item "binding" text="action-move" target="move"
+    item "binding" text="action-attack" target="attack"
+    item "binding" text="action-lock" target="lock"
+    item "binding" text="action-jump" target="jump"
+    item "binding" text="action-pause" target="pause"
+    item "button" text="controls-reset" do="reset-bindings"
+    item "button" text="common-back" do="back"
+}

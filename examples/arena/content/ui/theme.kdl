@@ -1,0 +1,2 @@
+// The arena's 2D layer: torchlight on sand. Every pair passes the contrast check.
+theme "default" background="#0c0a0e" panel="#1d1820" text="#efe8e0" muted="#bdb2a6" accent="#e0a040" accent-text="#1a1208" focus="#8fd0ff" font="Georgia, serif" size=16 radius=4

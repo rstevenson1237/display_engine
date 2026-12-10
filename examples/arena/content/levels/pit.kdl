@@ -1,0 +1,119 @@
+// The pit (docs/design/E13-third-person-kit.md section 4): an octagon 26 m across, four pillars, four gates. The fighter
+// starts in the middle; waves come in through the gates (content/waves.kdl).
+//
+//              north gate
+//          ┌──────┴──────┐
+//         ╱  ●         ●  ╲      ● pillars at x, z = ±5.5
+//  west  ┤       (P)       ├ east
+//         ╲  ●         ●  ╱
+//          └──────┬──────┘
+//              south gate
+level "pit" {
+    environment background="#0c0a0e" {
+        fog "#0c0a0e" near=18 far=40
+        ambient "#8a8098" intensity=1.1
+        sun "#ffe2c0" intensity=0.9 {
+            direction -0.4 -1 -0.3
+        }
+    }
+    spawn "floor"
+    spawn "wall" {
+        at 0.000 0 13.000
+        facing 0
+    }
+    spawn "wall" {
+        at 9.192 0 9.192
+        facing 45
+    }
+    spawn "wall" {
+        at 13.000 0 0.000
+        facing 90
+    }
+    spawn "wall" {
+        at 9.192 0 -9.192
+        facing 135
+    }
+    spawn "wall" {
+        at 0.000 0 -13.000
+        facing 180
+    }
+    spawn "wall" {
+        at -9.192 0 -9.192
+        facing 225
+    }
+    spawn "wall" {
+        at -13.000 0 -0.000
+        facing 270
+    }
+    spawn "wall" {
+        at -9.192 0 9.192
+        facing 315
+    }
+    spawn "pillar" {
+        at 5.5 0 5.5
+    }
+    spawn "pillar" {
+        at -5.5 0 5.5
+    }
+    spawn "pillar" {
+        at 5.5 0 -5.5
+    }
+    spawn "pillar" {
+        at -5.5 0 -5.5
+    }
+    spawn "gate" name="gate-north" {
+        at 0 0 -12.55
+        facing 0
+        arena-gate "north"
+    }
+    spawn "gate" name="gate-east" {
+        at 12.55 0 0
+        facing 90
+        arena-gate "east"
+    }
+    spawn "gate" name="gate-south" {
+        at 0 0 12.55
+        facing 0
+        arena-gate "south"
+    }
+    spawn "gate" name="gate-west" {
+        at -12.55 0 0
+        facing 90
+        arena-gate "west"
+    }
+    spawn "brazier" {
+        at 8.5 0 8.5
+    }
+    spawn "brazier" {
+        at -8.5 0 8.5
+    }
+    spawn "brazier" {
+        at 8.5 0 -8.5
+    }
+    spawn "brazier" {
+        at -8.5 0 -8.5
+    }
+    spawn "hero" name="player" {
+        at 0 0 2
+        facing 180
+    }
+
+    on "level-loaded" {
+        play-music "pit-drone"
+    }
+    on "wave-started" {
+        play-sound "horn"
+    }
+    on "wave-cleared" {
+        play-sound "wave-cleared"
+    }
+    on "arena-won" once=#true {
+        play-sound "victory"
+    }
+    on "swing" entity="player" {
+        play-sound "blade-swing" entity="@entity"
+    }
+    on "struck" {
+        play-sound "hit" entity="@target"
+    }
+}

@@ -145,9 +145,11 @@ export const tpsEnemyMachine = defineMachine('tps-enemy', {
       tick(c) {
         if (isDead(c)) return 'dead';
         const m = c.world.get(c.entity, Melee);
-        if (m !== undefined && (m.swing >= 0 || m.stun > 0)) return undefined;
+        if (m !== undefined && m.swing >= 0) return undefined;
+        // A finished swing earns a full rest; a staggered one only a short pause once the stagger ends.
         const en = enemy(c);
-        en.left = en.rest + en.restJitter * c.world.random();
+        const staggered = m !== undefined && m.stun > 0;
+        en.left = staggered ? en.rest * 0.25 : en.rest + en.restJitter * c.world.random();
         return 'chase';
       },
     },

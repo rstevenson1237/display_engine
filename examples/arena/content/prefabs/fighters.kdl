@@ -1,0 +1,41 @@
+// The fighter and the pit's crowd (docs/design/E13-third-person-kit.md section 4). All draw the warden model; its
+// clips, scaled by the animator's rate, time every swing and stagger.
+
+prefab "hero" {
+    art-model "warden"
+    animator
+    character-body radius=0.3 height=1.7 jump-speed=5.5 gravity-scale=1.6
+    tps-player camera="follow" speed=5.2 lock-range=16
+    melee attack="blade" hurt=0.25
+    health hp=100 max=100
+    team "hero"
+    sound-on "damaged" cue="hero-hurt"
+}
+// Grunts come in numbers and take turns, two at a time.
+prefab "grunt" {
+    art-model "warden" scale=0.9
+    animator rate=0.85
+    character-body radius=0.35 height=1.55 gravity-scale=1.6
+    nav-agent "path" speed=2.6 radius=0.35 accel=16
+    brain "tps-enemy"
+    tps-enemy notice=40 rest=1 rest-jitter=0.6 crowd=2 space=3.2
+    melee attack="club" hurt=0.3
+    health hp=75 max=75 linger=1.5
+    team "pit"
+    world-label text="name-grunt" height=1.9 bar=#true range=24
+    sound-on "swing" cue="club-swing"
+}
+// The brute is slow and cannot be staggered.
+prefab "brute" {
+    art-model "warden" scale=1.3
+    animator rate=0.5
+    character-body radius=0.5 height=2.2 gravity-scale=1.6
+    nav-agent "path" speed=2 radius=0.5 accel=10
+    brain "tps-enemy"
+    tps-enemy notice=40 rest=2 rest-jitter=0.6 crowd=1 space=3.6
+    melee attack="maul" stagger=#false
+    health hp=150 max=150 linger=2
+    team "pit"
+    world-label text="name-brute" height=2.6 bar=#true range=24
+    sound-on "swing" cue="maul-swing"
+}

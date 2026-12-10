@@ -1,0 +1,9 @@
+// The melee table (docs/design/E13-third-person-kit.md section 2.1). Each swing lasts as long as the attacker's
+// `attack` clip; the window is the part of it that hits.
+
+// The fighter's blade: quick, wide and early.
+melee-attack "blade" damage=25 reach=1.9 arc=110 hit-from=0.3 hit-to=0.6 cooldown=0.3
+// Grunts club late in a slow swing: step back when one rears up.
+melee-attack "club" damage=12 reach=1.7 arc=100 hit-from=0.5 hit-to=0.75 cooldown=0.3
+// The brute's maul reaches far and hits hard.
+melee-attack "maul" damage=30 reach=2.3 arc=120 hit-from=0.6 hit-to=0.8 cooldown=0.5

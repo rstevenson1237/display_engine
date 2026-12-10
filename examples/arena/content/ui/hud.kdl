@@ -1,0 +1,8 @@
+// The arena's HUD. The third-person kit fills health, hp, enemies, target and target-health (E13 design note 2.4); the
+// page fills wave and waves.
+hud "play" {
+    item "bar" value="health" anchor="bottom-left"
+    item "label" text="hud-wave" anchor="top-left"
+    item "label" text="hud-enemies" anchor="top-right"
+    item "label" text="hud-target" anchor="bottom-right"
+}

@@ -1,0 +1,38 @@
+// The pit's stone (docs/design/E13-third-person-kit.md section 4). A `collider` with no shape takes the entity's greybox
+// shape. Walls and pillars are tall enough that the camera must come in front of them rather than look over.
+prefab "floor" {
+    shape "plane" color="#4a4038" {
+        size 30 0 30
+    }
+    collider "box" {
+        size 30 0.2 30
+        offset 0 -0.1 0
+    }
+    nav-grid cell=0.5 radius=0.35 {
+        size 30 30
+    }
+}
+prefab "wall" {
+    shape "box" color="#6a5d50" {
+        size 11 4 0.8
+    }
+    collider
+}
+prefab "pillar" {
+    shape "cylinder" color="#7c6e5e" {
+        size 1.6 4.5 1.6
+    }
+    collider
+}
+// A dark arch on the wall where a wave comes in. Enemies appear at its foot.
+prefab "gate" {
+    shape "box" color="#1a1512" cast-shadow=#false {
+        size 2.4 3 0.1
+    }
+}
+prefab "brazier" {
+    shape "cylinder" color="#e0862a" cast-shadow=#false {
+        size 0.5 0.4 0.5
+    }
+    light "point" color="#ffb066" intensity=10 range=16 decay=1.2
+}

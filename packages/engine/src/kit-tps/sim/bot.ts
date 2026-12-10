@@ -20,6 +20,8 @@ export interface TpsBotOptions {
   margin?: number;
   /** Where it waits between waves, as x and z. Default the origin. */
   home?: [number, number];
+  /** Seconds into an enemy's swing before it reacts, as a person would. Default 0.15. */
+  react?: number;
 }
 
 export type TpsBotState = 'waiting' | 'closing' | 'attacking' | 'dodging' | 'dead';
@@ -38,7 +40,7 @@ export class TpsBot {
   #dodging = false;
 
   constructor(options: TpsBotOptions = {}) {
-    this.#o = { player: 'player', margin: 0.9, home: [0, 0], ...options };
+    this.#o = { player: 'player', margin: 0.9, home: [0, 0], react: 0.15, ...options };
   }
 
   /** Reads the world and sends this tick's commands. */
@@ -56,7 +58,7 @@ export class TpsBot {
     // Step away from the swings that can still land: away from all of them at once.
     let ax = 0, az = 0, threats = 0;
     for (const e of world.query(TpsEnemy, Melee, Transform)) {
-      if (!alive(world, e) || !swingThreatens(world, e)) continue;
+      if (!alive(world, e) || !swingThreatens(world, e) || world.get(e, Melee)!.swing < this.#o.react) continue;
       const a = attackOf(world, e)!;
       const q = world.get(e, Transform)!.position;
       const dx = at.x - q.x, dz = at.z - q.z;
