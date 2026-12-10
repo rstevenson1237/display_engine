@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "73eac72c0d5ec603",
+  "hash": "db9ef315c23e3ac2",
   "kinds": {
     "action": {
       "add": {
@@ -38,6 +38,13 @@
         "context": "play",
         "keys": [
           "KeyV"
+        ],
+        "pad": []
+      },
+      "build-tower": {
+        "context": "play",
+        "keys": [
+          "KeyN"
         ],
         "pad": []
       },
@@ -2032,6 +2039,41 @@
           "Steering": {}
         }
       },
+      "tower": {
+        "children": [],
+        "components": {
+          "Health": {
+            "hp": 500,
+            "linger": 3,
+            "max": 500
+          },
+          "RtsArmed": {
+            "weapon": "bolt"
+          },
+          "RtsBuilding": {
+            "height": 4.6,
+            "sight": 12,
+            "size": [
+              3,
+              3
+            ],
+            "type": "tower"
+          },
+          "Shape": {
+            "color": 9076850,
+            "kind": "cylinder",
+            "size": [
+              2.2,
+              4.2,
+              2.2
+            ]
+          },
+          "SoundOn": {
+            "cue": "rifle",
+            "event": "rts-fired"
+          }
+        }
+      },
       "worker": {
         "children": [],
         "components": {
@@ -2039,6 +2081,7 @@
             "rate": 1,
             "types": [
               "barracks",
+              "tower",
               "hall"
             ]
           },
@@ -2155,6 +2198,7 @@
         "attackMove": "attack-move",
         "cancel": "cancel",
         "click": 6,
+        "edge": 10,
         "groupSet": "group-set",
         "groups": [
           "group-1",
@@ -2241,6 +2285,19 @@
         "text": "type-soldier",
         "time": 12
       },
+      "tower": {
+        "action": "build-tower",
+        "costs": [
+          {
+            "amount": 120,
+            "resource": "crystal"
+          }
+        ],
+        "limit": -1,
+        "prefab": "tower",
+        "text": "type-tower",
+        "time": 20
+      },
       "worker": {
         "action": "train-worker",
         "costs": [
@@ -2276,6 +2333,12 @@
       }
     },
     "rts-weapon": {
+      "bolt": {
+        "building": 0.3,
+        "cooldown": 1.4,
+        "damage": 14,
+        "range": 11
+      },
       "bow": {
         "building": 0.35,
         "cooldown": 1.6,
@@ -2330,6 +2393,11 @@
           {
             "target": "build-barracks",
             "text": "action-build-barracks",
+            "type": "binding"
+          },
+          {
+            "target": "build-tower",
+            "text": "action-build-tower",
             "type": "binding"
           },
           {
@@ -2688,6 +2756,7 @@
     "en": {
       "action-attack-move": "Attack-move",
       "action-build-barracks": "Build barracks",
+      "action-build-tower": "Build a tower",
       "action-group-set": "Hold to store a group",
       "action-hold": "Hold position",
       "action-order": "Order",
@@ -2746,6 +2815,7 @@
       "type-hall": "Hall",
       "type-ranger": "Ranger",
       "type-soldier": "Soldier",
+      "type-tower": "Tower",
       "type-worker": "Worker",
       "won-body": "The valley is yours.",
       "won-title": "Victory"

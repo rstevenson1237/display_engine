@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "b56ea95bca68b123",
+  "hash": "def829671a713b13",
   "kinds": {
     "action": {
       "back": {
@@ -98,6 +98,50 @@
         ],
         "pad": [
           "X"
+        ]
+      },
+      "weapon-1": {
+        "context": "play",
+        "keys": [
+          "Digit1"
+        ],
+        "pad": []
+      },
+      "weapon-2": {
+        "context": "play",
+        "keys": [
+          "Digit2"
+        ],
+        "pad": []
+      },
+      "weapon-3": {
+        "context": "play",
+        "keys": [
+          "Digit3"
+        ],
+        "pad": []
+      },
+      "weapon-4": {
+        "context": "play",
+        "keys": [
+          "Digit4"
+        ],
+        "pad": []
+      },
+      "weapon-last": {
+        "context": "play",
+        "keys": [
+          "KeyZ"
+        ],
+        "pad": []
+      },
+      "weapon-next": {
+        "context": "play",
+        "keys": [
+          "KeyQ"
+        ],
+        "pad": [
+          "Y"
         ]
       }
     },
@@ -2568,6 +2612,11 @@
           "Armed": {
             "weapon": "wand"
           },
+          "Arsenal": {
+            "weapons": [
+              "ember"
+            ]
+          },
           "CharacterBody": {
             "gravityScale": 1.6,
             "height": 1.7,
@@ -2680,6 +2729,12 @@
             ]
           }
         }
+      },
+      "waves": {
+        "children": [],
+        "components": {
+          "Waves": {}
+        }
       }
     },
     "quality": {
@@ -2732,6 +2787,11 @@
           {
             "target": "jump",
             "text": "action-jump",
+            "type": "binding"
+          },
+          {
+            "target": "weapon-next",
+            "text": "action-weapon-next",
             "type": "binding"
           },
           {
@@ -3262,9 +3322,26 @@
         "pellets": 1,
         "projectile": "",
         "range": 1.7,
+        "ready": 0.3,
         "sound": "claw",
         "speed": 10,
-        "spread": 0
+        "spread": 0,
+        "text": ""
+      },
+      "ember": {
+        "ammo": 8,
+        "cooldown": 0.9,
+        "damage": 14,
+        "loudness": 22,
+        "mode": "hitscan",
+        "pellets": 5,
+        "projectile": "",
+        "range": 12,
+        "ready": 0.4,
+        "sound": "ember-cast",
+        "speed": 10,
+        "spread": 0.24434609527920614,
+        "text": "weapon-ember"
       },
       "wand": {
         "ammo": -1,
@@ -3275,12 +3352,68 @@
         "pellets": 1,
         "projectile": "",
         "range": 30,
+        "ready": 0.3,
         "sound": "wand-fire",
         "speed": 10,
-        "spread": 0.010471975511965976
+        "spread": 0.010471975511965976,
+        "text": "weapon-wand"
       }
     },
     "weapon-view": {
+      "ember": {
+        "bob": 0.02,
+        "kick": 0.12,
+        "offset": [
+          0.3,
+          -0.32,
+          -0.6
+        ],
+        "parts": [
+          {
+            "color": 3811870,
+            "shape": "cylinder",
+            "size": [
+              0.04,
+              0.62,
+              0.04
+            ],
+            "turn": [
+              90,
+              0,
+              0
+            ]
+          },
+          {
+            "at": [
+              0,
+              0,
+              -0.26
+            ],
+            "color": 5914672,
+            "shape": "box",
+            "size": [
+              0.1,
+              0.04,
+              0.06
+            ]
+          },
+          {
+            "at": [
+              0,
+              0,
+              -0.34
+            ],
+            "color": 16747066,
+            "glow": true,
+            "shape": "sphere",
+            "size": [
+              0.1,
+              0.1,
+              0.1
+            ]
+          }
+        ]
+      },
       "wand": {
         "bob": 0.018,
         "kick": 0.07,
@@ -3349,6 +3482,7 @@
       "action-move": "Walk",
       "action-pause": "Pause",
       "action-use": "Use",
+      "action-weapon-next": "Next weapon",
       "caption-door": "[Stone grinds open]",
       "caption-exit": "[Fresh air]",
       "caption-flask": "[You drink. Warmth returns]",
@@ -3365,7 +3499,7 @@
       "end-menu": "Main menu",
       "escaped-body": "The hall door gives onto a stair, and the stair onto the night air.",
       "escaped-title": "You escaped",
-      "hud-charges": "Wand: {ammo}",
+      "hud-charges": "{weapon}: {ammo}",
       "hud-enemies": "Ghouls near: {enemies}",
       "hud-items": "Carrying: {items}",
       "load-failed": "Not loaded: {reason}",
@@ -3397,7 +3531,9 @@
       "settings-access": "Accessibility",
       "settings-display": "Display",
       "settings-sound": "Sound",
-      "settings-title": "Settings"
+      "settings-title": "Settings",
+      "weapon-ember": "Ember staff",
+      "weapon-wand": "Wand"
     }
   }
 }

@@ -177,7 +177,18 @@ export function rtsControls(input: InputPlugin, options: RtsControlsOptions = {}
     },
     client(e) {
       engine = e;
+      // Edge panning reads where the pointer is; once it leaves the page it must stop, so the page says so.
+      const doc = e.canvas.ownerDocument;
+      let outside = false;
+      const leave = (ev: MouseEvent): void => { if (ev.relatedTarget === null) outside = true; };
+      const enter = (): void => { outside = false; };
+      doc.addEventListener('mouseout', leave);
+      doc.addEventListener('mousemove', enter);
       return {
+        dispose() {
+          doc.removeEventListener('mouseout', leave);
+          doc.removeEventListener('mousemove', enter);
+        },
         // A loaded save or a replay brings other entities: the selection and the groups named the old ones (E15).
         restored() {
           team = teamOfPlayer(e.world, player);
@@ -193,6 +204,15 @@ export function rtsControls(input: InputPlugin, options: RtsControlsOptions = {}
           const s = settings();
           const pointer = input.pointer;
           hover = pointer === null ? null : pick(e, pointer.x, pointer.y, shown);
+          // Edge panning: the pointer resting within `edge` pixels of the view's side moves the camera that way.
+          if (s.edge > 0 && pointer !== null && !outside && from === null) {
+            const r = e.canvas.getBoundingClientRect();
+            const ex = pointer.x <= s.edge ? -1 : pointer.x >= r.width - s.edge ? 1 : 0;
+            const ey = pointer.y <= s.edge ? 1 : pointer.y >= r.height - s.edge ? -1 : 0;
+            if ((ex !== 0 || ey !== 0) && pointer.x >= 0 && pointer.y >= 0 && pointer.x <= r.width && pointer.y <= r.height) {
+              e.cameras.nudge(ex, ey);
+            }
+          }
 
           for (const r of requests.splice(0)) {
             if (r.kind === 'type') typeAction(r.type);

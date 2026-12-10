@@ -1,7 +1,8 @@
-// The arena's input: walk relative to the camera, swing, lock on, jump; orbit and zoom the camera; the menu actions.
+// The third-person kit's default controls (kit review, 2026-12-10): every action and axis `tpsControls` and the
+// `follow` rig read by their default names, and the menu actions. A game lists this layer after ENGINE_CONTENT and
+// replaces any record by id in its own layer; the names on its controls screen are its own text.
 
 input-context "play" active=#true pointer-lock=#true
-input-context "menu" blocks=#true
 
 action "attack" context="play" {
     keys "Mouse0" "KeyJ"
@@ -10,6 +11,18 @@ action "attack" context="play" {
 action "lock" context="play" {
     keys "Mouse2" "KeyQ"
     pad "RightStickPress"
+}
+action "lock-next" context="play" {
+    keys "KeyE"
+    pad "RightBumper"
+}
+action "lock-last" context="play" {
+    keys "KeyR"
+    pad "LeftBumper"
+}
+action "dodge" context="play" {
+    keys "ShiftLeft" "KeyK"
+    pad "B"
 }
 action "jump" context="play" {
     keys "Space"
@@ -29,6 +42,9 @@ axis2 "look" context="play" mouse="move" {
 axis "zoom" context="play" mouse="wheel" scale=0.01 {
     keys "Equal" "Minus"
 }
+
+// The menu context and the actions a `flow` record names to move through menus.
+input-context "menu" blocks=#true
 
 action "back" context="menu" {
     keys "Escape"

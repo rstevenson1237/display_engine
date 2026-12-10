@@ -66,6 +66,13 @@ prefab "hall" {
     drop-off
     health hp=400 max=400 linger=1
 }
+prefab "tower" {
+    rts-building type="hall" sight=10 {
+        size 2 2
+    }
+    rts-armed weapon="rifle"
+    health hp=300 max=300 linger=1
+}
 prefab "crystals" {
     resource-node "crystal" amount=25 radius=1
     nav-obstacle radius=1
@@ -92,6 +99,19 @@ level "field" {
     }
     spawn "soldier" name="c" {
         at 2 0 0
+        team "blue"
+    }
+    spawn "soldier" name="foe" {
+        at 0 0 20
+        team "red"
+    }
+}
+level "towers" {
+    spawn "ground"
+    spawn "blue"
+    spawn "red"
+    spawn "tower" name="tower" {
+        at 0 0 0
         team "blue"
     }
     spawn "soldier" name="foe" {
@@ -226,6 +246,34 @@ describe('orders', () => {
     sim.tick(150);
     expect(at(sim, 'b').z).toBeCloseTo(0, 1);
     expect(sim.world.get(b, RtsArmed)!.shots).toBe(0);
+  });
+});
+
+describe('towers', () => {
+  it('fire at a hostile that comes in range of their edge, and not before', () => {
+    const sim = make('towers');
+    const tower = e(sim, 'tower');
+    const tw = sim.world.get(e(sim, 'tower'), RtsBuilding)!;
+    tw.progress = 1;
+    tw.done = true;
+    sim.tick(60);
+    expect(sim.world.get(tower, RtsArmed)!.shots).toBe(0);
+    // Red walks past the tower; its rifle (5 m) is no longer than the tower's, which reaches from the tower's edge.
+    sim.send(RtsOrder, { units: [e(sim, 'foe')], order: 'move', x: 0, z: 3 }, { player: 1 });
+    until(sim, () => sim.world.get(tower, RtsArmed)!.shots > 0, 600);
+    expect(sim.world.get(tower, RtsArmed)!.shots).toBeGreaterThan(0);
+    expect(sim.world.get(e(sim, 'foe'), Health)!.hp).toBeLessThan(60);
+  });
+
+  it('do not fire while still a site', () => {
+    const sim = make('towers');
+    const tower = e(sim, 'tower');
+    const tw = sim.world.get(tower, RtsBuilding)!;
+    tw.progress = 0.5;
+    tw.done = false;
+    sim.send(RtsOrder, { units: [e(sim, 'foe')], order: 'move', x: 0, z: 3 }, { player: 1 });
+    sim.tick(300);
+    expect(sim.world.get(tower, RtsArmed)!.shots).toBe(0);
   });
 });
 

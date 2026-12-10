@@ -253,9 +253,10 @@ test('from the main menu: the command card and minimap show, and a worker beside
   info = await click(page, worker.screen![0], worker.screen![1]);
   expect(info.selection).toEqual([worker.entity]);
   const buttons = page.locator('.de-rts-card button');
-  await expect(buttons).toHaveCount(2);
+  await expect(buttons).toHaveCount(3);
   await expect(buttons.first()).toBeVisible();
   expect(info.card[0]!.text).toContain('[B]');
+  expect(info.card.map((c) => c.text).join(' ')).toContain('[N]');
 
   const spot = (await page.evaluate(() => (globalThis as unknown as {
     __engineTest: { placeNear(t: string, x: number, z: number): { x: number; z: number } | null };
@@ -268,4 +269,22 @@ test('from the main menu: the command card and minimap show, and a worker beside
   expect(site).toBeDefined();
   info = await until(page, (i) => i.buildings.find((b) => b.entity === site!.entity)?.done === true, 1500, 30);
   expect(info.buildings.find((b) => b.entity === site!.entity)?.done).toBe(true);
+});
+
+test('the pointer resting at the top of the view pans the camera north, and leaving the view stops it', async ({ page }) => {
+  await open(page, 'drill');
+  let info = await step(page, 1);
+  const start = info.camera.focus!;
+  await page.mouse.move(W / 2, H / 2);
+  info = await step(page, 10);
+  expect(info.camera.focus).toEqual(start);
+  await page.mouse.move(W / 2, 2);
+  for (let i = 0; i < 20; i++) info = await step(page, 1);
+  const moved = info.camera.focus!;
+  expect(Math.hypot(moved[0] - start[0], moved[1] - start[1])).toBeGreaterThan(1);
+  await page.mouse.move(W / 2, H / 2);
+  info = await step(page, 5);
+  const settled = info.camera.focus!;
+  for (let i = 0; i < 10; i++) info = await step(page, 1);
+  expect(Math.hypot(info.camera.focus![0] - settled[0], info.camera.focus![1] - settled[1])).toBeLessThan(0.05);
 });

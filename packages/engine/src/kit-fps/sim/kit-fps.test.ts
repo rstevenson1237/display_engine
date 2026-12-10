@@ -10,7 +10,7 @@ import { physicsPlugin } from '../../physics/index.ts';
 import { navPlugin } from '../../nav/index.ts';
 import { aiPlugin, Brain } from '../../ai/index.ts';
 import { Armed, Damaged, Door, Health, kitCommon, Shot } from '../../kit-common/sim/index.ts';
-import { FpsFire, FpsMove, FpsUse, kitFps, PlayerDied } from './index.ts';
+import { FpsFire, FpsMove, FpsSwitch, FpsUse, kitFps, PlayerDied } from './index.ts';
 
 const physics = await physicsPlugin();
 const nav = await navPlugin();
@@ -44,6 +44,7 @@ prefab "hero" {
     health hp=100 max=100
     team "heroes"
     armed weapon="pistol"
+    arsenal "silent"
     collector
     noticeable eye=1.4
 }
@@ -128,6 +129,22 @@ describe('the first-person player', () => {
     expect(points).toHaveLength(1);
     expect(points[0]!.z).toBeCloseTo(-4.8, 1);
     expect(points[0]!.y).toBeCloseTo(1.4, 2);
+  });
+
+  it('switches weapons by slot and by step', () => {
+    const sim = make('behind');
+    const w = sim.world;
+    const hero = findByName(w, 'hero');
+    sim.tick(2);
+    sim.send(FpsSwitch, { slot: 2, step: 0 });
+    sim.tick();
+    expect(w.get(hero, Armed)!.weapon).toBe('silent');
+    sim.send(FpsSwitch, { slot: 0, step: 1 });
+    sim.tick();
+    expect(w.get(hero, Armed)!.weapon).toBe('pistol');
+    sim.send(FpsSwitch, { slot: 5, step: 0 });
+    sim.tick();
+    expect(w.get(hero, Armed)!.weapon).toBe('pistol');
   });
 
   it('opens a door it looks at within reach', () => {

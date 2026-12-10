@@ -3,10 +3,12 @@
 // sweeps each tick so it never passes through a wall.
 
 import { Quaternion, Vector3 } from 'three';
-import { defineSystem, rotateAxisAngle, sameCos, sameSin, Transform, type Entity, type World } from '../../core/index.ts';
+import {
+  defineSystem, rotateAxisAngle, sameCos, sameSin, Transform, type DataOf, type Entity, type World,
+} from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { physicsOf } from '../../physics/index.ts';
-import { Armed, Projectile, Shot, WeaponKind } from './components.ts';
+import { Armed, Arsenal, Projectile, Shot, WeaponKind, WeaponSwitched } from './components.ts';
 import { damage } from './health.ts';
 
 const FORWARD = new Vector3(0, 0, 1);
@@ -129,3 +131,80 @@ export const projectilesSystem = defineSystem({
     }
   },
 });
+
+/** Every weapon `e` carries, the one in hand included, in order. Reads only, so the view half may call it. */
+export function carriedWeapons(world: World, e: Entity): string[] {
+  const armed = world.get(e, Armed);
+  const arsenal = world.get(e, Arsenal);
+  const inHand = armed === undefined || armed.weapon === '' ? [] : [armed.weapon];
+  if (arsenal === undefined) return inHand;
+  return arsenal.filled ? [...arsenal.carried] : [...new Set([...inHand, ...arsenal.weapons])];
+}
+
+/** Fills an arsenal's carried list and shots on first use. */
+function fill(world: World, e: Entity, arsenal: DataOf<typeof Arsenal.schema>): void {
+  if (arsenal.filled) return;
+  const armed = world.get(e, Armed);
+  arsenal.carried = carriedWeapons(world, e);
+  arsenal.ammo = arsenal.carried.map((w) => (w === armed?.weapon ? armed.ammo : -1));
+  arsenal.filled = true;
+}
+
+/** Takes a carried weapon in hand, keeping the shots of the one put away. False when it is not carried or in hand. */
+export function switchWeapon(world: World, e: Entity, weapon: string): boolean {
+  const armed = world.get(e, Armed);
+  const arsenal = world.get(e, Arsenal);
+  if (armed === undefined || arsenal === undefined || armed.weapon === weapon) return false;
+  fill(world, e, arsenal);
+  const carried = arsenal.carried;
+  const to = carried.indexOf(weapon);
+  if (to < 0) return false;
+  const from = carried.indexOf(armed.weapon);
+  if (from >= 0) arsenal.ammo[from] = armed.ammo;
+  armed.weapon = weapon;
+  armed.ammo = arsenal.ammo[to] ?? -1;
+  armed.wait = readWeapon(world, weapon).ready;
+  world.emit(WeaponSwitched, { entity: e, weapon });
+  return true;
+}
+
+/** The carried weapon `step` places after (or before, below 0) the one in hand, wrapping round. */
+export function nextWeapon(world: World, e: Entity, step: number): string {
+  const carried = carriedWeapons(world, e);
+  const now = carried.indexOf(world.get(e, Armed)?.weapon ?? '');
+  if (carried.length === 0) return '';
+  return carried[(((now < 0 ? 0 : now) + step) % carried.length + carried.length) % carried.length]!;
+}
+
+/**
+ * Gives `e` a weapon from a pickup. With an `arsenal` it is carried and taken in hand (shots are added when it was
+ * already carried); without one it replaces the weapon in hand, as before.
+ */
+export function giveWeapon(world: World, e: Entity, weapon: string): void {
+  const armed = world.get(e, Armed);
+  if (armed === undefined || weapon === '') return;
+  const arsenal = world.get(e, Arsenal);
+  if (arsenal === undefined) {
+    armed.weapon = weapon;
+    armed.ammo = -1;
+    armed.wait = 0;
+    world.emit(WeaponSwitched, { entity: e, weapon });
+    return;
+  }
+  fill(world, e, arsenal);
+  const carried = arsenal.carried;
+  const at = carried.indexOf(weapon);
+  if (at < 0) {
+    carried.push(weapon);
+    arsenal.ammo.push(-1);
+  } else {
+    const fresh = readWeapon(world, weapon).ammo;
+    const held = weapon === armed.weapon ? armed.ammo : arsenal.ammo[at]!;
+    if (fresh >= 0) {
+      const now = (held === -1 ? fresh : held) + fresh;
+      if (weapon === armed.weapon) armed.ammo = now;
+      else arsenal.ammo[at] = now;
+    }
+  }
+  switchWeapon(world, e, weapon);
+}

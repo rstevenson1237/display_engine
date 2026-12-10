@@ -11,7 +11,6 @@ import { audioContent } from 'display-engine/audio';
 import { kitCommon } from 'display-engine/kit-common/sim';
 import { kitTps } from 'display-engine/kit-tps/sim';
 import { content } from './content.gen.ts';
-import { arena } from './sim/game.ts';
 
 /** The game seed the page uses. */
 export const SEED = 13;
@@ -20,7 +19,7 @@ export const SEED = 13;
 export async function createGameSim(): Promise<Sim> {
   return createSim({
     content,
-    plugins: [scenePlugin, await physicsPlugin(), await navPlugin(), aiPlugin(), audioContent, kitCommon, kitTps, arena],
+    plugins: [scenePlugin, await physicsPlugin(), await navPlugin(), aiPlugin(), audioContent, kitCommon, kitTps],
     seed: SEED,
     tickRate: content.game.tickRate,
   });

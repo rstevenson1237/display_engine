@@ -1,6 +1,0 @@
-// The strategy camera: pans with the arrow keys, zooms with the wheel and turns with , and . (E14 design note 3).
-// Medium quality draws 80 m, so it never pulls back further than 50 m.
-strategy-camera "overview" move="pan" zoom="zoom" turn="turn" distance=34 min-distance=14 max-distance=50 pitch=55 pan-speed=0.9 {
-    bounds-min -75 -75
-    bounds-max 75 75
-}

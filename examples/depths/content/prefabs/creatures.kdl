@@ -8,6 +8,7 @@ prefab "player" {
     health hp=100 max=100
     team "player"
     armed weapon="wand"
+    arsenal "ember"
     collector
     noticeable eye=1.5
     persist

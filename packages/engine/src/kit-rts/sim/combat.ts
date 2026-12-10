@@ -1,6 +1,7 @@
 // Combat (docs/design/E14-strategy-kit.md sections 1.4 and 2.5): no physics. A spatial hash of every living unit and
 // building, made once a tick, answers "the nearest hostile within r"; a unit fires at its target when it is within its
-// weapon's range and its cooldown has run out, and otherwise chases it, holds, or walks back to where it stood.
+// weapon's range and its cooldown has run out, and otherwise chases it, holds, or walks back to where it stood. A
+// finished building with `rts-armed` is a tower: it fires at the nearest hostile within its weapon's range of its edge.
 
 import { Vector3 } from 'three';
 import { defineResource, defineSystem, sameAtan2, setYaw, SpatialHash, Transform, type Entity, type World } from '../../core/index.ts';
@@ -127,5 +128,26 @@ export const combatSystem = defineSystem({
         setGoal(world, e, edgePoint(world, p.x, p.z, u.target, Math.max(0, w.range * 0.6), goal));
       }
     }
+    for (const e of world.query(RtsArmed, RtsBuilding, Transform)) towerFires(world, scratch, e, dt);
   },
 });
+
+/** A finished armed building keeps its target while it stays in range, else takes the nearest hostile, and fires. */
+function towerFires(world: World, scratch: CombatScratch, e: Entity, dt: number): void {
+  const armed = world.get(e, RtsArmed)!;
+  armed.wait = Math.max(0, armed.wait - dt);
+  if (!alive(world, e) || world.get(e, RtsBuilding)!.done !== true) { armed.target = 0; return; }
+  const w = contentOf(world).content.get(RtsWeaponKind, armed.weapon);
+  const p = world.get(e, Transform)!.position;
+  const size = world.get(e, RtsBuilding)!.size;
+  // Range is measured from the tower's edge: its centre plus half its footprint's longer side.
+  const reach = w.range + Math.max(size.x, size.y) / 2;
+  const inRange = (t: Entity): boolean => alive(world, t) && hostile(world, e, t) && edgeDistance(world, p.x, p.z, t) <= reach;
+  if (armed.target !== 0 && !inRange(armed.target)) armed.target = 0;
+  if (armed.target === 0) armed.target = nearestHostile(world, scratch, e, p.x, p.z, reach);
+  if (armed.target === 0 || !inRange(armed.target) || armed.wait > 0) return;
+  armed.wait = w.cooldown;
+  armed.shots++;
+  world.emit(RtsFired, { attacker: e, target: armed.target });
+  damage(world, armed.target, w.damage * (world.has(armed.target, RtsBuilding) ? w.building : 1), e);
+}

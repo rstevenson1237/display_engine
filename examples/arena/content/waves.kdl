@@ -1,4 +1,5 @@
-// The arena's waves, in order. Each rests a while, then sends its groups through the gates, one every `every` seconds.
+// The arena's waves, in order, run by kit-common's `waves` (the level's "waves" entity). Each rests a while, then sends
+// its groups through the gates, one every `every` seconds.
 wave "first" order=1 rest=2 {
     group "grunt" count=3 gate="north" every=0.8
 }

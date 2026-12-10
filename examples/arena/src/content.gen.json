@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "763cff11566bdd6c",
+  "hash": "0177a0025d826932",
   "kinds": {
     "action": {
       "attack": {
@@ -17,6 +17,16 @@
         "context": "menu",
         "keys": [
           "Escape"
+        ],
+        "pad": [
+          "B"
+        ]
+      },
+      "dodge": {
+        "context": "play",
+        "keys": [
+          "ShiftLeft",
+          "KeyK"
         ],
         "pad": [
           "B"
@@ -39,6 +49,24 @@
         ],
         "pad": [
           "RightStickPress"
+        ]
+      },
+      "lock-last": {
+        "context": "play",
+        "keys": [
+          "KeyR"
+        ],
+        "pad": [
+          "LeftBumper"
+        ]
+      },
+      "lock-next": {
+        "context": "play",
+        "keys": [
+          "KeyE"
+        ],
+        "pad": [
+          "RightBumper"
         ]
       },
       "pause": {
@@ -902,7 +930,7 @@
               }
             ],
             "enabled": true,
-            "event": "arena-won",
+            "event": "waves-done",
             "filters": {},
             "name": null,
             "once": true
@@ -1208,9 +1236,6 @@
             "anchor": null,
             "columns": 0,
             "components": {
-              "ArenaGate": {
-                "name": "north"
-              },
               "Transform": {
                 "position": [
                   0,
@@ -1223,6 +1248,10 @@
                   0,
                   1
                 ]
+              },
+              "WaveGate": {
+                "inset": 1,
+                "name": "north"
               }
             },
             "count": 1,
@@ -1234,9 +1263,6 @@
             "anchor": null,
             "columns": 0,
             "components": {
-              "ArenaGate": {
-                "name": "east"
-              },
               "Transform": {
                 "position": [
                   12.55,
@@ -1249,6 +1275,10 @@
                   0,
                   0.7071067811865476
                 ]
+              },
+              "WaveGate": {
+                "inset": 1,
+                "name": "east"
               }
             },
             "count": 1,
@@ -1260,9 +1290,6 @@
             "anchor": null,
             "columns": 0,
             "components": {
-              "ArenaGate": {
-                "name": "south"
-              },
               "Transform": {
                 "position": [
                   0,
@@ -1275,6 +1302,10 @@
                   0,
                   1
                 ]
+              },
+              "WaveGate": {
+                "inset": 1,
+                "name": "south"
               }
             },
             "count": 1,
@@ -1286,9 +1317,6 @@
             "anchor": null,
             "columns": 0,
             "components": {
-              "ArenaGate": {
-                "name": "west"
-              },
               "Transform": {
                 "position": [
                   -12.55,
@@ -1301,6 +1329,10 @@
                   0,
                   0.7071067811865476
                 ]
+              },
+              "WaveGate": {
+                "inset": 1,
+                "name": "west"
               }
             },
             "count": 1,
@@ -1374,6 +1406,15 @@
             "count": 1,
             "name": null,
             "prefab": "brazier",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "waves",
+            "prefab": "waves",
             "spacing": 0
           },
           {
@@ -1571,6 +1612,87 @@
           }
         }
       },
+      "door": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Door": {
+            "lift": 2.3,
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          },
+          "Shape": {
+            "color": 5913892,
+            "kind": "box",
+            "size": [
+              1.2,
+              2.4,
+              0.2
+            ]
+          }
+        }
+      },
+      "door-locked": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Door": {
+            "lift": 2.3,
+            "lockedBy": "key",
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          },
+          "Shape": {
+            "color": 4864558,
+            "kind": "box",
+            "size": [
+              1.2,
+              2.4,
+              0.2
+            ]
+          }
+        }
+      },
+      "exit": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "sensor": true,
+            "shape": "box",
+            "size": [
+              1.8,
+              2,
+              1.8
+            ]
+          },
+          "Light": {
+            "color": 8454080,
+            "decay": 1.2,
+            "intensity": 4,
+            "kind": "point",
+            "range": 6
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 8380592,
+            "kind": "cylinder",
+            "size": [
+              1.8,
+              0.05,
+              1.8
+            ]
+          },
+          "Zone": {
+            "name": "exit",
+            "once": true,
+            "team": "player"
+          }
+        }
+      },
       "floor": {
         "children": [],
         "components": {
@@ -1711,6 +1833,61 @@
           }
         }
       },
+      "kit-door": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "shape": "box",
+            "size": [
+              1,
+              2.1,
+              0.2
+            ]
+          },
+          "Door": {
+            "lift": 2.2,
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          }
+        }
+      },
+      "kit-door-locked": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "shape": "box",
+            "size": [
+              1,
+              2.1,
+              0.2
+            ]
+          },
+          "Door": {
+            "lift": 2.2,
+            "lockedBy": "key",
+            "time": 1
+          },
+          "RigidBody": {
+            "type": "kinematic"
+          }
+        }
+      },
+      "marker": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 13676608,
+            "kind": "box",
+            "size": [
+              0.2,
+              1,
+              0.2
+            ]
+          }
+        }
+      },
       "pillar": {
         "children": [],
         "components": {
@@ -1723,6 +1900,36 @@
               4.5,
               1.6
             ]
+          }
+        }
+      },
+      "solid": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "shape": "box",
+            "size": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "trigger": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "sensor": true,
+            "shape": "box",
+            "size": [
+              2,
+              2,
+              2
+            ]
+          },
+          "Zone": {
+            "name": "trigger"
           }
         }
       },
@@ -1739,6 +1946,12 @@
               0.8
             ]
           }
+        }
+      },
+      "waves": {
+        "children": [],
+        "components": {
+          "Waves": {}
         }
       }
     },
@@ -1787,6 +2000,21 @@
           {
             "target": "lock",
             "text": "action-lock",
+            "type": "binding"
+          },
+          {
+            "target": "lock-next",
+            "text": "action-lock-next",
+            "type": "binding"
+          },
+          {
+            "target": "lock-last",
+            "text": "action-lock-last",
+            "type": "binding"
+          },
+          {
+            "target": "dodge",
+            "text": "action-dodge",
             "type": "binding"
           },
           {
@@ -2140,7 +2368,8 @@
           }
         ],
         "order": 1,
-        "rest": 2
+        "rest": 2,
+        "set": ""
       },
       "second": {
         "groups": [
@@ -2158,7 +2387,8 @@
           }
         ],
         "order": 2,
-        "rest": 4
+        "rest": 4,
+        "set": ""
       },
       "third": {
         "groups": [
@@ -2176,15 +2406,19 @@
           }
         ],
         "order": 3,
-        "rest": 4
+        "rest": 4,
+        "set": ""
       }
     }
   },
   "text": {
     "en": {
       "action-attack": "Strike",
+      "action-dodge": "Dodge",
       "action-jump": "Jump",
       "action-lock": "Lock on",
+      "action-lock-last": "Next target left",
+      "action-lock-next": "Next target right",
       "action-move": "Walk",
       "action-pause": "Pause",
       "caption-cleared": "[The crowd roars]",

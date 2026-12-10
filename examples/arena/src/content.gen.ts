@@ -8,8 +8,11 @@ export const content = loadContent(data as CompiledContent);
 export const Actions = {
   "attack": "attack",
   "back": "back",
+  "dodge": "dodge",
   "jump": "jump",
   "lock": "lock",
+  "lock-last": "lock-last",
+  "lock-next": "lock-next",
   "pause": "pause",
   "ui-accept": "ui-accept",
   "ui-down": "ui-down",
@@ -122,12 +125,21 @@ export type MusicId = keyof typeof Musics;
 export const Prefabs = {
   "brazier": "brazier",
   "brute": "brute",
+  "door": "door",
+  "door-locked": "door-locked",
+  "exit": "exit",
   "floor": "floor",
   "gate": "gate",
   "grunt": "grunt",
   "hero": "hero",
+  "kit-door": "kit-door",
+  "kit-door-locked": "kit-door-locked",
+  "marker": "marker",
   "pillar": "pillar",
+  "solid": "solid",
+  "trigger": "trigger",
   "wall": "wall",
+  "waves": "waves",
 } as const;
 export type PrefabId = keyof typeof Prefabs;
 
@@ -184,8 +196,11 @@ export type WaveId = keyof typeof Waves;
 
 export const Texts = {
   "action-attack": "action-attack",
+  "action-dodge": "action-dodge",
   "action-jump": "action-jump",
   "action-lock": "action-lock",
+  "action-lock-last": "action-lock-last",
+  "action-lock-next": "action-lock-next",
   "action-move": "action-move",
   "action-pause": "action-pause",
   "caption-cleared": "caption-cleared",

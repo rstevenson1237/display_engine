@@ -1,6 +1,6 @@
 // What `npm run content:check`, `npm run art:sync` and the Vite plugin need for the depths.
 import {
-  AUDIO_CONTENT, defineContentConfig, ENGINE_CONTENT, KIT_COMMON_CONTENT,
+  AUDIO_CONTENT, defineContentConfig, ENGINE_CONTENT, KIT_COMMON_CONTENT, KIT_FPS_CONTENT,
 } from 'display-engine/content/node';
 import { audioContent } from 'display-engine/audio';
 import { scenePlugin } from 'display-engine/scene';
@@ -16,7 +16,7 @@ import { depths } from './src/sim/game.ts';
 
 export default defineContentConfig({
   title: 'depths',
-  layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_COMMON_CONTENT, 'content', 'art.gen'],
+  layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_COMMON_CONTENT, KIT_FPS_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, navContent, aiContent,
     kitCommonContent, kitFpsContent, depths],
   art: { exportDir: 'public/assets' },

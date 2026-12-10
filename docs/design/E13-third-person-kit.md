@@ -199,3 +199,25 @@ All of section 5 passes, and all 20 checks are green.
 - Camera collision on the very first frame (E6 findings): still open. The page's check starts at tick 1.
 - The fighters all draw the warden, told apart by size and labels; no models of their own.
 - No gamepad check in the browser. A shared wave or encounter module.
+
+## 10. Kit gaps closed, 2026-12-10
+
+From the kit review (gap report in E14 note section 12), in a second pull request:
+
+- **Dodge.** `tps-dodge {x, z}` (no direction: straight back from the facing) moves the player at `dodge-speed` for
+  `dodge-time` seconds, takes no damage for `dodge-guard` seconds, and cannot be repeated for `dodge-rest` after. Not
+  while swinging, staggered or in the air. The guard is kit-common's new `health guard` (seconds; `guard(world, e, s)`),
+  which any kit can use. It raises `dodged` for sounds and animation (`sound-on` takes one event per entity, so the
+  arena plays none yet).
+- **Moving the lock.** `tps-lock step=1` or `-1` while locked moves the lock to the next hostile right or left of the
+  held one as the camera sees it, wrapping round; with nothing held it locks as before. `tpsControls` reads `dodge`,
+  `lock-next` and `lock-last`.
+- **Waves moved to kit-common.** The arena's waves are now `waves.ts` in kit-common: `wave` records gain `set`, the
+  gates are `wave-gate "<name>" inset=`, and an entity with `waves` (the prefab library's `waves`) runs a set, holding
+  its state, so a fresh level starts over and saves keep it. Events: `wave-started` (`waves`, `wave`, `of`),
+  `wave-cleared`, `waves-done`; phases `rest`, `fight`, `done`, `stopped` (a player died). The arena's own sim code is
+  gone. This breaks the rule that a feature moves to a shared module only when a second kit needs it: Robert asked for
+  it, since waves fit first-person and strategy games as well.
+- **The kit's content layer.** `KIT_TPS_CONTENT` holds the `play` and `menu` contexts, every action and axis
+  `tpsControls` and the `follow` rig read by default, the menu actions and the `follow` rig itself. The arena lists it and
+  keeps no input or camera records of its own.

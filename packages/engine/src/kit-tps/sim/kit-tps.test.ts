@@ -9,9 +9,9 @@ import { scenePlugin } from '../../scene/index.ts';
 import { physicsPlugin } from '../../physics/index.ts';
 import { navPlugin } from '../../nav/index.ts';
 import { aiPlugin, Brain } from '../../ai/index.ts';
-import { Damaged, Health, kitCommon, PlayerDied } from '../../kit-common/sim/index.ts';
+import { damage, Damaged, Health, kitCommon, PlayerDied } from '../../kit-common/sim/index.ts';
 import {
-  clipLength, kitTps, Melee, meleeAttack, Staggered, Struck, TpsAttack, TpsLock, TpsMove, TpsPlayer,
+  clipLength, Dodged, kitTps, Melee, meleeAttack, Staggered, Struck, TpsAttack, TpsDodge, TpsLock, TpsMove, TpsPlayer,
 } from './index.ts';
 
 const physics = await physicsPlugin();
@@ -135,6 +135,33 @@ describe('the third-person player', () => {
     expect(at(sim, 'hero').x).toBeLessThan(-1.5);
     expect(sim.world.get(hero, TpsPlayer)!.facing).toBeCloseTo(-Math.PI / 2, 3);
   });
+
+  it('dodges along a direction, taking no damage at the start, then rests before the next', () => {
+    const sim = make('lock');
+    const w = sim.world;
+    const hero = findByName(w, 'hero');
+    sim.tick(2);
+    const dodges: Entity[] = [];
+    sim.on(Dodged, (e) => dodges.push(e.entity));
+    sim.send(TpsDodge, { x: 1, z: 0 });
+    sim.tick();
+    expect(damage(w, hero, 30)).toBe(0); // guarded
+    sim.tick(30);
+    // 9 m/s for 0.35 s.
+    expect(at(sim, 'hero').x).toBeGreaterThan(2.8);
+    expect(at(sim, 'hero').x).toBeLessThan(3.4);
+    expect(damage(w, hero, 30)).toBe(30);
+    // Within the rest a dodge is ignored; after it, one with no direction steps back from the facing (+z here).
+    sim.send(TpsDodge, { x: 1, z: 0 });
+    sim.tick(10);
+    const x = at(sim, 'hero').x;
+    sim.tick(30);
+    sim.send(TpsDodge, {});
+    sim.tick(30);
+    expect(at(sim, 'hero').x).toBeCloseTo(x, 1);
+    expect(at(sim, 'hero').z).toBeLessThan(-2.5);
+    expect(dodges).toEqual([hero, hero]);
+  });
 });
 
 describe('melee attacks', () => {
@@ -219,6 +246,26 @@ describe('target lock', () => {
     w.get(findByName(w, 'north'), Transform)!.position.set(0, 0, -20);
     sim.tick(3);
     expect(p()).toBe(0);
+  });
+
+  it('moves a held lock to the next target right or left, wrapping round', () => {
+    const sim = make('lock');
+    const w = sim.world;
+    const hero = findByName(w, 'hero');
+    const p = (): number => w.get(hero, TpsPlayer)!.target;
+    sim.tick(2);
+    sim.send(TpsLock, { yaw: 0, step: 1 }); // nothing held: a plain lock
+    sim.tick();
+    expect(p()).toBe(findByName(w, 'north'));
+    sim.send(TpsLock, { yaw: 0, step: 1 }); // east is to the camera's right
+    sim.tick();
+    expect(p()).toBe(findByName(w, 'east'));
+    sim.send(TpsLock, { yaw: 0, step: 1 }); // nothing further right: round to the far left
+    sim.tick();
+    expect(p()).toBe(findByName(w, 'north'));
+    sim.send(TpsLock, { yaw: 0, step: -1 }); // nothing left of north: round to the far right
+    sim.tick();
+    expect(p()).toBe(findByName(w, 'east'));
   });
 });
 

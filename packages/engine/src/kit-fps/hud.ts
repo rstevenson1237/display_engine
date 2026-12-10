@@ -4,14 +4,15 @@
 
 import { type ClientPlugin, type Engine } from '../render/index.ts';
 import { type UiPlugin } from '../ui/index.ts';
-import { alive, ammoOf, Collector, Damaged, Health } from '../kit-common/sim/index.ts';
+import { alive, ammoOf, Armed, carriedWeapons, Collector, Damaged, Health, WeaponKind } from '../kit-common/sim/index.ts';
 import { FpsEnemy } from './sim/index.ts';
 import { findPlayer } from './controls.ts';
 
 /**
  * Values set: `health` (0 to 1), `hp` and `max-hp` (whole numbers), `ammo` (a number, or ∞ for no limit), `enemies`
  * (living enemies), `items` (the item names, each the text `item-<id>`, joined by commas) and `has-<item>` (1 or 0)
- * for each item the player holds.
+ * for each item the player holds, `weapon` (the weapon in hand: its `text`, or its id) and `weapons` (how many it
+ * carries).
  */
 export function fpsHud(ui: UiPlugin, options: { player?: number } = {}): ClientPlugin & { readonly flash: number } {
   let flash = 0;
@@ -34,6 +35,10 @@ export function fpsHud(ui: UiPlugin, options: { player?: number } = {}): ClientP
           v.set('max-hp', h === undefined ? 0 : Math.ceil(h.max));
           const ammo = player === 0 ? 0 : ammoOf(world, player);
           v.set('ammo', ammo < 0 ? '∞' : ammo);
+          const held = player === 0 ? undefined : world.get(player, Armed);
+          const record = held === undefined || held.weapon === '' ? undefined : engine.content.get(WeaponKind, held.weapon);
+          v.set('weapon', record === undefined ? '' : record.text === '' ? held!.weapon : ui.text(record.text));
+          v.set('weapons', player === 0 ? 0 : carriedWeapons(world, player).length);
           let enemies = 0;
           for (const e of world.query(FpsEnemy)) if (alive(world, e)) enemies++;
           v.set('enemies', enemies);

@@ -86,6 +86,8 @@ export const RtsControlsKind = defineKind('rts-controls', {
   click: t.num(6),
   /** Seconds between two presses of a group key that centre the camera on it. */
   twice: t.num(0.4),
+  /** Pixels from the view's side where a resting pointer pans the camera; 0 turns edge panning off. */
+  edge: t.num(10),
 });
 
 /** How the page draws the kit: discs, bars, the fog and the minimap. The record `default` is read. */
@@ -181,6 +183,8 @@ export const RtsArmed = defineComponent('RtsArmed', {
   weapon: t.ref('rts-weapon'),
   wait: t.num(0).state(),
   shots: t.int(0).state(),
+  /** A defensive building's target (units keep theirs in `rts-unit`). */
+  target: t.entity().state(),
 });
 
 /** Gathers resources from nodes and carries them to a drop-off. */

@@ -6,14 +6,18 @@ import { Vector3 } from 'three';
 import { type Entity, type World } from '../core/index.ts';
 import { forwardOf, rightOf, type ClientPlugin, type Engine } from '../render/index.ts';
 import { type InputPlugin } from '../input/index.ts';
-import { FpsFire, FpsJump, FpsMove, FpsPlayer, FpsUse } from './sim/index.ts';
+import { FpsFire, FpsJump, FpsMove, FpsPlayer, FpsSwitch, FpsUse } from './sim/index.ts';
 
 export interface FpsControlsOptions {
-  /** Action and axis names. Defaults: `move`, `fire`, `use`, `jump`. */
+  /** Action and axis names. Defaults: `move`, `fire`, `use`, `jump`, `weapon-next`, `weapon-last`. */
   move?: string;
   fire?: string;
   use?: string;
   jump?: string;
+  next?: string;
+  last?: string;
+  /** Actions that take the first, second... carried weapon in hand. Default `weapon-1` to `weapon-4`. */
+  slots?: string[];
   /** The player number whose body the camera follows. Default 0. */
   player?: number;
 }
@@ -32,7 +36,10 @@ export function findPlayer(world: World, player = 0): Entity {
 }
 
 export function fpsControls(input: InputPlugin, options: FpsControlsOptions = {}): FpsControls {
-  const names = { move: 'move', fire: 'fire', use: 'use', jump: 'jump', ...options };
+  const names = {
+    move: 'move', fire: 'fire', use: 'use', jump: 'jump', next: 'weapon-next', last: 'weapon-last',
+    slots: ['weapon-1', 'weapon-2', 'weapon-3', 'weapon-4'], ...options,
+  };
   const number = options.player ?? 0;
   let engine: Engine | undefined;
   let last = [0, 0];
@@ -69,6 +76,10 @@ export function fpsControls(input: InputPlugin, options: FpsControlsOptions = {}
           if (input.justPressed(names.jump)) e.sim.send(FpsJump, {}, { player: number });
           if (input.pressed(names.fire)) e.sim.send(FpsFire, aim, { player: number });
           if (input.justPressed(names.use)) e.sim.send(FpsUse, aim, { player: number });
+          const slot = names.slots.findIndex((a) => input.justPressed(a));
+          if (slot >= 0) e.sim.send(FpsSwitch, { slot: slot + 1 }, { player: number });
+          else if (input.justPressed(names.next)) e.sim.send(FpsSwitch, { step: 1 }, { player: number });
+          else if (input.justPressed(names.last)) e.sim.send(FpsSwitch, { step: -1 }, { player: number });
         },
       };
     },

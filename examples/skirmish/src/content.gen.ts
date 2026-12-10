@@ -11,6 +11,7 @@ export const Actions = {
   "back": "back",
   "build-barracks": "build-barracks",
   "build-hall": "build-hall",
+  "build-tower": "build-tower",
   "cancel": "cancel",
   "group-1": "group-1",
   "group-2": "group-2",
@@ -125,6 +126,7 @@ export const Prefabs = {
   "red": "red",
   "small-map": "small-map",
   "soldier": "soldier",
+  "tower": "tower",
   "worker": "worker",
 } as const;
 export type PrefabId = keyof typeof Prefabs;
@@ -167,6 +169,7 @@ export const RtsTypes = {
   "hall": "hall",
   "ranger": "ranger",
   "soldier": "soldier",
+  "tower": "tower",
   "worker": "worker",
 } as const;
 export type RtsTypeId = keyof typeof RtsTypes;
@@ -177,6 +180,7 @@ export const RtsViews = {
 export type RtsViewId = keyof typeof RtsViews;
 
 export const RtsWeapons = {
+  "bolt": "bolt",
   "bow": "bow",
   "rifle": "rifle",
 } as const;
@@ -217,6 +221,7 @@ export type ThemeId = keyof typeof Themes;
 export const Texts = {
   "action-attack-move": "action-attack-move",
   "action-build-barracks": "action-build-barracks",
+  "action-build-tower": "action-build-tower",
   "action-group-set": "action-group-set",
   "action-hold": "action-hold",
   "action-order": "action-order",
@@ -275,6 +280,7 @@ export const Texts = {
   "type-hall": "type-hall",
   "type-ranger": "type-ranger",
   "type-soldier": "type-soldier",
+  "type-tower": "type-tower",
   "type-worker": "type-worker",
   "won-body": "won-body",
   "won-title": "won-title",

@@ -5,6 +5,7 @@ rts-resource "crystal" text="res-crystal" color="#60e0c0"
 
 rts-weapon "rifle" damage=8 range=6 cooldown=1 building=0.6
 rts-weapon "bow" damage=11 range=10 cooldown=1.6 building=0.35
+rts-weapon "bolt" damage=14 range=11 cooldown=1.4 building=0.3
 
 rts-type "worker" prefab="worker" time=8 text="type-worker" action="train-worker" {
     cost "crystal" 50
@@ -17,6 +18,9 @@ rts-type "ranger" prefab="ranger" time=14 text="type-ranger" action="train-range
 }
 rts-type "hall" prefab="hall" time=45 text="type-hall" action="build-hall" {
     cost "crystal" 300
+}
+rts-type "tower" prefab="tower" time=20 text="type-tower" action="build-tower" {
+    cost "crystal" 120
 }
 rts-type "barracks" prefab="barracks" time=25 text="type-barracks" action="build-barracks" {
     cost "crystal" 150
@@ -32,10 +36,4 @@ rts-ai "normal" think=1 workers=8 attack-at=8 regroup=3 defend=20 {
 // The battle's armies: straight at the nearest enemy.
 rts-ai "battle" think=1 workers=0 attack-at=1 regroup=0 defend=0
 
-rts-settings "default" fog-every=0.25 repath=0.5 acquire=0.4 spacing=0.5 placement=1 slope=16 site-health=0.1 next-node=24
-
-rts-controls "default" select="select" order="order" add="add" queue="queue" group-set="group-set" attack-move="attack-move" stop="stop" hold="hold" cancel="cancel" click=6 twice=0.4 {
-    groups "group-1" "group-2" "group-3" "group-4"
-}
-
-rts-view "default" ring=0.16 selected-ring=0.34 bar-width=1.2 bar-height=0.14 explored=0.5 unexplored=0.88 minimap=180
+// rts-settings, rts-controls and rts-view come from the kit's layer (KIT_RTS_CONTENT).

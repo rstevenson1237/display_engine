@@ -260,3 +260,24 @@ test('Escape pauses play and the pause menu resumes it', async ({ page, example 
   expect(info.ui.state).toBe('play');
   expect(info.tick).toBe(tick + 10);
 });
+
+test('Shift dodges a few metres, and E moves a held lock to another grunt', async ({ page, example }) => {
+  let info = await open(page, example.url, '');
+  info = await step(page, 5);
+  const from = info.player!.at;
+  await page.keyboard.press('ShiftLeft');
+  info = await step(page, 30);
+  // No direction held: a step back from the way the fighter faces.
+  expect(flat(info.player!.at, from)).toBeGreaterThan(2.5);
+  // Three grunts come through the north gate; lock one, then move the lock.
+  for (let i = 0; i < 150 && info.enemies.filter((e) => !e.dead).length < 3; i++) info = await step(page, 4);
+  expect(info.enemies.filter((e) => !e.dead).length).toBe(3);
+  await page.keyboard.press('KeyQ');
+  info = await step(page, 2);
+  const first = info.player!.target;
+  expect(first).not.toBe(0);
+  await page.keyboard.press('KeyE');
+  info = await step(page, 2);
+  expect(info.player!.target).not.toBe(0);
+  expect(info.player!.target).not.toBe(first);
+});

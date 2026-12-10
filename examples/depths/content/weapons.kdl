@@ -1,7 +1,10 @@
 // The weapons table (docs/design/E11-first-person-kit.md section 2.1) and how the player's wand looks in hand.
 
 // The player's wand: an instant bolt, heard across the crypt.
-weapon "wand" mode="hitscan" damage=34 range=30 cooldown=0.5 spread=0.6 loudness=18 sound="wand-fire"
+weapon "wand" mode="hitscan" damage=34 range=30 cooldown=0.5 spread=0.6 loudness=18 sound="wand-fire" text="weapon-wand"
+// The ember staff, carried as a second weapon: a short spray of sparks with few charges (2 or Q switches to it).
+weapon "ember" mode="hitscan" damage=14 range=12 cooldown=0.9 pellets=5 spread=14 ammo=8 loudness=22 sound="ember-cast" \
+    text="weapon-ember" ready=0.4
 // Ghouls claw at arm's length.
 weapon "claws" mode="hitscan" damage=8 range=1.7 cooldown=0.9 sound="claw"
 
@@ -19,5 +22,21 @@ weapon-view "wand" kick=0.07 bob=0.018 {
     part "sphere" color="#9fe0ff" glow=#true {
         size 0.08 0.08 0.08
         at 0 0 -0.3
+    }
+}
+
+weapon-view "ember" kick=0.12 bob=0.02 {
+    offset 0.3 -0.32 -0.6
+    part "cylinder" color="#3a2a1e" {
+        size 0.04 0.62 0.04
+        turn 90 0 0
+    }
+    part "box" color="#5a4030" {
+        size 0.1 0.04 0.06
+        at 0 0 -0.26
+    }
+    part "sphere" color="#ff8a3a" glow=#true {
+        size 0.1 0.1 0.1
+        at 0 0 -0.34
     }
 }

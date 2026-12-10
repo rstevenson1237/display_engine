@@ -7,14 +7,20 @@ import { Transform, type Entity, type World } from '../core/index.ts';
 import { forwardOf, rightOf, type ClientPlugin, type Engine } from '../render/index.ts';
 import { type InputPlugin } from '../input/index.ts';
 import { alive } from '../kit-common/sim/index.ts';
-import { TpsAttack, TpsJump, TpsLock, TpsMove, TpsPlayer } from './sim/index.ts';
+import { TpsAttack, TpsDodge, TpsJump, TpsLock, TpsMove, TpsPlayer } from './sim/index.ts';
 
 export interface TpsControlsOptions {
-  /** Action and axis names. Defaults: `move`, `attack`, `lock`, `jump`. */
+  /**
+   * Action and axis names. Defaults: `move`, `attack`, `lock`, `jump`, `dodge`, and `lock-next` and `lock-last`, which
+   * move a held lock to the next target right or left.
+   */
   move?: string;
   attack?: string;
   lock?: string;
   jump?: string;
+  dodge?: string;
+  lockNext?: string;
+  lockLast?: string;
   /** The player number whose body the camera follows. Default 0. */
   player?: number;
   /** Metres above the target's feet the camera keeps in view. Default 1. */
@@ -35,7 +41,10 @@ export function findTpsPlayer(world: World, player = 0): Entity {
 }
 
 export function tpsControls(input: InputPlugin, options: TpsControlsOptions = {}): TpsControls {
-  const names = { move: 'move', attack: 'attack', lock: 'lock', jump: 'jump', ...options };
+  const names = {
+    move: 'move', attack: 'attack', lock: 'lock', jump: 'jump', dodge: 'dodge', lockNext: 'lock-next',
+    lockLast: 'lock-last', ...options,
+  };
   const number = options.player ?? 0;
   const lift = options.lockHeight ?? 1;
   let engine: Engine | undefined;
@@ -75,6 +84,9 @@ export function tpsControls(input: InputPlugin, options: TpsControlsOptions = {}
           if (input.justPressed(names.jump)) e.sim.send(TpsJump, {}, { player: number });
           if (input.justPressed(names.attack)) e.sim.send(TpsAttack, {}, { player: number });
           if (input.justPressed(names.lock)) e.sim.send(TpsLock, { yaw: e.cameras.yaw }, { player: number });
+          else if (input.justPressed(names.lockNext)) e.sim.send(TpsLock, { yaw: e.cameras.yaw, step: 1 }, { player: number });
+          else if (input.justPressed(names.lockLast)) e.sim.send(TpsLock, { yaw: e.cameras.yaw, step: -1 }, { player: number });
+          if (input.justPressed(names.dodge)) e.sim.send(TpsDodge, { x, z }, { player: number });
           // Keep the locked target in view, at its drawn place.
           const target = e.world.get(player, TpsPlayer)!.target;
           if (target === 0 || !alive(e.world, target)) { e.cameras.lockOn(null); return; }

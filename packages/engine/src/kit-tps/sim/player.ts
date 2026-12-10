@@ -4,10 +4,10 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineSystem, sameAtan2, sameHypot, setYaw, t, Transform, wrapAngle as wrap, type Entity, type World,
+  defineCommand, defineComponent, defineEvent, defineSystem, sameAtan2, sameCos, sameHypot, sameSin, setYaw, t, Transform, wrapAngle as wrap, type Entity, type World,
 } from '../../core/index.ts';
 import { CharacterBody } from '../../physics/index.ts';
-import { alive, Died, Health, hostile, PlayerDied } from '../../kit-common/sim/index.ts';
+import { alive, Died, guard, Health, hostile, PlayerDied } from '../../kit-common/sim/index.ts';
 import { headingOf, headingTo, Melee, meleeAttack } from './melee.ts';
 
 const deg = (d: number): number => (d * Math.PI) / 180;
@@ -32,6 +32,17 @@ export const TpsPlayer = defineComponent('TpsPlayer', {
   facing: t.angle(0).state(),
   placed: t.bool(false).state(),
   target: t.entity(),
+  /** A dodge (kit review, 2026-12-10): metres a second, seconds it lasts, seconds of no damage, and the rest after. */
+  dodgeSpeed: t.num(9),
+  dodgeTime: t.num(0.35),
+  dodgeGuard: t.num(0.3),
+  dodgeRest: t.num(0.5),
+  /** Seconds left in the dodge under way, and its direction. */
+  dodging: t.num(0).state(),
+  dodgeX: t.num(0).state(),
+  dodgeZ: t.num(0).state(),
+  /** Seconds before it can dodge again. */
+  rest: t.num(0).state(),
 });
 
 /** A walking direction on the ground in world space, length at most 1, sent when it changes. */
@@ -39,8 +50,16 @@ export const TpsMove = defineCommand('tps-move', { x: t.num(0), z: t.num(0) });
 export const TpsJump = defineCommand('tps-jump', {});
 /** Swings at what the player faces, or at its locked target. */
 export const TpsAttack = defineCommand('tps-attack', {});
-/** Locks the hostile nearest the camera's aim (yaw 0 looks along -z), or lets go of the one locked. */
-export const TpsLock = defineCommand('tps-lock', { yaw: t.angle(0) });
+/**
+ * Locks the hostile nearest the camera's aim (yaw 0 looks along -z), or lets go of the one locked. With `step` +1 or
+ * -1 while locked, moves the lock to the next target to the right or left of the one held, as the camera sees them.
+ */
+export const TpsLock = defineCommand('tps-lock', { yaw: t.angle(0), step: t.int(0) });
+/** Dodges along a ground direction in world space; with none, steps back from the way it faces. */
+export const TpsDodge = defineCommand('tps-dodge', { x: t.num(0), z: t.num(0) });
+
+/** The player started a dodge: for sounds and animation. */
+export const Dodged = defineEvent('dodged', { entity: t.entity() });
 
 const dead = (world: World, e: Entity): boolean => world.get(e, Health)?.dead === true;
 
@@ -77,12 +96,37 @@ export function lockTarget(world: World, player: Entity, yaw?: number): Entity {
   return best;
 }
 
+/**
+ * The next hostile to the right (`step` +1) or left (-1) of the locked one, as a camera at `yaw` sees them, wrapping
+ * round. The locked one when it is the only one; 0 when nothing is locked.
+ */
+export function switchTarget(world: World, player: Entity, yaw: number, step: number): Entity {
+  const p = world.get(player, TpsPlayer);
+  if (p === undefined || p.target === 0 || !alive(world, p.target)) return 0;
+  const at = world.get(player, Transform)!.position;
+  // Angle from the aim: a target to the camera's right has a smaller one.
+  const angle = (q: Vector3): number => wrap(headingTo(at, q) - (yaw + Math.PI));
+  const now = angle(world.get(p.target, Transform)!.position);
+  const others = candidates(world, player, p.lockRange).filter((c) => c.e !== p.target)
+    .map((c) => ({ e: c.e, a: angle(c.p) }));
+  if (others.length === 0) return p.target;
+  const right = step > 0;
+  const ahead = others.filter((o) => (right ? o.a < now : o.a > now));
+  const pool = ahead.length > 0 ? ahead : others;
+  // The nearest in angle on that side; with none there, wrap round to the farthest on the other side.
+  const pick = right
+    ? pool.reduce((b, o) => (o.a > b.a || (o.a === b.a && o.e < b.e) ? o : b))
+    : pool.reduce((b, o) => (o.a < b.a || (o.a === b.a && o.e < b.e) ? o : b));
+  return pick.e;
+}
+
 export const tpsMoveSystem = defineSystem({
   name: 'tps-move',
   stage: 'step',
   run(world, dt) {
     const moves = world.commands(TpsMove);
     const jumps = world.commands(TpsJump);
+    const dodges = world.commands(TpsDodge);
     for (const e of world.query(TpsPlayer, CharacterBody, Transform)) {
       const p = world.get(e, TpsPlayer)!;
       const body = world.get(e, CharacterBody)!;
@@ -95,10 +139,30 @@ export const tpsMoveSystem = defineSystem({
         p.dirX = c.data.x * k;
         p.dirZ = c.data.z * k;
       }
-      if (dead(world, e)) { body.move.set(0, 0, 0); continue; }
+      if (dead(world, e)) { body.move.set(0, 0, 0); p.dodging = 0; continue; }
       const m = world.get(e, Melee);
       const swinging = m !== undefined && m.swing >= 0;
       const stunned = m !== undefined && m.stun > 0;
+      if (p.rest > 0) p.rest = Math.max(0, p.rest - dt);
+      const dodge = dodges.find((c) => c.player === p.player);
+      if (dodge !== undefined && p.dodging <= 0 && p.rest <= 0 && !swinging && !stunned && body.grounded) {
+        const length = sameHypot(dodge.data.x, dodge.data.z);
+        // No direction: straight back from the way it faces.
+        const x = length > 0 ? dodge.data.x / length : -sameSin(p.facing);
+        const z = length > 0 ? dodge.data.z / length : -sameCos(p.facing);
+        p.dodgeX = x;
+        p.dodgeZ = z;
+        p.dodging = p.dodgeTime;
+        p.rest = p.dodgeTime + p.dodgeRest;
+        guard(world, e, p.dodgeGuard);
+        world.emit(Dodged, { entity: e });
+      }
+      if (p.dodging > 0) {
+        p.dodging = Math.max(0, p.dodging - dt);
+        body.move.set(p.dodgeX * p.dodgeSpeed, 0, p.dodgeZ * p.dodgeSpeed);
+        setYaw(tr.rotation, p.facing);
+        continue;
+      }
       const speed = stunned ? 0 : p.speed * (swinging ? p.swingSpeed : 1);
       body.move.set(p.dirX * speed, 0, p.dirZ * speed);
       if (!swinging && !stunned && jumps.some((c) => c.player === p.player) && body.grounded) body.jump = true;
@@ -128,7 +192,11 @@ export const tpsActionsSystem = defineSystem({
       const p = world.get(e, TpsPlayer)!;
       if (dead(world, e)) continue;
       const lock = locks.find((c) => c.player === p.player);
-      if (lock !== undefined) p.target = p.target !== 0 ? 0 : lockTarget(world, e, lock.data.yaw);
+      if (lock !== undefined) {
+        if (lock.data.step !== 0 && p.target !== 0) p.target = switchTarget(world, e, lock.data.yaw, lock.data.step);
+        else if (lock.data.step !== 0) p.target = lockTarget(world, e, lock.data.yaw);
+        else p.target = p.target !== 0 ? 0 : lockTarget(world, e, lock.data.yaw);
+      }
       if (!attacks.some((c) => c.player === p.player)) continue;
       // A locked player swings straight at its target.
       if (p.target !== 0 && alive(world, p.target)) {

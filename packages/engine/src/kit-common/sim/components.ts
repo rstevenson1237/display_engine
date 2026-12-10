@@ -11,6 +11,8 @@ export const Health = defineComponent('Health', {
   linger: t.num(-1),
   dead: t.bool(false).state(),
   left: t.num(0).state(),
+  /** Seconds left in which damage does nothing, as a dodge gives (kit review, 2026-12-10). */
+  guard: t.num(0).state(),
 });
 
 /** The side an entity is on. Weapons do not hurt their own team. */
@@ -26,6 +28,20 @@ export const Armed = defineComponent('Armed', {
   wait: t.num(0).state(),
   shots: t.int(0).state(),
 });
+
+/**
+ * The weapons a shooter carries beyond the one in hand (kit review, 2026-12-10). `armed` holds the weapon in hand;
+ * `switchWeapon` swaps it for a carried one, keeping each weapon's shots, and a weapon pickup adds to what is carried.
+ */
+export const Arsenal = defineComponent('Arsenal', {
+  /** Weapons carried from the start, besides the one `armed` holds. */
+  weapons: t.list(t.ref('weapon'), { each: 'carries' }),
+  /** Every weapon carried, in order, the one in hand included; filled on first use. */
+  carried: t.list(t.str()).state(),
+  /** Shots left for each carried weapon, as `armed.ammo` counts them (-1: not read yet). */
+  ammo: t.list(t.int()).state(),
+  filled: t.bool(false).state(),
+}, { args: ['weapons'] });
 
 /** A moving shot. The weapon that fired it gives its damage; `radius` 0 sweeps a ray, above 0 a sphere. */
 export const Projectile = defineComponent('Projectile', {
@@ -106,6 +122,10 @@ export const WeaponKind = defineKind('weapon', {
   /** Metres away the shot is heard; 0 is silent. */
   loudness: t.num(0),
   sound: t.ref('cue', ''),
+  /** Seconds after switching to it before it fires. */
+  ready: t.num(0.3),
+  /** Its name for the HUD. */
+  text: t.ref('text', ''),
 });
 
 export const Damaged = defineEvent('damaged', { entity: t.entity(), source: t.entity(), amount: t.num(), hp: t.num() });
@@ -117,9 +137,11 @@ export const ZoneEntered = defineEvent('zone-entered', { zone: t.str(), entity: 
 export const DoorOpened = defineEvent('door-opened', { door: t.entity(), by: t.entity() });
 export const DoorLocked = defineEvent('door-locked', { door: t.entity(), by: t.entity(), item: t.str() });
 export const Spawned = defineEvent('spawned', { spawner: t.entity(), entity: t.entity() });
+/** A shooter took another weapon in hand. */
+export const WeaponSwitched = defineEvent('weapon-switched', { entity: t.entity(), weapon: t.str() });
 /** A player's health reached 0. Raised by the kit that owns the player (kit-fps, kit-tps). */
 export const PlayerDied = defineEvent('player-died', { entity: t.entity() });
 
-export const KIT_COMMON_COMPONENTS = [Health, Team, Armed, Projectile, Collector, Pickup, Zone, Door, Spawner, WorldLabel];
+export const KIT_COMMON_COMPONENTS = [Health, Team, Armed, Arsenal, Projectile, Collector, Pickup, Zone, Door, Spawner, WorldLabel];
 export const KIT_COMMON_EVENTS = [Damaged, Died, Shot, PickedUp, ZoneEntered, DoorOpened, DoorLocked, Spawned,
-  PlayerDied];
+  PlayerDied, WeaponSwitched];

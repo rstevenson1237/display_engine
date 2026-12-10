@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "d53be706cc60d818",
+  "hash": "f5d323684cd88eb3",
   "kinds": {
     "action": {
       "back": {
@@ -2588,9 +2588,11 @@
         "pellets": 1,
         "projectile": "",
         "range": 1.7,
+        "ready": 0.3,
         "sound": "claw",
         "speed": 10,
-        "spread": 0
+        "spread": 0,
+        "text": ""
       },
       "ember": {
         "ammo": -1,
@@ -2601,9 +2603,11 @@
         "pellets": 1,
         "projectile": "ember",
         "range": 11,
+        "ready": 0.3,
         "sound": "ember-cast",
         "speed": 9,
-        "spread": 0.03490658503988659
+        "spread": 0.03490658503988659,
+        "text": ""
       },
       "wand": {
         "ammo": -1,
@@ -2614,9 +2618,11 @@
         "pellets": 1,
         "projectile": "",
         "range": 30,
+        "ready": 0.3,
         "sound": "wand-fire",
         "speed": 10,
-        "spread": 0.010471975511965976
+        "spread": 0.010471975511965976,
+        "text": ""
       }
     },
     "weapon-view": {

@@ -23,10 +23,26 @@ export const AUDIO_CONTENT = fileURLToPath(new URL('../../../content-audio', imp
 
 /**
  * The prefab library (docs/design/E12-levels-from-maps.md section 2.3): `solid`, `trigger`, `door`, `door-locked`,
- * `kit-door`, `kit-door-locked`, `exit` and `marker`. A game that lists `kitCommonContent` may list this layer after
+ * `kit-door`, `kit-door-locked`, `exit`, `marker` and `waves`. A game that lists `kitCommonContent` may list this layer after
  * `ENGINE_CONTENT`.
  */
 export const KIT_COMMON_CONTENT = fileURLToPath(new URL('../../../content-kit-common', import.meta.url));
+
+/**
+ * The first-person kit's defaults (kit review, 2026-12-10): the `play` and `menu` input contexts, every action
+ * `fpsControls` reads by its default name, the menu actions, and the `eyes` rig. Needs `inputContent`, `scenePlugin`
+ * and `kitFpsContent`. A game lists it after `ENGINE_CONTENT` and replaces any record by id.
+ */
+export const KIT_FPS_CONTENT = fileURLToPath(new URL('../../../content-kit-fps', import.meta.url));
+
+/** The third-person kit's defaults: as `KIT_FPS_CONTENT`, for `tpsControls`, with the `follow` rig. */
+export const KIT_TPS_CONTENT = fileURLToPath(new URL('../../../content-kit-tps', import.meta.url));
+
+/**
+ * The strategy kit's defaults: as `KIT_FPS_CONTENT`, for `rtsControls`, with the `overview` rig and the "default"
+ * `rts-settings`, `rts-controls` and `rts-view`.
+ */
+export const KIT_RTS_CONTENT = fileURLToPath(new URL('../../../content-kit-rts', import.meta.url));
 
 /** A game's content set-up: its `content.config.ts` exports one of these as default. */
 export interface ContentConfig {

@@ -52,6 +52,7 @@ screen "controls" title="controls-title" {
     item "binding" text="action-fire" target="fire"
     item "binding" text="action-use" target="use"
     item "binding" text="action-jump" target="jump"
+    item "binding" text="action-weapon-next" target="weapon-next"
     item "binding" text="action-pause" target="pause"
     item "button" text="controls-reset" do="reset-bindings"
     item "button" text="common-back" do="back"
