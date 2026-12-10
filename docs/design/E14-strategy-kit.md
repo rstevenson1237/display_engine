@@ -102,7 +102,7 @@ A prefab's `team` names its side. Spawned units take their producer's team; buil
 
 | Command | Fields | Does |
 |---|---|---|
-| `rts-order` | `units` list, `order` (`move`, `attack-move`, `attack`, `gather`, `stop`, `hold`, `rally`), `x`, `z`, `target` entity, `queue` | the order for each unit the player's side owns; `rally` sets each listed producer's rally point |
+| `rts-order` | `units` list, `order` (`move`, `attack-move`, `attack`, `gather`, `build` (help with a site), `stop`, `hold`, `rally`), `x`, `z`, `target` entity, `queue` | the order for each unit the player's side owns; `rally` sets each listed producer's rally point |
 | `rts-build` | `units`, `type`, `x`, `z`, `queue` | pays, places a site if the spot is free, sends the builders to it |
 | `rts-train` | `building`, `type` | pays and queues the type if the producer offers it and the limit allows |
 | `rts-cancel` | `building` | drops the last queued type and refunds it |

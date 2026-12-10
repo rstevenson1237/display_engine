@@ -14,7 +14,7 @@ import { rtsSettings, sideOf, teamOfPlayer } from './common.ts';
 import { formationSlots } from './formation.ts';
 import { cancelTraining, placeBuilding, train } from './economy.ts';
 
-export type OrderName = 'move' | 'attack-move' | 'attack' | 'gather' | 'stop' | 'hold' | 'rally';
+export type OrderName = 'move' | 'attack-move' | 'attack' | 'gather' | 'build' | 'stop' | 'hold' | 'rally';
 
 export interface OrderRequest {
   order: OrderName;
@@ -111,6 +111,19 @@ export function orderUnits(world: World, team: string, units: readonly Entity[],
         else movers.push(e);
       }
       if (movers.length > 0) formationOrder(world, movers, 'move', x, z, queue);
+      break;
+    }
+    case 'build': {
+      // Builders help with one of the side's own unfinished sites; the rest walk there.
+      const b = target !== 0 && alive(world, target) && sideOf(world, target) === team ? world.get(target, RtsBuilding) : undefined;
+      const tp = target !== 0 ? world.get(target, Transform)?.position : undefined;
+      const movers: Entity[] = [];
+      for (const e of own) {
+        if (b !== undefined && !b.done && world.get(e, Builder)?.types.includes(b.type) === true) {
+          giveOrder(world, e, order({ order: 'build', x: tp!.x, z: tp!.z, target, type: b.type }), queue);
+        } else movers.push(e);
+      }
+      if (movers.length > 0) formationOrder(world, movers, 'move', tp?.x ?? x, tp?.z ?? z, queue);
       break;
     }
     case 'move':

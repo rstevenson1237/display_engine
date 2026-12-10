@@ -4,7 +4,7 @@
 
 export * from './components.ts';
 export {
-  rtsSettings, sideOf, sideEntity, teamOfPlayer, stockOf, typeOf, canAfford, pay, addStock, limitOf, usedLimit, mapOf,
+  rtsSettings, groundAt, sideOf, sideEntity, teamOfPlayer, stockOf, typeOf, canAfford, pay, addStock, limitOf, usedLimit, mapOf,
   halfSize, radiusOf, edgeDistance, edgePoint,
 } from './common.ts';
 export { formationSlots, type FormationUnit, type Slot } from './formation.ts';

@@ -240,7 +240,7 @@ export const Producer = defineComponent('Producer', {
 
 export const RtsOrder = defineCommand('rts-order', {
   units: t.list(t.entity()),
-  order: t.oneOf('move', 'attack-move', 'attack', 'gather', 'stop', 'hold', 'rally'),
+  order: t.oneOf('move', 'attack-move', 'attack', 'gather', 'build', 'stop', 'hold', 'rally'),
   x: t.num(0),
   z: t.num(0),
   target: t.entity(),
