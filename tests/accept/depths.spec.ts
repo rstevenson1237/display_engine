@@ -107,11 +107,12 @@ test('a room of the seeded dungeon, drawn with the generated kit: no gaps betwee
 });
 
 test('the scripted player crosses the dungeon file, the seeded dungeon and the hall; the recording replays', async ({ page, example }) => {
-  test.setTimeout(300_000);
+  // CI's software drawing took from 3 to over 5 minutes here with lamp shadows, so it draws every 8th tick.
+  test.setTimeout(480_000);
   let info = await open(page, example.url, '&bot=1');
   expect(info.level).toBe('file');
   const player = info.player!.entity;
-  info = await stepUntil(page, 4, 4000, 'escaped');
+  info = await stepUntil(page, 8, 4000, 'escaped');
   expect(info.levels).toEqual(['file', 'seeded', 'hall']);
   expect(info.escaped).toBe(true);
   expect(info.died).toBe(false);
