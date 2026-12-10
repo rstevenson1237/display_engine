@@ -59,9 +59,19 @@ export function attachBrowserInput(options: BrowserInputOptions): () => void {
     const name = MOUSE_BUTTONS[e.button];
     if (name !== undefined) devices.keyUp(name);
   };
+  // A context that asks for pointer lock turns with the mouse only while the canvas holds the lock: before the first
+  // click, moving the mouse to the window must not turn the camera. The first move after the lock is taken is dropped,
+  // because some browsers report it as the whole way from where the cursor was. Moves a script sends (`isTrusted`
+  // false), as browser checks do with `mouseLook`, always count, since a headless page cannot hold the lock.
+  let settling = false;
+  const lockchange = (): void => { settling = doc.pointerLockElement === canvas; };
   const mousemove = (e: MouseEvent): void => {
-    devices.mouseMove(e.movementX, e.movementY);
     place(e);
+    if (e.isTrusted && options.wantsPointerLock()) {
+      if (doc.pointerLockElement !== canvas) return;
+      if (settling) { settling = false; return; }
+    }
+    devices.mouseMove(e.movementX, e.movementY);
   };
   const wheel = (e: WheelEvent): void => {
     e.preventDefault();
@@ -82,6 +92,7 @@ export function attachBrowserInput(options: BrowserInputOptions): () => void {
   canvas.addEventListener('contextmenu', contextmenu);
   win.addEventListener('blur', blur);
   doc.addEventListener('visibilitychange', visibility);
+  doc.addEventListener('pointerlockchange', lockchange);
 
   return () => {
     win.removeEventListener('keydown', keydown);
@@ -93,6 +104,7 @@ export function attachBrowserInput(options: BrowserInputOptions): () => void {
     canvas.removeEventListener('contextmenu', contextmenu);
     win.removeEventListener('blur', blur);
     doc.removeEventListener('visibilitychange', visibility);
+    doc.removeEventListener('pointerlockchange', lockchange);
     if (doc.pointerLockElement === canvas) doc.exitPointerLock();
   };
 }

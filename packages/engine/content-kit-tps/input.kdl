@@ -1,6 +1,6 @@
 // The third-person kit's default controls (kit review, 2026-12-10): every action and axis `tpsControls` and the
 // `follow` rig read by their default names, and the menu actions. A game lists this layer after ENGINE_CONTENT and
-// replaces any record by id in its own layer; the names on its controls screen are its own text.
+// replaces any record by id in its own layer; the names its controls screen shows are in text.kdl.
 
 input-context "play" active=#true pointer-lock=#true
 

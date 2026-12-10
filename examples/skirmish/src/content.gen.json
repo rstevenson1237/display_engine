@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "b8e7ec73c63a8679",
+  "hash": "9f121f75b040fddb",
   "kinds": {
     "action": {
       "add": {
@@ -2878,19 +2878,28 @@
   },
   "text": {
     "en": {
+      "action-add": "Add to the selection",
       "action-attack-move": "Attack-move",
       "action-build-barracks": "Build barracks",
       "action-build-tower": "Build a tower",
+      "action-cancel": "Cancel",
+      "action-group-1": "Group 1",
+      "action-group-2": "Group 2",
+      "action-group-3": "Group 3",
+      "action-group-4": "Group 4",
       "action-group-set": "Hold to store a group",
       "action-hold": "Hold position",
       "action-order": "Order",
       "action-pan": "Move the camera",
       "action-pause": "Pause",
+      "action-queue": "Queue the order",
       "action-select": "Select (click or drag)",
       "action-stop": "Stop",
       "action-train-ranger": "Train a ranger",
       "action-train-soldier": "Train a soldier",
       "action-train-worker": "Train a worker",
+      "action-turn": "Turn the camera",
+      "action-zoom": "Zoom",
       "caption-built": "[Construction complete]",
       "caption-trained": "[Unit ready]",
       "card-cost": "{cost}",

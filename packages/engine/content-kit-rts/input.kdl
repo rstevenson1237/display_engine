@@ -2,7 +2,7 @@
 // `overview` rig read by their default names, and the menu actions. The left button selects (click or drag a box),
 // the right button orders, Shift adds and queues, G with a number stores a control group and the number recalls it.
 // Training and building hotkeys are the game's own, named by its `rts-type` records. A game lists this layer after
-// ENGINE_CONTENT and replaces any record by id in its own layer; the names on its controls screen are its own text.
+// ENGINE_CONTENT and replaces any record by id in its own layer; the names its controls screen shows are in text.kdl.
 
 input-context "play" active=#true
 

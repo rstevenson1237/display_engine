@@ -137,6 +137,15 @@ describe('layers (test 11)', () => {
     expect(result.errors).toEqual([]);
     expect(result.content!.kinds['game']!['']).toMatchObject({ title: 'Crypt' });
   });
+
+  it('a later layer\'s language adds to the earlier one, replacing only the texts it names', () => {
+    const result = compileContent([
+      { name: 'kit', files: [{ path: 'kit/en.kdl', text: 'language "en" {\n  text "action-fire" "Fire"\n  text "action-jump" "Jump"\n}\n' }] },
+      { name: 'game', files: [{ path: 'game/en.kdl', text: 'language "en" {\n  text "action-fire" "Cast"\n  text "title" "Crypt"\n}\n' }] },
+    ], [standIns]);
+    expect(result.errors).toEqual([]);
+    expect(result.content!.text['en']).toEqual({ 'action-fire': 'Cast', 'action-jump': 'Jump', title: 'Crypt' });
+  });
 });
 
 describe('languages', () => {

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "a13401696f2aa7bf",
+  "hash": "66120f5216092471",
   "kinds": {
     "action": {
       "attack": {
@@ -2500,8 +2500,10 @@
       "action-lock": "Lock on",
       "action-lock-last": "Next target left",
       "action-lock-next": "Next target right",
+      "action-look": "Look",
       "action-move": "Walk",
       "action-pause": "Pause",
+      "action-zoom": "Zoom",
       "caption-cleared": "[The crowd roars]",
       "caption-horn": "[A horn sounds]",
       "caption-maul": "[A heavy swing]",

@@ -144,8 +144,9 @@ replays a game. A player with `arsenal` carries more weapons (`switchWeapon`, `g
 
 Each kit has a content layer of defaults: `KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` (from
 `display-engine/content/node`) hold the input contexts, the actions the kit's controls read, the menu actions and the
-kit's rig. List it after `ENGINE_CONTENT` (and `KIT_COMMON_CONTENT`) and replace records by id; controls-screen texts
-stay the game's. Waves are kit-common: `wave` records (with `set`), `wave-gate` entities and a `waves` entity.
+kit's rig, and English names for its actions (`action-<name>`). List it after `ENGINE_CONTENT` (and
+`KIT_COMMON_CONTENT`) and replace records by id. A `language` is the one record that merges across layers: the game's
+`language "en"` adds texts and rewords only the ids it names. Waves are kit-common: `wave` records (with `set`), `wave-gate` entities and a `waves` entity.
 
 ## Levels from maps and scenes
 

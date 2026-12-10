@@ -242,6 +242,11 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   let last = -1;
   let accumulator = 0;
   let paused = false;
+  /**
+   * Set when a level loads, until a tick runs. Physics builds a new level's bodies in its first step, so a frame drawn
+   * before any tick has nothing for camera collision to hit; the animation loop runs that tick at once instead.
+   */
+  let tickOwed = false;
   let stopAt: number | null = null;
   /** Ticks the host may run now, at most `n`. */
   const allowed = (n: number): number => (paused ? 0 : stopAt === null ? n : Math.max(0, Math.min(n, stopAt - world.tick)));
@@ -397,7 +402,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       sim.tick();
       blender.capture(world, views.entities);
     }
-    if (n > 0) followLevel();
+    if (n > 0) { followLevel(); tickOwed = false; }
     timings.ticks = performance.now() - start;
     // Outside the timing: a checkpoint hashes the whole game every two seconds of ticks.
     if (n > 0) recorder.afterTicks();
@@ -459,6 +464,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     }
     if (n === MAX_TICKS_PER_FRAME) accumulator = Math.min(accumulator, world.dt);
     if (paused) { n = 0; accumulator = 0; }
+    else if (tickOwed && n === 0) { n = 1; accumulator = 0; }
     frameStart(seconds);
     const run = allowed(n);
     if (run < n) accumulator = 0;
@@ -537,6 +543,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       simLoadLevel(world, id);
       await swapLevel(id, group, done, onProgress);
       recorder.mark();
+      tickOwed = true;
       for (const part of parts) part.levelLoaded?.(id);
     },
 

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "5e15d52e5b98d056",
+  "hash": "d3300627a5037744",
   "kinds": {
     "action": {
       "back": {
@@ -3561,9 +3561,15 @@
     "en": {
       "action-fire": "Cast",
       "action-jump": "Jump",
+      "action-look": "Look",
       "action-move": "Walk",
       "action-pause": "Pause",
       "action-use": "Use",
+      "action-weapon-1": "First weapon",
+      "action-weapon-2": "Second weapon",
+      "action-weapon-3": "Third weapon",
+      "action-weapon-4": "Fourth weapon",
+      "action-weapon-last": "Last weapon",
       "action-weapon-next": "Next weapon",
       "caption-door": "[Stone grinds open]",
       "caption-exit": "[Fresh air]",
