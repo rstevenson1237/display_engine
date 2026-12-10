@@ -119,7 +119,7 @@ test('the effects volume setting changes the output on its bus (volume)', async 
   await setting(page, 'volume-music', 0);
   await enterRoom(page);
   await setting(page, 'volume-effects', 0);
-  // The bus ramps to the new volume on the audio clock, as \`loudness\` below waits for: give it that time before the
+  // The bus ramps to the new volume on the audio clock, as `loudness` below waits for: give it that time before the
   // landing thud and the chime play, or under load they start while the bus is still loud.
   await page.waitForTimeout(100);
   const info = await walkOntoPad(page);
