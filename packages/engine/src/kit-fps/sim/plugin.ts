@@ -6,14 +6,12 @@ import { FpsEnemy, fpsEnemyAlarmSystem, fpsEnemyMachine } from './enemy.ts';
 import { WeaponViewKind } from './kinds.ts';
 import {
   FpsFire, FpsJump, FpsMove, FpsPlayer, FpsUse, fpsActionsSystem, fpsDeathsSystem, fpsMoveSystem, fpsNoiseSystem,
-  PlayerDied,
 } from './player.ts';
 
 export const kitFpsContent: Plugin = {
   name: 'kit-fps',
   components: [FpsPlayer, FpsEnemy],
   commands: [FpsMove, FpsJump, FpsFire, FpsUse],
-  events: [PlayerDied],
   kinds: [WeaponViewKind],
 };
 

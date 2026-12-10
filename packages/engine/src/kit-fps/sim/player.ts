@@ -4,13 +4,15 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineEvent, defineSystem, t, Transform, type Entity, type World,
+  defineCommand, defineComponent, defineSystem, t, Transform, type Entity, type World,
 } from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { FirstPersonCameraKind } from '../../scene/index.ts';
 import { CharacterBody, physicsOf } from '../../physics/index.ts';
 import { makeNoise } from '../../ai/index.ts';
-import { Died, Door, fireWeapon, Health, openDoor, Shot, weaponOf } from '../../kit-common/sim/index.ts';
+import { Died, Door, fireWeapon, Health, openDoor, PlayerDied, Shot, weaponOf } from '../../kit-common/sim/index.ts';
+
+export { PlayerDied };
 
 /** The player's body: its camera rig, walking speed and how far `use` reaches. */
 export const FpsPlayer = defineComponent('FpsPlayer', {
@@ -31,8 +33,6 @@ export const FpsFire = defineCommand('fps-fire', { yaw: t.angle(0), pitch: t.ang
 /** Uses what the aim falls on within reach, such as a door. */
 export const FpsUse = defineCommand('fps-use', { yaw: t.angle(0), pitch: t.angle(0) });
 
-/** The player's health reached 0. */
-export const PlayerDied = defineEvent('player-died', { entity: t.entity() });
 
 const UP = new Vector3(0, 1, 0);
 const eye = new Vector3();

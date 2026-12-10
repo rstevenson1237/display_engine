@@ -3,7 +3,7 @@
 
 export {
   Health, Team, Armed, Projectile, Collector, Pickup, Zone, Door, Spawner, WorldLabel, WeaponKind, Damaged, Died, Shot,
-  PickedUp, ZoneEntered, DoorOpened, DoorLocked, Spawned, KIT_COMMON_COMPONENTS, KIT_COMMON_EVENTS,
+  PickedUp, ZoneEntered, DoorOpened, DoorLocked, Spawned, PlayerDied, KIT_COMMON_COMPONENTS, KIT_COMMON_EVENTS,
 } from './components.ts';
 export { damage, heal, hostile, alive, corpsesSystem } from './health.ts';
 export { fireWeapon, weaponOf, ammoOf, weaponsSystem, projectilesSystem } from './weapons.ts';
