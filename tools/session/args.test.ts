@@ -23,6 +23,12 @@ describe('parseCommand', () => {
     expect(parseCommand(['content', '--build'])).toEqual({ name: 'content', build: true });
   });
 
+  it('reads replay', () => {
+    expect(parseCommand(['replay', 'x.json'])).toEqual({ name: 'replay', bundle: 'x.json', example: undefined });
+    expect(parseCommand(['replay', 'x.json', '--example', 'crypt'])).toEqual({ name: 'replay', bundle: 'x.json', example: 'crypt' });
+    expect(() => parseCommand(['replay'])).toThrow(UsageError);
+  });
+
   it('reads checks', () => {
     expect(parseCommand(['checks'])).toEqual({ name: 'checks', skipAccept: false });
     expect(parseCommand(['checks', '--skip-accept'])).toEqual({ name: 'checks', skipAccept: true });

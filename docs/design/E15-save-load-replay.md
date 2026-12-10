@@ -182,8 +182,8 @@ skirmish) keep their current functions and add `HEADLESS`; the three slices gain
 ```ts
 const saves = saveSlots({ game: 'crypt', storage? });  // a ClientPlugin; storage defaults to localStorage
 saves.list(): SlotInfo[]                 // { slot, label, level, tick, content, sameContent }
-saves.save(slot, label?): SlotInfo       // between ticks
-saves.load(slot): Promise<RestoreReport> // via engine.restore; throws on an empty slot
+saves.saveGame(slot, label?): SlotInfo   // between ticks; not `save`, which plugins use for outside state
+saves.loadGame(slot): Promise<RestoreReport> // via engine.restore; throws on an empty slot
 saves.has(slot), saves.remove(slot), saves.read(slot): SaveFile | undefined
 ```
 
@@ -254,7 +254,7 @@ not.
 
 ## 7. Not in this phase
 
-- Cloud saves, save thumbnails, autosave on a timer (a game can call `saves.save('auto')` from a rule's event).
+- Cloud saves, save thumbnails, autosave on a timer (a game can call `saves.saveGame('auto')` when an event arrives).
 - Replays that seek backwards or play faster than real time in the page (the command line plays at full speed).
 - Migrating KDL content files when a kind's schema changes: content is compiled from source, so a schema change is
   fixed in the source and caught by `content:check`.

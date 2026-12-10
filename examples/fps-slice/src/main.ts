@@ -5,11 +5,14 @@
 import { ENGINE_VERSION, Transform } from 'display-engine/core';
 import { findByName, type CompiledContent, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
+import { saveSlots } from 'display-engine/save';
+import { replayPanel, saveCheckHooks } from 'display-engine/debug';
 import { createEngine, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { physicsOf, physicsPlugin } from 'display-engine/physics';
 import { controlsPlugin } from './controls.ts';
 import { content } from './content.gen.ts';
+import { HEADLESS } from './headless.ts';
 import { Cleared, game, Shooter, Shot, Target } from './sim/game.ts';
 
 interface TestHook {
@@ -24,6 +27,9 @@ const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warning
 
 const manual = new URLSearchParams(location.search).get('loop') === 'manual';
 const input = inputPlugin();
+const saves = saveSlots({ game: HEADLESS.id });
+const panel = replayPanel({ game: HEADLESS.id });
+
 const controls = controlsPlugin(input);
 const r = (n: number): number => Math.round(n * 1000) / 1000;
 const xyz = (v: { x: number; y: number; z: number }): number[] => [r(v.x), r(v.y), r(v.z)];
@@ -63,8 +69,8 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, game, input, controls],
-    seed: 1,
+    plugins: [scenePlugin, saves, panel, physics, game, input, controls],
+    seed: HEADLESS.seed,
     loop: manual ? 'manual' : 'auto',
     warn: (m) => { hook.warnings!.push(m); console.warn(m); },
   });
@@ -77,6 +83,7 @@ async function start(): Promise<void> {
     engine.advance(ticks, alpha);
     report(engine);
   };
+  Object.assign(hook, saveCheckHooks(engine, saves, panel));
   if (import.meta.hot) {
     import.meta.hot.on('display-engine:content', (data: CompiledContent) => {
       if (reloadContent(engine.sim, data).needsPageReload) location.reload();

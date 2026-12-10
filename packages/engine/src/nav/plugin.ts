@@ -3,7 +3,7 @@
 
 import { Vector3 } from 'three';
 import {
-  createData, defineResource, defineSystem, Origin, sameAtan2, sameCos, sameHypot, sameSin, setYaw, t, Transform, type Entity, type Plugin, type Sim, type World,
+  createData, defineResource, defineSystem, fnv64, Origin, sameAtan2, sameCos, sameHypot, sameSin, setYaw, t, Transform, type Entity, type Plugin, type Sim, type World,
 } from '../core/index.ts';
 import { ContentRef, defineAction } from '../content/index.ts';
 import { DungeonMap, dungeonPlan, Grounds } from '../procgen/gen/index.ts';
@@ -55,18 +55,30 @@ export class NavState {
     return undefined;
   }
 
+  /** What a bake depends on: the solids, the areas, dungeon maps and terrain. */
+  #keyOf(world: World, list = solids(world, this.ctx)): string {
+    const terrains = this.ctx.hasTerrain ? [...world.resource(Grounds).keys()].join(',') : '';
+    const dungeons = this.ctx.hasTerrain ? world.query(DungeonMap).entities().filter((e) => world.get(e, DungeonMap)!.navCell > 0) : [];
+    return `${solidsKey(list)}#${world.query(NavGridArea).entities().join(',')}#${dungeons.join(',')}`
+      + `#${world.query(NavMeshArea).entities().join(',')}#${terrains}`;
+  }
+
+  /** True when the world's areas and solids are the ones the last bake saved in `NavVersions`. */
+  bakedNow(world: World): boolean {
+    return world.resource(NavVersions).baked === fnv64(this.#keyOf(world));
+  }
+
   /** Bakes every area now if anything changed. Systems call it; tests may too. */
   bake(world: World): void {
     const list = solids(world, this.ctx);
-    const terrains = this.ctx.hasTerrain ? [...world.resource(Grounds).keys()].join(',') : '';
-    const dungeons = this.ctx.hasTerrain ? world.query(DungeonMap).entities().filter((e) => world.get(e, DungeonMap)!.navCell > 0) : [];
-    const key = `${solidsKey(list)}#${world.query(NavGridArea).entities().join(',')}#${dungeons.join(',')}`
-      + `#${world.query(NavMeshArea).entities().join(',')}#${terrains}`;
+    const key = this.#keyOf(world, list);
     if (!this.dirty && key === this.#key) return;
+    const dungeons = this.ctx.hasTerrain ? world.query(DungeonMap).entities().filter((e) => world.get(e, DungeonMap)!.navCell > 0) : [];
     this.dirty = false;
     this.#key = key;
     // Fresh grids start at version 0, so the saved versions start over too.
     world.resource(NavVersions).grids = [];
+    world.resource(NavVersions).baked = fnv64(key);
     for (const g of this.grids.values()) this.flows.forget(g);
     this.grids.clear();
     for (const m of this.meshes.values()) m.dispose();
@@ -169,6 +181,12 @@ export const navBakeSystem = defineSystem({
  */
 export const NavVersions = defineResource('NavVersions', {
   grids: t.list(t.struct({ area: t.entity(), version: t.int(0) })),
+  /**
+   * The hash of what the last bake depended on. A game saved after its areas or solids changed but before the next
+   * bake, as a replay that starts as a level loads is, bakes in its first tick after a restore too, as the unbroken run
+   * did (E15).
+   */
+  baked: t.str('').state(),
 });
 
 /** Marks the cells each obstacle covers; with `bump`, a grid whose cover changed counts a new version. */
@@ -529,6 +547,7 @@ export async function navPlugin(): Promise<NavPlugin> {
       nav.flows.clear();
       const versions = sim.world.resource(NavVersions).grids.map((r) => ({ ...r }));
       nav.dirty = true;
+      if (!nav.bakedNow(sim.world)) return;
       nav.bake(sim.world);
       sim.world.resource(NavVersions).grids = versions;
       // The obstacles as they stood, and each grid's version as saved, so no agent sees a change that did not happen.

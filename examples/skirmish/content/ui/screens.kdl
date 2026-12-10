@@ -13,6 +13,8 @@ screen "main" title="main-title" {
 
 screen "pause" title="pause-title" {
     item "button" text="pause-resume" do="resume"
+    item "button" text="pause-save" do="save" target="quick"
+    item "button" text="pause-load" do="load" target="quick"
     item "button" text="main-settings" do="open" target="settings"
     item "button" text="main-controls" do="open" target="controls"
     item "button" text="pause-quit" do="menu"

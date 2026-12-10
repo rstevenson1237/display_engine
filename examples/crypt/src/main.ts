@@ -5,6 +5,8 @@
 import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
 import { findByName, type CompiledContent, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
+import { saveSlots } from 'display-engine/save';
+import { replayPanel, saveCheckHooks } from 'display-engine/debug';
 import { createEngine, type ClientPlugin, type Engine, type RigState } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { physicsOf, physicsPlugin } from 'display-engine/physics';
@@ -19,7 +21,7 @@ import { findPlayer, fpsControls, fpsHud, FpsEnemy, kitFps, PlayerDied, weaponVi
 import { content } from './content.gen.ts';
 import { crypt, Escaped } from './sim/game.ts';
 import { CryptBot, type Send } from './bot.ts';
-import { replayHash, SEED } from './headless.ts';
+import { HEADLESS, replayHash, SEED } from './headless.ts';
 
 interface TestHook {
   ready: boolean;
@@ -42,7 +44,9 @@ const menus = params.get('menus') === null ? !manual : params.get('menus') === '
 const withBot = params.get('bot') === '1';
 
 const input = inputPlugin();
-const ui = uiPlugin({ input });
+const saves = saveSlots({ game: HEADLESS.id });
+const panel = replayPanel({ game: HEADLESS.id });
+const ui = uiPlugin({ input, saves });
 const audio = audioPlugin({ ui });
 const controls = fpsControls(input);
 const labels = worldLabels({ ui });
@@ -139,7 +143,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, physics, nav, ai, kitCommon, kitFps, crypt, input, follow, controls, botDriver, hud, ui,
+    plugins: [scenePlugin, saves, panel, physics, nav, ai, kitCommon, kitFps, crypt, input, follow, controls, botDriver, hud, ui,
       labels, audio, weaponSounds(audio), weapon],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -164,6 +168,7 @@ async function start(): Promise<void> {
     engine.advance(ticks, alpha);
     report(engine);
   };
+  Object.assign(hook, saveCheckHooks(engine, saves, panel));
   hook.recording = () => ({ tick: engine.world.tick, hash: engine.sim.hash(), records: engine.sim.recording() });
   hook.replay = () => replayHash(engine.sim.recording(), engine.world.tick);
   if (import.meta.hot) {

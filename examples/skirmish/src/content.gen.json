@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "dedb1bab6d9e02c1",
+  "hash": "0a4561df7d052dbb",
   "kinds": {
     "action": {
       "add": {
@@ -2425,6 +2425,18 @@
             "type": "button"
           },
           {
+            "do": "save",
+            "target": "quick",
+            "text": "pause-save",
+            "type": "button"
+          },
+          {
+            "do": "load",
+            "target": "quick",
+            "text": "pause-load",
+            "type": "button"
+          },
+          {
             "do": "open",
             "target": "settings",
             "text": "main-settings",
@@ -2692,6 +2704,7 @@
       "hud-selected": "{selected-name}",
       "hud-stock": "Crystal {crystal}",
       "hud-units": "Units {units} / {limit}",
+      "load-failed": "Not loaded: {reason}",
       "loading-title": "Surveying the valley",
       "lost-body": "Your last building has fallen.",
       "lost-title": "Defeat",
@@ -2700,13 +2713,17 @@
       "main-settings": "Settings",
       "main-story": "Gather crystal, raise barracks and train an army. Destroy every building the red side holds before it destroys yours.",
       "main-title": "Skirmish",
+      "pause-load": "Load game",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
+      "pause-save": "Save game",
       "pause-title": "Paused",
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
       "res-crystal": "Crystal",
+      "save-done": "Game saved.",
+      "save-failed": "Not saved: {reason}",
       "selected-many": "{count} {name}",
       "setting-captions": "Captions for sounds",
       "setting-quality": "Graphics quality",

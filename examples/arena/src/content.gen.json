@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "25818966121b2728",
+  "hash": "6bb9518b8bd3ba62",
   "kinds": {
     "action": {
       "attack": {
@@ -1872,6 +1872,18 @@
             "type": "button"
           },
           {
+            "do": "save",
+            "target": "quick",
+            "text": "pause-save",
+            "type": "button"
+          },
+          {
+            "do": "load",
+            "target": "quick",
+            "text": "pause-load",
+            "type": "button"
+          },
+          {
             "do": "open",
             "target": "settings",
             "text": "main-settings",
@@ -2184,6 +2196,7 @@
       "hud-enemies": "Foes: {enemies}",
       "hud-target": "{target}",
       "hud-wave": "Wave {wave} of {waves}",
+      "load-failed": "Not loaded: {reason}",
       "loading-title": "Into the pit",
       "main-controls": "Controls",
       "main-play": "Enter the pit",
@@ -2192,12 +2205,16 @@
       "main-title": "The Pit",
       "name-brute": "Brute",
       "name-grunt": "Grunt",
+      "pause-load": "Load game",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
+      "pause-save": "Save game",
       "pause-title": "Paused",
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
+      "save-done": "Game saved.",
+      "save-failed": "Not saved: {reason}",
       "setting-captions": "Captions for sounds",
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",

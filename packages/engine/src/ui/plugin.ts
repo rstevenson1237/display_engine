@@ -6,6 +6,7 @@ import { createData, type DataOf } from '../core/index.ts';
 import { type ClientPart, type ClientPlugin, type Engine } from '../render/index.ts';
 import { PAD_BUTTONS, type InputPlugin, type KeyValueStorage } from '../input/index.ts';
 import { ActionKind, AxisKind, Axis2Kind } from '../input/index.ts';
+import { type SaveSlots } from '../save/index.ts';
 import { el, makeOverlay, type Layer } from './dom.ts';
 import { Flow, type FlowState } from './flow.ts';
 import { FlowKind, HudKind, ScreenKind, SettingKind, ThemeKind, UI_KINDS } from './kinds.ts';
@@ -21,6 +22,12 @@ export interface UiOptions {
   input?: InputPlugin;
   /** Where settings are saved. Default `localStorage` under `display-engine:<game title>:settings`. */
   storage?: KeyValueStorage;
+  /**
+   * Save slots for `do="save"` and `do="load"` buttons (E15 design note 4.3). Saving resumes play with the caption
+   * `save-done`; a failure shows `save-failed` or `load-failed` with `{reason}`. A load button for an empty slot is
+   * disabled.
+   */
+  saves?: SaveSlots;
 }
 
 /** Values the HUD and `{name}` placeholders read. Client code sets them; they are never game state. */
@@ -217,7 +224,32 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
         case 'reset-bindings': input?.resetBindings(); renderScreens(); break;
         case 'reset-settings': settings!.reset(); break;
         case 'event': for (const l of listeners.get(item.target) ?? []) l(); break;
+        case 'save': saveTo(item.target || 'quick'); break;
+        case 'load': void loadFrom(item.target || 'quick'); break;
         default: break;
+      }
+    };
+
+    const reason = (err: unknown): string => (err instanceof Error ? err.message : String(err));
+    const saveTo = (slot: string): void => {
+      const saves = options.saves;
+      if (saves === undefined) { warn('ui: a save button needs uiPlugin({ saves })'); return; }
+      try {
+        saves.saveGame(slot);
+        api.resume();
+        api.caption('save-done', 2);
+      } catch (err) {
+        api.caption('save-failed', 4, { reason: reason(err) });
+      }
+    };
+    const loadFrom = async (slot: string): Promise<void> => {
+      const saves = options.saves;
+      if (saves === undefined) { warn('ui: a load button needs uiPlugin({ saves })'); return; }
+      try {
+        await saves.loadGame(slot);
+        go((f) => f.play());
+      } catch (err) {
+        api.caption('load-failed', 4, { reason: reason(err) });
       }
     };
 
@@ -236,8 +268,10 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
         case 'label': panel.appendChild(el(doc, 'p', '', text(item.text))); break;
         case 'bar': panel.appendChild(bar(item)); break;
         case 'button': {
-          const b = el(doc, 'button', '', text(item.text));
-          focusable(b, key, () => doItem(item));
+          const b = el(doc, 'button', '', text(item.text)) as HTMLButtonElement;
+          const empty = item.do === 'load' && options.saves !== undefined && !options.saves.has(item.target || 'quick');
+          if (empty) b.disabled = true;
+          focusable(b, key, () => { if (!empty) doItem(item); });
           panel.appendChild(b);
           break;
         }

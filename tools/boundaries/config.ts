@@ -41,6 +41,8 @@ export const ENGINE_AREAS: Record<string, Area> = {
   'ui/': { layer: 'client', sim: false },
   'artgen/': { layer: 'client', sim: false },
   'debug/': { layer: 'client', sim: false },
+  // Save slots in browser storage (E15): client state, never seen by the sim.
+  'save/': { layer: 'client', sim: false },
 };
 
 /** Kit modules. Each kit has a simulation half in `<kit>/sim/` and a view half everywhere else. */

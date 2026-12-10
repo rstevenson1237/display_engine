@@ -5,7 +5,10 @@ import {
   Object3D, OrthographicCamera, PerspectiveCamera, Ray, Scene, Vector2, Vector3, WebGLRenderer, type Camera,
   type Material, type Mesh,
 } from 'three';
-import { createSim, Transform, type Entity, type FrameStage, type Plugin, type Sim, type World } from '../core/index.ts';
+import {
+  createSim, levelOf, Recorder, Transform, type Entity, type FrameStage, type Plugin, type RestoreOptions, type RestoreReport,
+  type Sim, type Snapshot, type World,
+} from '../core/index.ts';
 import {
   loadLevel as simLoadLevel, LevelState, type ComponentsRecord, type Content, type PrefabRecord,
 } from '../content/index.ts';
@@ -54,6 +57,13 @@ export interface ClientPart {
   frameEnd?(dt: number): void;
   /** Named input for camera rigs. The first part that has one provides it. */
   readonly controls?: ControlSource;
+  /** At the end of `engine.loadLevel`, once the level is in the sim and its assets are loaded (E15). */
+  levelLoaded?(id: string): void;
+  /**
+   * At the end of `engine.restore`, such as after loading a save or starting a replay: forget anything that names
+   * entities of the game before, such as a selection (E15).
+   */
+  restored?(): void;
   dispose?(): void;
 }
 
@@ -112,6 +122,11 @@ export interface Engine {
    * draw and client parts still run (E8 design note 3).
    */
   paused: boolean;
+  /**
+   * When set, the host runs no tick past this tick: the game holds there, as while paused, until it is raised or set
+   * to null. Playing a replay in the page uses it to stop on each checkpoint (E15).
+   */
+  stopAt: number | null;
   /** The quality preset now in use. */
   readonly quality: string;
   /** Milliseconds the last frame's ticks took, and the last frame's drawing. */
@@ -134,6 +149,17 @@ export interface Engine {
    * game's `start-level`, and fails if `game.kdl` names none.
    */
   loadLevel(id?: string, onProgress?: (done: number, total: number) => void): Promise<void>;
+  /**
+   * Replaces the game with a snapshot, as loading a save or starting a replay does (E15 design note 4.1): prepares and
+   * preloads the snapshot's level, restores the sim, rebuilds every view and tells the client parts. `content:
+   * 'changed'` allows a snapshot made with other content, as saves do.
+   */
+  restore(snapshot: Snapshot, options?: RestoreOptions): Promise<RestoreReport>;
+  /**
+   * The recording since the last level loaded from the page or snapshot restored, with checkpoints every two seconds
+   * of ticks. `recorder.bundle(game)` makes a replay bundle (E15 design note 3.2).
+   */
+  readonly recorder: Recorder;
   /** Manual mode: runs `ticks` fixed ticks, then draws one frame `alpha` of the way to the next tick. */
   advance(ticks: number, alpha?: number): void;
   setQuality(id: string): void;
@@ -193,7 +219,11 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   let last = -1;
   let accumulator = 0;
   let paused = false;
+  let stopAt: number | null = null;
+  /** Ticks the host may run now, at most `n`. */
+  const allowed = (n: number): number => (paused ? 0 : stopAt === null ? n : Math.max(0, Math.min(n, stopAt - world.tick)));
   const timings = { ticks: 0, draw: 0 };
+  const recorder = new Recorder(sim, { every: Math.max(1, Math.round(content.game.tickRate * 2)) });
 
   const resize = (force = false): void => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -342,6 +372,8 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     }
     if (n > 0) followLevel();
     timings.ticks = performance.now() - start;
+    // Outside the timing: a checkpoint hashes the whole game every two seconds of ticks.
+    if (n > 0) recorder.afterTicks();
   };
 
   const stage = (name: FrameStage, dt: number): void => sim.runFrameStage(name, dt);
@@ -396,20 +428,58 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     if (n === MAX_TICKS_PER_FRAME) accumulator = Math.min(accumulator, world.dt);
     if (paused) { n = 0; accumulator = 0; }
     frameStart(seconds);
-    runTicks(paused ? 0 : n);
+    const run = allowed(n);
+    if (run < n) accumulator = 0;
+    runTicks(run);
     drawFrame(accumulator / world.dt, seconds);
     frameEnd(seconds);
+  };
+
+  /** Runs the parts' `prepareLevel` and preloads a level's assets, before it goes into the sim. */
+  const prepare = async (id: string, onProgress?: (done: number, total: number) => void):
+  Promise<{ group: AssetGroup; done: number }> => {
+    const keys = levelAssets(id);
+    // Progress counts what the parts prepare (generated results), then assets.
+    let before = 0;
+    for (const part of parts) {
+      if (part.prepareLevel === undefined) continue;
+      let total = 0;
+      await part.prepareLevel(id, (done, n) => {
+        total = n;
+        onProgress?.(before + done, before + n + keys.length);
+      });
+      before += total;
+    }
+    const group = assets.group(`level:${id}`);
+    await group.preload(keys, onProgress === undefined ? undefined : (done, n) => onProgress(before + done, before + n));
+    return { group, done: before + keys.length };
+  };
+
+  /** Once a level is in the sim: frees the last level's assets, then loads the ones its entities need. */
+  const swapLevel = async (id: string, group: AssetGroup, before: number,
+    onProgress?: (done: number, total: number) => void): Promise<void> => {
+    level = id;
+    if (levelGroup !== group) levelGroup?.release();
+    levelGroup = group;
+    blender.clear();
+    // Assets that depend on the entities the level made, such as varied generated models, come last.
+    const later = entityAssets();
+    if (later.length > 0) {
+      await group.preload(later, onProgress === undefined ? undefined : (done, n) => onProgress(before + done, before + n));
+    }
   };
 
   const ndc = new Vector3();
   const size = new Vector2();
   const engine: Engine = {
-    sim, world, content, renderer, scene, canvas, camera, orthoCamera, cameras, assets, views, debug, timings,
+    sim, world, content, renderer, scene, canvas, camera, orthoCamera, cameras, assets, views, debug, timings, recorder,
     get view() { return view; },
     get controls() { return controls; },
     get level() { return level; },
     get paused() { return paused; },
     set paused(value) { paused = value; },
+    get stopAt() { return stopAt; },
+    set stopAt(value) { stopAt = value; },
     get quality() { return qualityId; },
     get size() { return size.set(canvas.clientWidth, canvas.clientHeight); },
 
@@ -430,37 +500,29 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     async loadLevel(given, onProgress) {
       const id = given ?? content.game.startLevel;
       if (id === null) throw new Error('loadLevel: no level id given, and game.kdl names no start-level');
-      const keys = levelAssets(id);
-      // Progress counts what the parts prepare (generated results), then assets.
-      let before = 0;
-      for (const part of parts) {
-        if (part.prepareLevel === undefined) continue;
-        let total = 0;
-        await part.prepareLevel(id, (done, n) => {
-          total = n;
-          onProgress?.(before + done, before + n + keys.length);
-        });
-        before += total;
-      }
-      const group = assets.group(`level:${id}`);
-      await group.preload(keys, onProgress === undefined ? undefined : (done, n) => onProgress(before + done, before + n));
+      const { group, done } = await prepare(id, onProgress);
       simLoadLevel(world, id);
-      level = id;
-      levelGroup?.release();
-      levelGroup = group;
-      blender.clear();
-      // Assets that depend on the entities the level made, such as varied generated models, come last.
-      const later = entityAssets();
-      if (later.length > 0) {
-        before += keys.length;
-        await group.preload(later, onProgress === undefined ? undefined : (done, n) => onProgress(before + done, before + n));
-      }
+      await swapLevel(id, group, done, onProgress);
+      recorder.mark();
+      for (const part of parts) part.levelLoaded?.(id);
+    },
+
+    async restore(snapshot, restoreOptions) {
+      const id = levelOf(snapshot);
+      const prepared = id === '' ? undefined : await prepare(id);
+      const report = sim.restore(snapshot, restoreOptions);
+      views.dispose();
+      if (prepared !== undefined) await swapLevel(id, prepared.group, prepared.done);
+      else { level = ''; levelGroup?.release(); levelGroup = undefined; blender.clear(); }
+      recorder.mark();
+      for (const part of parts) part.restored?.();
+      return report;
     },
 
     advance(ticks, alpha = 0) {
       frameStart(ticks * world.dt);
       // Pausing is read after frameStart, so a pause that a client part asks for there holds this frame's ticks too.
-      runTicks(paused ? 0 : ticks);
+      runTicks(allowed(ticks));
       drawFrame(alpha, ticks * world.dt);
       frameEnd(ticks * world.dt);
     },
