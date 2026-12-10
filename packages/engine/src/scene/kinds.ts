@@ -45,6 +45,8 @@ export const QualityKind = defineKind('quality', {
   drawDistance: t.num(80),
   /** How many point and spot lights that ask for shadows get them each frame, nearest the camera first. */
   localShadows: t.int(2),
+  /** Pixels a side of a lamp's shadow map; a point light draws six. Smaller than the sun's, since lamps reach metres. */
+  localShadowSize: t.int(256),
 });
 
 /** Render settings. The engine layer has one record, `default`; a game record of the same id replaces it. */

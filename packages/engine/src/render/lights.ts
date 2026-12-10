@@ -17,6 +17,8 @@ export interface ShadowSwitch {
   shadowMapSize: number;
   /** How many point and spot lights may cast shadows in one frame: the nearest to the camera that ask to. */
   localShadows: number;
+  /** Pixels a side of a point or spot light's shadow map. */
+  localShadowSize: number;
   /** Shadow maps no light holds now, kept to hand to the next light that gets a shadow (`releaseShadowMap`). */
   spare?: ShadowMap[];
 }
@@ -38,7 +40,7 @@ function releaseShadowMap(light: PointLight | SpotLight, shadows: ShadowSwitch):
   if (map === null) return;
   light.shadow.map = null;
   const spare = (shadows.spare ??= []);
-  if (map.width === shadows.shadowMapSize && spare.length < shadows.localShadows * 2) spare.push(map);
+  if (map.width === shadows.localShadowSize && spare.length < shadows.localShadows * 2) spare.push(map);
   else disposeShadowMap(map);
 }
 
@@ -47,7 +49,7 @@ function giveShadowMap(light: PointLight | SpotLight, shadows: ShadowSwitch): vo
   if (light.shadow.map !== null || shadows.spare === undefined) return;
   const cube = (light as PointLight).isPointLight === true;
   const i = shadows.spare.findIndex((m) => (m as { isWebGLCubeRenderTarget?: boolean }).isWebGLCubeRenderTarget === cube
-    && m.width === shadows.shadowMapSize);
+    && m.width === shadows.localShadowSize);
   if (i >= 0) light.shadow.map = shadows.spare.splice(i, 1)[0]!;
 }
 
@@ -128,8 +130,9 @@ class LightView implements View {
       light.shadow.normalBias = 0.02;
       if (light instanceof PointLight) light.shadow.camera.near = 0.05;
     }
-    if (cast && light.shadow.mapSize.x !== this.#shadows.shadowMapSize) {
-      light.shadow.mapSize.set(this.#shadows.shadowMapSize, this.#shadows.shadowMapSize);
+    const size = light instanceof DirectionalLight ? this.#shadows.shadowMapSize : this.#shadows.localShadowSize;
+    if (cast && light.shadow.mapSize.x !== size) {
+      light.shadow.mapSize.set(size, size);
       if (light instanceof DirectionalLight) freeShadowMap(light);
       else releaseShadowMap(light, this.#shadows);
     }

@@ -138,6 +138,8 @@ const GAMES: Game[] = [
 
 for (const game of GAMES) {
   test(`${game.name}: a game saved to a slot, reloaded and loaded continues to the same state`, async ({ page }) => {
+    // The depths draws lamp shadows, which take minutes in CI's software drawing.
+    test.setTimeout(240_000);
     await served(game.name, async (url) => {
       await open(page, url, game.query);
       await game.before(page);

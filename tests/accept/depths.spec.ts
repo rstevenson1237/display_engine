@@ -125,7 +125,8 @@ test('the scripted player crosses the dungeon file, the seeded dungeon and the h
 });
 
 test('the hall from a glTF scene: its door opens when the player steps on the plate (picture)', async ({ page, example }) => {
-  test.setTimeout(120_000);
+  // Lamp shadows draw the hall seven times a frame; in CI's software drawing that takes minutes.
+  test.setTimeout(240_000);
   let info = await open(page, example.url, '&level=hall&bot=1');
   info = await drawUntil(page, () => true);
   expect(info.hallDoor).toMatchObject({ open: false });

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "0df8984f31300f70",
+  "hash": "db9ef315c23e3ac2",
   "kinds": {
     "action": {
       "add": {
@@ -2128,18 +2128,21 @@
     "quality": {
       "high": {
         "drawDistance": 160,
+        "localShadowSize": 512,
         "localShadows": 4,
         "resolutionScale": 1,
         "shadowMapSize": 2048
       },
       "low": {
         "drawDistance": 40,
+        "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 0.75,
         "shadowMapSize": 0
       },
       "medium": {
         "drawDistance": 80,
+        "localShadowSize": 256,
         "localShadows": 2,
         "resolutionScale": 1,
         "shadowMapSize": 1024
