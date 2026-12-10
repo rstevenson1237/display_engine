@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "2c454845746ad33e",
+  "hash": "6a39f71018fb7df0",
   "kinds": {
     "action": {
       "back": {
@@ -3760,6 +3760,7 @@
         "fov": 70,
         "height": 1,
         "lag": 0,
+        "lockEase": 0.12,
         "look": "look",
         "lookSpeed": 0.003490658503988659,
         "maxDistance": 6,

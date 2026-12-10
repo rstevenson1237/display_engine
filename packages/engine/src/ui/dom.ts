@@ -42,6 +42,8 @@ const CSS = `
   font-size: 0.8em; text-align: center; background: var(--ui-panel); border-radius: var(--ui-radius);
   padding: 0.1em 0.5em 0.25em; }
 .de-ui .de-world-label .de-bar { min-width: 5em; height: 0.4em; margin-top: 0.15em; }
+.de-ui .de-lock-marker { position: absolute; left: 0; top: 0; width: 1.1em; height: 1.1em; margin: -0.55em 0 0 -0.55em;
+  border: 0.18em solid var(--ui-accent); border-radius: 50%; pointer-events: none; }
 .de-ui .de-hud-flash { position: absolute; inset: 0; background: var(--ui-accent); opacity: 0; pointer-events: none; }
 .de-ui .de-layer-captions { display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
   padding-bottom: 3.2em; gap: 0.3em; }

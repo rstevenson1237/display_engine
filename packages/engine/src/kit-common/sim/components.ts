@@ -117,6 +117,9 @@ export const ZoneEntered = defineEvent('zone-entered', { zone: t.str(), entity: 
 export const DoorOpened = defineEvent('door-opened', { door: t.entity(), by: t.entity() });
 export const DoorLocked = defineEvent('door-locked', { door: t.entity(), by: t.entity(), item: t.str() });
 export const Spawned = defineEvent('spawned', { spawner: t.entity(), entity: t.entity() });
+/** A player's health reached 0. Raised by the kit that owns the player (kit-fps, kit-tps). */
+export const PlayerDied = defineEvent('player-died', { entity: t.entity() });
 
 export const KIT_COMMON_COMPONENTS = [Health, Team, Armed, Projectile, Collector, Pickup, Zone, Door, Spawner, WorldLabel];
-export const KIT_COMMON_EVENTS = [Damaged, Died, Shot, PickedUp, ZoneEntered, DoorOpened, DoorLocked, Spawned];
+export const KIT_COMMON_EVENTS = [Damaged, Died, Shot, PickedUp, ZoneEntered, DoorOpened, DoorLocked, Spawned,
+  PlayerDied];

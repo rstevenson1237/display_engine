@@ -19,6 +19,7 @@ export { type Delivered, type CommandRecord } from './commands.ts';
 export { Random, hash32, seedFor, type RandomState } from './random.ts';
 export { canonicalJson, fnv64, SNAPSHOT_FORMAT, type Snapshot } from './snapshot.ts';
 export { SpatialHash } from './spatial.ts';
+export { sameSin, sameCos, sameAtan2, wrapAngle, setYaw } from './same-maths.ts';
 export { Transform, Parent, Name, Origin, CORE_COMPONENTS, worldTransform } from './components.ts';
 export { registerPlugins, type Plugin, type Action, type ActionContext, type Registry } from './plugin.ts';
 export { createSim, corePlugin, type Sim, type SimOptions, type SendOptions, type ContentSource } from './sim.ts';

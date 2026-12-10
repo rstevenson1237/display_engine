@@ -1,0 +1,2216 @@
+{
+  "format": 1,
+  "hash": "9c525d18b1d30a41",
+  "kinds": {
+    "action": {
+      "attack": {
+        "context": "play",
+        "keys": [
+          "Mouse0",
+          "KeyJ"
+        ],
+        "pad": [
+          "RightTrigger"
+        ]
+      },
+      "back": {
+        "context": "menu",
+        "keys": [
+          "Escape"
+        ],
+        "pad": [
+          "B"
+        ]
+      },
+      "jump": {
+        "context": "play",
+        "keys": [
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      },
+      "lock": {
+        "context": "play",
+        "keys": [
+          "Mouse2",
+          "KeyQ"
+        ],
+        "pad": [
+          "RightStickPress"
+        ]
+      },
+      "pause": {
+        "context": "play",
+        "keys": [
+          "Escape",
+          "KeyP"
+        ],
+        "pad": [
+          "Start"
+        ]
+      },
+      "ui-accept": {
+        "context": "menu",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      },
+      "ui-down": {
+        "context": "menu",
+        "keys": [
+          "ArrowDown",
+          "KeyS"
+        ],
+        "pad": [
+          "DPadDown"
+        ]
+      },
+      "ui-left": {
+        "context": "menu",
+        "keys": [
+          "ArrowLeft",
+          "KeyA"
+        ],
+        "pad": [
+          "DPadLeft"
+        ]
+      },
+      "ui-right": {
+        "context": "menu",
+        "keys": [
+          "ArrowRight",
+          "KeyD"
+        ],
+        "pad": [
+          "DPadRight"
+        ]
+      },
+      "ui-up": {
+        "context": "menu",
+        "keys": [
+          "ArrowUp",
+          "KeyW"
+        ],
+        "pad": [
+          "DPadUp"
+        ]
+      }
+    },
+    "audio-settings": {
+      "default": {
+        "captionTime": 2.5,
+        "sampleRate": 44100,
+        "voices": 24
+      }
+    },
+    "axis": {
+      "zoom": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "Equal",
+          "Minus"
+        ],
+        "mouse": "wheel",
+        "pad": [],
+        "scale": 0.01
+      }
+    },
+    "axis2": {
+      "look": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [],
+        "mouse": "move",
+        "pad": [
+          "RightStick"
+        ],
+        "scale": 1
+      },
+      "move": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyW",
+          "KeyS",
+          "KeyA",
+          "KeyD"
+        ],
+        "mouse": "none",
+        "pad": [
+          "LeftStick"
+        ],
+        "scale": 1
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
+    "cue": {
+      "alarm": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.01,
+            "cutoff": 2600,
+            "decay": 0.05,
+            "gap": 0.12,
+            "hold": 0.18,
+            "pitch": 620,
+            "repeat": 3,
+            "vibrato": 0.04,
+            "vibratoRate": 9,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.45
+      },
+      "blade-swing": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.01,
+            "cutoff": 5000,
+            "decay": 0.14,
+            "pitch": 1800,
+            "slide": -1200,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.08
+        },
+        "voices": 2,
+        "volume": 0.35
+      },
+      "chime": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "pitch": 880,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.55,
+            "delay": 0.09,
+            "pitch": 1320,
+            "volume": 0.6,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "club-swing": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.04,
+            "cutoff": 1800,
+            "decay": 0.2,
+            "pitch": 500,
+            "slide": -300,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1
+        },
+        "voices": 4,
+        "volume": 0.4
+      },
+      "explosion": {
+        "bus": "effects",
+        "caption": "",
+        "far": 60,
+        "near": 2,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.9,
+            "hold": 0.05,
+            "pitch": 60,
+            "slide": -35,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.25,
+            "pitch": 600,
+            "slide": -500,
+            "volume": 0.5,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.1
+        },
+        "voices": 3,
+        "volume": 0.9
+      },
+      "hero-hurt": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.2,
+            "pitch": 220,
+            "slide": -100,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 400,
+            "slide": -250,
+            "volume": 0.4,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 2400,
+            "decay": 0.1,
+            "pitch": 300,
+            "slide": -200,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 900,
+            "decay": 0.12,
+            "pitch": 110,
+            "slide": -50,
+            "volume": 0.4,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.15
+        },
+        "voices": 4,
+        "volume": 0.5
+      },
+      "horn": {
+        "bus": "effects",
+        "caption": "caption-horn",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.08,
+            "cutoff": 1100,
+            "decay": 0.4,
+            "hold": 0.6,
+            "pitch": 147,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.08,
+            "cutoff": 1100,
+            "decay": 0.4,
+            "hold": 0.6,
+            "pitch": 220,
+            "volume": 0.5,
+            "wave": "saw"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.55
+      },
+      "hum": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110.6,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 220,
+            "vibrato": 0.004,
+            "vibratoRate": 0.5,
+            "volume": 0.15,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "jump": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "cutoff": 2400,
+            "decay": 0.14,
+            "pitch": 220,
+            "slide": 380,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.05
+        },
+        "voices": 2,
+        "volume": 0.35
+      },
+      "land": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.16,
+            "pitch": 90,
+            "slide": -40,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 70,
+            "slide": -30,
+            "volume": 0.8,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.15
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "laser": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 5000,
+            "decay": 0.18,
+            "pitch": 1400,
+            "slide": -1100,
+            "wave": "saw"
+          }
+        ],
+        "vary": {
+          "pitch": 0.06
+        },
+        "voices": 4,
+        "volume": 0.35
+      },
+      "maul-swing": {
+        "bus": "effects",
+        "caption": "caption-maul",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.08,
+            "cutoff": 900,
+            "decay": 0.3,
+            "pitch": 220,
+            "slide": -120,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.08,
+            "cutoff": 400,
+            "decay": 0.3,
+            "pitch": 60,
+            "volume": 0.3,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "pickup": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.07,
+            "pitch": 880,
+            "wave": "square"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.12,
+            "delay": 0.06,
+            "pitch": 1320,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "step": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 1800,
+            "decay": 0.06,
+            "pitch": 160,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.15,
+          "volume": 0.25
+        },
+        "voices": 4,
+        "volume": 0.3
+      },
+      "ui-accept": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.06,
+            "pitch": 660,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.09,
+            "delay": 0.05,
+            "pitch": 990,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-back": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 660,
+            "slide": -260,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-move": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.05,
+            "pitch": 660,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.25
+      },
+      "victory": {
+        "bus": "effects",
+        "caption": "caption-victory",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "pitch": 523,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "delay": 0.12,
+            "pitch": 659,
+            "volume": 0.8,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "delay": 0.24,
+            "pitch": 784,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.9,
+            "delay": 0.36,
+            "pitch": 1047,
+            "volume": 0.6,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.55
+      },
+      "wave-cleared": {
+        "bus": "effects",
+        "caption": "caption-cleared",
+        "far": 30,
+        "near": 1,
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.4,
+            "pitch": 523,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.5,
+            "delay": 0.12,
+            "pitch": 784,
+            "volume": 0.7,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      }
+    },
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "flow": {
+      "default": {
+        "accept": "ui-accept",
+        "back": "back",
+        "context": "menu",
+        "down": "ui-down",
+        "hud": "play",
+        "left": "ui-left",
+        "loading": "loading",
+        "menu": "main",
+        "pause": "pause",
+        "pauseAction": "pause",
+        "play": "",
+        "right": "ui-right",
+        "soundAccept": "ui-accept",
+        "soundBack": "ui-back",
+        "soundMove": "ui-move",
+        "up": "ui-up",
+        "waiting": "controls-waiting"
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "pit",
+        "tickRate": 60,
+        "title": "Arena"
+      }
+    },
+    "hud": {
+      "play": {
+        "items": [
+          {
+            "anchor": "bottom-left",
+            "type": "bar",
+            "value": "health"
+          },
+          {
+            "anchor": "top-left",
+            "text": "hud-wave",
+            "type": "label"
+          },
+          {
+            "anchor": "top-right",
+            "text": "hud-enemies",
+            "type": "label"
+          },
+          {
+            "anchor": "bottom-right",
+            "text": "hud-target",
+            "type": "label"
+          }
+        ]
+      }
+    },
+    "input-context": {
+      "menu": {
+        "active": false,
+        "blocks": true,
+        "pointerLock": false
+      },
+      "play": {
+        "active": true,
+        "blocks": false,
+        "pointerLock": true
+      }
+    },
+    "language": {
+      "en": {}
+    },
+    "level": {
+      "pit": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 9076888,
+              "intensity": 1.1
+            },
+            "background": 789006,
+            "fog": {
+              "color": 789006,
+              "far": 40,
+              "near": 18
+            },
+            "sun": {
+              "color": 16769728,
+              "direction": [
+                -0.4,
+                -1,
+                -0.3
+              ],
+              "intensity": 0.9
+            }
+          }
+        },
+        "generate": [],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "play-music",
+                "data": {
+                  "track": "pit-drone"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "level-loaded",
+            "filters": {},
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "horn"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "wave-started",
+            "filters": {},
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "wave-cleared"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "wave-cleared",
+            "filters": {},
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "victory"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "arena-won",
+            "filters": {},
+            "name": null,
+            "once": true
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "blade-swing",
+                  "entity": "@entity"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "swing",
+            "filters": {
+              "entity": "player"
+            },
+            "name": null,
+            "once": false
+          },
+          {
+            "actions": [
+              {
+                "action": "play-sound",
+                "data": {
+                  "cue": "hit",
+                  "entity": "@target"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "struck",
+            "filters": {},
+            "name": null,
+            "once": false
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "floor",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  13
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  9.192,
+                  0,
+                  9.192
+                ],
+                "rotation": [
+                  0,
+                  0.3826834323650898,
+                  0,
+                  0.9238795325112867
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  13,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  9.192,
+                  0,
+                  -9.192
+                ],
+                "rotation": [
+                  0,
+                  0.9238795325112867,
+                  0,
+                  0.38268343236508984
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -13
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -9.192,
+                  0,
+                  -9.192
+                ],
+                "rotation": [
+                  0,
+                  0.9238795325112867,
+                  0,
+                  -0.3826834323650897
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -13,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865476,
+                  0,
+                  -0.7071067811865475
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -9.192,
+                  0,
+                  9.192
+                ],
+                "rotation": [
+                  0,
+                  0.3826834323650899,
+                  0,
+                  -0.9238795325112867
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  5.5,
+                  0,
+                  5.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "pillar",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -5.5,
+                  0,
+                  5.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "pillar",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  5.5,
+                  0,
+                  -5.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "pillar",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -5.5,
+                  0,
+                  -5.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "pillar",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "ArenaGate": {
+                "name": "north"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -12.55
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": "gate-north",
+            "prefab": "gate",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "ArenaGate": {
+                "name": "east"
+              },
+              "Transform": {
+                "position": [
+                  12.55,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": "gate-east",
+            "prefab": "gate",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "ArenaGate": {
+                "name": "south"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  12.55
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": "gate-south",
+            "prefab": "gate",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "ArenaGate": {
+                "name": "west"
+              },
+              "Transform": {
+                "position": [
+                  -12.55,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": "gate-west",
+            "prefab": "gate",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  8.5,
+                  0,
+                  8.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "brazier",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -8.5,
+                  0,
+                  8.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "brazier",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  8.5,
+                  0,
+                  -8.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "brazier",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -8.5,
+                  0,
+                  -8.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "brazier",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  2
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.123233995736766e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "hero",
+            "spacing": 0
+          }
+        ]
+      }
+    },
+    "melee-attack": {
+      "blade": {
+        "arc": 1.9198621771937625,
+        "clip": "attack",
+        "cooldown": 0.3,
+        "damage": 25,
+        "duration": 0.6,
+        "height": 1.5,
+        "hitFrom": 0.3,
+        "hitTo": 0.6,
+        "reach": 1.9
+      },
+      "club": {
+        "arc": 1.7453292519943295,
+        "clip": "attack",
+        "cooldown": 0.3,
+        "damage": 12,
+        "duration": 0.6,
+        "height": 1.5,
+        "hitFrom": 0.5,
+        "hitTo": 0.75,
+        "reach": 1.7
+      },
+      "maul": {
+        "arc": 2.0943951023931953,
+        "clip": "attack",
+        "cooldown": 0.5,
+        "damage": 30,
+        "duration": 0.6,
+        "height": 1.5,
+        "hitFrom": 0.6,
+        "hitTo": 0.8,
+        "reach": 2.3
+      }
+    },
+    "model": {
+      "warden": {
+        "bounds": {
+          "max": [
+            0.375978,
+            1.621032,
+            0.185351
+          ],
+          "min": [
+            -0.375978,
+            -0.065092,
+            -0.204125
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.5,
+            "loop": true,
+            "state": "walk"
+          },
+          {
+            "duration": 0.5,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.25,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "warden.rigged.glb",
+        "height": 1.686,
+        "lods": [
+          0,
+          6.74,
+          20.23
+        ],
+        "rigged": true,
+        "variants": 0
+      }
+    },
+    "music": {
+      "pit-drone": {
+        "cue": "hum",
+        "fade": 2,
+        "file": "",
+        "loop": true,
+        "volume": 0.4
+      }
+    },
+    "prefab": {
+      "brazier": {
+        "children": [],
+        "components": {
+          "Light": {
+            "color": 16756838,
+            "decay": 1.2,
+            "intensity": 10,
+            "kind": "point",
+            "range": 16
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 14714410,
+            "kind": "cylinder",
+            "size": [
+              0.5,
+              0.4,
+              0.5
+            ]
+          }
+        }
+      },
+      "brute": {
+        "children": [],
+        "components": {
+          "Animator": {
+            "rate": 0.5
+          },
+          "ArtModel": {
+            "model": "warden",
+            "scale": 1.3
+          },
+          "Brain": {
+            "machine": "tps-enemy"
+          },
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 2.2,
+            "radius": 0.5
+          },
+          "Health": {
+            "hp": 150,
+            "linger": 2,
+            "max": 150
+          },
+          "Melee": {
+            "attack": "maul",
+            "stagger": false
+          },
+          "NavAgent": {
+            "accel": 10,
+            "mode": "path",
+            "radius": 0.5,
+            "speed": 2
+          },
+          "SoundOn": {
+            "cue": "maul-swing",
+            "event": "swing"
+          },
+          "Team": {
+            "name": "pit"
+          },
+          "TpsEnemy": {
+            "crowd": 1,
+            "notice": 40,
+            "rest": 2,
+            "restJitter": 0.6,
+            "space": 3.6
+          },
+          "WorldLabel": {
+            "bar": true,
+            "height": 2.6,
+            "range": 24,
+            "text": "name-brute"
+          }
+        }
+      },
+      "floor": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "offset": [
+              0,
+              -0.1,
+              0
+            ],
+            "shape": "box",
+            "size": [
+              30,
+              0.2,
+              30
+            ]
+          },
+          "NavGrid": {
+            "cell": 0.5,
+            "radius": 0.35,
+            "size": [
+              30,
+              30
+            ]
+          },
+          "Shape": {
+            "color": 4866104,
+            "kind": "plane",
+            "size": [
+              30,
+              0,
+              30
+            ]
+          }
+        }
+      },
+      "gate": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "castShadow": false,
+            "color": 1709330,
+            "kind": "box",
+            "size": [
+              2.4,
+              3,
+              0.1
+            ]
+          }
+        }
+      },
+      "grunt": {
+        "children": [],
+        "components": {
+          "Animator": {
+            "rate": 0.85
+          },
+          "ArtModel": {
+            "model": "warden",
+            "scale": 0.9
+          },
+          "Brain": {
+            "machine": "tps-enemy"
+          },
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 1.55,
+            "radius": 0.35
+          },
+          "Health": {
+            "hp": 75,
+            "linger": 1.5,
+            "max": 75
+          },
+          "Melee": {
+            "attack": "club",
+            "hurt": 0.3
+          },
+          "NavAgent": {
+            "accel": 16,
+            "mode": "path",
+            "radius": 0.35,
+            "speed": 2.6
+          },
+          "SoundOn": {
+            "cue": "club-swing",
+            "event": "swing"
+          },
+          "Team": {
+            "name": "pit"
+          },
+          "TpsEnemy": {
+            "crowd": 2,
+            "notice": 40,
+            "rest": 1,
+            "restJitter": 0.6,
+            "space": 3.2
+          },
+          "WorldLabel": {
+            "bar": true,
+            "height": 1.9,
+            "range": 24,
+            "text": "name-grunt"
+          }
+        }
+      },
+      "hero": {
+        "children": [],
+        "components": {
+          "Animator": {},
+          "ArtModel": {
+            "model": "warden"
+          },
+          "CharacterBody": {
+            "gravityScale": 1.6,
+            "height": 1.7,
+            "jumpSpeed": 5.5,
+            "radius": 0.3
+          },
+          "Health": {
+            "hp": 100,
+            "max": 100
+          },
+          "Melee": {
+            "attack": "blade",
+            "hurt": 0.25
+          },
+          "SoundOn": {
+            "cue": "hero-hurt",
+            "event": "damaged"
+          },
+          "Team": {
+            "name": "hero"
+          },
+          "TpsPlayer": {
+            "camera": "follow",
+            "lockRange": 16,
+            "speed": 5.2
+          }
+        }
+      },
+      "pillar": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 8154718,
+            "kind": "cylinder",
+            "size": [
+              1.6,
+              4.5,
+              1.6
+            ]
+          }
+        }
+      },
+      "wall": {
+        "children": [],
+        "components": {
+          "Collider": {},
+          "Shape": {
+            "color": 6970704,
+            "kind": "box",
+            "size": [
+              11,
+              4,
+              0.8
+            ]
+          }
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 160,
+        "resolutionScale": 1,
+        "shadowMapSize": 2048
+      },
+      "low": {
+        "drawDistance": 40,
+        "resolutionScale": 0.75,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 80,
+        "resolutionScale": 1,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    },
+    "screen": {
+      "controls": {
+        "items": [
+          {
+            "target": "move",
+            "text": "action-move",
+            "type": "binding"
+          },
+          {
+            "target": "attack",
+            "text": "action-attack",
+            "type": "binding"
+          },
+          {
+            "target": "lock",
+            "text": "action-lock",
+            "type": "binding"
+          },
+          {
+            "target": "jump",
+            "text": "action-jump",
+            "type": "binding"
+          },
+          {
+            "target": "pause",
+            "text": "action-pause",
+            "type": "binding"
+          },
+          {
+            "do": "reset-bindings",
+            "text": "controls-reset",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "controls-title"
+      },
+      "died": {
+        "items": [
+          {
+            "text": "died-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "died-title"
+      },
+      "loading": {
+        "items": [
+          {
+            "type": "bar",
+            "value": "progress"
+          }
+        ],
+        "layer": "menu",
+        "title": "loading-title"
+      },
+      "main": {
+        "items": [
+          {
+            "text": "main-story",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "text": "main-play",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "main-title"
+      },
+      "pause": {
+        "items": [
+          {
+            "do": "resume",
+            "text": "pause-resume",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "pause-title"
+      },
+      "settings": {
+        "items": [
+          {
+            "text": "settings-display",
+            "type": "heading"
+          },
+          {
+            "target": "quality",
+            "type": "setting"
+          },
+          {
+            "target": "interface-scale",
+            "type": "setting"
+          },
+          {
+            "text": "settings-sound",
+            "type": "heading"
+          },
+          {
+            "target": "volume-master",
+            "type": "setting"
+          },
+          {
+            "target": "volume-music",
+            "type": "setting"
+          },
+          {
+            "target": "volume-effects",
+            "type": "setting"
+          },
+          {
+            "text": "settings-access",
+            "type": "heading"
+          },
+          {
+            "target": "reduced-motion",
+            "type": "setting"
+          },
+          {
+            "target": "captions",
+            "type": "setting"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "settings-title"
+      },
+      "won": {
+        "items": [
+          {
+            "text": "won-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      }
+    },
+    "setting": {
+      "captions": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "captions",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-captions",
+        "type": "toggle",
+        "value": 1
+      },
+      "interface-scale": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "interface-scale",
+        "max": 1.5,
+        "min": 0.75,
+        "options": [],
+        "step": 0.25,
+        "text": "setting-scale",
+        "type": "range",
+        "value": 1
+      },
+      "quality": {
+        "actions": [],
+        "bus": "",
+        "choice": "medium",
+        "effect": "quality",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "low",
+            "text": "quality-low"
+          },
+          {
+            "id": "medium",
+            "text": "quality-medium"
+          },
+          {
+            "id": "high",
+            "text": "quality-high"
+          }
+        ],
+        "step": 0.1,
+        "text": "setting-quality",
+        "type": "choice",
+        "value": 0
+      },
+      "reduced-motion": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "reduced-motion",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-reduced-motion",
+        "type": "toggle",
+        "value": 0
+      },
+      "volume-effects": {
+        "actions": [],
+        "bus": "effects",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-effects",
+        "type": "range",
+        "value": 1
+      },
+      "volume-master": {
+        "actions": [],
+        "bus": "master",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-master",
+        "type": "range",
+        "value": 1
+      },
+      "volume-music": {
+        "actions": [],
+        "bus": "music",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume-music",
+        "type": "range",
+        "value": 0.7
+      }
+    },
+    "theme": {
+      "default": {
+        "accent": 14721088,
+        "accentText": 1708552,
+        "background": 789006,
+        "focus": 9425151,
+        "font": "Georgia, serif",
+        "muted": 12432038,
+        "panel": 1906720,
+        "radius": 4,
+        "size": 16,
+        "text": 15722720
+      }
+    },
+    "third-person-camera": {
+      "follow": {
+        "distance": 5,
+        "fov": 70,
+        "height": 1.6,
+        "lag": 0,
+        "lockEase": 0.15,
+        "look": "look",
+        "lookSpeed": 0.002617993877991494,
+        "maxDistance": 8,
+        "minDistance": 2.5,
+        "move": "",
+        "near": 0.05,
+        "pitch": 0.3490658503988659,
+        "pitchMax": 1.2217304763960306,
+        "pitchMin": -0.5235987755982988,
+        "probeRadius": 0.25,
+        "probeReturn": 0.3,
+        "shoulder": 0,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "zoom",
+        "zoomStep": 1
+      }
+    },
+    "wave": {
+      "first": {
+        "groups": [
+          {
+            "count": 3,
+            "every": 0.8,
+            "gate": "north",
+            "prefab": "grunt"
+          }
+        ],
+        "order": 1,
+        "rest": 2
+      },
+      "second": {
+        "groups": [
+          {
+            "count": 2,
+            "every": 0.8,
+            "gate": "east",
+            "prefab": "grunt"
+          },
+          {
+            "count": 2,
+            "every": 0.8,
+            "gate": "west",
+            "prefab": "grunt"
+          }
+        ],
+        "order": 2,
+        "rest": 4
+      },
+      "third": {
+        "groups": [
+          {
+            "count": 2,
+            "every": 1,
+            "gate": "south",
+            "prefab": "grunt"
+          },
+          {
+            "count": 1,
+            "every": 1,
+            "gate": "north",
+            "prefab": "brute"
+          }
+        ],
+        "order": 3,
+        "rest": 4
+      }
+    }
+  },
+  "text": {
+    "en": {
+      "action-attack": "Strike",
+      "action-jump": "Jump",
+      "action-lock": "Lock on",
+      "action-move": "Walk",
+      "action-pause": "Pause",
+      "caption-cleared": "[The crowd roars]",
+      "caption-horn": "[A horn sounds]",
+      "caption-maul": "[A heavy swing]",
+      "caption-victory": "[Fanfare]",
+      "common-back": "Back",
+      "controls-reset": "Reset to the defaults",
+      "controls-title": "Controls",
+      "controls-waiting": "Press a key",
+      "died-body": "The pit claims another.",
+      "died-title": "You fell",
+      "end-again": "Fight again",
+      "end-menu": "Main menu",
+      "hud-enemies": "Foes: {enemies}",
+      "hud-target": "{target}",
+      "hud-wave": "Wave {wave} of {waves}",
+      "loading-title": "Into the pit",
+      "main-controls": "Controls",
+      "main-play": "Enter the pit",
+      "main-settings": "Settings",
+      "main-story": "Three waves stand between you and the gate. Lock on, strike, and step away when they rear up.",
+      "main-title": "The Pit",
+      "name-brute": "Brute",
+      "name-grunt": "Grunt",
+      "pause-quit": "Quit to the main menu",
+      "pause-resume": "Resume",
+      "pause-title": "Paused",
+      "quality-high": "High",
+      "quality-low": "Low",
+      "quality-medium": "Medium",
+      "setting-captions": "Captions for sounds",
+      "setting-quality": "Graphics quality",
+      "setting-reduced-motion": "Reduce motion",
+      "setting-scale": "Interface size",
+      "setting-volume-effects": "Effects volume",
+      "setting-volume-master": "Overall volume",
+      "setting-volume-music": "Music volume",
+      "settings-access": "Accessibility",
+      "settings-display": "Display",
+      "settings-sound": "Sound",
+      "settings-title": "Settings",
+      "won-body": "The crowd falls silent. The gate opens.",
+      "won-title": "You won"
+    }
+  }
+}

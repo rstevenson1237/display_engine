@@ -155,6 +155,22 @@ with the rule action `load-level "<id>" at="<anchor>"`; entities with `persist` 
 `KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…). `FpsBot` (`kit-fps/sim`) walks a
 level to an anchor for checks. `examples/depths` shows all of it.
 
+## Third-person games
+
+From E13 (docs/design/E13-third-person-kit.md). Content configs list `kitCommonContent` and `kitTpsContent`; sims and
+pages list `kitCommon` then `kitTps` (after physics, nav and ai). Fighters carry `melee attack="<melee-attack>"`; a
+swing lasts the entity's model `attack` clip (divided by `animator rate`), or the record's `duration` without one, and
+hits inside `hit-from`..`hit-to`. Start one with `meleeAttack(world, e, heading)`. The player is `tps-player
+camera="<third-person-camera>"`; enemies are `brain "tps-enemy"` plus `tps-enemy` and a nav agent. The page lists
+`tpsControls(input)` (moves, `attack`, `lock`, and the camera lock through `engine.cameras.lockOn`), `tpsHud(ui)`
+before the ui and `worldLabels({ ui })` after it; call `controls.start()` once the level has its player. `TpsBot`
+(`kit-tps/sim`) plays a fight for checks. `examples/arena` is the whole game; its page shows how to check the camera's
+clearance every frame.
+
+**Angles in simulation code:** `Math.sin`, `cos`, `atan2`, `acos` and `exp` round differently in Node and Chromium, so a
+browser recording can replay to another hash in Node. In sim code use `sameSin`, `sameCos`, `sameAtan2`, `wrapAngle`
+and `setYaw` from `display-engine/core` instead, and `setYaw(q, angle)` instead of `setFromAxisAngle`.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

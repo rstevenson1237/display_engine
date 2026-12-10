@@ -157,6 +157,7 @@ Written `third-person-camera "<id>"`.
 | `lag` | a number | 0 | config | property |
 | `probe-radius` | a number | 0.2 | config | property |
 | `probe-return` | a number | 0.3 | config | property |
+| `lock-ease` | a number | 0.12 | config | property |
 
 ### `strategy-camera`
 

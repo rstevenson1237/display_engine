@@ -2,6 +2,7 @@
 // frame, blends from the last pose when the rig changes, and adds shake. It reads input through `ControlSource`, so
 // render never imports the input module. Client state only: nothing here is saved or reaches the world.
 
+import { Vector3 } from 'three';
 import { type Entity, type Kind } from '../../core/index.ts';
 import { type Content } from '../../content/index.ts';
 import { CameraSettingsKind, CameraShakeKind, RIG_KINDS, type RigKind } from '../../scene/index.ts';
@@ -47,6 +48,7 @@ export class CameraDirector {
   #blendTime = 0;
   #blendLeft = 0;
   #hasPose = false;
+  #lock: Vector3 | null = null;
 
   constructor(content: Content) {
     this.#content = content;
@@ -111,6 +113,20 @@ export class CameraDirector {
     }
   }
 
+  /**
+   * Keeps a point in view: the third-person rig turns its yaw toward it each frame (E13 target lock). Null releases it.
+   * The point is copied.
+   */
+  lockOn(point: Vector3 | null): void {
+    if (point === null) this.#lock = null;
+    else (this.#lock ??= new Vector3()).copy(point);
+  }
+
+  /** The locked point, or null. */
+  get locked(): Readonly<Vector3> | null {
+    return this.#lock;
+  }
+
   /** Forgets a rig's state, so its next use starts afresh. With no id, forgets every rig. */
   reset(id?: string): void {
     if (id === undefined) this.#states.clear();
@@ -135,7 +151,9 @@ export class CameraDirector {
     let state = this.#states.get(active.id);
     if (state === undefined) this.#states.set(active.id, (state = startRig(active.kind, settings, target)));
 
-    stepRig(active.kind, state, settings, readInput(settings, controls), target, dt, this.#live, this.probe);
+    const input = readInput(settings, controls);
+    input.lock = this.#lock;
+    stepRig(active.kind, state, settings, input, target, dt, this.#live, this.probe);
     if (this.#blendLeft > 0) {
       this.#blendLeft = Math.max(0, this.#blendLeft - dt);
       blendPose(this.#from, this.#live, 1 - this.#blendLeft / this.#blendTime, this.#out);

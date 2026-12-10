@@ -110,6 +110,27 @@ describe('rigs (test 4)', () => {
     expect(state.focus.x).toBeCloseTo(10, 2);
   });
 
+  it('third-person lock eases the yaw to look at the point and ignores sideways look (E13)', () => {
+    const s = settingsOf('third-person', { lockEase: 0.12, distance: 4, pitch: 0, shoulder: 0 });
+    const state = startRig('third-person', s, target());
+    const out = pose();
+    const input = noInput();
+    // A target to the east: the camera should come to look along +x, which is yaw -90 degrees.
+    input.lock = new Vector3(6, 1, 0);
+    input.look = { x: 1, y: 0, dx: 50, dy: 0 };
+    // It starts behind the target, looking along -z (yaw pi), and turns the short way.
+    const wrapped = (): number => Math.atan2(Math.sin(state.yaw), Math.cos(state.yaw));
+    stepRig('third-person', state, s, input, target(), 1 / 30, out);
+    expect(wrapped()).toBeLessThan(-Math.PI / 2);
+    for (let i = 0; i < 60; i++) stepRig('third-person', state, s, input, target(), 1 / 30, out);
+    expect(wrapped()).toBeCloseTo(-Math.PI / 2, 3);
+    expect(forward(out).x).toBeGreaterThan(0.99);
+    // Released, look input turns it again.
+    input.lock = null;
+    stepRig('third-person', state, s, input, target(), 1 / 30, out);
+    expect(wrapped()).toBeLessThan(-Math.PI / 2 - 0.1);
+  });
+
   it('strategy pans in the camera frame and stays inside its bounds', () => {
     const s = settingsOf('strategy', { yaw: 0, distance: 10, panSpeed: 1 });
     const input = noInput();

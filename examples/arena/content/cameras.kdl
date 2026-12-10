@@ -1,0 +1,3 @@
+// The spring-arm camera behind the fighter. Camera collision (E5) pulls it in front of walls and pillars; a locked
+// target turns it (E13 design note section 3).
+third-person-camera "follow" look="look" zoom="zoom" distance=5 height=1.6 pitch=20 min-distance=2.5 max-distance=8 look-speed=0.15 probe-radius=0.25 lock-ease=0.15

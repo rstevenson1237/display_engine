@@ -3,7 +3,7 @@
 // Rapier: the physics world hands it a caster.
 
 import { Vector3 } from 'three';
-import { type DataOf } from '../core/index.ts';
+import { sameCos, type DataOf } from '../core/index.ts';
 import { type CharacterBody } from './components.ts';
 
 export type CharacterData = DataOf<(typeof CharacterBody)['schema']>;
@@ -60,7 +60,7 @@ const scratch = {
 export function stepCharacter(caster: CharacterCaster, body: CharacterData, feet: Vector3, gravity: number,
   skin: number, dt: number): StepResult {
   const s = scratch;
-  const cosMax = Math.cos(body.maxSlope);
+  const cosMax = sameCos(body.maxSlope);
   const pushes: Push[] = [];
   const wasGrounded = body.grounded;
   let grounded = body.grounded;

@@ -34,6 +34,8 @@ export interface RigInput {
   move: { x: number; y: number };
   zoom: { value: number; delta: number };
   turn: { value: number; delta: number };
+  /** A point the third-person rig keeps in view: a locked target (E13). Null when nothing is locked. */
+  lock: Vector3 | null;
 }
 
 /**
@@ -71,7 +73,7 @@ export function copyPose(to: CameraPose, from: CameraPose): CameraPose {
 }
 
 export const noInput = (): RigInput => ({
-  look: { x: 0, y: 0, dx: 0, dy: 0 }, move: { x: 0, y: 0 }, zoom: { value: 0, delta: 0 }, turn: { value: 0, delta: 0 },
+  look: { x: 0, y: 0, dx: 0, dy: 0 }, move: { x: 0, y: 0 }, zoom: { value: 0, delta: 0 }, turn: { value: 0, delta: 0 }, lock: null,
 });
 
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
@@ -160,7 +162,18 @@ export function stepRig(kind: RigKind, state: RigState, settings: RigSettings, i
     }
     case 'third-person': {
       const s = settings as RigSettings<'third-person'>;
-      look(state, s, input, dt, -1);
+      if (input.lock !== null) {
+        // Locked: sideways look is ignored and the yaw eases toward looking from the pivot at the point.
+        look(state, s, { ...input, look: { ...input.look, x: 0, dx: 0 } }, dt, -1);
+        const dx = input.lock.x - state.focus.x, dz = input.lock.z - state.focus.z;
+        if (dx * dx + dz * dz > 1e-6) {
+          const want = Math.atan2(-dx, -dz);
+          const gap = Math.atan2(Math.sin(want - state.yaw), Math.cos(want - state.yaw));
+          state.yaw += s.lockEase > 0 ? gap * (1 - Math.exp((-3 * dt) / s.lockEase)) : gap;
+        }
+      } else {
+        look(state, s, input, dt, -1);
+      }
       state.pitch = clamp(state.pitch, s.pitchMin, s.pitchMax);
       zoom(state, s, input, dt, s.minDistance, s.maxDistance);
       if (target) {

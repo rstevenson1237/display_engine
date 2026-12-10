@@ -46,6 +46,8 @@ export const ThirdPersonCameraKind = defineKind('third-person-camera', {
   probeRadius: t.num(0.2),
   /** Seconds for the arm to ease most of the way back out once nothing is in the way; 0 jumps back. */
   probeReturn: t.num(0.3),
+  /** Seconds for the yaw to close most of the gap to a locked target (E13); 0 turns at once. */
+  lockEase: t.num(0.12),
 });
 
 export const StrategyCameraKind = defineKind('strategy-camera', {

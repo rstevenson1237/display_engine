@@ -4,6 +4,7 @@
 import { Vector3 } from 'three';
 import {
   createData, defineResource, defineSystem, Origin, t, Transform, type Entity, type Plugin, type Sim, type World,
+  sameAtan2, setYaw,
 } from '../core/index.ts';
 import { ContentRef, defineAction } from '../content/index.ts';
 import { DungeonMap, dungeonPlan, Grounds } from '../procgen/gen/index.ts';
@@ -349,7 +350,7 @@ export const navMoveSystem = defineSystem({
           if (c >= 0) p.y = grid.ground[c]!;
         }
       }
-      if (flat > 0.05) tr.rotation.setFromAxisAngle(UP, Math.atan2(v.x, v.z));
+      if (flat > 0.05) setYaw(tr.rotation, sameAtan2(v.x, v.z));
     }
   },
 });

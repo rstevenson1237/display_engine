@@ -1,0 +1,12 @@
+// The arena's waves, in order. Each rests a while, then sends its groups through the gates, one every `every` seconds.
+wave "first" order=1 rest=2 {
+    group "grunt" count=3 gate="north" every=0.8
+}
+wave "second" order=2 rest=4 {
+    group "grunt" count=2 gate="east" every=0.8
+    group "grunt" count=2 gate="west" every=0.8
+}
+wave "third" order=3 rest=4 {
+    group "grunt" count=2 gate="south" every=1
+    group "brute" count=1 gate="north" every=1
+}
