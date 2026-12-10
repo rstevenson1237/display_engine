@@ -10,6 +10,8 @@ import { replayHash } from '../../examples/depths/src/headless.ts';
 import { expect, stepHook, test, waitForHook } from './fixtures.ts';
 
 test.use({ exampleName: 'depths' });
+// Lamp shadows draw a level up to thirteen times a frame; in CI's software drawing a check can take minutes.
+test.describe.configure({ timeout: 240_000 });
 
 type V3 = [number, number, number];
 interface Stats { views: number; assets: number; geometries: number; textures: number; calls: number }
@@ -62,6 +64,10 @@ async function stepUntil(page: Page, ticks: number, limit: number, field: string
       const hook = (globalThis as unknown as { __engineTest: { step(t: number): void; info: Record<string, unknown> } })
         .__engineTest;
       for (let i = 0; i < 50 && hook.info[f as string] !== true; i++) hook.step(t as number);
+      // Wait for the drawing to finish: in CI's software drawing, frames queued and never waited for kept the
+      // browser busy into the next check, which then timed out opening its page.
+      const gl = document.querySelector('canvas')?.getContext('webgl2');
+      gl?.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
       return hook.info;
     }, [ticks, field] as const) as unknown as Info;
   }
@@ -125,8 +131,6 @@ test('the scripted player crosses the dungeon file, the seeded dungeon and the h
 });
 
 test('the hall from a glTF scene: its door opens when the player steps on the plate (picture)', async ({ page, example }) => {
-  // Lamp shadows draw the hall seven times a frame; in CI's software drawing that takes minutes.
-  test.setTimeout(240_000);
   let info = await open(page, example.url, '&level=hall&bot=1');
   info = await drawUntil(page, () => true);
   expect(info.hallDoor).toMatchObject({ open: false });
