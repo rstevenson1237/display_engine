@@ -99,6 +99,7 @@ Written `quality "<id>"`.
 | `shadow-map-size` | a whole number | 1024 | config | property |
 | `draw-distance` | a number | 80 | config | property |
 | `local-shadows` | a whole number | 2 | config | property |
+| `local-shadow-size` | a whole number | 256 | config | property |
 
 ### `render-settings`
 

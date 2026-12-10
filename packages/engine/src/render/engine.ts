@@ -201,7 +201,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     for (const [kind, loader] of Object.entries(p.assets?.(env) ?? {})) assets.register(kind, loader);
   }
 
-  const shadows: ShadowSwitch = { shadows: false, shadowMapSize: 0, localShadows: 0 };
+  const shadows: ShadowSwitch = { shadows: false, shadowMapSize: 0, localShadows: 0, localShadowSize: 0 };
   const ctx: ViewContext = { world, content, assets, scene, warn: (key, message) => assets.warnOnce(key, message) };
   const viewTypes = [shapeView, lightView(shadows), ...(plugins as ClientPlugin[]).flatMap((p) => p.views ?? [])];
   const views = new ViewSet(viewTypes, ctx);
@@ -291,6 +291,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     shadows.shadows = wanted;
     shadows.shadowMapSize = quality.shadowMapSize;
     shadows.localShadows = quality.localShadows;
+    shadows.localShadowSize = quality.localShadowSize;
     camera.far = quality.drawDistance;
     camera.updateProjectionMatrix();
     orthoCamera.far = quality.drawDistance;

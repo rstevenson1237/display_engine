@@ -163,7 +163,11 @@ export class KitPieces implements View {
         mesh.instanceMatrix.needsUpdate = true;
         mesh.computeBoundingSphere();
         mesh.name = name;
-        mesh.castShadow = mesh.receiveShadow = true;
+        // Floors and ceilings cast no shadow: in a one-storey dungeon they hide nothing from a lamp between them, and
+        // each lamp shadow draws every caster six times.
+        const flat = pieceKind(name) === 'floor' || pieceKind(name) === 'ceiling';
+        mesh.castShadow = !flat;
+        mesh.receiveShadow = true;
         this.#meshes.push(mesh);
         this.object.add(mesh);
       }

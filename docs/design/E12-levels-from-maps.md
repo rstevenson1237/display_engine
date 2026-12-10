@@ -356,6 +356,8 @@ Robert saw walls flash and light come through walls in the depths. Both had caus
 - **Light through walls.** No point light cast a shadow, so a lamp in the next room lit the floor on the near side of
   a wall. The dungeon lamps and the player's lantern now ask for shadows (`cast-shadow=#true`), and the renderer
   rations them: each frame the `local-shadows` nearest lamps that ask for one get it (quality low 0, medium 2, high 4),
+  drawn into `local-shadow-size` maps (medium 256, high 512 a side; a point light draws six, so CI's software drawing
+  timed out at the sun's 1024),
   and the others free their maps. `engine.stats().localShadows` reports how many drew a shadow.
 - For image_tools: kit floors and walls are 1.999885 m, not 2 m, and the post's core faces are coplanar with the
   walls'. The engine works round both; the kit would be cleaner without them.
