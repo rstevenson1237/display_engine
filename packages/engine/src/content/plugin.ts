@@ -6,7 +6,7 @@ import { LevelAnchors, LevelLoaded, LevelState, Persist, publishHandAnchors } fr
 import { Generated, GenerateStats, republishLevel } from './generate.ts';
 import { CORE_ACTIONS, levelChangeSystem, rulesSystem } from './rules.ts';
 import { Content, ContentRef, instantiatePrefab } from './store.ts';
-import { refreshFromContent } from './reload.ts';
+import { fitLevelState } from './reload.ts';
 
 /** What the content module registers: the four core kinds, the core actions, the level state and the rules system. */
 export const contentPluginBase: Plugin = {
@@ -30,7 +30,7 @@ export function contentPluginFor(content: Content): Plugin {
       sim.world.setInstantiator((world, prefab, overrides) => instantiatePrefab(world, prefab, { overrides }));
     },
     restored(sim, report) {
-      if (report.contentChanged) refreshFromContent(sim.world);
+      if (report.contentChanged) fitLevelState(sim.world);
       sim.world.resource(LevelAnchors).clear();
       publishHandAnchors(sim.world, sim.world.resource(LevelState).level);
       republishLevel(sim.world, sim.world.resource(LevelState).level);

@@ -153,3 +153,16 @@ export function playBundle(sim: Sim, bundle: ReplayBundle, options: { onTick?(ti
   if (firstMismatch === null && hash !== bundle.end.hash) firstMismatch = bundle.end.tick;
   return { tick: sim.world.tick, hash, matches: firstMismatch === null, firstMismatch };
 }
+
+/**
+ * A game without a page, as each game example's `src/headless.ts` exports it (`HEADLESS`): what the session tool and
+ * the replay checks build sims from.
+ */
+export interface HeadlessGame {
+  /** The example folder's name, written into saves and bundles. */
+  readonly id: string;
+  /** The game seed the page uses. */
+  readonly seed: number;
+  /** A sim with the page's simulation plugins and no level loaded. */
+  create(): Promise<Sim>;
+}

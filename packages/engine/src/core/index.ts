@@ -30,6 +30,6 @@ export {
 export { migrateSnapshot, currentVersions, type MigrationNotes, type UnknownNames } from './migrate.ts';
 export { makeSave, readSave, loadSave, levelOf, SAVE_KIND, SAVE_FORMAT, type SaveFile } from './save.ts';
 export {
-  Recorder, playBundle, startBundle, checkBundle, readBundle, REPLAY_KIND, REPLAY_FORMAT, type ReplayBundle,
+  Recorder, playBundle, startBundle, checkBundle, readBundle, REPLAY_KIND, REPLAY_FORMAT, type ReplayBundle, type HeadlessGame,
   type ReplayResult,
 } from './replay.ts';

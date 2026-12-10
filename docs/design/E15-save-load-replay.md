@@ -25,9 +25,9 @@ puts files, versions and tools around them. Seven decisions shape it:
    no command records, so a recording from tick 0 does not say how the game reached its level. The engine therefore
    takes a snapshot whenever a level is loaded from the page or a save is loaded, and a bundle replays from the latest
    one. A rule's `load-level` happens inside a tick and needs no mark.
-3. **Saves survive content changes; replays do not.** A save made with other content loads with a report: tuning
-   (config fields) comes from today's prefabs, state comes from the save, and components no plugin defines any more are
-   dropped. A replay bundle restores only into the exact content it was made with, as `sim.restore` does today,
+3. **Saves survive content changes; replays do not.** A save made with other content loads with a report: live
+   entities keep the values they were saved with, entities made afterwards take today's prefabs, the level's rule
+   flags are fitted to today's rules, and components no plugin defines any more are dropped. A replay bundle restores only into the exact content it was made with, as `sim.restore` does today,
    because one changed number changes the run.
 4. **Schemas carry a version and migration steps.** A component, resource, command or plugin save may declare
    `version` (default 1) and `migrate`, one function per old version that turns its saved data into the next version's.
@@ -89,10 +89,10 @@ const report = sim.restore(snapshot, { content: 'changed' });
 - `RestoreOptions.content` is `'same'` (default) or `'changed'`. With `'changed'`, a different content hash is allowed
   and unknown names are dropped.
 - `restore` always migrates first. It returns the `RestoreReport`.
-- `Plugin.restored(sim, report)` gains the report. The content plugin uses it: when `contentChanged`, it writes each
-  live entity's config fields from its prefab and spawn overrides (the same rule as reload, data contract 5.8, but
-  without adding or removing components), and fits the level state's rule lists to the level's rules today, keeping
-  the flags of the rules that remain.
+- `Plugin.restored(sim, report)` gains the report. The content plugin uses it: when `contentChanged`, it fits the
+  level state's rule lists to the level's rules today, keeping the flags of the rules that remain (`fitLevelState`).
+  It does not rewrite live entities' config fields from today's prefabs, as reload does: code that spawns an entity
+  may set config fields (a unit's team), and no content records that.
 
 ## 3. Save files and replay bundles (core)
 
@@ -221,7 +221,8 @@ not.
 ## 5. Checks
 
 - **Node, core:** migration (a two-step component migration, a resource and a plugin save, format 1 snapshots, a newer
-  version throws, unknown names dropped or thrown), restore with changed content refreshes config and keeps state,
+  version throws, unknown names dropped or thrown), restore with changed content (the crypt with a retuned ghoul: live
+  ghouls keep their saved values, a new one takes the new speed),
   `Recorder` and `playBundle` (pending commands at the mark are not doubled; a changed command is found at its
   checkpoint), `liveInput`, `readSave` and `readBundle` errors.
 - **Node, every game example:** `tools/session/replay.test.ts` plays each of the seven games with a short script of

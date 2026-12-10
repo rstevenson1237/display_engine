@@ -89,33 +89,16 @@ function writeConfig(c: Component, live: Record<string, unknown>, built: Partial
 }
 
 /**
- * After restoring a save made with other content (E15 design note 2.3): writes every live entity's config fields from
- * its prefab and spawn overrides as they are today, and fits the level state's rule lists to the level's rules. Adds
- * and removes no components: the save says what the entity has. Returns the entities written.
+ * After restoring a save made with other content (E15 design note 2.3): fits the level state's rule lists to the
+ * level's rules today, keeping the flags of the rules that remain. Live entities keep the values they were saved with:
+ * a config field may have been set by code that spawned the entity, which no content records, so today's prefabs
+ * apply to entities made from now on.
  */
-export function refreshFromContent(world: World): Entity[] {
-  const { content, registry } = contentOf(world);
+export function fitLevelState(world: World): void {
+  const { content } = contentOf(world);
   const state = world.resource(LevelState);
   const level = state.level === '' ? undefined : content.level(state.level);
-  if (level !== undefined) {
-    state.fired = level.rules.map((_, i) => state.fired[i] ?? false);
-    state.enabled = level.rules.map((r, i) => (i < state.enabled.length ? state.enabled[i]! : r.enabled));
-  }
-  const written: Entity[] = [];
-  for (const e of world.query(Origin).entities().slice()) {
-    const origin = world.get(e, Origin)!;
-    const prefab = content.prefab(origin.prefab);
-    if (prefab === undefined) continue;
-    const built = mergeComponents(prefab.components, origin.spawn >= 0 ? level?.spawns[origin.spawn]?.components : undefined);
-    let any = false;
-    for (const c of registry.components) {
-      const now = built[c.name];
-      const live = world.get(e, c) as Record<string, unknown> | undefined;
-      if (now === undefined || live === undefined) continue;
-      writeConfig(c, live, now as Partial);
-      any = true;
-    }
-    if (any) written.push(e);
-  }
-  return written;
+  if (level === undefined) return;
+  state.fired = level.rules.map((_, i) => state.fired[i] ?? false);
+  state.enabled = level.rules.map((r, i) => (i < state.enabled.length ? state.enabled[i]! : r.enabled));
 }
