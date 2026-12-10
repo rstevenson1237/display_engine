@@ -4,8 +4,11 @@
 display "pixel" internal-height=200 max-pixel-ratio=1 antialias=#false
 display "smooth" internal-height=0 max-pixel-ratio=2 antialias=#true
 
-quality "low" resolution-scale=0.75 shadow-map-size=0 draw-distance=40 local-shadows=0
-quality "medium" resolution-scale=1 shadow-map-size=1024 draw-distance=80 local-shadows=2 local-shadow-size=256
-quality "high" resolution-scale=1 shadow-map-size=2048 draw-distance=160 local-shadows=4 local-shadow-size=512
+quality "low" resolution-scale=0.75 shadow-map-size=0 draw-distance=40 local-shadows=0 local-shadow-every=2
+quality "medium" resolution-scale=1 shadow-map-size=1024 draw-distance=80 local-shadows=2 local-shadow-size=256 shadow-distance=30
+quality "high" resolution-scale=1 shadow-map-size=2048 draw-distance=160 local-shadows=4 local-shadow-size=512 shadow-distance=50
 
 render-settings "default" quality="medium" snap-distance=2
+
+// What a frame and a tick may cost (E16 design note 1.7). A game replaces `default`, or adds a record per level id.
+budget "default" calls=400 triangles=500000 textures=64 tick-ms=8 frame-ms=16.7

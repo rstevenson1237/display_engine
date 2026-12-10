@@ -10,6 +10,8 @@ export const Shape = defineComponent('Shape', {
   color: t.color('#a0a0a0'),
   castShadow: t.bool(true),
   receiveShadow: t.bool(true),
+  /** Drawn in one instanced batch with every other batched shape of its size and colour (E16 design note 1.1). */
+  batch: t.bool(false),
 }, { args: ['kind'] });
 
 /**
@@ -24,6 +26,8 @@ export const ArtModel = defineComponent('ArtModel', {
   bake: t.oneOf('build', 'load'),
   vary: t.bool(false),
   params: t.list(t.struct({ name: t.str(), value: t.num() }, { args: ['name', 'value'] }), { each: 'param' }),
+  /** A static model drawn in instanced batches, one per mesh of the file (E16 design note 1.1). Rigged models ignore it. */
+  batch: t.bool(false),
 }, { args: ['model'] });
 
 /** A billboard sprite from the `sprite` kind. Facing comes from the entity's yaw and the camera. */
@@ -57,6 +61,15 @@ export const Light = defineComponent('Light', {
   castShadow: t.bool(false),
 }, { args: ['kind'] });
 
+/**
+ * Draws the entity's shape or model with a palette's row in place of its key colours (E16 design note 1.2). An empty
+ * `row` takes the entity's team name, which kit-common sets.
+ */
+export const Recolor = defineComponent('Recolor', {
+  palette: t.ref('palette'),
+  row: t.str('').state(),
+}, { args: ['palette'] });
+
 /** The entity keeps its views, but they are not drawn. */
 export const Hidden = defineComponent('Hidden', {});
 
@@ -68,4 +81,4 @@ export function setAnimation(world: World, e: Entity, state: string): void {
   animator.since = world.tick;
 }
 
-export const SCENE_COMPONENTS = [Shape, ArtModel, ArtSprite, ArtSurface, Animator, Light, Hidden];
+export const SCENE_COMPONENTS = [Shape, ArtModel, ArtSprite, ArtSurface, Animator, Light, Recolor, Hidden];

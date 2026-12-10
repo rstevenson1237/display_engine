@@ -41,6 +41,9 @@ export const ENGINE_AREAS: Record<string, Area> = {
   'ui/': { layer: 'client', sim: false },
   'artgen/': { layer: 'client', sim: false },
   'debug/': { layer: 'client', sim: false },
+  // Effects (E16): the records, component, action and event the sim names are game data; drawing them is client work.
+  'effects/sim/': { layer: 'simulation', sim: true },
+  'effects/': { layer: 'client', sim: false },
   // Save slots in browser storage (E15): client state, never seen by the sim.
   'save/': { layer: 'client', sim: false },
 };

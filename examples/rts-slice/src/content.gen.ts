@@ -22,6 +22,11 @@ export const Axis2s = {
 } as const;
 export type Axis2Id = keyof typeof Axis2s;
 
+export const Budgets = {
+  "default": "default",
+} as const;
+export type BudgetId = keyof typeof Budgets;
+
 export const CameraSettings = {
   "default": "default",
 } as const;

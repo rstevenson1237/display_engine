@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "def829671a713b13",
+  "hash": "bfa5d287cc2896d4",
   "kinds": {
     "action": {
       "back": {
@@ -177,6 +177,15 @@
           "LeftStick"
         ],
         "scale": 1
+      }
+    },
+    "budget": {
+      "default": {
+        "calls": 400,
+        "frameMs": 16.7,
+        "textures": 64,
+        "tickMs": 8,
+        "triangles": 500000
       }
     },
     "camera-settings": {
@@ -2308,6 +2317,8 @@
           0
         ],
         "rigged": true,
+        "standIn": 0,
+        "standInSize": 64,
         "variants": 0
       },
       "hall": {
@@ -2328,6 +2339,8 @@
         "height": 1,
         "lods": [],
         "rigged": false,
+        "standIn": 0,
+        "standInSize": 64,
         "variants": 0
       }
     },
@@ -2740,23 +2753,29 @@
     "quality": {
       "high": {
         "drawDistance": 160,
+        "localShadowEvery": 1,
         "localShadowSize": 512,
         "localShadows": 4,
         "resolutionScale": 1,
+        "shadowDistance": 50,
         "shadowMapSize": 2048
       },
       "low": {
         "drawDistance": 40,
+        "localShadowEvery": 2,
         "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 0.75,
+        "shadowDistance": 30,
         "shadowMapSize": 0
       },
       "medium": {
         "drawDistance": 80,
+        "localShadowEvery": 1,
         "localShadowSize": 256,
         "localShadows": 2,
         "resolutionScale": 1,
+        "shadowDistance": 30,
         "shadowMapSize": 1024
       }
     },

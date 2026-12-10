@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "db9ef315c23e3ac2",
+  "hash": "756b5e4cc991d1df",
   "kinds": {
     "action": {
       "add": {
@@ -254,6 +254,15 @@
           "LeftStick"
         ],
         "scale": 1
+      }
+    },
+    "budget": {
+      "default": {
+        "calls": 400,
+        "frameMs": 16.7,
+        "textures": 64,
+        "tickMs": 8,
+        "triangles": 500000
       }
     },
     "camera-settings": {
@@ -2128,23 +2137,29 @@
     "quality": {
       "high": {
         "drawDistance": 160,
+        "localShadowEvery": 1,
         "localShadowSize": 512,
         "localShadows": 4,
         "resolutionScale": 1,
+        "shadowDistance": 50,
         "shadowMapSize": 2048
       },
       "low": {
         "drawDistance": 40,
+        "localShadowEvery": 2,
         "localShadowSize": 256,
         "localShadows": 0,
         "resolutionScale": 0.75,
+        "shadowDistance": 30,
         "shadowMapSize": 0
       },
       "medium": {
         "drawDistance": 80,
+        "localShadowEvery": 1,
         "localShadowSize": 256,
         "localShadows": 2,
         "resolutionScale": 1,
+        "shadowDistance": 30,
         "shadowMapSize": 1024
       }
     },

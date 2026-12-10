@@ -7,6 +7,9 @@ import { Hidden } from '../scene/index.ts';
 import { type Component, type Entity, type World } from '../core/index.ts';
 import { type Content } from '../content/index.ts';
 import { type AssetStore } from '../assets/index.ts';
+import { type Batches } from './batch.ts';
+import { type Palettes } from './palette.ts';
+import { type StandIns } from './stand-in.ts';
 
 /** What every view sees. */
 export interface ViewContext {
@@ -14,6 +17,12 @@ export interface ViewContext {
   readonly content: Content;
   readonly assets: AssetStore;
   readonly scene: Scene;
+  /** Instanced batches for repeated meshes (E16). */
+  readonly batches: Batches;
+  /** Palette materials (E16). */
+  readonly palettes: Palettes;
+  /** Baked stand-ins for distant models (E16). Absent where nothing draws, as in Node tests. */
+  readonly standIns?: StandIns;
   /** Warns once per key. */
   warn(key: string, message: string): void;
 }

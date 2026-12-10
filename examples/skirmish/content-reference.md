@@ -56,6 +56,8 @@ Written `model "<id>"`.
 | `clip › loop` | #true or #false | #true | config | property |
 | `lods` | a list of a number | (empty) | config | child node |
 | `variants` | a whole number | 0 | config | property |
+| `stand-in` | a number | 0 | config | property |
+| `stand-in-size` | a whole number | 64 | config | property |
 
 ### `sprite`
 
@@ -100,6 +102,8 @@ Written `quality "<id>"`.
 | `draw-distance` | a number | 80 | config | property |
 | `local-shadows` | a whole number | 2 | config | property |
 | `local-shadow-size` | a whole number | 256 | config | property |
+| `shadow-distance` | a number | 30 | config | property |
+| `local-shadow-every` | a whole number | 1 | config | property |
 
 ### `render-settings`
 
@@ -109,6 +113,29 @@ Written `render-settings "<id>"`.
 |---|---|---|---|---|
 | `quality` | the id of a quality | "medium" | config | property |
 | `snap-distance` | a number | 2 | config | property |
+
+### `palette`
+
+Written `palette "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `keys` | a list of a colour written "#rrggbb" | (empty) | config | one `key` child node per item |
+| `rows` | a list of a child node | (empty) | config | one `row` child node per item |
+| `row › name` | text | "" | config | property, or argument 1 |
+| `row › colors` | a list of a colour written "#rrggbb" | (empty) | config | child node, or argument 2 |
+
+### `budget`
+
+Written `budget "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `calls` | a whole number | 400 | config | property |
+| `triangles` | a whole number | 500000 | config | property |
+| `textures` | a whole number | 64 | config | property |
+| `tick-ms` | a number | 8 | config | property |
+| `frame-ms` | a number | 16.7 | config | property |
 
 ### `first-person-camera`
 
@@ -695,6 +722,7 @@ No fields.
 | `color` | a colour written "#rrggbb" | "#a0a0a0" | config | property |
 | `cast-shadow` | #true or #false | #true | config | property |
 | `receive-shadow` | #true or #false | #true | config | property |
+| `batch` | #true or #false | #false | config | property |
 
 ### `art-model` (ArtModel)
 
@@ -707,6 +735,7 @@ No fields.
 | `params` | a list of a child node | (empty) | config | one `param` child node per item |
 | `param › name` | text | "" | config | property, or argument 1 |
 | `param › value` | a number | 0 | config | property, or argument 2 |
+| `batch` | #true or #false | #false | config | property |
 
 ### `art-sprite` (ArtSprite)
 
@@ -742,6 +771,13 @@ No fields.
 | `decay` | a number | 2 | config | property |
 | `angle` | an angle in degrees | 30 | config | property |
 | `cast-shadow` | #true or #false | #false | config | property |
+
+### `recolor` (Recolor)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `palette` | the id of a palette | "" | config | property, or argument 1 |
+| `row` | text | "" | state | property |
 
 ### `hidden` (Hidden)
 

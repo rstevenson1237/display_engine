@@ -1,10 +1,14 @@
-// The debug tools (docs/design/E15-save-load-replay.md section 4.4). Today: the replay panel, which shows the recording,
-// downloads it as a replay bundle, and plays a bundle back in the page, checking its hashes as it goes. E16 adds the
-// budgets overlay here.
+// The debug tools (docs/design/E15-save-load-replay.md section 4.4): the replay panel, which shows the recording,
+// downloads it as a replay bundle, and plays a bundle back in the page, checking its hashes as it goes; and the budgets
+// overlay (E16, `budgets.ts`).
 
 import { checkBundle, readBundle, type CommandRecord, type ReplayBundle, type RestoreReport } from '../core/index.ts';
 import { type ClientPart, type ClientPlugin, type Engine } from '../render/index.ts';
 import { type SaveSlots, type SlotInfo } from '../save/index.ts';
+
+export {
+  budgetOverlay, budgetOf, type Budget, type BudgetOverlay, type BudgetOverlayOptions, type BudgetState,
+} from './budgets.ts';
 
 export interface ReplayPanelOptions {
   /** The game's id, written into bundles: the example folder's name, such as `crypt`. */

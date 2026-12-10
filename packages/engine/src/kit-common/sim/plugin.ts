@@ -3,7 +3,7 @@
 
 import { type Plugin } from '../../core/index.ts';
 import { KIT_COMMON_COMPONENTS, KIT_COMMON_EVENTS, WeaponKind } from './components.ts';
-import { corpsesSystem } from './health.ts';
+import { corpsesSystem, teamColorsSystem } from './health.ts';
 import { WaveCleared, WaveGate, WaveKind, Waves, WavesDone, WaveStarted, wavesSystem } from './waves.ts';
 import { projectilesSystem, weaponsSystem } from './weapons.ts';
 import {
@@ -23,5 +23,6 @@ export const kitCommonContent: Plugin = {
 export const kitCommon: Plugin = {
   ...kitCommonContent,
   requires: ['physics'],
-  systems: [wavesSystem, weaponsSystem, spawnersSystem, projectilesSystem, doorsSystem, pickupsSystem, zonesSystem, corpsesSystem],
+  systems: [wavesSystem, weaponsSystem, spawnersSystem, projectilesSystem, doorsSystem, pickupsSystem, zonesSystem, corpsesSystem,
+    teamColorsSystem],
 };

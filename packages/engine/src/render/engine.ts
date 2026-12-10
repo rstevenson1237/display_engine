@@ -14,6 +14,9 @@ import {
 } from '../content/index.ts';
 import { AssetStore, registerPlaceholder, type AssetGroup, type Loader } from '../assets/index.ts';
 import { DisplayKind, QualityKind, RenderSettingsKind } from '../scene/index.ts';
+import { Batches } from './batch.ts';
+import { Palettes } from './palette.ts';
+import { StandIns } from './stand-in.ts';
 import { Blender } from './blend.ts';
 import { DebugLines } from './debug.ts';
 import { bufferSize, type DisplaySettings, type QualitySettings } from './display.ts';
@@ -92,6 +95,13 @@ export interface EngineStats {
   contextLosses: number;
   /** Point and spot lights drawing a shadow in the last frame. */
   localShadows: number;
+  /** Instanced batches alive, and the instances they drew in the last frame (E16). */
+  batches: number;
+  instances: number;
+  /** Palette materials alive (E16). */
+  palettes: number;
+  /** Models with a baked stand-in alive (E16). */
+  standIns: number;
   tick: number;
   /** The drawing buffer's size in pixels. */
   buffer: [number, number];
@@ -116,6 +126,10 @@ export interface Engine {
   readonly controls: ControlSource | undefined;
   readonly assets: AssetStore;
   readonly views: ViewSet;
+  /** Instanced batches of repeated meshes (E16). */
+  readonly batches: Batches;
+  /** Palette materials (E16). */
+  readonly palettes: Palettes;
   readonly debug: DebugLines;
   /** The level now loaded, or "" for none. */
   readonly level: string;
@@ -202,7 +216,11 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   }
 
   const shadows: ShadowSwitch = { shadows: false, shadowMapSize: 0, localShadows: 0, localShadowSize: 0 };
-  const ctx: ViewContext = { world, content, assets, scene, warn: (key, message) => assets.warnOnce(key, message) };
+  const warnKey = (key: string, message: string): void => assets.warnOnce(key, message);
+  const batches = new Batches(scene);
+  const palettes = new Palettes(content, warnKey);
+  const standIns = new StandIns(renderer);
+  const ctx: ViewContext = { world, content, assets, scene, batches, palettes, standIns, warn: warnKey };
   const viewTypes = [shapeView, lightView(shadows), ...(plugins as ClientPlugin[]).flatMap((p) => p.views ?? [])];
   const views = new ViewSet(viewTypes, ctx);
   const environment = new EnvironmentView(scene);
@@ -292,6 +310,8 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
     shadows.shadowMapSize = quality.shadowMapSize;
     shadows.localShadows = quality.localShadows;
     shadows.localShadowSize = quality.localShadowSize;
+    shadows.shadowDistance = quality.shadowDistance;
+    shadows.localShadowEvery = quality.localShadowEvery;
     camera.far = quality.drawDistance;
     camera.updateProjectionMatrix();
     orthoCamera.far = quality.drawDistance;
@@ -400,8 +420,11 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       views.sync(frame, (e: Entity, root) => blender.place(world, e, root, alpha));
     });
     blender.prune((e) => views.rootOf(e) !== undefined);
-    localShadows = pickLocalShadows(scene, view, shadows);
     stage('sync', frameDt);
+    scene.updateMatrixWorld();
+    batches.flush();
+    shadows.frame = (shadows.frame ?? 0) + 1;
+    localShadows = pickLocalShadows(scene, view, shadows);
     stage('render', frameDt);
     debug.flush();
     if (!lost) {
@@ -478,7 +501,8 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
   const ndc = new Vector3();
   const size = new Vector2();
   const engine: Engine = {
-    sim, world, content, renderer, scene, canvas, camera, orthoCamera, cameras, assets, views, debug, timings, recorder,
+    sim, world, content, renderer, scene, canvas, camera, orthoCamera, cameras, assets, views, batches, palettes, debug,
+    timings, recorder,
     get view() { return view; },
     get controls() { return controls; },
     get level() { return level; },
@@ -551,6 +575,9 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
         triangles: info.render.triangles,
         contextLosses: losses,
         localShadows,
+        ...batches.stats(),
+        palettes: palettes.size,
+        standIns: standIns.size,
         tick: world.tick,
         buffer: [renderer.domElement.width, renderer.domElement.height],
       };
@@ -563,6 +590,9 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       canvas.removeEventListener('webglcontextrestored', onRestored);
       for (const part of parts) part.dispose?.();
       views.dispose();
+      batches.dispose();
+      palettes.dispose();
+      standIns.dispose();
       levelGroup?.release();
       environment.dispose();
       debug.dispose();

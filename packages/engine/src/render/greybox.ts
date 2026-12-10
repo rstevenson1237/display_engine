@@ -3,13 +3,15 @@
 
 import {
   BoxGeometry, BufferGeometry, CapsuleGeometry, ConeGeometry, CylinderGeometry, Mesh, MeshLambertMaterial,
-  PlaneGeometry, SphereGeometry, type Texture,
+  PlaneGeometry, SphereGeometry, type Material, type Texture,
 } from 'three';
 import { type AssetStore, type Handle, type Loader } from '../assets/index.ts';
 import { loadData, type DataOf, type Entity } from '../core/index.ts';
-import { ArtSurface, Shape, SpriteKind } from '../scene/index.ts';
+import { ArtSurface, Recolor, Shape, SpriteKind } from '../scene/index.ts';
 import { type Content, type Partial } from '../content/index.ts';
 import { type View, type ViewContext, type ViewType } from './views.ts';
+import { type BatchSlot } from './batch.ts';
+import { INSTANCED, type Palettes } from './palette.ts';
 
 type ShapeKind = DataOf<typeof Shape.schema>['kind'];
 
@@ -123,6 +125,41 @@ function keysFor(shape: DataOf<typeof Shape.schema>, surface: DataOf<typeof ArtS
   };
 }
 
+/**
+ * The material an entity draws with once its palette is applied: the source, or a palette copy of it (E16 design note
+ * 1.2). Keeps the copy until the source, palette or row changes.
+ */
+export class PaletteSwap {
+  #key = '';
+  #material: Material | undefined;
+  readonly #palettes: Palettes;
+
+  constructor(palettes: Palettes) {
+    this.#palettes = palettes;
+  }
+
+  /** `source` in `palette`'s row `row` (an index, or `INSTANCED`); `source` itself with no palette. */
+  apply(source: Material, palette: string | undefined, row: number | typeof INSTANCED): Material {
+    if (palette === undefined || row === -1) {
+      this.release();
+      return source;
+    }
+    const key = `${source.uuid}|${palette}|${row}`;
+    if (key !== this.#key) {
+      this.release();
+      this.#key = key;
+      this.#material = this.#palettes.material(source, palette, row);
+    }
+    return this.#material!;
+  }
+
+  release(): void {
+    if (this.#material !== undefined) this.#palettes.release(this.#material);
+    this.#material = undefined;
+    this.#key = '';
+  }
+}
+
 class ShapeView implements View {
   readonly object = new Mesh();
   #key = '';
@@ -131,9 +168,13 @@ class ShapeView implements View {
   /** Shown while the material loads (the shape's colour) or after it failed (the placeholder checks). */
   #fallback: Handle<MeshLambertMaterial> | undefined;
   readonly #store: AssetStore;
+  readonly #swap: PaletteSwap;
+  #slot: BatchSlot | undefined;
+  #slotKey = '';
 
   constructor(ctx: ViewContext) {
     this.#store = ctx.assets;
+    this.#swap = new PaletteSwap(ctx.palettes);
     this.object.name = 'shape';
   }
 
@@ -149,8 +190,9 @@ class ShapeView implements View {
     }
     if (this.#geometry!.value !== undefined) this.object.geometry = this.#geometry!.value;
     const material = this.#material!;
+    let source: Material | undefined;
     if (material.value !== undefined) {
-      this.object.material = material.value;
+      source = material.value;
       this.#dropFallback();
     } else {
       const want = material.failed ? 'placeholder:material' : `material:${hex(shape.color)}`;
@@ -158,10 +200,39 @@ class ShapeView implements View {
         this.#dropFallback();
         this.#fallback = this.#store.acquire(want);
       }
-      if (this.#fallback.value !== undefined) this.object.material = this.#fallback.value;
+      source = this.#fallback.value;
+    }
+    const recolor = ctx.world.get(e, Recolor);
+    const row = recolor === undefined ? -1 : ctx.palettes.row(recolor.palette, recolor.row);
+    if (source !== undefined) {
+      this.object.material = this.#swap.apply(source, recolor?.palette, shape.batch && row >= 0 ? INSTANCED : row);
     }
     this.object.castShadow = shape.castShadow;
     this.object.receiveShadow = shape.receiveShadow;
+    const geometry = this.#geometry!.value;
+    if (shape.batch && geometry !== undefined && source !== undefined) {
+      const drawn = this.object.material as Material;
+      const slotKey = `${geometry.uuid}|${drawn.uuid}|${shape.castShadow}|${shape.receiveShadow}`;
+      if (slotKey !== this.#slotKey) {
+        this.#slot?.release();
+        this.#slotKey = slotKey;
+        this.#slot = ctx.batches.slot(this.object, geometry, drawn,
+          { castShadow: shape.castShadow, receiveShadow: shape.receiveShadow });
+      }
+      this.#slot!.row = row;
+      // The batch draws it: this mesh stays in the scene as the instance's anchor, on no layer the cameras draw.
+      this.object.layers.disableAll();
+    } else {
+      this.#dropSlot();
+    }
+  }
+
+  #dropSlot(): void {
+    if (this.#slot === undefined) return;
+    this.#slot.release();
+    this.#slot = undefined;
+    this.#slotKey = '';
+    this.object.layers.set(0);
   }
 
   #dropFallback(): void {
@@ -170,10 +241,17 @@ class ShapeView implements View {
   }
 
   #release(): void {
+    this.#dropSlot();
+    this.#swap.release();
     if (this.#geometry !== undefined) this.#store.release(this.#geometry);
     if (this.#material !== undefined) this.#store.release(this.#material);
     this.#geometry = this.#material = undefined;
     this.#dropFallback();
+  }
+
+  /** True while a batch draws this shape (E16). */
+  get batched(): boolean {
+    return this.#slot !== undefined;
   }
 
   dispose(): void {
