@@ -29,6 +29,8 @@ async function run(cmd: Command): Promise<number> {
       return checks(cmd.skipAccept);
     case 'replay':
       return replay(cmd);
+    case 'bench':
+      return bench(cmd);
     case 'content':
       return spawnSync('npm', ['run', '--silent', cmd.build ? 'content:build' : 'content:check'], { cwd: repoRoot, stdio: 'inherit' }).status ?? 1;
   }
@@ -45,6 +47,28 @@ async function screenshot(cmd: Extract<Command, { name: 'screenshot' }>): Promis
     mkdirSync(path.dirname(out), { recursive: true });
     await page.screenshot({ path: out });
     console.log(JSON.stringify({ example: cmd.example, picture: path.relative(repoRoot, out), info: hook.info }, null, 2));
+    return 0;
+  } finally {
+    await browser.close();
+    await served.close();
+  }
+}
+
+/** Runs the benchmark page's whole run and prints its results (E16 design note 4). */
+async function bench(cmd: Extract<Command, { name: 'bench' }>): Promise<number> {
+  const served = await serveExample('bench', { build: cmd.build });
+  const browser = await chromium.launch({ args: CHROMIUM_ARGS });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    await page.goto(`${served.url}?auto=1${cmd.frames === undefined ? '' : `&frames=${cmd.frames}`}`);
+    await waitForHook(page, 120_000);
+    await page.waitForFunction(() => {
+      const info = (globalThis as unknown as { __engineTest: { info: { bench?: { done: boolean } } } }).__engineTest.info;
+      return info.bench?.done === true;
+    }, undefined, { timeout: 60 * 60_000, polling: 1000 });
+    const text = await page.evaluate(() =>
+      (globalThis as unknown as { __engineTest: { info: { bench: { text: string } } } }).__engineTest.info.bench.text);
+    console.log(text);
     return 0;
   } finally {
     await browser.close();

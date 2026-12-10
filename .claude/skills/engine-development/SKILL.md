@@ -197,6 +197,21 @@ Node. A client part that holds entity ids clears them in `restored()`. When a co
 `version` and a `migrate` step instead of breaking old saves. `tools/session/replay.test.ts` lists every game: add new
 ones there.
 
+## Effects, batches, palettes and budgets
+
+From E16 (docs/design/E16-effects-and-performance.md). `shape … batch=#true` and `art-model … batch=#true` (static
+models) draw every such entity in one `InstancedMesh` per geometry and material (`engine.batches`); hiding the
+entity's root or its view object still hides it. A `palette` record lists key colours and rows; `recolor "<palette>"
+row=` draws an entity's keys in that row (an empty row takes its kit-common `team`), sharing textures. `art-model
+stand-in=<m>` draws the model as a baked billboard past that distance. Effects: content configs and sims list
+`effectsContent` (`display-engine/effects/sim`), pages list `effectsPlugin()` (`display-engine/effects`, pass `sees`
+for fog). `particles` and `effect` records; an entity's `effects { on "<event>" "<effect>" field= at=; always … }`
+plays them; the `spawn-effect` action asks for one. Every game has a `budget` record (`content/budget.kdl`); pages list
+`budgetOverlay()` (`display-engine/debug`, shown with `?debug=1`) and report `budget: budgets.state` in the hook;
+`tests/accept/budgets.spec.ts` and `tools/session/budgets.test.ts` hold every game to it: add new games to both.
+`engine.stats()` counts every pass of a frame (shadows and overlays too). Real speed: `examples/bench`, results in
+`docs/metrics/`.
+
 **Angles in simulation code:** `Math.sin`, `cos`, `atan2`, `exp`, `hypot` and the other inexact functions round
 differently in Node and Chromium, so a browser recording can replay to another hash in Node. The boundary lint
 (`sim-maths`) rejects them, `**`, and three.js methods that use them (`setFromAxisAngle`, `applyAxisAngle`,
@@ -217,13 +232,14 @@ differently in Node and Chromium, so a browser recording can replay to another h
    Pictures live in `tests/accept/__screenshots__/`.
 
 Drawing in this environment and in CI is WebGL 2 in software (SwiftShader). The launch flags are in
-`tools/harness/browser.ts`. Real graphics speed is measured only by the E16 benchmark page on real hardware.
+`tools/harness/browser.ts`. Real graphics speed is measured only by the benchmark page (`examples/bench`, `npm run session -- bench`) on real
+hardware; results go in `docs/metrics/`.
 
 ## The session tool
 
 `npm run session -- help`. Today: `examples`, `screenshot <example>` (saves `.session/<example>.png` and prints the hook's
-`info` as JSON), `content`, `replay <bundle.json>` (E15) and `checks`. Later phases add commands to
-`tools/session/args.ts` and `cli.ts`: running a level for some ticks and the benchmark (E16).
+`info` as JSON), `content`, `replay <bundle.json>` (E15), `bench` (E16) and `checks`. Later phases add commands to
+`tools/session/args.ts` and `cli.ts`.
 
 ## Mistakes to avoid
 

@@ -133,3 +133,62 @@ numbers mean nothing in software drawing. Robert runs the published page on his 
 
 1. This note. 2. Budgets, stats and the overlay. 3. Batching. 4. Palettes. 5. Particles and effects. 6. Stand-ins.
 7. Shadow tuning. 8. The bench page and `session bench`. 9. Using them in the examples and the checks. 10. Closing notes.
+
+## 8. What was built
+
+| Part | Where |
+|---|---|
+| `batch` on `shape` and `art-model`, `recolor`, `palette`, `budget`, quality's `shadow-distance` and `local-shadow-every`, `art-model`'s `stand-in` and `stand-in-size` | `packages/engine/src/scene/` |
+| Batches: one `InstancedMesh` per geometry, material and shadow setting, sharing the source's buffers, with a per-instance palette row | `render/batch.ts` (`engine.batches`), used by `render/greybox.ts` and `artgen/views.ts` |
+| Palette materials: copies that share textures, patched after the map is read, a uniform row or each instance's | `render/palette.ts` (`engine.palettes`), `PaletteSwap` in `render/greybox.ts` |
+| Stand-ins: eight headings baked unlit into a render target, one batch per model, drawn as a camera-facing card | `render/stand-in.ts`, `ModelView.far` |
+| Shadow fitting: the sun's box follows the view and moves in whole texels; lamp shadows redrawn every n-th frame, staggered | `render/lights.ts` |
+| Frame counts cover every pass (scene, shadows, overlays): `renderer.info` resets once a frame | `render/engine.ts` |
+| The effects module: `particles`, `effect`, `effects`, `effect-requested`, `spawn-effect` (simulation); shader particles, artgen effect sprites, anchors on model nodes and sprite anchors, packs loaded with the level | `effects/sim/`, `effects/particles.ts`, `effects/plugin.ts` |
+| Team rows from kit-common's `team` | `teamColorsSystem` in `kit-common/sim/health.ts` |
+| The budgets overlay (`?debug=1`) and `budgetOf` | `debug/budgets.ts` |
+| A `budget` record in every game; their pages list the overlay and report it | `examples/*/content/budget.kdl` |
+| The skirmish in team colours, its units and buildings batched, muzzle flashes; sparks where crypt and depths shots land; sparks on arena strikes; flames over the depths hall's torches | the examples' `look.kdl` and prefabs |
+| The benchmark page: six scenes, qualities per scene, graphics card times where the browser offers them, Copy button | `examples/bench` |
+| `npm run session -- bench` | `tools/session/` |
+| How to run the bench and file results | `docs/metrics/README.md` |
+| Checks: Node (`kit-common/sim/look.test.ts`, `render/batch.test.ts`, `render/palette.test.ts`, `tools/session/budgets.test.ts`); browser (`tests/accept/effects.spec.ts`, `tests/accept/budgets.spec.ts`) | |
+
+Measured here (software drawing, so only counts mean anything): the 2,000 props draw in 5 calls batched against about
+2,000 unbatched; 200 wardens draw in about 60 calls with 140 of them as stand-ins, and use the same material textures
+as one warden; the games' start levels draw 9 to 93 calls. Mean ticks in Node: 0.003 ms (rts-slice) to 0.95 ms
+(depths).
+
+## 9. Where it differs from the design
+
+- **The stand-in distance is on `art-model`, not the `model` record.** `art:sync` writes model records into the last
+  content layer, so a game could not have set it without copying the record. Per prefab also lets a unit and a prop
+  of one model differ.
+- **Stand-ins are lit as an upright card.** Baked unlit, so palette keys stay exact, they would glare beside lit
+  models; the stand-in shader lights them as a card facing the camera, tipped up a little.
+- **Skinned models cost a texture each.** three.js gives every skeleton a bone texture, so "one texture set per unit
+  type" is counted over the textures the scene's materials draw from (the bench's `materialTextures`), and the
+  `units` budget allows the bone textures.
+- **Frame counts changed meaning.** `engine.stats().calls` and `triangles` used to show only the last pass of a frame
+  (an overlay such as the first-person weapon drew last, so the crypt reported 3 calls). They now count the whole
+  frame.
+- **`effects { on … }` gained `field` and `at`.** An event names several entities (`damaged` has `entity` and
+  `source`); `field` says which one plays the effect. `at` plays it at a point the event carries, such as a shot's
+  `point`.
+- **The benchmark has six scenes.** `props-unbatched` measures what batching saves; `terrain` became `field`, flat
+  ground with batched rocks and trees, so the bench needs no generation workers.
+- **The bench page's buttons and status are English in TypeScript.** It is a developer tool, not a game; its text is
+  not player-facing.
+
+## 10. What was not done
+
+- **Numbers from real hardware.** Robert runs the published bench page and the results go into `docs/metrics/`
+  (README there). The `lamps` scene answers the open question from the kit review: what each shadowed lamp costs.
+- **Choosing a quality from a start-up measurement** (E8 left it here): it should follow those numbers.
+- **artgen units for the skirmish.** There is still no unit art but the warden; the skirmish's greybox units take team
+  colours and batching, and the bench shows two hundred wardens in two colours with stand-ins.
+- **Batched static models draw their first level of detail only**, and batched models get no stand-in.
+- **Stand-ins do not animate**: each heading is the model at rest.
+- **Instanced scatter with no entities** (E7): scatter's entities batch with `batch=#true`, which the `field` scene
+  measures; whether entities themselves cost too much waits for the numbers.
+- **Frame-time budgets are not checked here**: the overlay shows them; only real cards can hold them.
