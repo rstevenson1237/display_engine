@@ -1,7 +1,7 @@
 // Sight and hearing (docs/design/E10-navigation-and-ai.md section 3.4).
 
 import { Vector3 } from 'three';
-import { defineComponent, defineEvent, t, Transform, type Entity, type World } from '../core/index.ts';
+import { defineComponent, defineEvent, sameCos, t, Transform, type Entity, type World } from '../core/index.ts';
 import { defineAction } from '../content/index.ts';
 
 const deg = (d: number): number => (d * Math.PI) / 180;
@@ -75,7 +75,7 @@ export function canSee(world: World, entity: Entity, target: Entity, clear: Line
     forward.set(0, 0, 1).applyQuaternion(from.rotation);
     const flat = Math.hypot(dx, dz);
     // The cone is judged on the ground plane, so looking up or down a stair does not hide a target.
-    if (flat > 1e-6 && (forward.x * dx + forward.z * dz) / (flat * Math.hypot(forward.x, forward.z) || 1) < Math.cos(s.fov / 2)) {
+    if (flat > 1e-6 && (forward.x * dx + forward.z * dz) / (flat * Math.hypot(forward.x, forward.z) || 1) < sameCos(s.fov / 2)) {
       return false;
     }
   }

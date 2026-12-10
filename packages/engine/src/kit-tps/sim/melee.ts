@@ -3,7 +3,9 @@
 // attacker holds the facing it swung with, so stepping out of reach or out of the arc before the window avoids the hit.
 
 import { Vector3 } from 'three';
-import { defineComponent, defineEvent, defineKind, defineSystem, t, Transform, type Entity, type World } from '../../core/index.ts';
+import {
+  defineComponent, defineEvent, defineKind, defineSystem, sameAtan2, sameCos, sameSin, t, Transform, type Entity, type World,
+} from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { Animator, ArtModel, ModelKind } from '../../scene/index.ts';
 import { CharacterBody } from '../../physics/index.ts';
@@ -65,12 +67,12 @@ export function headingOf(world: World, e: Entity): number {
   const tr = world.get(e, Transform);
   if (tr === undefined) return 0;
   scratch.copy(FORWARD).applyQuaternion(tr.rotation);
-  return Math.atan2(scratch.x, scratch.z);
+  return sameAtan2(scratch.x, scratch.z);
 }
 
 /** The heading from one point to another on the ground. */
 export function headingTo(from: Vector3, to: Vector3): number {
-  return Math.atan2(to.x - from.x, to.z - from.z);
+  return sameAtan2(to.x - from.x, to.z - from.z);
 }
 
 /**
@@ -148,8 +150,8 @@ function strike(world: World, e: Entity): void {
   const m = world.get(e, Melee)!;
   const a = attackOf(world, e)!;
   const p = world.get(e, Transform)!.position;
-  const fx = Math.sin(m.aim), fz = Math.cos(m.aim);
-  const half = a.arc / 2;
+  const fx = sameSin(m.aim), fz = sameCos(m.aim);
+  const least = sameCos(a.arc / 2);
   for (const target of world.query(Health, Transform)) {
     if (target === e || m.struck.includes(target) || !alive(world, target) || !hostile(world, e, target)) continue;
     const q = world.get(target, Transform)!.position;
@@ -157,10 +159,7 @@ function strike(world: World, e: Entity): void {
     const dx = q.x - p.x, dz = q.z - p.z;
     const d = Math.hypot(dx, dz);
     if (d - radiusOf(world, target) > a.reach) continue;
-    if (d > 1e-3) {
-      const cos = Math.max(-1, Math.min(1, (dx * fx + dz * fz) / d));
-      if (Math.acos(cos) > half) continue;
-    }
+    if (d > 1e-3 && (dx * fx + dz * fz) / d < least) continue;
     m.struck.push(target);
     const done = damage(world, target, a.damage, e);
     if (done <= 0) continue;

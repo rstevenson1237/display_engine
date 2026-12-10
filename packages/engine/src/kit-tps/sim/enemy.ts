@@ -3,7 +3,7 @@
 // more than `crowd` of a team swing at one target at once, and the rest wait at `space` metres. Numbers are in KDL.
 
 import { Vector3 } from 'three';
-import { defineComponent, defineSystem, t, Transform, type Entity, type World } from '../../core/index.ts';
+import { defineComponent, defineSystem, setYaw, t, Transform, type Entity, type World } from '../../core/index.ts';
 import { NavAgent, setGoal, stopAgent } from '../../nav/index.ts';
 import { Brain, defineMachine, Sight, type MachineContext } from '../../ai/index.ts';
 import { alive, Damaged, Health, hostile, Team } from '../../kit-common/sim/index.ts';
@@ -30,7 +30,6 @@ export const TpsEnemy = defineComponent('TpsEnemy', {
   retarget: t.num(0).state(),
 });
 
-const UP = new Vector3(0, 1, 0);
 const goal = new Vector3();
 
 const enemy = (c: MachineContext) => c.world.get(c.entity, TpsEnemy)!;
@@ -54,7 +53,7 @@ function halt(world: World, e: Entity): void {
 function face(world: World, e: Entity, target: Entity): number {
   const tr = world.get(e, Transform)!;
   const heading = headingTo(tr.position, world.get(target, Transform)!.position);
-  tr.rotation.setFromAxisAngle(UP, heading);
+  setYaw(tr.rotation, heading);
   return heading;
 }
 

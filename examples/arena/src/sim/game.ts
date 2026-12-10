@@ -4,10 +4,10 @@
 
 import { Quaternion, Vector3 } from 'three';
 import {
-  defineComponent, defineEvent, defineKind, defineResource, defineSystem, t, Transform, type Entity, type Plugin,
-  type World,
+  defineComponent, defineEvent, defineKind, defineResource, defineSystem, sameAtan2, setYaw, t, Transform, type Entity,
+  type Plugin, type World,
 } from 'display-engine/core';
-import { contentOf } from 'display-engine/content';
+import { contentOf, LevelLoaded } from 'display-engine/content';
 import { alive, PlayerDied } from 'display-engine/kit-common/sim';
 
 /** One wave of the arena: how long it rests before it comes, and its groups. */
@@ -46,7 +46,6 @@ export const WaveCleared = defineEvent('wave-cleared', { wave: t.int(0) });
 export const ArenaWon = defineEvent('arena-won', {});
 
 const EPSILON = 1e-9;
-const UP = new Vector3(0, 1, 0);
 
 /** The wave records in order. */
 export function wavesOf(world: World) {
@@ -66,7 +65,7 @@ function gateAt(world: World, name: string): Vector3 {
 
 function send(world: World, prefab: string, gate: string): Entity {
   const at = gateAt(world, gate);
-  const facing = new Quaternion().setFromAxisAngle(UP, Math.atan2(-at.x, -at.z));
+  const facing = setYaw(new Quaternion(), sameAtan2(-at.x, -at.z));
   return world.instantiate(prefab, Transform.with({ position: at, rotation: facing }));
 }
 
@@ -75,6 +74,14 @@ export const arenaSystem = defineSystem({
   stage: 'before',
   run(world, dt) {
     const a = world.resource(Arena);
+    // A level loaded afresh, as "Fight again" does, starts the waves over.
+    if (world.events(LevelLoaded).length > 0) {
+      a.wave = 0;
+      a.phase = 'rest';
+      a.left = -1;
+      a.queue = [];
+      a.sent = [];
+    }
     if (a.phase === 'won' || a.phase === 'lost') return;
     if (world.events(PlayerDied).length > 0) { a.phase = 'lost'; return; }
     const waves = wavesOf(world);

@@ -3,7 +3,9 @@
 // lock command, since the rig owns it (E6).
 
 import { Vector3 } from 'three';
-import { defineCommand, defineComponent, defineSystem, t, Transform, type Entity, type World } from '../../core/index.ts';
+import {
+  defineCommand, defineComponent, defineSystem, sameAtan2, setYaw, t, Transform, wrapAngle as wrap, type Entity, type World,
+} from '../../core/index.ts';
 import { CharacterBody } from '../../physics/index.ts';
 import { alive, Died, Health, hostile, PlayerDied } from '../../kit-common/sim/index.ts';
 import { headingOf, headingTo, Melee, meleeAttack } from './melee.ts';
@@ -40,8 +42,6 @@ export const TpsAttack = defineCommand('tps-attack', {});
 /** Locks the hostile nearest the camera's aim (yaw 0 looks along -z), or lets go of the one locked. */
 export const TpsLock = defineCommand('tps-lock', { yaw: t.angle(0) });
 
-const UP = new Vector3(0, 1, 0);
-const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 const dead = (world: World, e: Entity): boolean => world.get(e, Health)?.dead === true;
 
 /** Living hostiles with health within `range` metres of the player. */
@@ -106,12 +106,12 @@ export const tpsMoveSystem = defineSystem({
       if (!swinging && !stunned) {
         let want = p.facing;
         if (p.target !== 0 && alive(world, p.target)) want = headingTo(tr.position, world.get(p.target, Transform)!.position);
-        else if (p.dirX !== 0 || p.dirZ !== 0) want = Math.atan2(p.dirX, p.dirZ);
+        else if (p.dirX !== 0 || p.dirZ !== 0) want = sameAtan2(p.dirX, p.dirZ);
         const gap = wrap(want - p.facing);
         const step = p.turnRate * dt;
         p.facing = Math.abs(gap) <= step ? want : wrap(p.facing + Math.sign(gap) * step);
       }
-      tr.rotation.setFromAxisAngle(UP, swinging ? m.aim : p.facing);
+      setYaw(tr.rotation, swinging ? m.aim : p.facing);
     }
   },
 });
@@ -134,7 +134,7 @@ export const tpsActionsSystem = defineSystem({
       if (p.target !== 0 && alive(world, p.target)) {
         p.facing = headingTo(world.get(e, Transform)!.position, world.get(p.target, Transform)!.position);
       }
-      if (meleeAttack(world, e, p.facing)) world.get(e, Transform)!.rotation.setFromAxisAngle(UP, p.facing);
+      if (meleeAttack(world, e, p.facing)) setYaw(world.get(e, Transform)!.rotation, p.facing);
     }
   },
 });

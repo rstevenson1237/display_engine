@@ -3,7 +3,9 @@
 // swing has started and whose arc it stands in. It keeps no clock and no random numbers, so the same world gives the
 // same commands; tests run it every tick, a page once a frame.
 
-import { Transform, type CommandType, type Entity, type Schema, type World } from '../../core/index.ts';
+import {
+  sameAtan2, Transform, wrapAngle as wrap, type CommandType, type Entity, type Schema, type World,
+} from '../../core/index.ts';
 import { findByName } from '../../content/index.ts';
 import { CharacterBody } from '../../physics/index.ts';
 import { alive, Health } from '../../kit-common/sim/index.ts';
@@ -25,8 +27,6 @@ export interface TpsBotOptions {
 }
 
 export type TpsBotState = 'waiting' | 'closing' | 'attacking' | 'dodging' | 'dead';
-
-const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class TpsBot {
   state: TpsBotState = 'waiting';
@@ -64,7 +64,7 @@ export class TpsBot {
       const dx = at.x - q.x, dz = at.z - q.z;
       const d = Math.hypot(dx, dz);
       if (d - radius > a.reach + this.#o.margin) continue;
-      const off = Math.abs(wrap(Math.atan2(dx, dz) - world.get(e, Melee)!.aim));
+      const off = Math.abs(wrap(sameAtan2(dx, dz) - world.get(e, Melee)!.aim));
       if (off > a.arc / 2 + 0.6) continue;
       ax += dx / Math.max(d, 1e-3);
       az += dz / Math.max(d, 1e-3);
