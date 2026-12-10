@@ -95,8 +95,7 @@ export function fogView(controls: RtsControls): FogView {
         shape = `${engine.level}:${fog.cols}x${fog.rows}@${fog.x0},${fog.z0}`;
       };
 
-      return {
-        frameEnd() {
+      const refresh = (): void => {
           const world = engine.world;
           const fog = world.resource(RtsFog);
           const team = controls.team;
@@ -132,7 +131,12 @@ export function fogView(controls: RtsControls): FogView {
               for (const child of root.children) child.visible = show;
             }
           }
-        },
+      };
+
+      return {
+        // Before the frame's ticks and after its drawing, so a new level's fog shows in the first frame that has it.
+        frameStart: refresh,
+        frameEnd: refresh,
         dispose() {
           drop();
           material.dispose();

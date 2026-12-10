@@ -167,6 +167,19 @@ before the ui and `worldLabels({ ui })` after it; call `controls.start()` once t
 (`kit-tps/sim`) plays a fight for checks. `examples/arena` is the whole game; its page shows how to check the camera's
 clearance every frame.
 
+## Strategy games
+
+From E14 (docs/design/E14-strategy-kit.md). Content configs list `kitCommonContent` and `kitRtsContent`; sims and pages
+list `kitCommon` then `kitRts` (after nav and ai; physics because kit-common needs it). A level holds an entity with
+`rts-map` (and a `nav-grid` over it), one `rts-side "<team>" player=` per side (`ai="<rts-ai>"` for a computer side),
+and units and buildings whose `team` names their side. Costs, times and hotkeys are `rts-type` records; producers list
+`trains`, builders `builds`. Players send `rts-order`, `rts-build`, `rts-train`, `rts-cancel`; the opponent calls
+`orderUnits`, `placeBuilding` and `train` directly. Selection and control groups live in the page's `rtsControls`,
+not the sim. The page lists `rtsControls(input)`, `rtsHud(ui, controls)` before the ui, then `rtsOverlay(controls)`,
+`fogView(controls)` and `rtsMinimap(ui, controls)`; call `controls.start()` once the level has its sides. Fog is saved
+sim state; only the view reads it. `examples/skirmish` is the whole game; its `battle` level is the fifty-a-side
+performance scene.
+
 **Angles in simulation code:** `Math.sin`, `cos`, `atan2`, `acos` and `exp` round differently in Node and Chromium, so a
 browser recording can replay to another hash in Node. In sim code use `sameSin`, `sameCos`, `sameAtan2`, `wrapAngle`
 and `setYaw` from `display-engine/core` instead, and `setYaw(q, angle)` instead of `setFromAxisAngle`.

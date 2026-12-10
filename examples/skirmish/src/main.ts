@@ -161,7 +161,6 @@ async function start(): Promise<void> {
     await ui.play(level);
   }
 
-  (globalThis as Record<string, unknown>)["__dbgEngine"] = engine;
   hook.step = (ticks, alpha = 0) => {
     engine.advance(ticks, alpha);
     report(engine);

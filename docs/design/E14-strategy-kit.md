@@ -229,18 +229,18 @@ timing.
 - **Map:** generated terrain 160 m across, 4 m of gentle hills, with a nav grid of 1 m cells. Blue starts in the south
   west, red in the north east, each with a headquarters (a drop-off that trains workers), four workers, two soldiers
   and two crystal fields near it; a contested field in the middle.
-- **Types:** worker (gathers, builds), soldier (rifle, sturdy), ranger (bow, longer range, frail), headquarters,
-  barracks (trains soldiers and rangers), tower (a building with a weapon). Every number is in `content/rts.kdl` and the
+- **Types:** worker (gathers, builds), soldier (rifle, sturdy), ranger (bow, longer range, frail), hall (the
+  headquarters: a drop-off that trains workers), barracks (trains soldiers and rangers). Every number is in `content/rts.kdl` and the
   prefabs.
 - **Levels:** `skirmish` (a person, blue, against the `normal` computer opponent, red), `battle` (fifty units a side,
   both computer sides, armies only: the Node acceptance and a performance scene), `drill` (the browser scenario: blue
-  has workers, soldiers and a headquarters; red has an outpost of a barracks, a tower and a few guards and no
+  has workers, soldiers and a hall; red has an outpost of a barracks and three guards and no
   computer opponent).
 - **Content:** `game.kdl` (`tick-rate=30`), `input.kdl` (play and menu contexts), `cameras.kdl`, `rts.kdl`,
   `prefabs/`, `levels/`, `ui/` (theme, flow, main, pause, settings, controls, won, lost, HUD), `text/en.kdl`,
   `audio.kdl`.
 - **Page:** the kit's controls, overlay, fog, minimap and HUD; won and lost screens on `match-over`; `?level=` picks a
-  level; `?ai=both` makes blue a computer side too; the test hook reports units, selection, screen points, stock, fog,
+  level; the test hook reports units, selection, screen points, stock, fog,
   the overlay's draw calls and the recording for replay.
 
 ## 6. Checks
@@ -278,3 +278,64 @@ timing.
 3. The computer opponent; the `battle` level and the Node acceptance.
 4. The view half: controls, overlay, fog view, minimap, HUD.
 5. The skirmish page, its levels and screens; the browser checks; closing notes.
+
+## 9. What was built
+
+- **`kit-rts`, simulation half** (`packages/engine/src/kit-rts/sim/`): the records (`rts-resource`, `rts-weapon`,
+  `rts-type`, `rts-ai`, `rts-settings`, and the view records `rts-controls` and `rts-view`), the components, the four
+  commands and nine events of sections 2.1 to 2.3 (`components.ts`); shared helpers (`common.ts`); formation slots
+  (`formation.ts`); order queues and the command system (`orders.ts`); placement, sites, building, training,
+  gathering and settling on the ground (`economy.ts`); combat on a spatial hash (`combat.ts`); fog as saved bit lists
+  (`fog.ts`); defeat and `match-over` (`victory.ts`); the computer opponent (`ai.ts`). Tests in `kit-rts.test.ts`
+  (formations, group moves, queues and stop, side checks, attack-move against move, hold, gathering and the next node,
+  placement and building, training with the limit, rally and refunds, fog saved and restored).
+- **`kit-rts`, view half** (`packages/engine/src/kit-rts/`): `rtsControls` (click, Shift-click and box selection,
+  control groups with a double press to centre, right-button context orders, attack-move, stop, hold, type hotkeys,
+  the placement ghost from `canPlace`), `rtsOverlay` (instanced side discs, the batched health bars in one draw call
+  with a billboard shader, tracers, the ghost), `fogView` (a ground-following mesh with a fog texture; hides enemy
+  units in fog and enemy buildings until explored), `rtsMinimap` (ground, fog, dots, the camera's outline; left button
+  moves the camera, right button orders) and `rtsHud` (values and the command card). `groundPoint` marches the pointer
+  ray over the terrain.
+- **Earlier modules:** `nav-obstacle` `size` boxes; `NavVersions`, a saved resource of each grid's obstacle version
+  (section 10); `CameraDirector.focusOn`; entry points `./kit-rts` and `./kit-rts/sim`.
+- **`examples/skirmish`**: greybox units and buildings with team discs on generated terrain at 30 ticks a second;
+  levels `skirmish` (person against the `normal` opponent), `battle` (fifty a side) and `drill` (the browser
+  scenario); menus, settings, controls, won and lost screens, sounds for shots, finished buildings and new units.
+- **Checks:** `examples/skirmish/src/play.test.ts`: the battle runs to the same winner, tick and hash twice, with a
+  mean tick of about 0.5 ms and a 99th percentile of about 2 ms here (budget 10 ms and 33 ms); two `normal` opponents
+  play the skirmish to a winner in about eight minutes of game time, each building barracks and training armies, the
+  same way twice and after a save and restore halfway; the drill is won with player commands and its recording
+  replays. `tests/accept/skirmish.spec.ts` (`npm run accept:skirmish`): the start picture with red hidden in fog; the
+  whole drill with the mouse and keys (box select, group store and recall, a right-click move in formation, a barracks
+  placed with B and a click and built, a soldier trained with R, Shift-click into the group, a minimap click that
+  moves the camera, A and a click into the outpost until blue wins, bars in one draw call), the page's recording
+  replaying to the same hash in the page and in Node; the battle drawing every bar in one call.
+
+## 10. Where it differs from the design
+
+- **Restores and nav versions.** The skirmish's save-and-restore check found that nav rebaked its grids after a restore
+  with obstacle version 0, while path agents kept the version they had checked, so they re-checked paths the unbroken
+  run did not and the hash drifted. Nav now saves each grid's version (`NavVersions`) and restores it with the
+  obstacle cover. Any game with moving `nav-obstacle`s gains this fix.
+- **No tower.** Section 5 listed a tower (a building with a weapon). Combat is written for units; the drill's outpost
+  is a barracks with guards instead. A defensive building is left for a game that needs one.
+- **No `?ai=both`.** Making blue a computer side from the page would change game state outside a tick. The `battle`
+  level shows two computer sides; the Node tests set both sides' `ai` before the first tick.
+- **The won screen is not checked in the browser.** The drill runs with menus off in manual mode, so the check reads
+  `match-over` and the match resource; the screens open from the same event with menus on.
+- **Lists of types** are written `trains "worker" "soldier"` and `builds "barracks" "hall"` (one node holding the
+  list), the content format's rule for lists of plain values.
+- **`rts-order` gained `build`**, so builders can be sent to help with a site that already stands (the right button
+  on an own unfinished building).
+- **Group keys use G, not Ctrl.** Browsers keep Ctrl with a number for switching tabs and pages cannot stop it.
+- **Gathered amounts are fractions** (rate × tick length each tick); the HUD shows whole numbers.
+
+## 11. What was not done
+
+- artgen units and buildings, palette team colours and the 200-unit budget scene: E16.
+- Line-of-sight fog over hills, a fog-aware opponent, scouting, upgrades, supply buildings, repairing, defensive
+  buildings, edge panning with the pointer.
+- The fog mesh and minimap sample the terrain once per level; a level whose ground changes while it runs would need
+  them rebuilt.
+- `nav` still uses `Math.hypot` and kit-fps, kit-common and procgen still use `Math.sin`/`cos`; the E15 cleanup
+  Robert agreed covers them. New E14 sim code uses `sameSin`, `sameCos`, `sameAtan2`, `setYaw` and `Math.sqrt`.

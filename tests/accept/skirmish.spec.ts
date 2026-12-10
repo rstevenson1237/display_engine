@@ -95,7 +95,8 @@ test.beforeEach(async ({ page, example }) => {
 
 test('the drill at the start (picture): blue in view, red hidden in the fog', async ({ page }) => {
   await open(page, 'drill');
-  const info = await step(page, 2);
+  await step(page, 1);
+  const info = await step(page, 1);
   expect(info.level).toBe('drill');
   expect(info.team).toBe('blue');
   expect(blue(info, 'soldier')).toHaveLength(6);
