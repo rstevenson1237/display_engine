@@ -99,7 +99,7 @@ describe('the generators', () => {
       [
         "fa86596cb078f669",
         "ef5d241625df5a93",
-        "4965f603367cf02a",
+        "36e8a043bef912f5",
       ]
     `);
   });
@@ -220,7 +220,10 @@ describe('a level with generators', () => {
     loadLevel(sim.world, 'crypt');
     const w = sim.world;
     const anchors = w.resource(LevelAnchors);
-    expect([...anchors.keys()].sort()).toEqual(['entrance', 'room-1', 'room-2', 'room-3', 'room-4', 'room-5', 'room-6']);
+    const rooms = [1, 2, 3, 4, 5, 6];
+    // E12 added `far` and the rooms by id.
+    expect([...anchors.keys()].sort()).toEqual(['entrance', 'far', ...rooms.map((i) => `room-${i}`),
+      ...rooms.map((i) => `room:r${i}`)]);
     sim.tick(1);
     const boss = w.query(Origin).entities().find((e) => w.get(e, Origin)!.prefab === 'marker')!;
     expect(w.get(boss, Transform)!.position.toArray()).toEqual(anchors.get('room-3')!.toArray());

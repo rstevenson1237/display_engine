@@ -48,7 +48,7 @@ describe('data files', () => {
     const missing = compileContent(gameLayer({ 'l.kdl': 'level "a" {\n    scene "nope"\n}\nmodel "nope" file="x.glb"' }), [withModels], { files: memoryFiles({}) });
     expect(missing.errors.map((e) => e.code)).toContain('E-MISSING-FILE');
     const bad = compileContent(gameLayer({ 'l.kdl': 'level "a" {\n    scene "bad"\n}\nmodel "bad" file="x.glb"' }), [withModels],
-      { files: memoryFiles({ 'x.glb': 'not a glb' }) });
+      { files: memoryFiles({ 'models/x.glb': 'not a glb' }) });
     expect(bad.errors[0]!.message).toMatch(/cannot be read/);
   });
 });

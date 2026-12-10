@@ -5,7 +5,7 @@
   drawn from artgen tile maps, and moving between levels.
 - **For:** The session that builds E12, and the phases that build on its levels: E13 and E14 (arenas and skirmish maps
   on generated ground), E15 (saves across a level change) and E17 (game repos that start from these levels).
-- **Version:** 1, 2026-12-09. Status: designed; built in this phase.
+- **Version:** 2, 2026-12-10. Status: built (sections 9 to 11 close the phase).
 - **Read first:** [the plan](../PLAN.md) phase E12, [the data contract](E1-E2-data-contract.md) sections 5.4 and 5.5,
   [the E7 design](E7-generation.md) sections 2 and 3, [the artgen 3D breadth design](A4-A6-artgen-3d-breadth.md)
   sections 4.7 and 7.2, and [the artgen v0.15.0 findings](../findings/artgen-v0.15.0.md). This note changes the data
@@ -279,3 +279,66 @@ None needs Robert before building. Chosen as the default reading of the plan:
 | Walls | Unsaved, rebuilt from the plan | Entities: hundreds per dungeon in every save |
 | Door look | The kit's `door` piece rising with kit-common's `door` | The articulated hinge leaf turning: needs E3's model view to turn joints (artgen note 7.1), E14's |
 | Round rooms | Stepped walls along the cells (artgen note 4.7.8) | Curved walls: not possible with a grid kit |
+
+## 9. What was built
+
+- **The level format.** `t.file()` fields read by the compiler from the content layers, then the asset folder
+  (`DataFiles`, `dataFiles` in `content/dev/node.ts`, `memoryFiles` for tests); `.glb` gives its JSON chunk. Levels
+  take `anchor "<name>" { at … }` and `scene "<model>" at= facing=`. `scenePlacements` walks a glTF scene's nodes; a
+  scene spawns each prefab node (turned and moved with the scene, `extras.name`, `extras.zone`, colliders fitted to
+  mesh bounds) and one `art-model` entity that draws the file. `persist` keeps an entity through `load-level`, whose
+  `at=` places kept entities at an anchor; a spawn whose name a kept entity holds is skipped. `level-loaded` gained
+  `from`. Hand anchors are published before generators and again after a restore.
+- **The dungeon builder.** `generate "dungeon"` gained `map`, `kit`, `door-prefab`, `locked-prefab`, `ceiling`,
+  `nav-cell` and `symbol` children. Its result now carries symbols, room exits, `ends` and `far` (the room farthest by
+  walking, secret doors shut); anchors are `entrance`, `far`, `room-N`, `room:<id>`, `door-N`, `exit-N` and
+  `<symbol>-N`. `planDungeon` turns a result and a `kit` record into pieces and solid boxes, cached in `DungeonPlans`.
+  Physics makes one fixed body of cuboids per dungeon; the nav plugin bakes a grid over each kit dungeon. Doors are
+  `kit-door` entities named `door-N`, drawn as the kit's door piece through `kit-piece`.
+- **The terrain-map builder.** `generate "terrain-map"` runs artgen-mapgen's map and tile grid: E7 terrain heights
+  plus `Ground` (the tile grid and tile bindings). `groundSolidAt` blocks nav cells on solid classes. The terrain view
+  draws the ground as a nearest-filtered picture of the grid, each cell its class's tile sprite or colour.
+- **Drawing kits.** `KitPieces` draws a plan with one `InstancedMesh` per piece mesh, greybox until the kit's
+  generated model loads. `art:sync` writes a `kit` record for every recipe that `can` `kit`.
+- **The prefab library**: `packages/engine/content-kit-common/prefabs.kdl` (`KIT_COMMON_CONTENT`): `solid`, `trigger`,
+  `door`, `door-locked`, `kit-door`, `kit-door-locked`, `exit`, `marker`.
+- **`FpsBot`** in kit-fps: the E11 bot's moves (shoot what it sees, use a door ahead once) along a nav-grid path to a
+  named anchor, with `goTo`.
+- **`examples/depths`**: `file` (the m-crypts dungeon file), `seeded` (20 rooms from seed 12), `hall` (a glTF scene
+  written by `recipes/hall-scene.ts`; a rule opens its door from a pressure plate) and `vale` (the keep terrain map,
+  four walkers). The crypt kit is generated in the page from a recipe bundle written by `recipes/kit-bundle.ts` from
+  image_tools' bench kit. The bot crosses `file`, `seeded` and `hall` as one persisting player in about 2,260 ticks.
+- **Checks.** Node: `content/levels.test.ts`, `procgen/gen/build.test.ts`, `procgen/gen/terrain-map.test.ts` and
+  `examples/depths/src/play.test.ts` (crossing, same hash twice, replay, save and restore in the seeded dungeon, the
+  vale's walkers). Browser: `tests/accept/depths.spec.ts` with three stored pictures (a kit room, the hall, the vale),
+  a gap check that counts background pixels showing between kit pieces (none), the bot's crossing with its recording
+  replayed in the page and in Node, and two rounds of every level ending with equal views, assets, geometries and
+  textures.
+
+## 10. Where it differs from the design
+
+- **Model files** for `scene` are read from `models/<file>` under the asset folder, where pages load them, not from the
+  asset folder's root.
+- **Default door prefabs** are `kit-door` and `kit-door-locked`, sized from the kit, not `door`, so the library's
+  greybox `door` stays a plain slab for hand-made levels.
+- **The prefab library** lives in `packages/engine/content-kit-common/`, a content layer games list
+  (`KIT_COMMON_CONTENT`), not in `kit-common/content/`.
+- **The dungeon nav grid** has its own cell, `nav-cell` (0.4 m by default): at 0.5 m a 1 m doorway closed for a 0.3 m
+  agent.
+- **Seams.** Generated kit floors are 1.9999 m wide, so pieces that only met edge to edge left dotted cracks. The view
+  grows floors and ceilings by 0.2% along the ground and walls along their run; the gap check then finds none.
+- **The leak check** compares a second round of levels with the first, because the sun's shadow map is kept for the
+  next level that has a sun (render's lights, since E3): it is made once, not once per load.
+- **The seeded dungeon's ghouls** stand off the bot's way, so the crossing has no fight; the E11 crypt already checks
+  fighting.
+
+## 11. What was not done
+
+- Tile variants by artgen-runtime's `cellHash`: each class draws its first frame.
+- Double doors and portcullises are single `kit-door` entities; the `door-double` piece is not used for them.
+- Doors rise; they do not turn on their hinge (section 8).
+- `stairs-down` pieces are not placed; a stairs symbol becomes the prefab its `symbol` names.
+- The recipe bundle is assembled by `recipes/kit-bundle.ts` from image_tools' bench kit, because no released example
+  has an approved kit. Once one does, `artgen export --recipes` replaces the script.
+- The vale's grass uses the fixture pack's one tile, `linoleum`; outdoor tiles wait for an artgen tile set.
+
