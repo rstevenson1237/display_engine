@@ -66,6 +66,51 @@ export const RtsSettingsKind = defineKind('rts-settings', {
   nextNode: t.num(20),
 });
 
+/** The actions the page's controls read (section 3). The record `default` is read. */
+export const RtsControlsKind = defineKind('rts-controls', {
+  select: t.str('select'),
+  order: t.str('order'),
+  /** Held: add to or take from the selection. */
+  add: t.str('add'),
+  /** Held: queue orders and keep placing. */
+  queue: t.str('queue'),
+  /** Held with a group key: store the selection in that group. */
+  groupSet: t.str('group-set'),
+  /** The group keys, in order. */
+  groups: t.list(t.str()),
+  attackMove: t.str('attack-move'),
+  stop: t.str('stop'),
+  hold: t.str('hold'),
+  cancel: t.str('cancel'),
+  /** Pixels below which a drag counts as a click. */
+  click: t.num(6),
+  /** Seconds between two presses of a group key that centre the camera on it. */
+  twice: t.num(0.4),
+});
+
+/** How the page draws the kit: discs, bars, the fog and the minimap. The record `default` is read. */
+export const RtsViewKind = defineKind('rts-view', {
+  /** Disc width as a fraction of the radius, normal and selected. */
+  ring: t.num(0.18),
+  selectedRing: t.num(0.32),
+  barWidth: t.num(1.2),
+  barHeight: t.num(0.14),
+  barBack: t.color('#201818'),
+  barGood: t.color('#50d060'),
+  barLow: t.color('#e04040'),
+  hostile: t.color('#ff5050'),
+  /** How dark explored and unexplored ground are, 0 to 1. */
+  explored: t.num(0.45),
+  unexplored: t.num(0.85),
+  fogColor: t.color('#05060a'),
+  minimap: t.int(180),
+  tracer: t.color('#fff0a0'),
+  /** Seconds a shot's tracer shows. */
+  tracerTime: t.num(0.12),
+  ghostGood: t.color('#60ff80'),
+  ghostBad: t.color('#ff5050'),
+});
+
 // ---------------------------------------------------------------------------------------------------------------
 // Components
 
@@ -249,6 +294,7 @@ export const RtsMatch = defineResource('RtsMatch', {
 
 export const RTS_COMPONENTS = [RtsSide, RtsMap, RtsUnit, RtsArmed, Gatherer, Builder, ResourceNode, DropOff, RtsBuilding,
   Producer];
-export const RTS_KINDS = [RtsResourceKind, RtsWeaponKind, RtsTypeKind, RtsAiKind, RtsSettingsKind];
+export const RTS_KINDS = [RtsResourceKind, RtsWeaponKind, RtsTypeKind, RtsAiKind, RtsSettingsKind, RtsControlsKind,
+  RtsViewKind];
 export const RTS_COMMANDS = [RtsOrder, RtsBuild, RtsTrain, RtsCancel];
 export const RTS_EVENTS = [RtsOrdered, SitePlaced, Built, Trained, Deposited, RtsFired, Refused, SideDefeated, MatchOver];

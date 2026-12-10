@@ -66,6 +66,8 @@ export class NavState {
     if (!this.dirty && key === this.#key) return;
     this.dirty = false;
     this.#key = key;
+    // Fresh grids start at version 0, so the saved versions start over too.
+    world.resource(NavVersions).grids = [];
     for (const g of this.grids.values()) this.flows.forget(g);
     this.grids.clear();
     for (const m of this.meshes.values()) m.dispose();
@@ -162,6 +164,59 @@ export const navBakeSystem = defineSystem({
   },
 });
 
+/**
+ * Each grid's obstacle version, by the entity that holds its area. Saved, so agents that compare their path's version
+ * with the grid's see the same thing after a restore (E14).
+ */
+export const NavVersions = defineResource('NavVersions', {
+  grids: t.list(t.struct({ area: t.entity(), version: t.int(0) })),
+});
+
+/** Marks the cells each obstacle covers; with `bump`, a grid whose cover changed counts a new version. */
+function coverObstacles(world: World, nav: NavState, bump: boolean): void {
+  const obstacles = world.query(NavObstacle, Transform).entities();
+  for (const [area, grid] of nav.grids) {
+    if (obstacles.length === 0 && grid.version === 0) continue;
+    const cover = new Uint16Array(grid.size);
+    for (const e of obstacles) {
+      const tr = world.get(e, Transform)!;
+      const p = tr.position;
+      const ob = world.get(e, NavObstacle)!;
+      const box = ob.size.x > 0 && ob.size.y > 0;
+      const r = ob.radius;
+      // A box turned a quarter (or three quarters) swaps its sides.
+      const q = tr.rotation;
+      const fx = 2 * (q.x * q.z + q.w * q.y), fz = 1 - 2 * (q.x * q.x + q.y * q.y);
+      const hx = box ? (Math.abs(fx) > Math.abs(fz) ? ob.size.y : ob.size.x) / 2 : r;
+      const hz = box ? (Math.abs(fx) > Math.abs(fz) ? ob.size.x : ob.size.y) / 2 : r;
+      if (!grid.contains(p.x, p.z) && !grid.contains(p.x + hx, p.z + hz) && !grid.contains(p.x - hx, p.z - hz)) continue;
+      const c = grid.cell;
+      const cx0 = Math.max(0, Math.floor((p.x - hx - grid.x0) / c)), cx1 = Math.min(grid.width - 1, Math.floor((p.x + hx - grid.x0) / c));
+      const cz0 = Math.max(0, Math.floor((p.z - hz - grid.z0) / c)), cz1 = Math.min(grid.depth - 1, Math.floor((p.z + hz - grid.z0) / c));
+      for (let cz = cz0; cz <= cz1; cz++) {
+        for (let cx = cx0; cx <= cx1; cx++) {
+          const i = cz * grid.width + cx;
+          const dx = grid.centerX(i) - p.x, dz = grid.centerZ(i) - p.z;
+          const inside = box ? Math.abs(dx) <= hx && Math.abs(dz) <= hz : Math.hypot(dx, dz) <= r;
+          if (inside) cover[i] = cover[i]! + 1;
+        }
+      }
+    }
+    let changed = false;
+    for (let i = 0; i < cover.length; i++) if (cover[i] !== grid.obstacles[i]) { changed = true; break; }
+    if (changed) {
+      grid.obstacles = cover;
+      if (bump) {
+        grid.version++;
+        const saved = world.resource(NavVersions).grids;
+        const row = saved.find((r) => r.area === area);
+        if (row !== undefined) row.version = grid.version;
+        else saved.push({ area, version: grid.version });
+      }
+    }
+  }
+}
+
 export const navObstacleSystem = defineSystem({
   name: 'nav-obstacles',
   stage: 'before',
@@ -169,41 +224,7 @@ export const navObstacleSystem = defineSystem({
   run(world) {
     const nav = navOf(world);
     if (nav.grids.size === 0) return;
-    const obstacles = world.query(NavObstacle, Transform).entities();
-    for (const grid of nav.grids.values()) {
-      if (obstacles.length === 0 && grid.version === 0) continue;
-      const cover = new Uint16Array(grid.size);
-      for (const e of obstacles) {
-        const tr = world.get(e, Transform)!;
-        const p = tr.position;
-        const ob = world.get(e, NavObstacle)!;
-        const box = ob.size.x > 0 && ob.size.y > 0;
-        const r = ob.radius;
-        // A box turned a quarter (or three quarters) swaps its sides.
-        const q = tr.rotation;
-        const fx = 2 * (q.x * q.z + q.w * q.y), fz = 1 - 2 * (q.x * q.x + q.y * q.y);
-        const hx = box ? (Math.abs(fx) > Math.abs(fz) ? ob.size.y : ob.size.x) / 2 : r;
-        const hz = box ? (Math.abs(fx) > Math.abs(fz) ? ob.size.x : ob.size.y) / 2 : r;
-        if (!grid.contains(p.x, p.z) && !grid.contains(p.x + hx, p.z + hz) && !grid.contains(p.x - hx, p.z - hz)) continue;
-        const c = grid.cell;
-        const cx0 = Math.max(0, Math.floor((p.x - hx - grid.x0) / c)), cx1 = Math.min(grid.width - 1, Math.floor((p.x + hx - grid.x0) / c));
-        const cz0 = Math.max(0, Math.floor((p.z - hz - grid.z0) / c)), cz1 = Math.min(grid.depth - 1, Math.floor((p.z + hz - grid.z0) / c));
-        for (let cz = cz0; cz <= cz1; cz++) {
-          for (let cx = cx0; cx <= cx1; cx++) {
-            const i = cz * grid.width + cx;
-            const dx = grid.centerX(i) - p.x, dz = grid.centerZ(i) - p.z;
-            const inside = box ? Math.abs(dx) <= hx && Math.abs(dz) <= hz : Math.hypot(dx, dz) <= r;
-            if (inside) cover[i] = cover[i]! + 1;
-          }
-        }
-      }
-      let changed = false;
-      for (let i = 0; i < cover.length; i++) if (cover[i] !== grid.obstacles[i]) { changed = true; break; }
-      if (changed) {
-        grid.obstacles = cover;
-        grid.version++;
-      }
-    }
+    coverObstacles(world, nav, true);
   },
 });
 
@@ -499,7 +520,7 @@ export async function navPlugin(): Promise<NavPlugin> {
   await loadRecast();
   return {
     ...navContent,
-    resources: [NavRef],
+    resources: [NavRef, NavVersions],
     systems: [navBakeSystem, navObstacleSystem, navPlanSystem, navFollowSystem, navMoveSystem, navDebugSystem],
     setup(sim) {
       setupNav(sim, true);
@@ -507,8 +528,16 @@ export async function navPlugin(): Promise<NavPlugin> {
     restored(sim) {
       const nav = navOf(sim.world);
       nav.flows.clear();
+      const versions = sim.world.resource(NavVersions).grids.map((r) => ({ ...r }));
       nav.dirty = true;
       nav.bake(sim.world);
+      sim.world.resource(NavVersions).grids = versions;
+      // The obstacles as they stood, and each grid's version as saved, so no agent sees a change that did not happen.
+      coverObstacles(sim.world, nav, false);
+      for (const row of versions) {
+        const grid = nav.grids.get(row.area);
+        if (grid !== undefined) grid.version = row.version;
+      }
     },
     client(engine) {
       const nav = navOf(engine.world);

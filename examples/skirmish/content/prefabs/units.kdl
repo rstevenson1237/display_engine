@@ -1,0 +1,39 @@
+// The skirmish's units (E14 design note 5): greybox shapes; the kit's discs under them show their side. A spawn or
+// the producer gives each its team.
+
+prefab "worker" {
+    shape "capsule" color="#d8c890" {
+        size 0.5 1.1 0.5
+    }
+    rts-unit type="worker" speed=4 sight=9 radius=0.35 height=1.3
+    nav-agent "path" speed=4 radius=0.35 accel=24
+    steering
+    gatherer rate=4 carry=10 reach=0.9
+    builder rate=1 {
+        builds "barracks" "hall"
+    }
+    health hp=40 max=40 linger=1.5
+    sound-on "trained" cue="trained"
+}
+prefab "soldier" {
+    shape "capsule" color="#b8bcc8" {
+        size 0.65 1.5 0.65
+    }
+    rts-unit type="soldier" speed=3.2 sight=10 radius=0.42 height=1.75
+    nav-agent "path" speed=3.2 radius=0.42 accel=20
+    steering
+    rts-armed weapon="rifle"
+    health hp=100 max=100 linger=1.5
+    sound-on "rts-fired" cue="rifle"
+}
+prefab "ranger" {
+    shape "cylinder" color="#a8c890" {
+        size 0.45 1.6 0.45
+    }
+    rts-unit type="ranger" speed=3.6 sight=12 radius=0.32 height=1.85
+    nav-agent "path" speed=3.6 radius=0.32 accel=20
+    steering
+    rts-armed weapon="bow"
+    health hp=55 max=55 linger=1.5
+    sound-on "trained" cue="trained"
+}

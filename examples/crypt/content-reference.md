@@ -716,6 +716,7 @@ No fields.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `radius` | a number | 0.5 | config | property |
+| `size` | 2 numbers | 0 0 | config | child node |
 
 ### `steering` (Steering)
 
