@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "9f121f75b040fddb",
+  "hash": "987d9f1a50374770",
   "kinds": {
     "action": {
       "add": {
@@ -782,6 +782,11 @@
           {
             "anchor": "top",
             "text": "hud-units",
+            "type": "label"
+          },
+          {
+            "anchor": "top-right",
+            "text": "hud-objective",
             "type": "label"
           },
           {
@@ -2477,6 +2482,69 @@
       }
     },
     "screen": {
+      "brief-battle": {
+        "items": [
+          {
+            "text": "brief-battle-story",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "battle",
+            "text": "brief-watch",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "brief-battle-title"
+      },
+      "brief-drill": {
+        "items": [
+          {
+            "text": "brief-drill-story",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "drill",
+            "text": "brief-start",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "brief-drill-title"
+      },
+      "brief-skirmish": {
+        "items": [
+          {
+            "text": "brief-skirmish-story",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "skirmish",
+            "text": "brief-start",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "brief-skirmish-title"
+      },
       "controls": {
         "items": [
           {
@@ -2588,6 +2656,26 @@
         "layer": "menu",
         "title": "lost-title"
       },
+      "lost-battle": {
+        "items": [
+          {
+            "text": "lost-battle-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "lost-battle-title"
+      },
       "main": {
         "items": [
           {
@@ -2595,8 +2683,21 @@
             "type": "label"
           },
           {
-            "do": "play",
-            "text": "main-play",
+            "do": "open",
+            "target": "brief-skirmish",
+            "text": "main-skirmish",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "brief-drill",
+            "text": "main-drill",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "brief-battle",
+            "text": "main-battle",
             "type": "button"
           },
           {
@@ -2725,6 +2826,46 @@
         ],
         "layer": "menu",
         "title": "won-title"
+      },
+      "won-battle": {
+        "items": [
+          {
+            "text": "won-battle-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-battle-title"
+      },
+      "won-drill": {
+        "items": [
+          {
+            "text": "won-drill-body",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "end-again",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "end-menu",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-drill-title"
       }
     },
     "setting": {
@@ -2900,6 +3041,14 @@
       "action-train-worker": "Train a worker",
       "action-turn": "Turn the camera",
       "action-zoom": "Zoom",
+      "brief-battle-story": "Fifty units a side, both on the computer, meet in the middle of the valley. Nothing to command: watch which army wins.",
+      "brief-battle-title": "Battle",
+      "brief-drill-story": "A short lesson on a small field, with no opponent that thinks. You start with a hall, three workers, six soldiers and 400 crystal. Red holds an outpost, a barracks with three guards, in the north east and will neither build nor attack. The objective in the top right walks you through it: select workers and right-click the crystal beside the hall; select a worker, press B and click to build a barracks; select the barracks and press R to train soldiers; then press A and click the outpost to attack-move into it.",
+      "brief-drill-title": "Drill",
+      "brief-skirmish-story": "A full match on a wide valley. You hold the south west with a hall, four workers and two soldiers. The red side, a computer opponent, holds the north east, gathers its own crystal, builds barracks and will attack once it has an army. Each side has two crystal fields at home and a contested field in the middle. Destroy every building red holds before it destroys yours.",
+      "brief-skirmish-title": "Skirmish",
+      "brief-start": "Start",
+      "brief-watch": "Watch",
       "caption-built": "[Construction complete]",
       "caption-trained": "[Unit ready]",
       "card-cost": "{cost}",
@@ -2909,18 +3058,28 @@
       "controls-waiting": "Press a key",
       "end-again": "Play again",
       "end-menu": "Main menu",
+      "hud-objective": "{objective}",
       "hud-selected": "{selected-name}",
       "hud-stock": "Crystal {crystal}",
       "hud-units": "Units {units} / {limit}",
       "load-failed": "Not loaded: {reason}",
       "loading-title": "Surveying the valley",
+      "lost-battle-body": "The red army held the field.",
+      "lost-battle-title": "Red's army won",
       "lost-body": "Your last building has fallen.",
       "lost-title": "Defeat",
+      "main-battle": "Battle: watch fifty a side",
       "main-controls": "Controls",
-      "main-play": "Start the skirmish",
+      "main-drill": "Drill: take the red outpost",
       "main-settings": "Settings",
-      "main-story": "You hold the south west. The red side, a computer opponent, holds the north east and will attack once it has an army. Gather crystal, raise barracks and train an army, then destroy every building red holds before it destroys yours.",
+      "main-skirmish": "Skirmish: blue against the computer",
+      "main-story": "Command the blue side in a valley of crystal. Learn the controls in the drill, take on the computer in the skirmish, or watch two armies meet.",
       "main-title": "Skirmish",
+      "objective-battle": "Watching: fifty a side",
+      "objective-drill-1": "Step 1 of 3: send workers to the crystal",
+      "objective-drill-2": "Step 2 of 3: build a barracks (B)",
+      "objective-drill-3": "Step 3 of 3: train soldiers, take the outpost",
+      "objective-skirmish": "Destroy every red building",
       "pause-load": "Load game",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
@@ -2950,7 +3109,11 @@
       "type-soldier": "Soldier",
       "type-tower": "Tower",
       "type-worker": "Worker",
+      "won-battle-body": "The blue army held the field.",
+      "won-battle-title": "Blue's army won",
       "won-body": "The valley is yours.",
+      "won-drill-body": "The outpost has fallen. Try the skirmish next: red there gathers, builds and attacks.",
+      "won-drill-title": "Drill complete",
       "won-title": "Victory"
     }
   }
