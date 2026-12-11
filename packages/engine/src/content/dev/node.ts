@@ -111,15 +111,27 @@ export function dataFiles(gameDir: string, config: Pick<ContentConfig, 'layers' 
   };
 }
 
+/**
+ * Where a game's content-reference.md links for the data contract: the relative path for an example in the engine
+ * repo, the engine repo on GitHub for a game repo (E17).
+ */
+export function contractLinkOf(gameDir: string): string {
+  const relative = '../../docs/design/E1-E2-data-contract.md';
+  return existsSync(path.resolve(gameDir, relative))
+    ? relative
+    : 'https://github.com/rstevenson1237/display_engine/blob/main/docs/design/E1-E2-data-contract.md';
+}
+
 /** The files a successful compile produces, by path. */
 export function outputsOf(gameDir: string, config: ContentConfig, result: CompileResult): Map<string, string> {
+  const contractLink = contractLinkOf(gameDir);
   const out = new Map<string, string>();
   if (result.content === undefined) return out;
   const dir = path.resolve(gameDir, config.out ?? 'src');
   out.set(path.join(dir, 'content.gen.json'), contentJson(result.content));
   out.set(path.join(dir, 'content.gen.ts'), contentTs(result.content));
   out.set(path.join(gameDir, 'content-reference.md'),
-    contentReference(result.registry, config.title).replace('(design/E1-E2-data-contract.md)', '(../../docs/design/E1-E2-data-contract.md)'));
+    contentReference(result.registry, config.title).replace('(design/E1-E2-data-contract.md)', `(${contractLink})`));
   return out;
 }
 

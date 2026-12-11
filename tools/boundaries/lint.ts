@@ -61,6 +61,12 @@ export function placeOf(repoPath: string): Place | undefined | 'unknown' {
     const sim = game[2]!.split('/').slice(0, -1).includes('sim');
     return { layer: 'game', sim, owner: `game:${game[1]}`, packageRoot: `examples/${game[1]}` };
   }
+  // The scaffold's starter game (E17) follows the same rules as the example games.
+  const starter = /^packages\/create-game\/template\/src\/(.*)$/.exec(repoPath);
+  if (starter) {
+    const sim = starter[1]!.split('/').slice(0, -1).includes('sim');
+    return { layer: 'game', sim, owner: 'game:starter', packageRoot: 'packages/create-game/template' };
+  }
   return undefined;
 }
 

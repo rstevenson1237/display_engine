@@ -5,3 +5,4 @@ test-results/
 playwright-report/
 .session/
 _site/
+.release/
