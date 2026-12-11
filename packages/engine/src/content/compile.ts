@@ -186,8 +186,11 @@ export function compileContent(
         break;
       case 'language': {
         checkOnlyId(found.node, ctx, owner);
+        // Unlike other records, a later layer's language adds to an earlier one's texts and replaces only the ids it
+        // names, so a kit's layer can name its controls and a game still words them its own way.
         const texts = decodeLanguage(found.node, ctx);
-        if (isWinner) languages.set(id, { texts, at: found.at });
+        const earlier = languages.get(id);
+        languages.set(id, { texts: { ...earlier?.texts, ...texts }, at: found.at });
         value = {};
         break;
       }

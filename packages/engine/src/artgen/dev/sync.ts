@@ -44,14 +44,18 @@ export interface RecipesJson {
       game?: { pieces?: Record<string, { shape: string; size?: number[]; centre?: number[] }[]> };
     };
     /** Kits (A4d): the dimensions and pieces (E12 design note 3.2). */
-    kit?: { cell: number; height: number; wall: number; floor: number; pieces: { name: string }[] };
+    kit?: {
+      cell: number; height: number; wall: number; floor: number;
+      pieces: { name: string; leaves?: { kind: string; pivot?: number[] }[] }[];
+    };
   }>;
 }
 
 /** A kit's doorway opening from its doorway piece's collision boxes: the gap between the jambs, the lintel's bottom. */
 function doorwayOf(kit: NonNullable<RecipesJson['recipes'][string]['kit']>,
-  pieces: Record<string, { shape: string; size?: number[]; centre?: number[] }[]> | undefined): { width: number; height: number } {
-  const boxes = (pieces?.['doorway'] ?? []).filter((b) => b.shape === 'box' && b.size !== undefined && b.centre !== undefined);
+  pieces: Record<string, { shape: string; size?: number[]; centre?: number[] }[]> | undefined, piece = 'doorway'):
+  { width: number; height: number } {
+  const boxes = (pieces?.[piece] ?? []).filter((b) => b.shape === 'box' && b.size !== undefined && b.centre !== undefined);
   const jambs = boxes.filter((b) => b.size![1]! > kit.height * 0.9);
   const lintel = boxes.find((b) => b.size![1]! <= kit.height * 0.9);
   const width = jambs.length === 2 ? kit.cell - jambs[0]!.size![0]! - jambs[1]!.size![0]! : kit.cell / 2;
@@ -119,8 +123,13 @@ export function artKdl(
     if (r.kit === undefined) continue;
     const k = r.kit;
     const door = doorwayOf(k, r.model?.game?.pieces);
+    // The double doorway's opening, and where the single door's leaf turns (artgen note 4.7.3), when the kit has them.
+    const double = k.pieces.some((p) => p.name === 'doorway-double')
+      ? ` double-width=${num(doorwayOf(k, r.model?.game?.pieces, 'doorway-double').width)}` : '';
+    const leaf = k.pieces.find((p) => p.name === 'door')?.leaves?.find((l) => l.kind === 'hinge');
+    const hinge = leaf?.pivot !== undefined ? ` door-hinge=${num(leaf.pivot[0]!)}` : '';
     lines.push(`kit ${str(id)} cell=${num(k.cell)} height=${num(k.height)} wall=${num(k.wall)} floor=${num(k.floor)}`
-      + ` door-width=${num(door.width)} door-height=${num(door.height)} model=${str(id)} {`);
+      + ` door-width=${num(door.width)} door-height=${num(door.height)}${double}${hinge} model=${str(id)} {`);
     lines.push(`    pieces ${k.pieces.map((p) => str(p.name)).join(' ')}`);
     lines.push('}');
   }

@@ -335,8 +335,7 @@ None needs Robert before building. Chosen as the default reading of the plan:
 ## 11. What was not done
 
 - Tile variants by artgen-runtime's `cellHash`: each class draws its first frame.
-- Double doors and portcullises are single `kit-door` entities; the `door-double` piece is not used for them.
-- Doors rise; they do not turn on their hinge (section 8).
+- Portcullises are single `kit-door` entities. (Double doors and hinged doors came later: section 13.)
 - `stairs-down` pieces are not placed; a stairs symbol becomes the prefab its `symbol` names.
 - The recipe bundle is assembled by `recipes/kit-bundle.ts` from image_tools' bench kit, because no released example
   has an approved kit. Once one does, `artgen export --recipes` replaces the script.
@@ -362,5 +361,28 @@ Robert saw walls flash and light come through walls in the depths. Both had caus
 - For image_tools: kit floors and walls are 1.999885 m, not 2 m, and the post's core faces are coplanar with the
   walls'. The engine works round both; the kit would be cleaner without them.
 - Lamp shadow maps are kept and handed from lamp to lamp rather than disposed: three.js never frees a point light's
-  depth cube, so each disposed map leaked a texture. Doors drawn from the kit cast no shadow, because with lamp
-  shadows on each door left one texture behind when its level went; the cause inside three.js's shadow pass is open.
+  depth cube, so each disposed map leaked a texture. Doors drawn from the kit cast no shadow at first, because with
+  lamp shadows on each door left one texture behind when its level went. The cause was three.js's shared distance
+  material, which drew the door's kit texture in the lamp's shadow pass; doors now cast with a plain one (section 13).
+
+## 13. Low-priority kit gaps, 2026-12-11
+
+The kit review's low rows for this phase, done with the pieces the crypt kit already has. Measured on the generated
+kit: the door leaf is 0.9 m wide with its hinge at x = -0.45; the double doorway's opening is 1.5 m, and its two
+leaves are 0.675 m each, hinged at x = ±0.7. Every leaf opens toward the piece's +z.
+
+- **Hinged doors.** kit-common's `door` gained `swing` (degrees) and `hinge` (metres along the door's x). With a swing,
+  `doorsSystem` turns the door's body about the hinge instead of raising it, so the collider turns with the leaf, and it
+  turns away from whoever opened it (`side`, saved). A rule that opens a door with no opener turns it toward +z.
+  `kit-door` and `kit-door-locked` swing 90°; the builder sets the hinge from the kit's `door-hinge`, which `art:sync`
+  now reads from the door piece's hinge leaf (or the opening's -x edge without one).
+- **Double doors.** A map door of the `double` kind takes the kit's `doorway-double` and is drawn as `door-double`,
+  with jambs, lintel and door collider sized from the kit's `double-width` (written by `art:sync` from the double
+  doorway's jambs). Its two leaves sit on one body, so a double door rises; kits without the double pieces keep the
+  single doorway.
+- **Door shadows** came back with a plain distance material (section 12, last bullet).
+
+Not done: double doors whose two leaves each swing (they would need two door entities, and `door-N` anchors count
+one); portcullises; `stairs-down` pieces, which need a level with a second storey under the stairs, since the kit's
+colliders give a flat floor there; tile variants and outdoor tiles, which wait for an artgen tile set with more than one
+frame.

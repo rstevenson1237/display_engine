@@ -31,20 +31,21 @@ prefab "door-locked" {
     collider
     door locked-by="key" lift=2.3 time=1
 }
-// The doors a dungeon builder places: drawn as the kit's door piece, sized from the kit.
+// The doors a dungeon builder places: drawn as the kit's door piece, sized from the kit. They swing on the kit's hinge,
+// away from whoever opens them; a double door rises.
 prefab "kit-door" {
     rigid-body "kinematic"
     collider "box" {
         size 1 2.1 0.2
     }
-    door lift=2.2 time=1
+    door lift=2.2 time=1 swing=90
 }
 prefab "kit-door-locked" {
     rigid-body "kinematic"
     collider "box" {
         size 1 2.1 0.2
     }
-    door locked-by="key" lift=2.2 time=1
+    door locked-by="key" lift=2.2 time=1 swing=90
 }
 // The way out: a pale disc and a sensor. Entering it raises `zone-entered` with the zone "exit".
 prefab "exit" {

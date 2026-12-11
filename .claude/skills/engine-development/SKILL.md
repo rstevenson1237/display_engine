@@ -144,8 +144,9 @@ replays a game. A player with `arsenal` carries more weapons (`switchWeapon`, `g
 
 Each kit has a content layer of defaults: `KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` (from
 `display-engine/content/node`) hold the input contexts, the actions the kit's controls read, the menu actions and the
-kit's rig. List it after `ENGINE_CONTENT` (and `KIT_COMMON_CONTENT`) and replace records by id; controls-screen texts
-stay the game's. Waves are kit-common: `wave` records (with `set`), `wave-gate` entities and a `waves` entity.
+kit's rig, and English names for its actions (`action-<name>`). List it after `ENGINE_CONTENT` (and
+`KIT_COMMON_CONTENT`) and replace records by id. A `language` is the one record that merges across layers: the game's
+`language "en"` adds texts and rewords only the ids it names. Waves are kit-common: `wave` records (with `set`), `wave-gate` entities and a `waves` entity.
 
 ## Levels from maps and scenes
 
@@ -157,7 +158,8 @@ map's tile grid. A `t.file()` path is read at build time from the content layers
 "<model>"` reads `models/<file>` and spawns each node that names a prefab (`@<prefab>` or `extras.prefab`). Builders
 publish anchors (`entrance`, `far`, `room-N`, `door-N`); hand ones are `anchor "<name>" { at … }`. Move between levels
 with the rule action `load-level "<id>" at="<anchor>"`; entities with `persist` go along. Content configs list
-`KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…). `FpsBot` (`kit-fps/sim`) walks a
+`KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…; a `door` with `swing=` turns on
+its `hinge` away from its opener, and kit doors do; `double` map doors use the kit's double pieces). `FpsBot` (`kit-fps/sim`) walks a
 level to an anchor for checks. `examples/depths` shows all of it.
 
 ## Third-person games

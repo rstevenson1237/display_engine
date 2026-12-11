@@ -325,6 +325,8 @@ Written `kit "<id>"`.
 | `floor` | a number | 0.2 | config | property |
 | `door-width` | a number | 1 | config | property |
 | `door-height` | a number | 2.1 | config | property |
+| `double-width` | a number | 0 | config | property |
+| `door-hinge` | a number | 0 | config | property |
 | `model` | the id of a model | "" | config | property |
 | `pieces` | a list of text | ["floor","wall","post","doorway","door","arch","ceiling"] | config | child node |
 | `colors` | a child node | (see fields) | config | child node |

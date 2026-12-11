@@ -1,0 +1,21 @@
+// The names the controls screen shows for the strategy kit's actions. A later layer's `language "en"` adds to these
+// and rewords any it names again, so a game words only what it wants differently.
+language "en" {
+    text "action-select" "Select (click or drag)"
+    text "action-order" "Order"
+    text "action-add" "Add to the selection"
+    text "action-queue" "Queue the order"
+    text "action-group-set" "Hold to store a group"
+    text "action-group-1" "Group 1"
+    text "action-group-2" "Group 2"
+    text "action-group-3" "Group 3"
+    text "action-group-4" "Group 4"
+    text "action-attack-move" "Attack-move"
+    text "action-stop" "Stop"
+    text "action-hold" "Hold position"
+    text "action-cancel" "Cancel"
+    text "action-pan" "Move the camera"
+    text "action-zoom" "Zoom"
+    text "action-turn" "Turn the camera"
+    text "action-pause" "Pause"
+}

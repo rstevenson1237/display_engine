@@ -589,6 +589,8 @@ language "en" {
 - `{name}` in a text is replaced by a value the caller supplies. There is no plural or gender logic in version 1.
 - `game.kdl` names the default language. Another language that lacks an id falls back to the default, and the check
   prints a warning.
+- Unlike every other record, a `language` in a later layer does not replace the earlier one whole: it adds its texts
+  and replaces only the ids it names. A kit's layer names its actions this way (kit review, low-priority gaps).
 
 ## 6. Files to create
 

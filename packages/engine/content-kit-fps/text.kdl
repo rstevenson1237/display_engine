@@ -1,0 +1,16 @@
+// The names the controls screen shows for the first-person kit's actions. A later layer's `language "en"` adds to
+// these and rewords any it names again, so a game words only what it wants differently.
+language "en" {
+    text "action-move" "Move"
+    text "action-look" "Look"
+    text "action-fire" "Fire"
+    text "action-use" "Use"
+    text "action-jump" "Jump"
+    text "action-weapon-1" "First weapon"
+    text "action-weapon-2" "Second weapon"
+    text "action-weapon-3" "Third weapon"
+    text "action-weapon-4" "Fourth weapon"
+    text "action-weapon-next" "Next weapon"
+    text "action-weapon-last" "Last weapon"
+    text "action-pause" "Pause"
+}

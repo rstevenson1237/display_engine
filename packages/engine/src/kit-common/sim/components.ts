@@ -74,15 +74,25 @@ export const Zone = defineComponent('Zone', {
   fired: t.bool(false).state(),
 }, { args: ['name'] });
 
-/** A door on a kinematic body that rises `lift` metres over `time` seconds when opened. */
+/**
+ * A door on a kinematic body that opens over `time` seconds: it rises `lift` metres, or with a `swing` it turns that far
+ * on a hinge, away from whoever opened it.
+ */
 export const Door = defineComponent('Door', {
   /** The item a collector needs to open it; empty for an unlocked door. */
   lockedBy: t.str(''),
   lift: t.num(2.5),
   time: t.num(1),
+  /** How far the door turns on its hinge when open (degrees in KDL). 0: it rises `lift` instead. */
+  swing: t.angle(0),
+  /** The hinge's place along the door's own x, metres from its origin. */
+  hinge: t.num(-0.5),
   open: t.bool(false).state(),
   amount: t.num(0).state(),
   base: t.vec3().state(),
+  baseRotation: t.rot().state(),
+  /** Which way a swinging door turns: 1 toward its +z, -1 toward its -z. */
+  side: t.num(1).state(),
   placed: t.bool(false).state(),
 });
 

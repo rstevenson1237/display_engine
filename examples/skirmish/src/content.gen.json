@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "72ec870cc562c53c",
+  "hash": "987d9f1a50374770",
   "kinds": {
     "action": {
       "add": {
@@ -3019,19 +3019,28 @@
   },
   "text": {
     "en": {
+      "action-add": "Add to the selection",
       "action-attack-move": "Attack-move",
       "action-build-barracks": "Build barracks",
       "action-build-tower": "Build a tower",
+      "action-cancel": "Cancel",
+      "action-group-1": "Group 1",
+      "action-group-2": "Group 2",
+      "action-group-3": "Group 3",
+      "action-group-4": "Group 4",
       "action-group-set": "Hold to store a group",
       "action-hold": "Hold position",
       "action-order": "Order",
       "action-pan": "Move the camera",
       "action-pause": "Pause",
+      "action-queue": "Queue the order",
       "action-select": "Select (click or drag)",
       "action-stop": "Stop",
       "action-train-ranger": "Train a ranger",
       "action-train-soldier": "Train a soldier",
       "action-train-worker": "Train a worker",
+      "action-turn": "Turn the camera",
+      "action-zoom": "Zoom",
       "brief-battle-story": "Fifty units a side, both on the computer, meet in the middle of the valley. Nothing to command: watch which army wins.",
       "brief-battle-title": "Battle",
       "brief-drill-story": "A short lesson on a small field, with no opponent that thinks. You start with a hall, three workers, six soldiers and 400 crystal. Red holds an outpost, a barracks with three guards, in the north east and will neither build nor attack. The objective in the top right walks you through it: select workers and right-click the crystal beside the hall; select a worker, press B and click to build a barracks; select the barracks and press R to train soldiers; then press A and click the outpost to attack-move into it.",

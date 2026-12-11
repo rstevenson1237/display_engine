@@ -113,8 +113,10 @@ a warning. The store is passed in, so Node tests use a map. A settings screen to
 ### 2.4. Pointer lock
 
 While the top live context has `pointerLock`, a click on the canvas asks for pointer lock. Pushing a context without it
-releases the lock. Mouse movement counts whether locked or not; a game that wants look only while locked reads
-`input.locked`.
+releases the lock. While such a context is on top, a real mouse move counts only while the canvas holds the lock, and
+the first move after the lock is taken is dropped, because a browser can report it as the whole way from where the
+cursor was (kit review, low-priority gaps). Moves sent by a script always count, so browser checks turn with
+`mouseLook`. A context without `pointerLock` counts every move.
 
 ## 3. Camera rigs
 

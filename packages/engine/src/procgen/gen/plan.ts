@@ -15,7 +15,11 @@ export interface PlacedPiece { name: string; x: number; z: number; yaw: number }
 export interface SolidBox { cx: number; cy: number; cz: number; hx: number; hy: number; hz: number }
 
 /** A door in the dungeon's frame, on a cell edge, turned so its +z faces the room. */
-export interface PlannedDoor { x: number; z: number; yaw: number; kind: string; cellX: number; cellY: number }
+export interface PlannedDoor {
+  x: number; z: number; yaw: number; kind: string; cellX: number; cellY: number;
+  /** True for a door in the kit's double doorway, drawn as its `door-double` piece. */
+  double: boolean;
+}
 
 export interface DungeonPlan {
   pieces: PlacedPiece[];
@@ -87,11 +91,13 @@ export function planDungeon(r: DungeonResult, kit: KitData, seed: number, option
         if (along === 'x') { corners.add(`${x},${lineY}`); corners.add(`${x + 1},${lineY}`); }
         else { corners.add(`${lineX},${y}`); corners.add(`${lineX},${y + 1}`); }
         if (door !== undefined) {
-          const opening = door.kind === 'arch' ? 'arch' : 'doorway';
+          // A double door takes the kit's double doorway when it has one, and its wider opening.
+          const double = door.kind === 'double' && kit.doubleWidth > 0 && pick('doorway-double', x, y, 3) !== undefined;
+          const opening = door.kind === 'arch' ? 'arch' : double ? 'doorway-double' : 'doorway';
           const name = pick(opening, x, y, 3) ?? pick('doorway', x, y, 3);
           if (name !== undefined) pieces.push({ name, x: ex, z: ez, yaw });
-          if (DOORED.has(door.kind)) doors.push({ x: ex, z: ez, yaw, kind: door.kind, cellX: x, cellY: y });
-          jambs(kit, ex, ez, along, solids);
+          if (DOORED.has(door.kind)) doors.push({ x: ex, z: ez, yaw, kind: door.kind, cellX: x, cellY: y, double });
+          jambs(kit, ex, ez, along, solids, double ? kit.doubleWidth : kit.doorWidth);
           return;
         }
         const name = pick('wall', x, y, 2 + side);
@@ -156,8 +162,9 @@ export function snapDoor(r: DungeonResult, x: number, y: number): { x: number; y
   return best;
 }
 
-function jambs(kit: KitData, ex: number, ez: number, along: 'x' | 'z', out: SolidBox[]): void {
-  const jamb = Math.max(0.01, (kit.cell - kit.doorWidth) / 2);
+/** The two jambs and the lintel round an opening `width` metres across. */
+function jambs(kit: KitData, ex: number, ez: number, along: 'x' | 'z', out: SolidBox[], width: number): void {
+  const jamb = Math.max(0.01, (kit.cell - width) / 2);
   const off = (kit.cell - jamb) / 2;
   const lintel = Math.max(0, kit.height - kit.doorHeight);
   for (const s of [-1, 1]) {
@@ -168,8 +175,8 @@ function jambs(kit: KitData, ex: number, ez: number, along: 'x' | 'z', out: Soli
   if (lintel > 0) {
     const cy = kit.doorHeight + lintel / 2;
     out.push(along === 'x'
-      ? { cx: ex, cy, cz: ez, hx: kit.doorWidth / 2, hy: lintel / 2, hz: kit.wall / 2 }
-      : { cx: ex, cy, cz: ez, hx: kit.wall / 2, hy: lintel / 2, hz: kit.doorWidth / 2 });
+      ? { cx: ex, cy, cz: ez, hx: width / 2, hy: lintel / 2, hz: kit.wall / 2 }
+      : { cx: ex, cy, cz: ez, hx: kit.wall / 2, hy: lintel / 2, hz: width / 2 });
   }
 }
 

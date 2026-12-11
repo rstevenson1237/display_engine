@@ -3,7 +3,7 @@
 // arrives or when the kit has none. `kit-piece` draws one piece at an entity, a door for one.
 
 import {
-  Box3, BoxGeometry, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, Object3D, Quaternion, Vector3, type BufferGeometry,
+  Box3, BoxGeometry, InstancedMesh, Matrix4, Mesh, MeshDistanceMaterial, MeshLambertMaterial, Object3D, Quaternion, Vector3, type BufferGeometry,
   type Material,
 } from 'three';
 import { type Entity } from '../core/index.ts';
@@ -189,6 +189,9 @@ export class KitPieces implements View {
   }
 }
 
+/** The material a door's lamp shadow is drawn with: depth only, no texture. Shared and never disposed. */
+const DOOR_DISTANCE = new MeshDistanceMaterial();
+
 /** One piece drawn at an entity (`kit-piece`), greybox until the kit's model loads. */
 export class KitPieceView implements View {
   readonly object = new Object3D();
@@ -223,10 +226,11 @@ export class KitPieceView implements View {
     for (const part of meshes) {
       const mesh = new Mesh(part.geometry, part.material);
       part.matrix.decompose(mesh.position, mesh.quaternion, mesh.scale);
-      // A door casts no shadow. With lamp shadows on, a door drawn from the kit model left one texture behind each time
-      // its level went (the leak check found it; the walls, drawn from the same model, do not). The cause inside
-      // three.js's shadow pass was not pinned down; a door's shadow in its own doorway is not worth the leak.
-      mesh.castShadow = false;
+      // A door's lamp shadow is drawn with a plain distance material. With the shared one, three.js's shadow pass
+      // also drew the door's kit texture, and each level that went left one copy of it on the GPU (the leak check found
+      // it). Doors are opaque, so the texture adds nothing to the shadow.
+      mesh.castShadow = true;
+      mesh.customDistanceMaterial = DOOR_DISTANCE;
       mesh.receiveShadow = true;
       this.object.add(mesh);
     }

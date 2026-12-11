@@ -79,7 +79,7 @@ prefab "grave" {
 | `collector` | state `items` list of text. Needed to take pickups and to unlock doors |
 | `pickup` | `heal` num, `ammo` int, `item` text. Taken when a collector's body enters its sensor; a heal-only pickup stays while its taker is at full health |
 | `zone` | `name` text (argument); `team` text (empty: anyone with a `team`); `once` bool; state `fired` bool |
-| `door` | `locked-by` text (an item; empty: unlocked); `lift` m; `time` s; state `open` bool, `amount` 0–1, `base` vec3 |
+| `door` | `locked-by` text (an item; empty: unlocked); `lift` m; `time` s; `swing` degrees and `hinge` m (E12 note 13: turn on a hinge instead of rising); state `open` bool, `amount` 0–1, `base` vec3, `base-rotation`, `side` |
 | `spawner` | `prefab` ref, `count` int, `every` s, `active` bool, `spread` m; state `made` int, `wait` s |
 | `world-label` | `text` text id; `height` m above the origin; `bar` bool (a health bar); `range` m (hidden beyond it) |
 
@@ -112,7 +112,7 @@ weapon "claws" mode="hitscan" damage=12 range=1.7 cooldown=0.9 sound="claw"
 | `projectiles` | `step` | sweeps each projectile `velocity × dt` with a ray (or sphere cast), damages and removes it on a hit, removes it when its life ends |
 | `pickups` | `after` | reads `trigger` events: a collector entering a pickup takes it (`picked-up`) and the pickup goes |
 | `zones` | `after` | reads `trigger` events: an entity of the right team entering raises `zone-entered` |
-| `doors` | `step` | moves an opening door's kinematic body from `base` up by `lift × amount` over `time`; removes its `nav-obstacle` once open |
+| `doors` | `step` | moves an opening door's kinematic body from `base` up by `lift × amount` over `time`, or turns it `swing × amount` about its hinge, away from its opener; removes its `nav-obstacle` once open |
 | `spawners` | `before` | an active spawner makes its prefab every `every` seconds, up to `count` |
 | `corpses` | `after` | removes dead entities whose `linger` has run out |
 

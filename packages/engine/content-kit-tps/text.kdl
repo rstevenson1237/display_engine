@@ -1,0 +1,14 @@
+// The names the controls screen shows for the third-person kit's actions. A later layer's `language "en"` adds to
+// these and rewords any it names again, so a game words only what it wants differently.
+language "en" {
+    text "action-move" "Move"
+    text "action-look" "Look"
+    text "action-zoom" "Zoom"
+    text "action-attack" "Attack"
+    text "action-lock" "Lock on"
+    text "action-lock-next" "Next target right"
+    text "action-lock-last" "Next target left"
+    text "action-dodge" "Dodge"
+    text "action-jump" "Jump"
+    text "action-pause" "Pause"
+}

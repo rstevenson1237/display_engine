@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "5e15d52e5b98d056",
+  "hash": "01d458c07df9d278",
   "kinds": {
     "action": {
       "back": {
@@ -991,7 +991,9 @@
           "wall": 4867648
         },
         "doorHeight": 2.372,
+        "doorHinge": -0.45,
         "doorWidth": 1,
+        "doubleWidth": 1.5,
         "floor": 0.2,
         "height": 3,
         "model": "crypt-kit",
@@ -2630,6 +2632,7 @@
           },
           "Door": {
             "lift": 2.2,
+            "swing": 1.5707963267948966,
             "time": 1
           },
           "RigidBody": {
@@ -2651,6 +2654,7 @@
           "Door": {
             "lift": 2.2,
             "lockedBy": "key",
+            "swing": 1.5707963267948966,
             "time": 1
           },
           "RigidBody": {
@@ -3561,9 +3565,15 @@
     "en": {
       "action-fire": "Cast",
       "action-jump": "Jump",
+      "action-look": "Look",
       "action-move": "Walk",
       "action-pause": "Pause",
       "action-use": "Use",
+      "action-weapon-1": "First weapon",
+      "action-weapon-2": "Second weapon",
+      "action-weapon-3": "Third weapon",
+      "action-weapon-4": "Fourth weapon",
+      "action-weapon-last": "Last weapon",
       "action-weapon-next": "Next weapon",
       "caption-door": "[Stone grinds open]",
       "caption-exit": "[Fresh air]",

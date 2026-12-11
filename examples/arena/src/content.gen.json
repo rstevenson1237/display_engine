@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "a13401696f2aa7bf",
+  "hash": "c2c7aa5e596f3a6d",
   "kinds": {
     "action": {
       "attack": {
@@ -1921,6 +1921,7 @@
           },
           "Door": {
             "lift": 2.2,
+            "swing": 1.5707963267948966,
             "time": 1
           },
           "RigidBody": {
@@ -1942,6 +1943,7 @@
           "Door": {
             "lift": 2.2,
             "lockedBy": "key",
+            "swing": 1.5707963267948966,
             "time": 1
           },
           "RigidBody": {
@@ -2500,8 +2502,10 @@
       "action-lock": "Lock on",
       "action-lock-last": "Next target left",
       "action-lock-next": "Next target right",
+      "action-look": "Look",
       "action-move": "Walk",
       "action-pause": "Pause",
+      "action-zoom": "Zoom",
       "caption-cleared": "[The crowd roars]",
       "caption-horn": "[A horn sounds]",
       "caption-maul": "[A heavy swing]",
