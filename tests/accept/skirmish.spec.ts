@@ -170,6 +170,8 @@ test('select, group, order, build, train, attack-move and win the drill with the
   expect(info.stock).toBe(250);
   info = await until(page, (i) => i.buildings.find((b) => b.entity === site.entity)?.done === true, 1200, 60);
   expect(info.buildings.find((b) => b.entity === site.entity)!.done).toBe(true);
+  // The drill's objective skips to its last step once a barracks stands, even with no worker sent to the crystal.
+  expect(info.hud['objective']).toContain('Step 3 of 3');
 
   // Click the barracks, press R: a soldier is trained.
   const barracks = info.buildings.find((b) => b.entity === site.entity)!;
@@ -243,9 +245,13 @@ test('from the main menu: the command card and minimap show, and a worker beside
   const url = (page as unknown as { exampleUrl: string }).exampleUrl;
   await page.goto(`${url}?loop=manual&menus=1`);
   await waitForHook(page);
-  await page.keyboard.press('Enter');
+  // The main menu's first scenario is the skirmish; Enter opens its briefing, Enter again starts it.
+  await press(page, 'Enter');
+  await expect(page.getByRole('heading', { name: 'Skirmish', exact: true })).toBeVisible();
+  await press(page, 'Enter');
   let info = await until(page, (i) => (i as unknown as { ui: { state: string } }).ui.state === 'play' && i.team === 'blue', 600, 5);
   expect(info.level).toBe('skirmish');
+  expect(info.hud['objective']).toBe('Destroy every red building');
   await expect(page.locator('.de-rts-minimap')).toBeVisible();
 
   // The worker at the back of the group, with another worker between it and the site.
@@ -257,6 +263,7 @@ test('from the main menu: the command card and minimap show, and a worker beside
   await expect(buttons.first()).toBeVisible();
   expect(info.card[0]!.text).toContain('[B]');
   expect(info.card.map((c) => c.text).join(' ')).toContain('[N]');
+  await expectCardLaidOut(page);
 
   const spot = (await page.evaluate(() => (globalThis as unknown as {
     __engineTest: { placeNear(t: string, x: number, z: number): { x: number; z: number } | null };
@@ -269,6 +276,54 @@ test('from the main menu: the command card and minimap show, and a worker beside
   expect(site).toBeDefined();
   info = await until(page, (i) => i.buildings.find((b) => b.entity === site!.entity)?.done === true, 1500, 30);
   expect(info.buildings.find((b) => b.entity === site!.entity)?.done).toBe(true);
+});
+
+/** The command card's buttons sit side by side, one line each, clear of each other, the minimap and the HUD cells. */
+async function expectCardLaidOut(page: Page): Promise<void> {
+  type Box = { left: number; top: number; right: number; bottom: number; lines: number };
+  const boxes = (selector: string) => page.$$eval(selector, (els) => els.map((e) => {
+    const r = e.getBoundingClientRect();
+    const line = parseFloat(getComputedStyle(e).lineHeight) || 20;
+    return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, lines: Math.round((e as HTMLElement).clientHeight / line) };
+  }));
+  const meet = (a: Box, b: Box) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+  const buttons: Box[] = await boxes('.de-rts-card button');
+  const others: Box[] = await boxes('.de-rts-minimap, .de-layer-hud > .de-hud-item');
+  expect(buttons.length).toBeGreaterThan(1);
+  for (const [i, a] of buttons.entries()) {
+    expect(a.right - a.left).toBeGreaterThan(60);
+    for (const b of buttons.slice(i + 1)) expect(meet(a, b), 'two card buttons overlap').toBe(false);
+    for (const b of others) expect(meet(a, b), 'a card button overlaps the minimap or a HUD cell').toBe(false);
+  }
+}
+
+// Robert (2026-12-11): the drill felt the same as the skirmish, because the menu offered only the skirmish's story.
+// The main menu now picks a scenario and `?level=` opens its briefing; the drill's objective moves on with the player.
+test('the drill from its briefing: its own story, and an objective that moves on with the player', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: W, height: H });
+  const url = (page as unknown as { exampleUrl: string }).exampleUrl;
+  await page.goto(`${url}?loop=manual&menus=1&level=drill`);
+  await waitForHook(page);
+  await expect(page.getByRole('heading', { name: 'Drill', exact: true })).toBeVisible();
+  await expect(page.getByText('no opponent that thinks')).toBeVisible();
+  await press(page, 'Enter');
+  let info = await until(page, (i) => (i as unknown as { ui: { state: string } }).ui.state === 'play' && i.team === 'blue', 600, 5);
+  expect(info.level).toBe('drill');
+  expect(info.hud['objective']).toContain('Step 1 of 3');
+  info = await step(page, 5);
+
+  // A worker on the crystal: step 2.
+  const worker = blue(info, 'worker')[0]!;
+  info = await click(page, worker.screen![0], worker.screen![1]);
+  expect(info.selection).toEqual([worker.entity]);
+  await expectCardLaidOut(page);
+  // The drill's crystals stand west of the hall (levels/drill.kdl); the left-most is clear of the command card.
+  const crystals = await Promise.all([[-31, -12], [-29, -10], [-32, -9]].map(([x, z]) => screenOf(page, x!, z!)));
+  const crystal = crystals.filter((c) => c !== null).sort((a, b) => a.x - b.x)[0]!;
+  info = await click(page, crystal.x, crystal.y, 'right');
+  info = await until(page, (i) => String(i.hud['objective']).includes('Step 2'), 300, 10);
+  expect(info.hud['objective']).toContain('Step 2 of 3');
 });
 
 test('the pointer resting at the top of the view pans the camera north, and leaving the view stops it', async ({ page }) => {

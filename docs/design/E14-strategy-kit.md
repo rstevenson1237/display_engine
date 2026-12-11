@@ -376,3 +376,25 @@ Robert chose to close every medium gap the review found, in a second pull reques
   The skirmish now keeps only its own training and building hotkeys.
 - Not done: the names on a controls screen stay the game's text, because a later layer replaces a whole `language`
   record, so a kit layer cannot add texts without the game losing them.
+
+## 14. Command card and scenarios, 2026-12-11
+
+Robert found two more things playing from the main menu.
+
+- **The command card's buttons were drawn on top of each other.** They carried the ui's `de-hud-item` class, which
+  places a HUD cell absolutely, so every button sat on the same spot and their labels ran together over the progress
+  bar. The buttons are now plain buttons in the card's row, which wraps instead of growing wider than half the view,
+  so it stays clear of the bottom corners (the selection's name and the minimap). A browser check now measures the
+  buttons against each other, the minimap and the HUD cells.
+- **The drill and the skirmish felt the same.** The levels always differed as section 5 designed them (the drill: a
+  small field, more crystal, an outpost and no opponent that thinks; the skirmish: a wide valley against the `normal`
+  opponent), but the main menu only told the skirmish's story, and `?level=drill` showed it too, with a button that
+  said "Start the skirmish". The main menu now offers the three scenarios, each with its own briefing (`brief-<level>`
+  screens, whose button plays that level); `?level=` opens the briefing of the level it names. The HUD shows an
+  objective from the `objective-<level>` text; in the drill it walks through three steps as the player gets there
+  (workers on the crystal, a finished barracks, then the outpost: `objective-drill-<step>`). A level may have its
+  own end screens (`won-drill`, `won-battle`, `lost-battle`); the others share `won` and `lost`.
+- **Crystals were never missing from the drill.** It has three fields, a short walk west of the hall and inside its
+  sight; the skirmish has eight at each base and five in the middle, so its minimap shows many more dots.
+- Not done: the world behind the main menu is still the game's start level (the skirmish) whichever briefing opens,
+  because `ui.boot` loads the start level for every game.
