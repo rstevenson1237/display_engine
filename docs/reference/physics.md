@@ -11,7 +11,7 @@ display-engine/physics: Rapier bodies and colliders kept in step with components
 | Name | What it is |
 |---|---|
 | `layerTable`<br>`layerTable(records: ReadonlyMap<string, readonly string[]>): LayerTable` | Builds the table from layer records: id → the ids it ignores. Unknown ids throw. |
-| `loadRapier`<br>`loadRapier(): Promise<typeof import("/home/user/display_engine/node_modules/@dimforge/rapier3d-deterministic-compat/dist/exports")>` | Loads Rapier's WebAssembly. Safe to call more than once. |
+| `loadRapier`<br>`loadRapier(): Promise<typeof import("@dimforge/rapier3d-deterministic-compat/dist/exports")>` | Loads Rapier's WebAssembly. Safe to call more than once. |
 | `physicsOf`<br>`physicsOf(world: World): PhysicsWorld` | The sim's physics world, for casts and settings. Throws when the physics plugin is not installed. |
 | `physicsPlugin`<br>`physicsPlugin(): Promise<PhysicsPlugin>` | Loads Rapier and returns the physics plugin. One plugin serves any number of sims. |
 | `stepCharacter`<br>`stepCharacter(caster: CharacterCaster, body: DataOf<{ radius: Field<number>; height: Field<number>; stepHeight: Field<number>; maxSlope: Field<number>; jumpSpe…` | Runs one tick of a character: works out its velocity from `move`, `jump` and gravity, moves `feet` (in place) and writes `velocity`, `grounded` and clears `jump` on `body`. |

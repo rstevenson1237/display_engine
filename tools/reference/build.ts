@@ -44,8 +44,14 @@ export function firstParagraph(text: string): string {
   return para.replace(/\s+/g, ' ').trim();
 }
 
+/** A signature names some types by file: keep the package name, never this machine's path. */
+export function withoutPaths(text: string): string {
+  return text.replace(/import\("[^"]*\/node_modules\/([^"]+)"\)/g, 'import("$1")')
+    .replace(new RegExp(`import\\("${repoRoot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([^"]+)"\\)`, 'g'), 'import("$1")');
+}
+
 function oneLine(text: string, max = 160): string {
-  const flat = text.replace(/\s+/g, ' ').trim();
+  const flat = withoutPaths(text).replace(/\s+/g, ' ').trim();
   return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
 }
 
