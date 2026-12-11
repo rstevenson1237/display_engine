@@ -1,6 +1,7 @@
 // The skirmish (docs/design/E14-strategy-kit.md section 5): a small strategy game on kit-common and kit-rts. People get
-// the main menu; browser checks run it in manual mode through the test hook, which steps ticks and reports state.
-// `?level=` picks a level (`skirmish`, `battle`, `drill`). The play itself comes only from the mouse and keys.
+// the main menu, which offers three scenarios, each with its briefing; browser checks run it in manual mode through the
+// test hook, which steps ticks and reports state. `?level=` picks a level (`skirmish`, `battle`, `drill`) and, with
+// menus, opens its briefing. The play itself comes only from the mouse and keys.
 
 import { Vector3 } from 'three';
 import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
@@ -14,7 +15,7 @@ import { inputPlugin } from 'display-engine/input';
 import { physicsPlugin } from 'display-engine/physics';
 import { navPlugin } from 'display-engine/nav';
 import { aiPlugin } from 'display-engine/ai';
-import { uiPlugin } from 'display-engine/ui';
+import { ScreenKind, uiPlugin } from 'display-engine/ui';
 import { audioPlugin } from 'display-engine/audio';
 import { procgenPlugin } from 'display-engine/procgen';
 import { alive, Health, kitCommon } from 'display-engine/kit-common';
@@ -76,6 +77,38 @@ const follow: ClientPlugin = {
         fresh = false;
         controls.start();
       },
+      dispose: stop,
+    };
+  },
+};
+
+/**
+ * The HUD's objective: the level's `objective-<level>` text. The drill teaches in three steps that move on as the
+ * player gets there (`objective-drill-<step>`): workers on the crystal, a finished barracks, then the outpost. It only
+ * reads the world.
+ */
+let drillStep = 1;
+const objective: ClientPlugin = {
+  name: 'skirmish-objective',
+  client: (engine: Engine) => {
+    const stop = engine.sim.on(LevelLoaded, () => { drillStep = 1; });
+    return {
+      frameEnd() {
+        const world = engine.world;
+        const team = controls.team;
+        let id = `objective-${engine.level}`;
+        if (engine.level === 'drill' && team !== '') {
+          const ours = (e: Entity): boolean => alive(world, e) && sideOf(world, e) === team;
+          const gathering = world.query(RtsUnit).entities().some((e) => ours(e) && world.get(e, RtsUnit)!.busy === 'gather');
+          const barracks = world.query(RtsBuilding).entities().some((e) => ours(e) && world.get(e, RtsBuilding)!.type === 'barracks' && world.get(e, RtsBuilding)!.done);
+          if (drillStep === 1 && gathering) drillStep = 2;
+          if (drillStep <= 2 && barracks) drillStep = 3;
+          id = `objective-drill-${drillStep}`;
+        }
+        const text = engine.content.text(id);
+        ui.values.set('objective', text === id ? '' : text);
+      },
+      restored() { drillStep = 1; },
       dispose: stop,
     };
   },
@@ -151,7 +184,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgenPlugin(), kitCommon, kitRts, input, follow, controls, hud, ui,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgenPlugin(), kitCommon, kitRts, input, follow, objective, controls, hud, ui,
       overlay, fog, minimap, audio],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -159,16 +192,21 @@ async function start(): Promise<void> {
     warn: (m) => { hook.warnings!.push(m); console.warn(m); },
   });
 
-  // The end screens open over the main menu, so "Main menu" on them is a step back.
+  // The end screens open over the main menu, so "Main menu" on them is a step back. A level may have its own
+  // (`won-drill`); the others share `won` and `lost`.
+  const screenFor = (base: string): string => engine.content.has(ScreenKind, `${base}-${engine.level}`) ? `${base}-${engine.level}` : base;
   engine.sim.on(MatchOver, (m) => {
     matchOver = m.winner;
     if (!menus) return;
     ui.menu();
-    ui.open(m.winner === controls.team ? 'won' : 'lost');
+    ui.open(screenFor(m.winner === controls.team ? 'won' : 'lost'));
   });
 
   if (menus) {
-    await ui.boot({ play: params.get('level') ?? undefined });
+    // `?level=` (the landing page's links) opens that level's briefing over the main menu.
+    const asked = params.get('level');
+    await ui.boot({ play: asked ?? undefined });
+    if (asked !== null && engine.content.has(ScreenKind, `brief-${asked}`)) ui.open(`brief-${asked}`);
   } else {
     await engine.loadLevel(level);
     await ui.play(level);

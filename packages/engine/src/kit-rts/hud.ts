@@ -38,9 +38,13 @@ export function rtsHud(ui: UiPlugin, controls: RtsControls): RtsHud {
         if (layer === null) return;
         panel = doc.createElement('div');
         panel.className = 'de-rts-card';
+        // One row of buttons above the HUD's bottom cells, wrapping rather than reaching under the bottom corners'
+        // cells (the selection's name and the minimap). The buttons are not HUD cells: those are placed absolutely,
+        // which would stack every button on the same spot.
         Object.assign(panel.style, {
           position: 'absolute', left: '50%', bottom: '2.6em', transform: 'translateX(-50%)', display: 'flex',
-          gap: '0.4em', pointerEvents: 'auto',
+          flexWrap: 'wrap', justifyContent: 'center', gap: '0.4em', maxWidth: '50%', width: 'max-content',
+          pointerEvents: 'auto',
         });
         layer.appendChild(panel);
         box = doc.createElement('div');
@@ -91,7 +95,8 @@ export function rtsHud(ui: UiPlugin, controls: RtsControls): RtsHud {
             buttons.clear();
             for (const type of types) {
               const el = doc.createElement('button');
-              el.className = 'de-hud-item de-rts-button';
+              el.className = 'de-rts-button';
+              Object.assign(el.style, { whiteSpace: 'nowrap', background: 'var(--ui-panel)' });
               el.dataset['type'] = type;
               el.addEventListener('mousedown', (ev) => { ev.preventDefault(); ev.stopPropagation(); });
               el.addEventListener('click', (ev) => { ev.preventDefault(); controls.request({ kind: 'type', type }); });
