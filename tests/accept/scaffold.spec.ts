@@ -28,7 +28,9 @@ let url = '';
 
 function run(cwd: string, command: string, args: string[]): string {
   try {
-    return execFileSync(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1' } });
+    const out = execFileSync(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1' } });
+    // CI forces colour into the tools' output; read it without.
+    return out.replace(/\x1b\[[0-9;]*m/g, '');
   } catch (err) {
     const e = err as { stdout?: string; stderr?: string };
     throw new Error(`${command} ${args.join(' ')} failed in ${cwd}:\n${e.stdout ?? ''}\n${e.stderr ?? ''}`);
