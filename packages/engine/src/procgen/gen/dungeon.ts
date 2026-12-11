@@ -203,6 +203,7 @@ function placeBuilt(world: World, result: DungeonResult, s: DungeonSettings, see
     const kit = content.get(KitKind, kitId);
     const plan = planDungeon(result, kit, seed, { ceiling: s.ceiling });
     const piece = piecesOf(kit, 'door')[0] ?? 'door';
+    const doublePiece = piecesOf(kit, 'door-double')[0];
     plan.doors.forEach((d, i) => {
       const prefab = d.kind === 'locked' ? s.lockedPrefab : s.doorPrefab;
       const record = content.prefab(prefab);
@@ -214,10 +215,16 @@ function placeBuilt(world: World, result: DungeonResult, s: DungeonSettings, see
       const overrides: ComponentsRecord = {
         Transform: { position: [s.at.x + d.x, s.at.y, s.at.z + d.z], rotation: [q.x, q.y, q.z, q.w] },
         [Name.name]: { value: `door-${i + 1}` },
-        KitPiece: { kit: kitId, piece },
+        KitPiece: { kit: kitId, piece: d.double && doublePiece !== undefined ? doublePiece : piece },
       };
+      const width = d.double ? kit.doubleWidth : kit.doorWidth;
       if (record.components['Collider'] !== undefined) {
-        overrides['Collider'] = { shape: 'box', size: [kit.doorWidth - 0.04, kit.doorHeight, kit.wall / 2], offset: [0, 0, 0] };
+        overrides['Collider'] = { shape: 'box', size: [width - 0.04, kit.doorHeight, kit.wall / 2], offset: [0, 0, 0] };
+      }
+      // A door that swings turns on the kit's hinge. A double door has two leaves on one body, so it rises instead.
+      const door = record.components['Door'] as { swing?: number } | undefined;
+      if (door !== undefined && (door.swing ?? 0) !== 0) {
+        overrides['Door'] = d.double ? { swing: 0 } : { hinge: kit.doorHinge !== 0 ? kit.doorHinge : -kit.doorWidth / 2 };
       }
       instantiatePrefab(world, prefab, { spawnOverrides: overrides });
     });

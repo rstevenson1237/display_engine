@@ -16,6 +16,10 @@ export const KitKind = defineKind('kit', {
   /** A doorway's opening, metres across and high. */
   doorWidth: t.num(1),
   doorHeight: t.num(2.1),
+  /** The double doorway's opening, metres across; 0 when the kit has none, and double doors take a single doorway. */
+  doubleWidth: t.num(0),
+  /** Where the single door's leaf turns, metres along the door's x from its origin. 0: the opening's -x edge. */
+  doorHinge: t.num(0),
   /** The kit's model, generated from its recipe or exported. Empty: greybox pieces. */
   model: t.ref('model'),
   /** The piece names the model holds: `<kind>` or `<kind>_<n>` for a variant. */
@@ -73,13 +77,21 @@ export function greyboxOf(kit: KitData, name: string): PieceBox[] {
       return [{ cx: 0, cy: height / 2, cz: 0, hx: cell / 2, hy: height / 2, hz: wall / 2 }];
     case 'post':
       return [{ cx: 0, cy: height / 2, cz: 0, hx: wall / 2 + 0.01, hy: height / 2 + 0.01, hz: wall / 2 + 0.01 }];
-    case 'doorway': case 'doorway-double': case 'arch': case 'portcullis':
+    case 'doorway-double': {
+      const open = kit.doubleWidth > 0 ? kit.doubleWidth : doorWidth;
+      return greyboxOf({ ...kit, doorWidth: open }, 'doorway');
+    }
+    case 'door-double': {
+      const open = kit.doubleWidth > 0 ? kit.doubleWidth : doorWidth;
+      return greyboxOf({ ...kit, doorWidth: open }, 'door');
+    }
+    case 'doorway': case 'arch': case 'portcullis':
       return [
         { cx: -(cell - jamb) / 2, cy: height / 2, cz: 0, hx: jamb / 2, hy: height / 2, hz: wall / 2 },
         { cx: (cell - jamb) / 2, cy: height / 2, cz: 0, hx: jamb / 2, hy: height / 2, hz: wall / 2 },
         { cx: 0, cy: (height + doorHeight) / 2, cz: 0, hx: doorWidth / 2, hy: (height - doorHeight) / 2, hz: wall / 2 },
       ];
-    case 'door': case 'door-double':
+    case 'door':
       return [{ cx: 0, cy: doorHeight / 2, cz: 0, hx: doorWidth / 2 - 0.02, hy: doorHeight / 2 - 0.01, hz: wall / 4 }];
     default:
       return [{ cx: 0, cy: 0.5, cz: 0, hx: 0.5, hy: 0.5, hz: 0.5 }];

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "66120f5216092471",
+  "hash": "c2c7aa5e596f3a6d",
   "kinds": {
     "action": {
       "attack": {
@@ -1921,6 +1921,7 @@
           },
           "Door": {
             "lift": 2.2,
+            "swing": 1.5707963267948966,
             "time": 1
           },
           "RigidBody": {
@@ -1942,6 +1943,7 @@
           "Door": {
             "lift": 2.2,
             "lockedBy": "key",
+            "swing": 1.5707963267948966,
             "time": 1
           },
           "RigidBody": {

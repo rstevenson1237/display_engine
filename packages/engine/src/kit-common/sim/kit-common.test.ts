@@ -88,6 +88,13 @@ prefab "waves" {
 }
 prefab "gatepost" {
 }
+prefab "swing-door" {
+    rigid-body "kinematic"
+    collider "box" {
+        size 2 2.5 0.3
+    }
+    door swing=90 hinge=-1 time=0.5
+}
 level "yard" {
     spawn "dummy" name="dummy" {
         at 0 0 -5
@@ -329,6 +336,29 @@ describe('pickups, zones and doors', () => {
     sim.tick(40);
     expect(w.get(gate, Door)!.amount).toBe(1);
     expect(w.get(gate, Transform)!.position.y).toBeCloseTo(2);
+  });
+
+  it('swings a door on its hinge, away from whoever opened it', () => {
+    const sim = make();
+    loadLevel(sim.world, 'yard');
+    const w = sim.world;
+    const door = w.instantiate('swing-door', Transform.with({ position: v(0, 0, 10) }));
+    const me = hero(sim, v(0, 0, 5));
+    sim.tick();
+    inTick(sim, () => { expect(openDoor(w, door, me)).toBe('opened'); });
+    sim.tick(40);
+    const tr = w.get(door, Transform)!;
+    // Opened from its -z side, its +x end turns toward +z; the hinge, 1 m along -x, stays at (-1, 0, 10).
+    expect(w.get(door, Door)!.amount).toBe(1);
+    expect(tr.position.x).toBeCloseTo(-1);
+    expect(tr.position.z).toBeCloseTo(11);
+    expect(v(1, 0, 0).applyQuaternion(tr.rotation).z).toBeCloseTo(1);
+    // Opened from the other side, it turns the other way.
+    const back = w.instantiate('swing-door', Transform.with({ position: v(0, 0, 0) }));
+    sim.tick();
+    inTick(sim, () => { openDoor(w, back, me); });
+    sim.tick(40);
+    expect(w.get(back, Transform)!.position.z).toBeCloseTo(-1);
   });
 
   it('opens a locked door for a collector with the item', () => {

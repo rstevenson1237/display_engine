@@ -325,6 +325,8 @@ Written `kit "<id>"`.
 | `floor` | a number | 0.2 | config | property |
 | `door-width` | a number | 1 | config | property |
 | `door-height` | a number | 2.1 | config | property |
+| `double-width` | a number | 0 | config | property |
+| `door-hinge` | a number | 0 | config | property |
 | `model` | the id of a model | "" | config | property |
 | `pieces` | a list of text | ["floor","wall","post","doorway","door","arch","ceiling"] | config | child node |
 | `colors` | a child node | (see fields) | config | child node |
@@ -1096,9 +1098,13 @@ No fields.
 | `locked-by` | text | "" | config | property |
 | `lift` | a number | 2.5 | config | property |
 | `time` | a number | 1 | config | property |
+| `swing` | an angle in degrees | 0 | config | property |
+| `hinge` | a number | -0.5 | config | property |
 | `open` | #true or #false | #false | state | property |
 | `amount` | a number | 0 | state | property |
 | `base` | 3 numbers | 0 0 0 | state | child node |
+| `base-rotation` | 3 angles in degrees | 0 0 0 | state | child node |
+| `side` | a number | 1 | state | property |
 | `placed` | #true or #false | #false | state | property |
 
 ### `spawner` (Spawner)

@@ -938,9 +938,13 @@ No fields.
 | `locked-by` | text | "" | config | property |
 | `lift` | a number | 2.5 | config | property |
 | `time` | a number | 1 | config | property |
+| `swing` | an angle in degrees | 0 | config | property |
+| `hinge` | a number | -0.5 | config | property |
 | `open` | #true or #false | #false | state | property |
 | `amount` | a number | 0 | state | property |
 | `base` | 3 numbers | 0 0 0 | state | child node |
+| `base-rotation` | 3 angles in degrees | 0 0 0 | state | child node |
+| `side` | a number | 1 | state | property |
 | `placed` | #true or #false | #false | state | property |
 
 ### `spawner` (Spawner)

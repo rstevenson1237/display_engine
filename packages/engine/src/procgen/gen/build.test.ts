@@ -114,6 +114,30 @@ describe('the dungeon builder', () => {
     expect(performance.now() - t0).toBeLessThan(40);
   });
 
+  it('puts a double door in the kit\'s double doorway, with jambs round its wider opening', () => {
+    const sim = make();
+    loadLevel(sim.world, 'seeded');
+    sim.tick(1);
+    const { r } = resultOf(sim);
+    const stone = content.get(KitKind, 'stone');
+    const kit = { ...stone, doubleWidth: 1.5, pieces: [...stone.pieces, 'doorway-double', 'door-double'] };
+    const doubled = { ...r, doors: r.doors.map((d) => (d.kind === 'arch' || d.kind === 'secret' ? d : { ...d, kind: 'double' })) };
+    const plan = planDungeon(doubled, kit, 5);
+    expect(plan.doors.length).toBeGreaterThan(0);
+    expect(plan.doors.every((d) => d.double)).toBe(true);
+    const at = (of: typeof plan, d: { x: number; z: number }): string[] =>
+      of.pieces.filter((p) => p.x === d.x && p.z === d.z).map((p) => p.name);
+    for (const d of plan.doors) expect(at(plan, d)).toEqual(['doorway-double']);
+    // Each jamb is a quarter metre wide: (2 - 1.5) / 2.
+    const d = plan.doors[0]!;
+    const jamb = plan.solids.find((b) => b.hy === kit.height / 2 && Math.abs(Math.hypot(b.cx - d.x, b.cz - d.z) - 0.875) < 1e-9);
+    expect(jamb).toBeDefined();
+    // Without the double pieces, the same doors take the single doorway.
+    const single = planDungeon(doubled, { ...stone, doubleWidth: 1.5 }, 5);
+    expect(single.doors.every((x) => !x.double)).toBe(true);
+    expect(at(single, single.doors[0]!)).toEqual(['doorway']);
+  });
+
   it('gives colliders from the kit: a ray meets the floor at 0 and a wall half its thickness from the edge', () => {
     const sim = make();
     loadLevel(sim.world, 'file');

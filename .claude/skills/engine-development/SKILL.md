@@ -158,7 +158,8 @@ map's tile grid. A `t.file()` path is read at build time from the content layers
 "<model>"` reads `models/<file>` and spawns each node that names a prefab (`@<prefab>` or `extras.prefab`). Builders
 publish anchors (`entrance`, `far`, `room-N`, `door-N`); hand ones are `anchor "<name>" { at … }`. Move between levels
 with the rule action `load-level "<id>" at="<anchor>"`; entities with `persist` go along. Content configs list
-`KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…). `FpsBot` (`kit-fps/sim`) walks a
+`KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…; a `door` with `swing=` turns on
+its `hinge` away from its opener, and kit doors do; `double` map doors use the kit's double pieces). `FpsBot` (`kit-fps/sim`) walks a
 level to an anchor for checks. `examples/depths` shows all of it.
 
 ## Third-person games

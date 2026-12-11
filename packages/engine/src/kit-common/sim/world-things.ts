@@ -1,8 +1,8 @@
 // Pickups, zones, doors and spawners (docs/design/E11-first-person-kit.md section 2.2): the things a level places that
 // react to who comes near. Pickups and zones read the physics module's `trigger` events from their sensors.
 
-import { Vector3 } from 'three';
-import { defineSystem, sameCos, sameSin, t, Transform, type Entity, type World } from '../../core/index.ts';
+import { Quaternion, Vector3 } from 'three';
+import { defineSystem, sameCos, sameSin, setYaw, t, Transform, type Entity, type World } from '../../core/index.ts';
 import { contentOf, defineAction } from '../../content/index.ts';
 import { Trigger } from '../../physics/index.ts';
 import { NavObstacle } from '../../nav/index.ts';
@@ -87,6 +87,14 @@ export function openDoor(world: World, door: Entity, by: Entity = 0, force = fal
     return 'locked';
   }
   d.open = true;
+  // A swinging door turns away from whoever opened it, so it never sweeps through them.
+  const tr = world.get(door, Transform);
+  const from = by === 0 ? undefined : world.get(by, Transform);
+  if (tr !== undefined && from !== undefined) {
+    const local = swingAt.copy(from.position).sub(d.placed ? d.base : tr.position)
+      .applyQuaternion(swingTurn.copy(d.placed ? d.baseRotation : tr.rotation).invert());
+    d.side = local.z > 0 ? -1 : 1;
+  }
   world.emit(DoorOpened, { door, by });
   // An open door no longer blocks paths (E10's moving obstacles), when the nav plugin is installed.
   if (contentOf(world).registry.components.includes(NavObstacle) && world.has(door, NavObstacle)) {
@@ -104,14 +112,29 @@ export const doorsSystem = defineSystem({
       const tr = world.get(e, Transform)!;
       if (!d.placed) {
         d.base.copy(tr.position);
+        d.baseRotation.copy(tr.rotation);
         d.placed = true;
       }
       if (!d.open || d.amount >= 1) continue;
       d.amount = d.time <= 0 ? 1 : Math.min(1, d.amount + dt / d.time);
-      tr.position.copy(d.base).setY(d.base.y + d.lift * d.amount);
+      if (d.swing === 0) {
+        tr.position.copy(d.base).setY(d.base.y + d.lift * d.amount);
+        continue;
+      }
+      // Turned about +y by a negative angle, the door's +x end moves toward its +z. The hinge stays where it was.
+      setYaw(swingTurn, -d.side * d.swing * d.amount);
+      tr.rotation.copy(d.baseRotation).multiply(swingTurn);
+      const hinge = swingAt.set(d.hinge, 0, 0);
+      tr.position.copy(d.base)
+        .add(hinge.clone().applyQuaternion(d.baseRotation))
+        .sub(hinge.applyQuaternion(tr.rotation));
     }
   },
 });
+
+/** Scratch values for doors; nothing is kept in them between calls. */
+const swingAt = new Vector3();
+const swingTurn = new Quaternion();
 
 const at = new Vector3();
 /** Sums of tick lengths drift; a wait this close to 0 is over. */

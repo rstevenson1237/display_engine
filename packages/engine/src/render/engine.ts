@@ -555,6 +555,8 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
       if (prepared !== undefined) await swapLevel(id, prepared.group, prepared.done);
       else { level = ''; levelGroup?.release(); levelGroup = undefined; blender.clear(); }
       recorder.mark();
+      // Physics builds the restored bodies in its next step, as for a new level.
+      tickOwed = prepared !== undefined;
       for (const part of parts) part.restored?.();
       return report;
     },
