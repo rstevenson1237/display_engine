@@ -19,7 +19,7 @@ function tsFiles(dir: string): string[] {
   });
 }
 
-const dirs = [path.join(root, 'packages/engine/src')];
+const dirs = [path.join(root, 'packages/engine/src'), path.join(root, 'packages/create-game/template/src')];
 for (const name of readdirSync(path.join(root, 'examples'))) dirs.push(path.join(root, 'examples', name, 'src'));
 
 const files: SourceFile[] = dirs.flatMap(tsFiles).map((full) => ({

@@ -1,0 +1,2 @@
+// The game's settings: its title, the level the flow starts, the tick rate and the language.
+game title="{{title}}" start-level="start" profile="smooth" tick-rate=60 language="en"

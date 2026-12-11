@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #101418; }
+      /* People get the whole window; checks (?loop=manual) get a fixed 960 by 600 so pictures and clicks repeat. */
+      #view { width: 100vw; height: 100vh; }
+      #view.fixed { width: 960px; height: 600px; }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

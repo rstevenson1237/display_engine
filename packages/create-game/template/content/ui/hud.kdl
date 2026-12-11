@@ -1,0 +1,4 @@
+// What shows over play. The page fills `distance` each frame with ui.values.set.
+hud "play" {
+    item "label" text="hud-distance" anchor="top-left"
+}

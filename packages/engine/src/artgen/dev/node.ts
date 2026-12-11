@@ -24,10 +24,27 @@ export function exportDirOf(gameDir: string, art: ArtConfig): string {
   return path.resolve(gameDir, art.exportDir ?? 'public/assets');
 }
 
-/** Runs `artgen export --models` when the game has artgen's committed install. Returns false when it has none. */
-export function runArtgenExport(gameDir: string): boolean {
+/**
+ * Whether a game has artgen's committed install (`tools/artgen/`, `art/`) and, if so, a locked art direction. A new
+ * install has a draft direction, and artgen refuses to export until one is locked (E17 design note 3.2).
+ */
+export function artgenState(gameDir: string): 'none' | 'unlocked' | 'ready' {
   const cli = path.join(gameDir, 'tools/artgen/artgen.js');
-  if (!existsSync(cli) || !existsSync(path.join(gameDir, 'art/artgen.config.json'))) return false;
+  if (!existsSync(cli) || !existsSync(path.join(gameDir, 'art/artgen.config.json'))) return 'none';
+  const file = path.join(gameDir, 'art/direction.json');
+  if (!existsSync(file)) return 'unlocked';
+  const direction = JSON.parse(readFileSync(file, 'utf8')) as { status?: string; palette?: unknown };
+  // artgen's own test for a placeholder direction.
+  return direction.status === 'draft' && direction.palette === undefined ? 'unlocked' : 'ready';
+}
+
+/**
+ * Runs `artgen export --models` when the game has artgen's committed install with a locked direction. Returns false
+ * when it has no install or no direction yet.
+ */
+export function runArtgenExport(gameDir: string): boolean {
+  if (artgenState(gameDir) !== 'ready') return false;
+  const cli = path.join(gameDir, 'tools/artgen/artgen.js');
   const run = spawnSync(process.execPath, [cli, 'export', '--models'], { cwd: gameDir, stdio: 'inherit' });
   if (run.status !== 0) throw new Error(`artgen export failed in ${gameDir} with status ${run.status}`);
   return true;

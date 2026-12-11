@@ -1,0 +1,3 @@
+// What a frame and a tick may cost. `?debug=1` shows the overlay; the play test holds tick-ms in Node. Measure again
+// as the game grows, and keep room to spare.
+budget "default" calls=80 triangles=20000 textures=8 tick-ms=2 frame-ms=16.7

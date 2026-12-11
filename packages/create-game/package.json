@@ -1,0 +1,11 @@
+{
+  "name": "create-display-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Makes a new game repo on display-engine: Vite, the engine, a starter game, CLAUDE.md, a game-building skill and the CI and Pages workflows.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -12,11 +12,12 @@
     "examples/*"
   ],
   "scripts": {
-    "check": "tsc -p packages/engine && tsc -p examples/smoke && tsc -p examples/content-demo && tsc -p examples/sandbox && tsc -p examples/fps-slice && tsc -p examples/tps-slice && tsc -p examples/rts-slice && tsc -p examples/crypt && tsc -p examples/depths && tsc -p examples/arena && tsc -p examples/skirmish && tsc -p examples/bench && tsc -p tools && tsc -p tests",
+    "check": "tsc -p packages/engine && tsc -p packages/create-game && tsc -p examples/smoke && tsc -p examples/content-demo && tsc -p examples/sandbox && tsc -p examples/fps-slice && tsc -p examples/tps-slice && tsc -p examples/rts-slice && tsc -p examples/crypt && tsc -p examples/depths && tsc -p examples/arena && tsc -p examples/skirmish && tsc -p examples/bench && tsc -p tools && tsc -p tests",
     "test": "vitest run",
-    "content:check": "node packages/engine/src/content/dev/cli.ts check && node packages/engine/src/artgen/dev/cli.ts check",
+    "content:check": "node packages/engine/src/content/dev/cli.ts check && node packages/engine/src/artgen/dev/cli.ts check && node tools/reference/build.ts check",
     "content:build": "node packages/engine/src/content/dev/cli.ts build",
     "art:sync": "node packages/engine/src/artgen/dev/cli.ts sync && npm run content:build",
+    "reference:build": "node tools/reference/build.ts build",
     "lint:boundaries": "node tools/boundaries/cli.ts",
     "accept:smoke": "playwright test --trace off tests/accept/smoke.spec.ts",
     "accept:content-reload": "playwright test --trace off tests/accept/content-reload.spec.ts",
@@ -38,9 +39,12 @@
     "accept:saves": "playwright test --trace off tests/accept/saves.spec.ts",
     "accept:effects": "playwright test --trace off tests/accept/effects.spec.ts",
     "accept:budgets": "playwright test --trace off tests/accept/budgets.spec.ts",
+    "accept:scaffold": "playwright test --trace off tests/accept/scaffold.spec.ts",
     "accept": "playwright test --trace off",
     "session": "node tools/session/cli.ts",
-    "pages:build": "node tools/pages/build.ts"
+    "pages:build": "node tools/pages/build.ts",
+    "release:pack": "node tools/release/cli.ts pack",
+    "release:notes": "node tools/release/cli.ts notes"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
