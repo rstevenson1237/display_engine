@@ -218,6 +218,17 @@ differently in Node and Chromium, so a browser recording can replay to another h
 `setFromEuler`, `slerp`, `angleTo`...). Use `sameSin`, `sameCos`, `sameTan`, `sameAtan2`, `sameHypot`, `wrapAngle`,
 `setYaw`, `setAxisAngle`, `rotateAxisAngle` and `setEulerYXZ` from `display-engine/core`.
 
+## Packaging and game repos
+
+From E17 (docs/design/E17-packaging.md). `npm run release:pack` writes `.release/display-engine-<v>.tgz` (compiled
+with `packages/engine/tsconfig.build.json`) and `create-display-game-<v>.tgz`; a `v<version>` tag runs
+`.github/workflows/release.yml`, which needs a `## <version>` section in CHANGELOG.md. The engine version lives in
+`packages/engine/package.json`, `packages/create-game/package.json` and `core/version.ts` (a test keeps them equal).
+Content and art commands are `contentCommand`/`artCommand` in `content/dev/commands.ts`, shared by the repo scripts and
+the `display-engine` bin. The starter game is `packages/create-game/template/` (top-level `_x` becomes `.x`;
+placeholders `{{name}}`, `{{title}}`, `{{engine}}`, `{{version}}`); `npm run accept:scaffold` packs, scaffolds from npm
+and plays it. A new or changed doc comment on an export changes `docs/reference/`: run `npm run reference:build`.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

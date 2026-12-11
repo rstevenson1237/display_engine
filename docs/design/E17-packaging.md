@@ -158,3 +158,48 @@ they are stale.
 | `packages/create-game/src/cli.test.ts` | Argument parsing, names, placeholders, `_x` paths; the template written to a temp folder compiles its content with the repo's engine and its versions match this repo's |
 | `packages/engine/src/content/dev/feedback.test.ts` | Report text, file name and issue link |
 | `tests/accept/scaffold.spec.ts` (`npm run accept:scaffold`) | The acceptance test of PLAN.md: packs both files, runs the packed scaffold into a temp folder with `--engine file:<tgz>`, which installs from npm; then `content:check`, `art:sync`, `check` and `test` pass in the new repo, and `npm run dev`'s page, opened from the main menu, walks the placeholder character with W |
+
+## 8. What was built
+
+- `npm run release:pack`: the engine compiled with `tsc` into `dist/` with declarations, its content layers, reference
+  pages, feedback doc and licence files, packed as `display-engine-0.1.0.tgz`; the scaffold packed as
+  `create-display-game-0.1.0.tgz`. Version 0.1.0 everywhere (engine, scaffold, `ENGINE_VERSION`, examples' dependency).
+- The `display-engine` command (`content/dev/bin.ts`) over shared `contentCommand` and `artCommand`
+  (`content/dev/commands.ts`); the repo's own scripts now call the same functions.
+- `create-display-game` (`packages/create-game/`) and its template: a walled yard, a capsule walker with a follow
+  camera, main and pause menus, settings, controls, a "Walked N m" HUD label, a Node play test, CLAUDE.md, the
+  `game-development` skill, CI and Pages workflows. The boundary lint covers the template's `src/` as game code.
+- `.github/workflows/release.yml`, `CHANGELOG.md` with the 0.1.0 section, `npm run release:notes`.
+- `tools/reference/build.ts` and 31 pages in `docs/reference/`, checked by `content:check`.
+- The feedback route: `display-engine feedback`, `.github/ISSUE_TEMPLATE/game-feedback.yml`, `docs/feedback.md`,
+  `docs/findings/artgen-upstream.md` with the four open artgen findings.
+- Checks: `tools/release/release.test.ts`, `packages/create-game/src/cli.test.ts`, `content/dev/feedback.test.ts`, and
+  `npm run accept:scaffold`, which runs the packed scaffold into a temp folder (installing from npm, about 30 s here),
+  runs `content:check`, `art:sync`, `check`, `test` and `build` there, and plays the dev server's page from the main
+  menu: W walks the capsule more than 3.5 m, the HUD shows it, Escape pauses, and the page logs no warnings.
+
+## 9. Where it differs from the design
+
+- The scaffold runs `npm run art:sync` (which ends with the content build) rather than only the content build, so
+  `art.gen/art.kdl` exists from the first commit and `art check` passes.
+- A content-reference.md's link to the data contract is chosen by where the game is (`contractLinkOf`), not passed by
+  the caller: the Vite plugin writes the same file and must agree with the command, or `content:check` finds it stale
+  after `npm run dev`.
+- The scaffold removes `npm_config_package` from the environment of what it starts: run by `npx --package <file>`, the
+  inner `npx npm@11 install` otherwise looked for a command named `npm@11` in the scaffold's package.
+- Found while testing: Vite pre-bundling breaks the generation worker when the engine is under `node_modules`. The
+  content plugin now leaves the engine out of pre-bundling (section 3.3); a game with a terrain level was tried by
+  hand both ways.
+
+## 10. What was not done
+
+- No release has been cut. Pushing the tag `v0.1.0` after this merges runs the release workflow; until then the URLs
+  in the README, CHANGELOG and the scaffold's default `--engine` do not resolve.
+- The scaffold check runs in CI's container and in this session's, not in a fresh one from nothing: it uses the
+  machine's npm cache and Chromium. It does install every package from npm into an empty folder.
+- `--artgen` was tried by hand (artgen 0.15.0 installs, and `art:sync` then skips the export until a direction is
+  locked), but no check runs it: it downloads artgen's whole distribution from GitHub.
+- No `update` command for the CLAUDE.md and skill a game was scaffolded with, as artgen has for its install. A game
+  updating its engine reads the CHANGELOG and edits them by hand.
+- The session-driven tool server of PLAN.md 9.2 is not built; the test hook and `session` tool cover playtesting.
+- The reference pages are Markdown in the repo and the package, not part of the Pages site.
