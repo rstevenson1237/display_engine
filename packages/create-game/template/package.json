@@ -1,0 +1,32 @@
+{
+  "name": "{{name}}",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "{{title}}: a browser game on display-engine.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsc",
+    "test": "vitest run",
+    "content:check": "display-engine content check && display-engine art check",
+    "content:build": "display-engine content build",
+    "art:sync": "display-engine art sync && display-engine content build",
+    "feedback": "display-engine feedback"
+  },
+  "dependencies": {
+    "display-engine": "{{engine}}",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "4.1.12"
+  }
+}

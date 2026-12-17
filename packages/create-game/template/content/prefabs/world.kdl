@@ -1,0 +1,41 @@
+// The starter's things. A `collider` with no shape takes the entity's shape; without a `rigid-body` it stays put.
+
+prefab "ground" {
+    shape "plane" color="#4a5a48" {
+        size 40 0 40
+    }
+    collider
+}
+prefab "edge" {
+    shape "box" color="#6a6f78" {
+        size 40 2 0.5
+    }
+    collider
+}
+prefab "crate" {
+    shape "box" color="#a07a50" {
+        size 1.5 1.5 1.5
+    }
+    collider
+}
+prefab "pillar" {
+    shape "cylinder" color="#8a8fa0" {
+        size 1 3 1
+    }
+    collider
+}
+// Higher than a step (0.3 m) and lower than a jump.
+prefab "ledge" {
+    shape "box" color="#7a6a90" {
+        size 4 0.6 4
+    }
+    collider
+}
+// The player: a placeholder capsule until art takes its place (see CLAUDE.md, "Art").
+prefab "walker" {
+    shape "capsule" color="#e8e4f0" {
+        size 0.6 1.7 0.6
+    }
+    character-body radius=0.3 height=1.7 jump-speed=5.5 gravity-scale=1.6 air-control=0.6
+    walker speed=4.5
+}

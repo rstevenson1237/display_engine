@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "display-engine": "0.0.0",
+    "display-engine": "0.1.0",
     "three": "0.187.0"
   }
 }

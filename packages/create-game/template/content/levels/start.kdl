@@ -1,0 +1,45 @@
+// The first level: a walled yard with a few things to walk round and a ledge to jump onto.
+level "start" {
+    environment background="#101418" {
+        fog "#101418" near=30 far=70
+        ambient "#90a0b8" intensity=1.3
+        sun "#fff2d8" intensity=1.1 {
+            direction -0.4 -1 -0.3
+        }
+    }
+    spawn "ground"
+    spawn "edge" {
+        at 0 0 -20
+    }
+    spawn "edge" {
+        at 0 0 20
+    }
+    spawn "edge" {
+        at -20 0 0
+        facing 90
+    }
+    spawn "edge" {
+        at 20 0 0
+        facing 90
+    }
+    spawn "crate" {
+        at 4 0 -3
+    }
+    spawn "crate" {
+        at -5 0 -6
+        facing 30
+    }
+    spawn "pillar" {
+        at -3 0 2
+    }
+    spawn "pillar" {
+        at 6 0 5
+    }
+    spawn "ledge" {
+        at 0 0 -10
+    }
+    spawn "walker" name="player" {
+        at 0 0 8
+        facing 180
+    }
+}

@@ -1,0 +1,28 @@
+# {{title}}
+
+A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) {{version}}.
+
+Needs Node 22.18 or later.
+
+```bash
+npm ci
+npm run dev        # the game at http://localhost:5173 with content reload
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Serves the game; saving a `.kdl` file updates the running game |
+| `npm run build` | Builds the game into `dist/` |
+| `npm run check` | Type checks under strict TypeScript |
+| `npm test` | Plays the game in Node and checks it repeats |
+| `npm run content:check` | Checks every KDL file and that the generated files are current |
+| `npm run content:build` | Writes the generated content files |
+| `npm run art:sync` | Runs artgen's export (when installed) and writes the generated art layer |
+| `npm run feedback -- "<title>"` | Writes a report for the engine and prints the issue link |
+
+Add `?debug=1` to the address for the frame budget and the replay panel.
+
+## Publishing
+
+`.github/workflows/deploy.yml` publishes the game from `main` to GitHub Pages once Settings > Pages > Source is set to
+"GitHub Actions". `.github/workflows/ci.yml` runs the checks on every push and pull request.

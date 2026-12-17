@@ -1,0 +1,49 @@
+// Controls. `play` is active while walking; `menu` blocks play while a menu shows. The flow record names the menu actions.
+
+input-context "play" active=#true pointer-lock=#true
+
+axis2 "move" context="play" {
+    keys "KeyW" "KeyS" "KeyA" "KeyD"
+    pad "LeftStick"
+}
+action "jump" context="play" {
+    keys "Space"
+    pad "A"
+}
+axis2 "look" context="play" mouse="move" {
+    pad "RightStick"
+}
+axis "zoom" context="play" mouse="wheel" scale=0.01 {
+    keys "Equal" "Minus"
+}
+action "pause" context="play" {
+    keys "Escape" "KeyP"
+    pad "Start"
+}
+
+input-context "menu" blocks=#true
+
+action "back" context="menu" {
+    keys "Escape"
+    pad "B"
+}
+action "ui-up" context="menu" {
+    keys "ArrowUp" "KeyW"
+    pad "DPadUp"
+}
+action "ui-down" context="menu" {
+    keys "ArrowDown" "KeyS"
+    pad "DPadDown"
+}
+action "ui-left" context="menu" {
+    keys "ArrowLeft" "KeyA"
+    pad "DPadLeft"
+}
+action "ui-right" context="menu" {
+    keys "ArrowRight" "KeyD"
+    pad "DPadRight"
+}
+action "ui-accept" context="menu" {
+    keys "Enter" "Space"
+    pad "A"
+}

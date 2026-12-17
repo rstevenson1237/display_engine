@@ -1,0 +1,2 @@
+// The camera behind the walker. Camera collision pulls it in front of anything solid.
+third-person-camera "follow" look="look" zoom="zoom" distance=6 height=1.5 pitch=22 min-distance=3 max-distance=10 lag=0.12

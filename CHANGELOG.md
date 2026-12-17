@@ -1,0 +1,36 @@
+# Changelog
+
+One section per release, newest first. The release workflow publishes the section for the tagged version as the
+release notes, so write it for someone updating a game: what is new, what changed, and what a game must do.
+
+## 0.1.0
+
+The first release: every phase of docs/PLAN.md, E0 to E17.
+
+### Install
+
+A new game: `npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.1.0/create-display-game-0.1.0.tgz create-display-game my-game`.
+An existing repo: `npx npm@11 install https://github.com/rstevenson1237/display_engine/releases/download/v0.1.0/display-engine-0.1.0.tgz three@0.187.0`.
+
+### What is in it
+
+- **Core** (E1, E2): entities, components, systems, fixed ticks, commands, events, seeded random numbers, snapshots;
+  content in KDL with schemas, layers, typed ids and content reload.
+- **Drawing and art** (E3, E16): the three.js renderer, assets with placeholders, artgen packs and models, models
+  generated from artgen recipes at load time, batches, palettes, particles and effects, stand-ins, shadow fitting,
+  frame budgets.
+- **Input and cameras** (E4): actions and axes in KDL, rebinding, first-person, third-person, top-down, isometric,
+  strategy and free rigs.
+- **Physics** (E5): Rapier (deterministic build), the engine's own character mover, camera collision.
+- **Generation** (E7, E12): terrain, scatter and dungeons at load time in workers, with a cache; levels from artgen
+  dungeon and terrain maps, glTF scenes and hand anchors; level rules.
+- **Menus and flow** (E8), **sound** (E9), **navigation and AI** (E10).
+- **Kits** (E11, E13, E14): first person (`kit-fps`), third person (`kit-tps`), strategy (`kit-rts`), on `kit-common`.
+- **Saves and replays** (E15): save slots, migrations, replay bundles, the debug panel.
+- **Packaging** (E17): compiled package with type declarations, the `display-engine` command (content, art,
+  feedback), the `create-display-game` scaffold, reference pages, the feedback route.
+
+### Known limits
+
+- npm 10 (Node 22's) cannot install the dependency tree: add packages with `npx npm@11 install`. `npm ci` works.
+- Hinged doors, stairs and tile variants from artgen kits are not built yet (docs/findings/artgen-upstream.md).

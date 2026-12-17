@@ -1,0 +1,56 @@
+name: Release
+
+# Pushing a tag v<version> releases that version (docs/design/E17-packaging.md section 2.3): the checks, then both
+# packages packed, the scaffold tried on them, and a GitHub release with the two .tgz files and the version's
+# CHANGELOG.md section as notes. Run by hand, it does everything but the release and keeps the files as an artifact.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium for the scaffold check
+        run: npx playwright install --with-deps chromium
+      - name: Version
+        id: version
+        run: |
+          version=$(node -p "require('./packages/engine/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag $GITHUB_REF_NAME does not match the engine version $version." >&2
+            exit 1
+          fi
+      - name: Checks
+        run: npm run check && npm test && npm run content:check && npm run lint:boundaries
+      - name: Pack
+        run: npm run release:pack
+      - name: Scaffold a game from the packed files and play it
+        run: npm run accept:scaffold
+      - name: Release notes
+        run: npm run release:notes -- "${{ steps.version.outputs.version }}" notes.md
+      - name: Keep the files
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ steps.version.outputs.version }}
+          path: |
+            .release/*.tgz
+            notes.md
+      - name: Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "display-engine $GITHUB_REF_NAME" --notes-file notes.md .release/*.tgz

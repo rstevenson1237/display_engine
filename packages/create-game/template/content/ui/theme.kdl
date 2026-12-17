@@ -1,0 +1,2 @@
+// The menus' look. Every colour pair must pass the contrast check (content:check says which fails).
+theme "default" background="#101418" panel="#1c232b" text="#eef0f2" muted="#b4bcc6" accent="#7cc4a0" accent-text="#0c1a12" focus="#ffd27a" font="system-ui, sans-serif" size=16 radius=6

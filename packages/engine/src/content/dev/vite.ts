@@ -29,8 +29,16 @@ export function contentPlugin(config: ContentConfig): VitePlugin {
     name: 'display-engine-content',
     // The engine's generation worker is a module worker that imports artgen-generate only when a recipe job comes
     // (E7 design note 9), which needs module workers in the build too. A game's own setting wins.
+    //
+    // In a game repo the engine is a package under node_modules, which Vite would pre-bundle into one file. That breaks
+    // `new URL('./worker.js', import.meta.url)`, so the generation worker never starts: the engine is left out of
+    // pre-bundling (docs/design/E17-packaging.md section 3.3). In the engine repo it is a linked workspace, never
+    // pre-bundled, so this changes nothing there.
     config(user) {
-      return user.worker?.format === undefined ? { worker: { format: 'es' } } : {};
+      const out: { worker?: { format: 'es' }; optimizeDeps?: { exclude: string[] } } = {};
+      if (user.worker?.format === undefined) out.worker = { format: 'es' };
+      if (!(user.optimizeDeps?.include ?? []).includes('display-engine')) out.optimizeDeps = { exclude: ['display-engine'] };
+      return out;
     },
     configResolved(resolved) {
       root = resolved.root;
