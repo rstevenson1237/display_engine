@@ -41,7 +41,7 @@ display-engine/kit-common: the shared kit for pages (docs/design/E11-first-perso
 | `DamageAction`<br>`DamageAction: Action` |  |
 | `Damaged`<br>`Damaged: EventType<{ entity: Field<number>; source: Field<number>; amount: Field<number>; hp: Field<number>; }>` |  |
 | `Died`<br>`Died: EventType<{ entity: Field<number>; source: Field<number>; }>` |  |
-| `Door`<br>`Door: Component<{ lockedBy: Field<string>; lift: Field<number>; time: Field<number>; open: Field<boolean>; amount: Field<number>; base: Field<Vector3>; placed:…` | A door on a kinematic body that rises `lift` metres over `time` seconds when opened. |
+| `Door`<br>`Door: Component<{ lockedBy: Field<string>; lift: Field<number>; time: Field<number>; swing: Field<number>; hinge: Field<number>; open: Field<boolean>; amount: …` | A door on a kinematic body that opens over `time` seconds: it rises `lift` metres, or with a `swing` it turns that far on a hinge, away from whoever opened it. |
 | `DoorLocked`<br>`DoorLocked: EventType<{ door: Field<number>; by: Field<number>; item: Field<string>; }>` |  |
 | `DoorOpened`<br>`DoorOpened: EventType<{ door: Field<number>; by: Field<number>; }>` |  |
 | `doorsSystem`<br>`doorsSystem: System` |  |

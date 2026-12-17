@@ -67,6 +67,20 @@ set an art direction and make assets. `npm run art:sync` then exports into `publ
 use a model in a prefab with `art-model "<model>"` and animate it with `animator`. Models come from recipes, so nothing
 binary is committed without a way to make it again.
 
+## Update artgen
+
+artgen comes in two parts, and neither updates by itself. Its libraries (`artgen-runtime`, `artgen-mapgen`,
+`artgen-generate`) are dependencies of display-engine, pinned to an artgen release; its tools (`tools/artgen/`, `art/`,
+its skills) are the committed install, if the game has one. Move both together, to the artgen version the engine's
+CHANGELOG names, or the tools may write an export the libraries can't read:
+
+1. Change the display-engine release URL in `package.json` and run `npx npm@11 install` (the new libraries come with it).
+2. With artgen's tools installed: `npx -y github:rstevenson1237/image_tools#artgen-dist-v<new> update` (it keeps files
+   the game edited; `--dry-run` shows the plan).
+3. `npm run art:sync`, then the checks. Commit the lockfile, `tools/artgen/` and `art.gen/` together.
+
+Details: `node_modules/display-engine/docs/artgen-updates.md`.
+
 ## Browser checks
 
 `src/main.ts` sets `globalThis.__engineTest = { ready, error, info, step }`. Open the page with `?loop=manual` to stop

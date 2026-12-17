@@ -39,7 +39,7 @@ The simulation half of the procgen module (docs/design/E7-generation.md): the en
 | `ENGINE_GENERATORS`<br>`ENGINE_GENERATORS: readonly Generator<any, any>[]` | The engine's generators, as a worker serves them. |
 | `Ground`<br>`Ground: Component<{ key: Field<string>; tiles: Field<DataOf<{ class: Field<string>; sprite: Field<string>; color: Field<number \| null>; }>[]>; outside: Field<n…` | Ground drawn from a tile grid: the result's key, and the picture of each class. |
 | `Grounds`<br>`Grounds: Resource<Map<string, { at: Vector3; result: TerrainResult; }>>` | The terrains of the level now loaded, by key: where each stands. Filled by `publish`, so `heightAt` works at once. |
-| `KitKind`<br>`KitKind: Kind<{ cell: Field<number>; height: Field<number>; wall: Field<number>; floor: Field<number>; doorWidth: Field<number>; doorHeight: Field<number>; mod…` |  |
+| `KitKind`<br>`KitKind: Kind<{ cell: Field<number>; height: Field<number>; wall: Field<number>; floor: Field<number>; doorWidth: Field<number>; doorHeight: Field<number>; dou…` |  |
 | `KitPiece`<br>`KitPiece: Component<{ kit: Field<string>; piece: Field<string>; }>` | Draws one kit piece at the entity, following its transform: a door, for one. |
 | `MAPGEN_VERSION`<br>`MAPGEN_VERSION: "0.14.1"` | The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. |
 | `PIECE_KINDS`<br>`PIECE_KINDS: readonly ["floor", "ceiling", "wall", "post", "doorway", "door", "doorway-double", "door-double", "arch", "portcullis", "stairs-down", "stairs-up"]` | The piece kinds of a kit, from artgen's fixed list. |
