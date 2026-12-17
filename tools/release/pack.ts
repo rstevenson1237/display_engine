@@ -128,6 +128,7 @@ export function pack(out = path.join(repoRoot, '.release')): PackResult {
   cpSync(path.join(repoRoot, 'docs/reference'), path.join(engineOut, 'docs/reference'), { recursive: true });
   cpSync(path.join(repoRoot, 'docs/content-reference.md'), path.join(engineOut, 'docs/content-reference.md'));
   cpSync(path.join(repoRoot, 'docs/feedback.md'), path.join(engineOut, 'docs/feedback.md'));
+  cpSync(path.join(repoRoot, 'docs/artgen-updates.md'), path.join(engineOut, 'docs/artgen-updates.md'));
   cpSync(path.join(engineSrc, 'README.md'), path.join(engineOut, 'README.md'));
   for (const name of ['LICENSE', 'NOTICES.md', 'CHANGELOG.md']) cpSync(path.join(repoRoot, name), path.join(engineOut, name));
   const engineJson = readJson(path.join(engineSrc, 'package.json'));

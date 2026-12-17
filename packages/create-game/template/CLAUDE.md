@@ -52,7 +52,8 @@ meantime and say so in the report. If the cause is in artgen's art or maps, say 
 ## Conventions
 
 - Exact dependency versions (`.npmrc` has `save-exact`). Updating the engine: change the release URL's version in
-  `package.json`, install, and read the engine's `CHANGELOG.md`.
+  `package.json`, install, and read the engine's `CHANGELOG.md`. A new engine release can bring a new artgen: move the
+  game's artgen tools to the same version in the same change (the skill's "Update artgen" section).
 - npm 10 (Node 22's) fails on this tree with "Cannot read properties of null (reading 'edgesOut')". Add or update
   packages with `npx npm@11 install`. `npm ci` with npm 10 works on the lockfile it writes.
 - TypeScript imports name the file with its `.ts` extension.

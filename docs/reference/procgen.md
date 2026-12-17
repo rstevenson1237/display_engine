@@ -60,7 +60,7 @@ display-engine/procgen: generation at load time for the page (docs/design/E7-gen
 | `Ground`<br>`Ground: Component<{ key: Field<string>; tiles: Field<DataOf<{ class: Field<string>; sprite: Field<string>; color: Field<number \| null>; }>[]>; outside: Field<n…` | Ground drawn from a tile grid: the result's key, and the picture of each class. |
 | `GROUND_MAX`<br>`GROUND_MAX: 4096` | The most pixels along a side of the ground's picture. |
 | `Grounds`<br>`Grounds: Resource<Map<string, { at: Vector3; result: TerrainResult; }>>` | The terrains of the level now loaded, by key: where each stands. Filled by `publish`, so `heightAt` works at once. |
-| `KitKind`<br>`KitKind: Kind<{ cell: Field<number>; height: Field<number>; wall: Field<number>; floor: Field<number>; doorWidth: Field<number>; doorHeight: Field<number>; mod…` |  |
+| `KitKind`<br>`KitKind: Kind<{ cell: Field<number>; height: Field<number>; wall: Field<number>; floor: Field<number>; doorWidth: Field<number>; doorHeight: Field<number>; dou…` |  |
 | `KitPiece`<br>`KitPiece: Component<{ kit: Field<string>; piece: Field<string>; }>` | Draws one kit piece at the entity, following its transform: a door, for one. |
 | `kitPieceView`<br>`kitPieceView: ViewType` | One kit piece at an entity: a dungeon's door, which rises with the entity (E12 design note 3.4). |
 | `MAPGEN_VERSION`<br>`MAPGEN_VERSION: "0.14.1"` | The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. |

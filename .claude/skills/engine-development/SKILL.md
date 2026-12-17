@@ -231,6 +231,11 @@ the `display-engine` bin. The starter game is `packages/create-game/template/` (
 placeholders `{{name}}`, `{{title}}`, `{{engine}}`, `{{version}}`); `npm run accept:scaffold` packs, scaffolds from npm
 and plays it. A new or changed doc comment on an export changes `docs/reference/`: run `npm run reference:build`.
 
+artgen updates (docs/artgen-updates.md): nothing picks up a new artgen release. The libraries are pinned by URL in
+`packages/engine/package.json`; the scaffold's `--artgen` install is pinned by `ARTGEN_DIST` (create-game `cli.ts`) and
+the starter skill. Move all of them, NOTICES.md and the artgen findings together, then release a new engine version
+whose CHANGELOG names the artgen version, so games can move their tools and libraries in one step.
+
 ## Add a browser check
 
 1. Write `tests/accept/<name>.spec.ts`. Import `test`, `expect` and `waitForHook` from `./fixtures.ts` and pick the

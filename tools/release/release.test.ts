@@ -36,6 +36,12 @@ describe('the release files', () => {
     expect(released['files']).toContain('docs');
   });
 
+  it('pin the scaffold\'s artgen install to the tag the starter skill names', async () => {
+    const { ARTGEN_DIST } = await import('../../packages/create-game/src/cli.ts');
+    const skill = readFileSync(path.join(repoRoot, 'packages/create-game/template/_claude/skills/game-development/SKILL.md'), 'utf8');
+    expect(skill).toContain(`npx -y ${ARTGEN_DIST} init`);
+  });
+
   it('release the scaffold with its command', () => {
     const released = releasedCreatePackage(json('packages/create-game/package.json'));
     expect(released['private']).toBeUndefined();
