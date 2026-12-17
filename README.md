@@ -14,7 +14,8 @@ cd my-game && npm run dev
 ```
 
 The new repo has a walking starter game, its checks, CLAUDE.md, a game-building skill and CI and Pages workflows.
-Releases come from a `v<version>` tag, or from running `.github/workflows/release.yml` by hand with `publish` on; what each changed is in
+Releases come from a `v<version>` tag or a release published on the Releases page (the workflow attaches the files),
+or from running `.github/workflows/release.yml` by hand with `publish` on; what each changed is in
 [CHANGELOG.md](CHANGELOG.md). The engine's API reference is [docs/reference/](docs/reference/README.md), and game
 repos report problems as in [docs/feedback.md](docs/feedback.md). Moving to a new artgen release, in the engine and in
 games: [docs/artgen-updates.md](docs/artgen-updates.md).

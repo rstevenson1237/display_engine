@@ -1,8 +1,8 @@
 name: Release
 
-# Pushing a tag v<version> releases that version (docs/design/E17-packaging.md section 2.3): the checks, then both
+# Pushing a tag v<version>, or publishing a release v<version> on GitHub's Releases page, releases that version (docs/design/E17-packaging.md section 2.3): the checks, then both
 # packages packed, the scaffold tried on them, and a GitHub release with the two .tgz files and the version's
-# CHANGELOG.md section as notes. Run by hand, it does everything but the release and keeps the files as an artifact;
+# CHANGELOG.md section as notes (a release made on the page keeps its own notes and gets the files). Run by hand, it does everything but the release and keeps the files as an artifact;
 # run by hand with `publish` on, it also creates the tag v<version> on the commit it ran on, and the release.
 
 on:
@@ -60,5 +60,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ steps.version.outputs.version }}
-        # On a manual run the tag does not exist yet: --target makes it on the commit that was checked.
-        run: gh release create "$TAG" --target "$GITHUB_SHA" --title "display-engine $TAG" --notes-file notes.md .release/*.tgz
+        # A release made on GitHub's Releases page makes the tag, which starts this run: attach the files to it. Otherwise
+        # make the release; on a manual run the tag does not exist yet, and --target makes it on the checked commit.
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" .release/*.tgz --clobber
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "display-engine $TAG" --notes-file notes.md .release/*.tgz
+          fi
