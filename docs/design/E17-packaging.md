@@ -54,8 +54,8 @@ Dependencies stay as they are, including artgen's release URLs, so a game instal
 
 ### 2.3. Release workflow and changelog
 
-`.github/workflows/release.yml` runs on a pushed tag `v*` (and by hand, as a dry run that keeps the files as a
-workflow artifact):
+`.github/workflows/release.yml` runs on a pushed tag `v*`, and by hand: as a dry run that keeps the files as a
+workflow artifact, or with the `publish` input on, when it makes the tag itself (for sessions that cannot push tags):
 
 1. `npm ci`, then the checks that need no browser (`check`, `test`, `content:check`, `lint:boundaries`).
 2. Fails if the tag is not `v` plus the engine's version.
