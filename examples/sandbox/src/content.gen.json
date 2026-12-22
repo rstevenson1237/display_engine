@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "b60894741260f7dc",
+  "hash": "6e236f1d6d56d57d",
   "kinds": {
     "action": {
       "back": {
@@ -117,6 +117,7 @@
     "audio-settings": {
       "default": {
         "captionTime": 2.5,
+        "loops": 8,
         "sampleRate": 44100,
         "voices": 24
       }
@@ -238,6 +239,38 @@
         "voices": 1,
         "volume": 0.45
       },
+      "buzz": {
+        "bus": "effects",
+        "caption": "caption-buzz",
+        "far": 14,
+        "near": 1,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.01,
+            "cutoff": 1500,
+            "decay": 0.01,
+            "hold": 0.98,
+            "pitch": 120,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.01,
+            "cutoff": 900,
+            "decay": 0.01,
+            "hold": 0.98,
+            "pitch": 181,
+            "volume": 0.3,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 3,
+        "volume": 0.35
+      },
       "chime": {
         "bus": "effects",
         "caption": "caption-chime",
@@ -257,6 +290,28 @@
             "delay": 0.09,
             "pitch": 1320,
             "volume": 0.6,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "drip": {
+        "bus": "effects",
+        "caption": "",
+        "far": 16,
+        "near": 1.5,
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.07,
+            "pitch": 900,
+            "slide": 500,
             "wave": "sine"
           }
         ],
@@ -577,6 +632,29 @@
         "antialias": true,
         "internalHeight": 0,
         "maxPixelRatio": 2
+      }
+    },
+    "echo": {
+      "cave": {
+        "cutoff": 2400,
+        "delay": 0.045,
+        "fade": 0.5,
+        "level": 0.5,
+        "seconds": 3.2
+      },
+      "hall": {
+        "cutoff": 4200,
+        "delay": 0.025,
+        "fade": 0.5,
+        "level": 0.35,
+        "seconds": 1.8
+      },
+      "room": {
+        "cutoff": 5000,
+        "delay": 0.008,
+        "fade": 0.5,
+        "level": 0.25,
+        "seconds": 0.6
       }
     },
     "first-person-camera": {
@@ -2341,6 +2419,235 @@
             "spacing": 0
           }
         ]
+      },
+      "sounds": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 8425648,
+              "intensity": 0.8
+            },
+            "background": 395020,
+            "fog": {
+              "color": 395020,
+              "far": 30,
+              "near": 12
+            },
+            "sun": {
+              "color": 16773328,
+              "direction": [
+                -0.4,
+                -1,
+                -0.3
+              ],
+              "intensity": 0.9
+            }
+          }
+        },
+        "generate": [],
+        "rules": [
+          {
+            "actions": [
+              {
+                "action": "despawn",
+                "data": {
+                  "entity": "buzzer"
+                }
+              }
+            ],
+            "enabled": true,
+            "event": "trigger",
+            "filters": {
+              "entered": true,
+              "sensor": "near-pad"
+            },
+            "name": null,
+            "once": false
+          }
+        ],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "room-floor",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  6
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -6,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  6,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "room-wall",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -5,
+                  1,
+                  2.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": "buzzer",
+            "prefab": "buzzer",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  1.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": "near-pad",
+            "prefab": "chime-pad",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -4.5
+                ]
+              }
+            },
+            "count": 1,
+            "name": "far-pad",
+            "prefab": "chime-pad",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -3
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "cavern",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  4
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "hero",
+            "spacing": 0
+          }
+        ]
       }
     },
     "model": {
@@ -2580,6 +2887,41 @@
           }
         }
       },
+      "buzzer": {
+        "children": [],
+        "components": {
+          "Patrol": {
+            "points": [
+              [
+                -5,
+                1,
+                2.5
+              ],
+              [
+                5,
+                1,
+                2.5
+              ]
+            ],
+            "speed": 2.5,
+            "wait": 1
+          },
+          "Shape": {
+            "color": 15775818,
+            "kind": "sphere",
+            "size": [
+              0.35,
+              0.35,
+              0.35
+            ]
+          },
+          "Sounds": {
+            "loop": [
+              "buzz"
+            ]
+          }
+        }
+      },
       "cart": {
         "children": [],
         "components": {
@@ -2609,6 +2951,51 @@
               1.4,
               0.8,
               1.4
+            ]
+          }
+        }
+      },
+      "cavern": {
+        "children": [],
+        "components": {
+          "EchoZone": {
+            "echo": "cave",
+            "size": [
+              12,
+              6,
+              6
+            ]
+          }
+        }
+      },
+      "chime-pad": {
+        "children": [],
+        "components": {
+          "Collider": {
+            "sensor": true
+          },
+          "Shape": {
+            "castShadow": false,
+            "color": 4243584,
+            "kind": "box",
+            "size": [
+              1.2,
+              0.04,
+              0.8
+            ]
+          },
+          "Sounds": {
+            "on": [
+              {
+                "cue": "chime",
+                "event": "trigger",
+                "field": "sensor"
+              },
+              {
+                "cue": "drip",
+                "event": "trigger",
+                "field": "sensor"
+              }
             ]
           }
         }
@@ -3279,6 +3666,12 @@
             "type": "button"
           },
           {
+            "do": "play",
+            "target": "sounds",
+            "text": "level-sounds",
+            "type": "button"
+          },
+          {
             "do": "back",
             "text": "common-back",
             "type": "button"
@@ -3827,6 +4220,7 @@
       "action-move": "Walk",
       "action-next-camera": "Next camera",
       "action-pause": "Pause",
+      "caption-buzz": "[Something buzzes]",
       "caption-chime": "[A chime rings]",
       "caption-land": "[Thud]",
       "common-back": "Back",
@@ -3845,6 +4239,7 @@
       "level-outdoors": "Generated terrain",
       "level-room": "Physics room",
       "level-sandbox": "Shapes and art",
+      "level-sounds": "Sounds and echoes",
       "levels-title": "Levels",
       "loading-title": "Loading",
       "main-controls": "Controls",
@@ -3882,6 +4277,7 @@
       "action-move": "Marcher",
       "action-next-camera": "Caméra suivante",
       "action-pause": "Mettre en pause",
+      "caption-buzz": "[Un bourdonnement]",
       "caption-chime": "[Un carillon sonne]",
       "caption-land": "[Bruit sourd]",
       "common-back": "Retour",
@@ -3900,6 +4296,7 @@
       "level-outdoors": "Terrain généré",
       "level-room": "Salle de physique",
       "level-sandbox": "Formes et dessins",
+      "level-sounds": "Sons et échos",
       "levels-title": "Niveaux",
       "loading-title": "Chargement",
       "main-controls": "Commandes",

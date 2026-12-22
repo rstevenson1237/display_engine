@@ -62,13 +62,13 @@ const input = inputPlugin();
 const saves = saveSlots({ game: HEADLESS.id });
 const panel = replayPanel({ game: HEADLESS.id });
 const ui = uiPlugin({ input, saves });
-const audio = audioPlugin({ ui });
 const controls = fpsControls(input);
 const labels = worldLabels({ ui });
 const weapon = weaponView();
 const hud = fpsHud(ui);
 // Generation in workers, and the kit model generated from its recipe in the same workers (E7 design note 9).
 const procgen = procgenPlugin();
+const audio = audioPlugin({ ui, procgen });
 const art = artgenPlugin({ procgen });
 let bot = new DepthsBot();
 
@@ -151,6 +151,7 @@ function report(engine: Engine): void {
     hud: ui.values.all(),
     bodies: physicsOf(world).bodies,
     stats: engine.stats(),
+    audio: audio.stats(),
     budget: budgets.state ?? null,
     effects: effects.stats(),
   };

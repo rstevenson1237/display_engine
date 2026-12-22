@@ -15,6 +15,7 @@ type V3 = [number, number, number];
 interface Label { entity: number; text: string; visible: boolean; x: number; y: number; bar: number | null }
 interface Watch { frames: number; blocked: number; inside: number; nearest: number | null; arm: number; distance: number }
 interface Info {
+  audio: { played: number; late: string[] };
   level: string;
   tick: number;
   paused: boolean;
@@ -138,6 +139,8 @@ test('the scripted player survives every wave with the camera clear of walls; th
     expect(info.bot!.locks).toBeGreaterThanOrEqual(3);
     expect(info.bot!.dodges).toBeGreaterThan(0);
     expect(info.landed).toBeGreaterThanOrEqual(20);
+    // Every sound was rendered before the level started, not on the page during play (E18).
+    expect(info.audio.late).toEqual([]);
     // The camera stood in free space, with a clear line to the fighter, on every frame drawn.
     expect(info.watch.frames).toBeGreaterThan(500);
     expect(info.watch).toMatchObject({ blocked: 0, inside: 0 });

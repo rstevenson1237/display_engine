@@ -32,7 +32,7 @@ display-engine/procgen: generation at load time for the page (docs/design/E7-gen
 | `planDungeon`<br>`planDungeon(r: DungeonResult, kit: DataOf<{ cell: Field<number>; height: Field<number>; wall: Field<number>; floor: Field<number>; doorWidth: Field<number>; do…` | Plans a dungeon's pieces from its cells and a kit. `seed` picks variant pieces. |
 | `procgenPlugin`<br>`procgenPlugin(options?: ProcgenOptions): ProcgenPlugin` | The procgen plugin: list it in `createEngine`'s plugins. Content configs and Node tests list `procgenContent`. |
 | `sampleTerrain`<br>`sampleTerrain(r: TerrainResult, x: number, z: number): number \| undefined` | The height of a terrain at a point in its own frame (metres from its centre), on the two triangles of each cell split from (x1, z0) to (x0, z1), as Rapier's heightfield and the terrain view split them. Undefined outside it. |
-| `serveGenerators`<br>`serveGenerators(generators: readonly Generator<any, any>[], scope?: WorkerScope \| undefined): void` | Answers the pool's jobs with these generators, and recipe jobs with `artgen-generate`. |
+| `serveGenerators`<br>`serveGenerators(generators: readonly Generator<any, any>[], scope?: WorkerScope \| undefined): void` | Answers the pool's jobs with these generators, recipe jobs with `artgen-generate` and sound jobs with audio's synth. |
 | `snapDoor`<br>`snapDoor(r: DungeonResult, x: number, y: number): { x: number; y: number; side: number; } \| undefined` | The cell edge a door at (x, y) cells stands on: the nearest edge with floor of two owners either side. |
 | `terrainGeometry`<br>`terrainGeometry(r: TerrainResult, low: number, high: number): BufferGeometry<NormalBufferAttributes, BufferGeometryEventMap>` | A terrain's mesh: the heightfield's grid, split as Rapier splits it, coloured from low to high. |
 | `terrainHeights`<br>`terrainHeights(world: World, e: number): TerrainResult \| undefined` | A terrain entity's heights, or undefined when its result is not in the store. |
@@ -93,6 +93,7 @@ display-engine/procgen: generation at load time for the page (docs/design/E7-gen
 | `RecipeJob` | A model from an artgen recipe (E7 design note 9): the recipe's bundle entry and art direction, the absolute URLs of its modules, and the request. The key is `artgen-generate`'s `requestKey`; the worker refuses a result whose key differs. The reply's bytes are the `.glb`. |
 | `ScatterResult` |  |
 | `SolidBox` | An axis-aligned box in the dungeon's frame: centre and half sizes. |
+| `SoundJob` | A cue or an echo to render to samples (E18). The reply's bytes are 32-bit floats, one channel after the other. |
 | `StorageLike` |  |
 | `TerrainMapResult` | A terrain map's result: E7 terrain on a square of the map's longer side, and its tile grid on the same square. |
 | `TerrainResult` | What the terrain generator makes. `heights` has `(cells + 1)²` values, along x then z; the lowest is 0. |

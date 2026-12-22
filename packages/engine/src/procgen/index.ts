@@ -4,7 +4,7 @@
 export { procgenPlugin, defaultWorker, type ProcgenOptions, type ProcgenStats, type ProcgenClient, type ProcgenPlugin } from './plugin.ts';
 export { GenCache, type GenCacheOptions, type CacheLike, type StorageLike } from './cache.ts';
 export {
-  WorkerPool, defaultWorkers, type GenJob, type GeneratorJob, type RecipeJob, type GenReply, type GenOutput, type WorkerLike,
+  WorkerPool, defaultWorkers, type GenJob, type GeneratorJob, type RecipeJob, type SoundJob, type GenReply, type GenOutput, type WorkerLike,
 } from './pool.ts';
 export { serveGenerators } from './serve.ts';
 export { terrainView, dungeonView, kitPieceView, terrainGeometry, dungeonBlocks } from './views.ts';

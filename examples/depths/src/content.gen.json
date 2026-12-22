@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "01d458c07df9d278",
+  "hash": "463f21672a7b2b84",
   "kinds": {
     "action": {
       "back": {
@@ -148,6 +148,7 @@
     "audio-settings": {
       "default": {
         "captionTime": 2.5,
+        "loops": 8,
         "sampleRate": 44100,
         "voices": 24
       }
@@ -860,6 +861,29 @@
         "antialias": true,
         "internalHeight": 0,
         "maxPixelRatio": 2
+      }
+    },
+    "echo": {
+      "cave": {
+        "cutoff": 2400,
+        "delay": 0.045,
+        "fade": 0.5,
+        "level": 0.5,
+        "seconds": 3.2
+      },
+      "hall": {
+        "cutoff": 4200,
+        "delay": 0.025,
+        "fade": 0.5,
+        "level": 0.35,
+        "seconds": 1.8
+      },
+      "room": {
+        "cutoff": 5000,
+        "delay": 0.008,
+        "fade": 0.5,
+        "level": 0.25,
+        "seconds": 0.6
       }
     },
     "effect": {

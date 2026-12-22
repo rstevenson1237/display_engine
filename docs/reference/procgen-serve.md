@@ -10,4 +10,4 @@ The worker side of the pool (E7 design note 3.4). A worker entry calls `serveGen
 
 | Name | What it is |
 |---|---|
-| `serveGenerators`<br>`serveGenerators(generators: readonly Generator<any, any>[], scope?: WorkerScope \| undefined): void` | Answers the pool's jobs with these generators, and recipe jobs with `artgen-generate`. |
+| `serveGenerators`<br>`serveGenerators(generators: readonly Generator<any, any>[], scope?: WorkerScope \| undefined): void` | Answers the pool's jobs with these generators, recipe jobs with `artgen-generate` and sound jobs with audio's synth. |

@@ -2,6 +2,7 @@
 // responsive while a level's world is made. Identical keys run once; results come back as transferred bytes.
 
 import { type SaveValue } from '../core/index.ts';
+import { type SoundRequest } from '../audio/render.ts';
 
 /** A job for a worker: which generator, its settings as saved data, the seed, and the key. */
 export interface GeneratorJob {
@@ -28,7 +29,14 @@ export interface RecipeJob {
   options: Record<string, unknown>;
 }
 
-export type GenJob = GeneratorJob | RecipeJob;
+/** A cue or an echo to render to samples (E18). The reply's bytes are 32-bit floats, one channel after the other. */
+export interface SoundJob {
+  kind: 'sound';
+  key: string;
+  sound: SoundRequest;
+}
+
+export type GenJob = GeneratorJob | RecipeJob | SoundJob;
 
 /** What a worker sends back. `warnings` names failed checks of a generated model. */
 export type GenReply =

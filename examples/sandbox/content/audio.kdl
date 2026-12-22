@@ -13,3 +13,13 @@ cue "chime" bus="effects" volume=0.5 spatial=#true near=2 far=25 voices=2 captio
 }
 
 music "room-hum" cue="hum" volume=0.6 fade=1.5
+
+// The sounds level (docs/design/E18-sound-playback.md section 4). The buzz loops without a seam: it holds its volume to
+// both ends, and its pitches make whole waves in its one second.
+cue "buzz" bus="effects" volume=0.35 spatial=#true near=1 far=14 voices=3 caption="caption-buzz" {
+    synth wave="saw" pitch=120 attack=0.01 hold=0.98 decay=0.01 cutoff=1500
+    synth wave="square" pitch=181 attack=0.01 hold=0.98 decay=0.01 volume=0.3 cutoff=900
+}
+cue "drip" bus="effects" volume=0.5 spatial=#true near=1.5 far=16 voices=2 {
+    synth wave="sine" pitch=900 slide=500 attack=0.002 decay=0.07
+}

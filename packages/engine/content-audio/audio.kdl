@@ -2,7 +2,7 @@
 // first plays; nothing here is a recording. A game replaces a cue by giving its own with the same id in a later layer,
 // which is also how it adds a caption: captions are player-facing text, and the engine owns no language.
 
-audio-settings "default" voices=24 sample-rate=44100 caption-time=2.5
+audio-settings "default" voices=24 loops=8 sample-rate=44100 caption-time=2.5
 
 // Interface: short and quiet, so moving through a menu never tires the ear.
 cue "ui-move" bus="interface" volume=0.25 voices=2 {
@@ -59,6 +59,11 @@ cue "chime" bus="effects" volume=0.5 voices=2 {
 cue "alarm" bus="effects" volume=0.45 voices=1 {
     synth wave="square" pitch=620 attack=0.01 hold=0.18 decay=0.05 vibrato=0.04 vibrato-rate=9 cutoff=2600 repeat=3 gap=0.12
 }
+
+// Places. An `echo-zone` names one of these; each is generated from its numbers, as the sounds are.
+echo "room" seconds=0.6 delay=0.008 level=0.25 cutoff=5000
+echo "hall" seconds=1.8 delay=0.025 level=0.35 cutoff=4200
+echo "cave" seconds=3.2 delay=0.045 level=0.5 cutoff=2400
 
 // A soft loop for music tracks to use: two detuned tones and a slow wobble. Seamless at its ends: it starts and stops
 // at zero and every layer spans the whole length.

@@ -493,6 +493,18 @@ Written `music "<id>"`.
 | `loop` | #true or #false | #true | config | property |
 | `fade` | a number | 1.5 | config | property |
 
+### `echo`
+
+Written `echo "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seconds` | a number | 1.5 | config | property |
+| `delay` | a number | 0.02 | config | property |
+| `level` | a number | 0.35 | config | property |
+| `cutoff` | a number | 4000 | config | property |
+| `fade` | a number | 0.5 | config | property |
+
 ### `audio-settings`
 
 Written `audio-settings "<id>"`.
@@ -500,6 +512,7 @@ Written `audio-settings "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `voices` | a whole number | 24 | config | property |
+| `loops` | a whole number | 8 | config | property |
 | `sample-rate` | a whole number | 44100 | config | property |
 | `caption-time` | a number | 2.5 | config | property |
 
@@ -759,6 +772,24 @@ No fields.
 |---|---|---|---|---|
 | `event` | text | "" | config | property, or argument 1 |
 | `cue` | the id of a cue | "" | config | property |
+
+### `sounds` (Sounds)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `on` | a list of a child node | (empty) | config | one `on` child node per item |
+| `on › event` | text | "" | config | property, or argument 1 |
+| `on › cue` | the id of a cue | "" | config | property, or argument 2 |
+| `on › field` | text | "" | config | property |
+| `on › at` | text | "" | config | property |
+| `loop` | a list of the id of a cue | (empty) | config | one `loop` child node per item |
+
+### `echo-zone` (EchoZone)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `echo` | the id of a echo | "" | config | property, or argument 1 |
+| `size` | 3 numbers | 0 0 0 | config | child node |
 
 ### `nav-grid` (NavGrid)
 
@@ -1112,7 +1143,7 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `cue` | text | "" | config | property |
+| `cue` | the id of a cue | "" | config | property |
 | `entity` | an entity's name | (none) | state | property |
 
 ### `music-requested`

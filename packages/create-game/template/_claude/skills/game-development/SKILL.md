@@ -48,7 +48,9 @@ reads commands with `world.commands(Type)`, queries entities with `world.query(A
 Screens, the HUD, settings, the theme and the flow are in `content/ui/`; every string is a text id in
 `content/text/en.kdl`. Menus move with input actions in the `menu` context that the `flow` record names. The page fills
 HUD values with `ui.values.set(name, value)` in a client plugin's `frameEnd`, listed before the ui plugin. Sound: list
-`audioContent` and `AUDIO_CONTENT` in `content.config.ts` and `audioPlugin({ ui })` in the page.
+`audioContent` and `AUDIO_CONTENT` in `content.config.ts` and `audioPlugin({ ui })` in the page. An entity's
+`sounds { on "<event>" "<cue>"; loop "<cue>" }` plays cues on its events and loops others where it stands; an entity with
+`echo-zone "cave" { size x y z }` makes that box echo. Cues that content names are rendered before the level starts.
 
 ## Use a genre kit
 

@@ -61,17 +61,35 @@ export const MusicKind = defineKind('music', {
   fade: t.num(1.5),
 });
 
+/**
+ * An echo for a place (E18 design note 2): what an `echo-zone` names. It is generated from these numbers, as cues are.
+ */
+export const EchoKind = defineKind('echo', {
+  /** Seconds until the echo has faded by 60 dB. */
+  seconds: t.num(1.5),
+  /** Seconds before the first reflection: longer in a larger place. */
+  delay: t.num(0.02),
+  /** How loud the echo is against the direct sound. */
+  level: t.num(0.35),
+  /** A low-pass in Hz for what the walls send back. 0: none. */
+  cutoff: t.num(4000),
+  /** Seconds to crossfade into this echo. */
+  fade: t.num(0.5),
+});
+
 /** The module's own numbers. The plugin reads the record `default`. */
 export const AudioSettingsKind = defineKind('audio-settings', {
   /** The most voices of all cues at once. */
   voices: t.int(24),
+  /** The most looping sources that sound at once, the nearest first. They do not count towards `voices`. */
+  loops: t.int(8),
   /** What cues render at. */
   sampleRate: t.int(44100),
   /** The shortest time a caption shows, in seconds. */
   captionTime: t.num(2.5),
 });
 
-export const AUDIO_KINDS = [CueKind, MusicKind, AudioSettingsKind];
+export const AUDIO_KINDS = [CueKind, MusicKind, EchoKind, AudioSettingsKind];
 
 /** The audio kinds and simulation parts, for `content.config.ts` and Node tests. `audioPlugin()` brings the same. */
 export const audioContent: Plugin = { name: 'audio', kinds: AUDIO_KINDS, ...audioSim };

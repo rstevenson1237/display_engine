@@ -93,6 +93,13 @@ export const Displays = {
 } as const;
 export type DisplayId = keyof typeof Displays;
 
+export const Echos = {
+  "cave": "cave",
+  "hall": "hall",
+  "room": "room",
+} as const;
+export type EchoId = keyof typeof Echos;
+
 export const Effects = {
   "muzzle": "muzzle",
 } as const;

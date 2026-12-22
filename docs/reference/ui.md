@@ -30,7 +30,7 @@ display-engine/ui: the 2D layer in HTML over the canvas, with screens, a HUD, a 
 | Name | What it is |
 |---|---|
 | `ANCHORS`<br>`ANCHORS: readonly ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right", "center"]` |  |
-| `CONTRAST_PAIRS`<br>`CONTRAST_PAIRS: readonly ["text" \| "radius" \| "size" \| "background" \| "panel" \| "muted" \| "accent" \| "accentText" \| "focus" \| "font", "text" \| "radius" \| "size…` | The pairs the check measures: foreground, background, the least ratio. |
+| `CONTRAST_PAIRS`<br>`CONTRAST_PAIRS: readonly ["text" \| "size" \| "radius" \| "background" \| "panel" \| "muted" \| "accent" \| "accentText" \| "focus" \| "font", "text" \| "size" \| "radius…` | The pairs the check measures: foreground, background, the least ratio. |
 | `FlowKind`<br>`FlowKind: Kind<{ menu: Field<string>; pause: Field<string>; loading: Field<string>; hud: Field<string>; context: Field<string>; pauseAction: Field<string>; bac…` | The game-state flow: which screens each state shows and which actions drive the menus. |
 | `hex`<br>`hex: (c: number) => string` | A colour as 0xRRGGBB, written `#rrggbb`. |
 | `HudKind`<br>`HudKind: Kind<{ items: Field<DataOf<{ type: Field<"bar" \| "setting" \| "button" \| "binding" \| "heading" \| "label">; text: Field<string>; target: Field<string>; …` | A HUD: items pinned to the corners and edges of the view. |

@@ -61,7 +61,9 @@ export type CameraShakeId = keyof typeof CameraShakes;
 
 export const Cues = {
   "alarm": "alarm",
+  "buzz": "buzz",
   "chime": "chime",
+  "drip": "drip",
   "explosion": "explosion",
   "hit": "hit",
   "hum": "hum",
@@ -81,6 +83,13 @@ export const Displays = {
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
+
+export const Echos = {
+  "cave": "cave",
+  "hall": "hall",
+  "room": "room",
+} as const;
+export type EchoId = keyof typeof Echos;
 
 export const FirstPersonCameras = {
   "eyes": "eyes",
@@ -133,6 +142,7 @@ export const Levels = {
   "patrol": "patrol",
   "room": "room",
   "sandbox": "sandbox",
+  "sounds": "sounds",
 } as const;
 export type LevelId = keyof typeof Levels;
 
@@ -172,7 +182,10 @@ export const Prefabs = {
   "barrel-refused": "barrel-refused",
   "barrel-varied": "barrel-varied",
   "block": "block",
+  "buzzer": "buzzer",
   "cart": "cart",
+  "cavern": "cavern",
+  "chime-pad": "chime-pad",
   "crate": "crate",
   "crate-body": "crate-body",
   "crowd-field": "crowd-field",
@@ -284,6 +297,7 @@ export const Texts = {
   "action-move": "action-move",
   "action-next-camera": "action-next-camera",
   "action-pause": "action-pause",
+  "caption-buzz": "caption-buzz",
   "caption-chime": "caption-chime",
   "caption-land": "caption-land",
   "common-back": "common-back",
@@ -302,6 +316,7 @@ export const Texts = {
   "level-outdoors": "level-outdoors",
   "level-room": "level-room",
   "level-sandbox": "level-sandbox",
+  "level-sounds": "level-sounds",
   "levels-title": "levels-title",
   "loading-title": "loading-title",
   "main-controls": "main-controls",
