@@ -13,6 +13,7 @@ test.use({ exampleName: 'crypt' });
 type V3 = [number, number, number];
 interface Label { entity: number; text: string; visible: boolean; x: number; y: number; bar: number | null }
 interface Info {
+  audio: { played: number; late: string[] };
   level: string;
   tick: number;
   paused: boolean;
@@ -113,6 +114,8 @@ test('the scripted player clears the chamber, takes the key, opens the door and 
     expect(info.player!.items).toEqual(['crypt-key']);
     expect(info.door).toMatchObject({ open: true });
     expect(info.hits).toBeGreaterThanOrEqual(8);
+    // Every sound was rendered before the level started, not on the page during play (E18).
+    expect(info.audio.late).toEqual([]);
     // Labels showed over the keepers, with their health going down, and were removed with them.
     expect(maxLabels).toBeGreaterThanOrEqual(2);
     expect(labelBelowFull).toBe(true);

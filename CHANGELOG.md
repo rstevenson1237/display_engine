@@ -3,6 +3,13 @@
 One section per release, newest first. The release workflow publishes the section for the tagged version as the
 release notes, so write it for someone updating a game: what is new, what changed, and what a game must do.
 
+## Unreleased
+
+- **Sound playback** (E18): a level's sounds are rendered in a worker and cached before it starts; sounds follow their
+  entity; an entity's `sounds` holds any number of event sounds and looping sources; `echo-zone` gives a place an `echo`.
+  A game changes nothing to get the first two. A game with procgen may pass it, `audioPlugin({ ui, procgen })`, to share
+  its workers. `weaponSounds` now follows the shooter.
+
 ## 0.1.0
 
 The first release: every phase of docs/PLAN.md, E0 to E17.

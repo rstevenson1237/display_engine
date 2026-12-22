@@ -6,6 +6,7 @@
 //   serveGenerators([...ENGINE_GENERATORS, MyGen]);
 
 import { loadData, type Generator } from '../core/index.ts';
+import { renderSound } from '../audio/render.ts';
 import { encodeResult } from './gen/codec.ts';
 import { type GenJob, type GenReply, type RecipeJob } from './pool.ts';
 
@@ -47,7 +48,7 @@ function recipeRunner(): (job: RecipeJob) => Promise<GenReply> {
   };
 }
 
-/** Answers the pool's jobs with these generators, and recipe jobs with `artgen-generate`. */
+/** Answers the pool's jobs with these generators, recipe jobs with `artgen-generate` and sound jobs with audio's synth. */
 export function serveGenerators(generators: readonly Generator<any, any>[], scope?: WorkerScope): void {
   const byName = new Map(generators.map((g) => [g.name, g]));
   const self = scope ?? (globalThis as unknown as WorkerScope);
@@ -61,8 +62,14 @@ export function serveGenerators(generators: readonly Generator<any, any>[], scop
       );
       return;
     }
-    const g = byName.get(job.generator);
     try {
+      if (job.kind === 'sound') {
+        const start = performance.now();
+        const bytes = renderSound(job.sound).buffer;
+        self.postMessage({ key: job.key, bytes, ms: performance.now() - start }, [bytes]);
+        return;
+      }
+      const g = byName.get(job.generator);
       if (g?.generate === undefined) throw new Error(`this worker has no generator "${job.generator}"`);
       const start = performance.now();
       const settings = loadData(g.schema, job.settings, `generate "${job.generator}"`);

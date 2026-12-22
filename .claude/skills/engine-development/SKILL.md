@@ -117,6 +117,16 @@ are `effect="volume" bus=` (master, music, effects, interface); captions follow 
 `audio.level(bus)` (a meter) and `audio.stats()`; `tests/accept/audio.spec.ts` shows both, and how to remove
 `AudioContext` to check a page with no device.
 
+From E18 (docs/design/E18-sound-playback.md). `engine.loadLevel` waits while workers render every cue and echo the level's
+content names; the walk in `audio/names.ts` follows `t.ref` fields, so give a new field that holds a cue
+`t.ref('cue')`, never `t.str()`. Pass `procgen` to `audioPlugin` to share its workers. A cue played before it was
+rendered still plays, and is listed in `audio.stats().late`: a game's play-through check expects that list empty. An
+entity's `sounds { on "<event>" "<cue>" field= at=; loop "<cue>" }` holds any number of event sounds and looping sources
+(silent while paused, nearest first within the cue's `voices` and the settings' `loops`). `audio.play(cue, { entity })`
+follows the entity. `echo-zone "<echo>" { size … }` on an entity makes a place echo (no size: the whole level); the
+starter layer has the echoes `room`, `hall` and `cave`. `audio.sides(bus)` reads left and right. The sandbox's `sounds`
+level shows all of it.
+
 ## Navigation and AI
 
 From E10 (docs/design/E10-navigation-and-ai.md). Content configs list `navContent` (`display-engine/nav`) and

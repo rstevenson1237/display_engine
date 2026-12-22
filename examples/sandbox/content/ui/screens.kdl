@@ -18,6 +18,7 @@ screen "levels" title="levels-title" {
     item "button" text="level-outdoors" do="play" target="outdoors"
     item "button" text="level-dungeon" do="play" target="dungeon"
     item "button" text="level-barrels" do="play" target="barrels"
+    item "button" text="level-sounds" do="play" target="sounds"
     item "button" text="common-back" do="back"
 }
 

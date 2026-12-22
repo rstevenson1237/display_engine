@@ -59,7 +59,8 @@ const panel = replayPanel({ game: HEADLESS.id });
 const ui = uiPlugin({ input, saves });
 const controls = rtsControls(input);
 // The other side's units are heard only where the player can see them.
-const audio = audioPlugin({ ui, hears: (_world, e) => controls.shown(e) });
+const procgen = procgenPlugin();
+const audio = audioPlugin({ ui, procgen, hears: (_world, e) => controls.shown(e) });
 const overlay = rtsOverlay(controls);
 const fog = fogView(controls);
 const minimap = rtsMinimap(ui, controls);
@@ -184,7 +185,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgenPlugin(), kitCommon, kitRts, input, follow, objective, controls, hud, ui,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgen, kitCommon, kitRts, input, follow, objective, controls, hud, ui,
       overlay, fog, minimap, audio],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',

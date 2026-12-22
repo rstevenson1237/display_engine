@@ -15,6 +15,7 @@ type V2 = [number, number];
 interface Unit { entity: number; type: string; team: string; at: V2; screen: V2 | null; hp: number; busy: string; orders: number; shown: boolean }
 interface Building { entity: number; type: string; team: string; at: V2; screen: V2 | null; done: boolean; queue: string[]; shown: boolean }
 interface Info {
+  audio: { played: number; late: string[] };
   level: string;
   tick: number;
   team: string;
@@ -217,6 +218,8 @@ test('select, group, order, build, train, attack-move and win the drill with the
   expect(sawBars).toBeGreaterThan(0);
   expect(info.matchOver).toBe('blue');
   expect(info.match).toEqual({ over: true, winner: 'blue' });
+  // Every sound was rendered before the level started, not on the page during play (E18).
+  expect(info.audio.late).toEqual([]);
 
   // The page's recording replays to the same state: in a fresh sim in the page, and in Node.
   const recorded = await page.evaluate(() => (globalThis as unknown as {

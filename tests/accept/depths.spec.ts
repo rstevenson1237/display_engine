@@ -16,6 +16,7 @@ test.describe.configure({ timeout: 240_000 });
 type V3 = [number, number, number];
 interface Stats { views: number; assets: number; geometries: number; textures: number; calls: number }
 interface Info {
+  audio: { played: number; late: string[] };
   level: string;
   levels: string[];
   tick: number;
@@ -119,6 +120,8 @@ test('the scripted player crosses the dungeon file, the seeded dungeon and the h
   // The player walked through every level as the same entity; the hall's door opened from its rule.
   expect(info.player!.entity).toBe(player);
   expect(info.hallDoor!.open).toBe(true);
+  // Every sound was rendered before the level started, not on the page during play (E18).
+  expect(info.audio.late).toEqual([]);
 
   // The page's recording replays to the same state: in a fresh sim in the page, and in Node.
   const recorded = await page.evaluate(() => (globalThis as unknown as {

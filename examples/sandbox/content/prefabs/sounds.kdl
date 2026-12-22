@@ -1,0 +1,30 @@
+// The sounds level's things (docs/design/E18-sound-playback.md section 4).
+prefab "buzzer" {
+    shape "sphere" color="#f0b84a" {
+        size 0.35 0.35 0.35
+    }
+    patrol speed=2.5 wait=1 {
+        point -5 1 2.5
+        point 5 1 2.5
+    }
+    sounds {
+        loop "buzz"
+    }
+}
+// Two event sounds on one entity, one of them a cue it shares with nothing else.
+prefab "chime-pad" {
+    shape "box" color="#40c080" cast-shadow=#false {
+        size 1.2 0.04 0.8
+    }
+    collider sensor=#true
+    sounds {
+        on "trigger" "chime" field="sensor"
+        on "trigger" "drip" field="sensor"
+    }
+}
+// A place with an echo: nothing to see.
+prefab "cavern" {
+    echo-zone "cave" {
+        size 12 6 6
+    }
+}

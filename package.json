@@ -31,6 +31,7 @@
     "accept:artgen-load": "playwright test --trace off tests/accept/artgen-load.spec.ts",
     "accept:ui": "playwright test --trace off tests/accept/ui.spec.ts",
     "accept:audio": "playwright test --trace off tests/accept/audio.spec.ts",
+    "accept:sound-playback": "playwright test --trace off tests/accept/sound-playback.spec.ts",
     "accept:nav": "playwright test --trace off tests/accept/nav.spec.ts",
     "accept:crypt": "playwright test --trace off tests/accept/crypt.spec.ts",
     "accept:depths": "playwright test --trace off tests/accept/depths.spec.ts",

@@ -1,15 +1,26 @@
-// audioPlugin (docs/design/E9-audio.md section 2.3): sound as a client plugin. It hears the sim's events after each
-// tick and plays the cues content names, through four volume buses with meters, with captions through the ui. It reads
-// the world and never writes it. With no audio device it plays nothing, and nothing fails.
+// audioPlugin (docs/design/E9-audio.md section 2.3, docs/design/E18-sound-playback.md): sound as a client plugin. It
+// hears the sim's events after each tick and plays the cues content names, through four volume buses with meters, with
+// captions through the ui. Voices follow their entities, looping sources play while they are in earshot, and effects
+// echo in the listener's place. A level's sounds are rendered before it starts. The plugin reads the world and never
+// writes it. With no audio device it plays nothing, and nothing fails.
 
-import { Quaternion, Vector3 } from 'three';
-import { createData, Transform, type DataOf, type Entity, type EventType, type World } from '../core/index.ts';
+import { Matrix4, Quaternion, Vector3 } from 'three';
+import {
+  createData, Parent, Transform, worldTransform, type DataOf, type Entity, type EventType, type World,
+} from '../core/index.ts';
 import { type ClientPart, type ClientPlugin, type Engine } from '../render/index.ts';
-import { SettingKind, type UiPlugin } from '../ui/index.ts';
-import { AUDIO_KINDS, AudioSettingsKind, BUSES, CueKind, MusicKind, type Bus } from './kinds.ts';
-import { MusicRequested, SoundOn, SoundRequested, audioSim } from './sim/index.ts';
-import { cueLength, randomStream, renderCue, rms, type CueRecord } from './synth.ts';
-import { VoicePool, variation } from './voices.ts';
+import { GenCache } from '../procgen/cache.ts';
+import { defaultWorker, type ProcgenPlugin } from '../procgen/plugin.ts';
+import { WorkerPool, type WorkerLike } from '../procgen/pool.ts';
+import { FlowKind, SettingKind, type UiPlugin } from '../ui/index.ts';
+import { SoundBank, type BankStats } from './bank.ts';
+import { echoAt, EchoUnits } from './echo.ts';
+import { AUDIO_KINDS, AudioSettingsKind, BUSES, CueKind, EchoKind, MusicKind, type Bus } from './kinds.ts';
+import { levelSounds } from './names.ts';
+import { cueRequest, echoRequest, soundKey, type SoundRequest } from './render.ts';
+import { MusicRequested, SoundOn, SoundRequested, Sounds, audioSim } from './sim/index.ts';
+import { cueLength, randomStream, rms } from './synth.ts';
+import { chooseLoops, VoicePool, variation, type LoopCandidate } from './voices.ts';
 
 export interface AudioOptions {
   /** The ui plugin, listed before this one: volume settings, captions and interface sounds go through it. */
@@ -17,19 +28,30 @@ export interface AudioOptions {
   /** Makes the audio context. Default: the browser's `AudioContext`; none, or one that throws, disables the plugin. */
   context?: () => AudioContext | undefined;
   /**
-   * Whether the player may hear a `sound-on` sound from this entity. Default: always. A strategy game passes its fog
+   * Whether the player may hear this entity's `sound-on` and `sounds`. Default: always. A strategy game passes its fog
    * check, so a side does not hear the other side's units being trained in the dark.
    */
   hears?: (world: World, entity: Entity) => boolean;
+  /** Share the procgen plugin's workers for rendering sounds, instead of making one of its own. */
+  procgen?: ProcgenPlugin;
+  /** Makes the plugin's own worker. Default: the engine's worker. */
+  worker?: () => WorkerLike;
 }
 
-export interface AudioStats {
+export interface AudioStats extends BankStats {
   enabled: boolean;
   /** The context's state: `running`, `suspended`, `closed`, or `none` with no device. */
   state: string;
+  /** One-shot sounds playing. */
   voices: number;
-  /** Cues rendered to buffers so far. */
-  buffers: number;
+  /** Looping sources sounding: those in earshot, within the limits. */
+  loops: number;
+  /** Everything the audio device is playing: voices, loops and music, with those fading out. */
+  sources: number;
+  /** The echo the listener is in, or null. */
+  echo: string | null;
+  /** Echo units alive: the one sounding and those fading out. */
+  echoes: number;
   /** Cues played since start. */
   played: number;
   /** The last 16 cues asked for, oldest first, whether or not they could play. */
@@ -40,8 +62,11 @@ export interface AudioStats {
 export interface AudioPlugin extends ClientPlugin {
   /** False with no audio device: nothing plays, meters read 0, captions still show. */
   readonly enabled: boolean;
-  /** Plays a cue, placed at `at` when it is spatial. Shows its caption. True if a voice started. */
-  play(cue: string, options?: { at?: Vector3 }): boolean;
+  /**
+   * Plays a cue. A spatial one plays at `at`, or at `entity` and follows it while it lives. Shows its caption. True if
+   * a voice started.
+   */
+  play(cue: string, options?: { at?: Vector3; entity?: Entity }): boolean;
   /** Crossfades to a music track over `fade` seconds (default: the track's own), or fades out with null. */
   music(track: string | null, fade?: number): void;
   /** The track playing, or null. */
@@ -50,6 +75,11 @@ export interface AudioPlugin extends ClientPlugin {
   setVolume(bus: Bus, value: number): void;
   /** A bus's meter: the RMS of its last 2048 samples after its volume. 0 with no device. */
   level(bus: Bus): number;
+  /**
+   * A bus's left and right meters, as `level`. The first call for a bus starts them, so it reads 0 until sound has
+   * played for a moment.
+   */
+  sides(bus: Bus): [number, number];
   stats(): AudioStats;
 }
 
@@ -59,16 +89,36 @@ interface Graph {
   ctx: AudioContext;
   buses: Record<Bus, GainNode>;
   meters: Record<Bus, AnalyserNode>;
+  sides: Partial<Record<Bus, [AnalyserNode, AnalyserNode]>>;
+  /** Where effects cues enter: the effects bus and the echo both take from here. */
+  effects: GainNode;
+  echo: EchoUnits;
 }
 
 interface Playing {
   source: AudioBufferSourceNode;
   gain: GainNode;
+  /** Set for a spatial cue with a place. */
+  panner?: PannerNode;
+  /** The entity it follows, or 0. */
+  entity: Entity;
+}
+
+/** A looping source in earshot. `playing` is undefined with no audio device. */
+interface Loop {
+  playing: Playing | undefined;
 }
 
 /** Seconds a volume change takes. */
 const VOLUME_RAMP = 0.02;
 const RECENT = 16;
+/** Seconds a looping source takes to come in or go out. */
+const LOOP_FADE = 0.1;
+/** Seconds between the starting points of one loop on neighbouring entities, so two of them do not play in step. */
+const LOOP_STAGGER = 0.37;
+/** Rendered sounds kept in the browser's cache, and in memory, in bytes. */
+const CACHE_LIMIT = 100 * 1024 * 1024;
+const CACHE_MEMORY = 16 * 1024 * 1024;
 
 function defaultContext(): AudioContext | undefined {
   const C = (globalThis as { AudioContext?: typeof AudioContext }).AudioContext;
@@ -81,10 +131,14 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
   let engine: Engine | undefined;
   let base = '/assets/';
   const volumes = Object.fromEntries(BUSES.map((b) => [b, 1])) as Record<Bus, number>;
-  const buffers = new Map<string, AudioBuffer>();
+  let bank: SoundBank<AudioBuffer> | undefined;
   const pool = new VoicePool<Playing>();
   const random = randomStream(0x5eed);
   const recent: string[] = [];
+  const loops = new Map<string, Loop>();
+  /** Looping sources whose caption has shown: each shows once, when it first comes into earshot. */
+  const captioned = new Set<string>();
+  let sources = 0;
   let played = 0;
   let track: { id: string; playing: Playing | undefined; gain: GainNode | undefined } | null = null;
   let warn: (key: string, message: string) => void = (_k, m) => console.warn(m);
@@ -102,43 +156,68 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     return content?.has(AudioSettingsKind, 'default') ? content.get(AudioSettingsKind, 'default') : fallback;
   };
 
-  const bufferOf = (id: string, cue: CueRecord): AudioBuffer | undefined => {
-    if (graph === undefined) return undefined;
-    let buffer = buffers.get(id);
-    if (buffer !== undefined) return buffer;
-    const rate = settingsRecord().sampleRate;
-    const samples = renderCue(id, cue, rate);
-    buffer = graph.ctx.createBuffer(1, samples.length, rate);
-    buffer.copyToChannel(samples, 0);
-    buffers.set(id, buffer);
-    return buffer;
+  /** Each record's request and key, made once: content hands out one frozen object for each record until it reloads. */
+  const requests = new WeakMap<object, { request: SoundRequest; key: string }>();
+  const requestOf = (record: object, make: () => SoundRequest): { request: SoundRequest; key: string } => {
+    let r = requests.get(record);
+    if (r === undefined) {
+      const request = make();
+      r = { request, key: soundKey(request) };
+      requests.set(record, r);
+    }
+    return r;
+  };
+  const cueSound = (id: string, cue: CueData) => requestOf(cue, () => cueRequest(id, cue, settingsRecord().sampleRate));
+  const echoSound = (g: Graph, id: string) => {
+    const echo = engine!.content.get(EchoKind, id);
+    return requestOf(echo, () => echoRequest(id, echo, g.ctx.sampleRate));
+  };
+
+  const bufferOf = (id: string, cue: CueData): AudioBuffer | undefined => {
+    const { request, key } = cueSound(id, cue);
+    return bank?.get(request, key);
   };
 
   const stopVoice = (p: Playing, fade = 0.01): void => {
     if (graph === undefined) return;
     const now = graph.ctx.currentTime;
+    // From the value now: a voice may be stopped while it is still fading in.
+    const from = p.gain.gain.value;
+    p.gain.gain.cancelScheduledValues(now);
+    p.gain.gain.setValueAtTime(from, now);
     p.gain.gain.setTargetAtTime(0, now, fade / 3);
     try { p.source.stop(now + fade); } catch { /* already stopped */ }
   };
 
-  const play = (id: string, at?: Vector3): boolean => {
-    recent.push(id);
-    if (recent.length > RECENT) recent.shift();
-    const cue = cueOf(id);
-    if (cue === undefined) return false;
-    const seconds = cueLength(cue);
-    if (cue.caption !== '' && ui !== undefined) ui.caption(cue.caption, Math.max(seconds, settingsRecord().captionTime));
-    if (graph === undefined) return false;
-    const buffer = bufferOf(id, cue);
-    if (buffer === undefined) return false;
-    const { ctx } = graph;
+  const matrix = new Matrix4();
+  /** Where an entity is: its drawn position, or in the sim before it is drawn. Undefined when it has no place. */
+  const placeOf = (entity: Entity, out: Vector3, drawn: boolean): Vector3 | undefined => {
+    const e = engine;
+    if (e === undefined || entity === 0 || !e.world.isAlive(entity)) return undefined;
+    const root = drawn ? e.views.rootOf(entity) : undefined;
+    if (root !== undefined) return root.getWorldPosition(out);
+    if (!e.world.has(entity, Transform) && !e.world.has(entity, Parent)) return undefined;
+    return out.setFromMatrixPosition(worldTransform(e.world, entity, matrix));
+  };
+
+  const move = (p: PannerNode, at: Vector3): void => {
+    p.positionX.value = at.x;
+    p.positionY.value = at.y;
+    p.positionZ.value = at.z;
+  };
+
+  /** Starts a source into the cue's bus, through a panner when the cue is spatial and has a place. */
+  const startSource = (g: Graph, cue: CueData, buffer: AudioBuffer, at: Vector3 | undefined, entity: Entity, loop: boolean,
+    ended: (p: Playing) => void): Playing => {
+    const { ctx } = g;
     const source = ctx.createBufferSource();
     source.buffer = buffer;
+    source.loop = loop;
     const v = variation(random, cue.vary.pitch, cue.vary.volume);
     source.playbackRate.value = v.rate;
     const gain = ctx.createGain();
-    gain.gain.value = v.gain;
     source.connect(gain);
+    const playing: Playing = { source, gain, entity };
     let out: AudioNode = gain;
     if (cue.spatial && at !== undefined) {
       const panner = ctx.createPanner();
@@ -147,22 +226,49 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
       panner.refDistance = Math.max(0.01, cue.near);
       panner.maxDistance = Math.max(panner.refDistance + 0.01, cue.far);
       panner.rolloffFactor = 1;
-      panner.positionX.value = at.x;
-      panner.positionY.value = at.y;
-      panner.positionZ.value = at.z;
+      move(panner, at);
       gain.connect(panner);
+      playing.panner = panner;
       out = panner;
     }
-    out.connect(graph.buses[cue.bus]);
-    const playing: Playing = { source, gain };
-    for (const old of pool.start(id, playing, cue.voices, settingsRecord().voices)) stopVoice(old.handle);
+    out.connect(cue.bus === 'effects' ? g.effects : g.buses[cue.bus]);
     source.onended = () => {
-      pool.end(playing);
+      sources -= 1;
       source.disconnect();
       gain.disconnect();
       if (out !== gain) out.disconnect();
+      ended(playing);
     };
-    source.start();
+    if (loop) {
+      const now = ctx.currentTime;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(v.gain, now + LOOP_FADE);
+      source.start(now, (now + entity * LOOP_STAGGER) % buffer.duration);
+    } else {
+      gain.gain.value = v.gain;
+      source.start();
+    }
+    sources += 1;
+    return playing;
+  };
+
+  const caption = (cue: CueData): void => {
+    if (cue.caption !== '' && ui !== undefined) ui.caption(cue.caption, Math.max(cueLength(cue), settingsRecord().captionTime));
+  };
+
+  const play = (id: string, at?: Vector3, entity: Entity = 0): boolean => {
+    recent.push(id);
+    if (recent.length > RECENT) recent.shift();
+    const cue = cueOf(id);
+    if (cue === undefined) return false;
+    caption(cue);
+    if (graph === undefined) return false;
+    const buffer = bufferOf(id, cue);
+    if (buffer === undefined) return false;
+    // A sound with a point of its own stays there; one from an entity goes with it.
+    const place = at ?? placeOf(entity, new Vector3(), false);
+    const playing = startSource(graph, cue, buffer, place, at === undefined ? entity : 0, false, (p) => pool.end(p));
+    for (const old of pool.start(id, playing, cue.voices, settingsRecord().voices)) stopVoice(old.handle);
     played += 1;
     return true;
   };
@@ -190,9 +296,10 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
       gain.gain.setValueAtTime(0, now);
       gain.gain.linearRampToValueAtTime(record.volume, now + seconds);
       source.connect(gain).connect(g.buses.music);
-      source.onended = () => { source.disconnect(); gain.disconnect(); };
+      source.onended = () => { sources -= 1; source.disconnect(); gain.disconnect(); };
       source.start();
-      mine.playing = { source, gain };
+      sources += 1;
+      mine.playing = { source, gain, entity: 0 };
       mine.gain = gain;
     };
     if (record.cue !== '') {
@@ -224,6 +331,114 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
   };
 
   const meterData = new Float32Array(2048);
+  let ownPool: WorkerPool | undefined;
+
+  /** The sounds to have ready for a level: what its content names, the flow's interface sounds and `more` cues. */
+  const wantedFor = (e: Engine, g: Graph, level: string, more: Iterable<string> = []): { sounds: SoundRequest[]; next: Set<string> } => {
+    const names = levelSounds(e.content, e.sim.registry, level);
+    const cues = new Set([...names.cues, ...more]);
+    if (e.content.has(FlowKind, 'default')) {
+      const flow = e.content.get(FlowKind, 'default');
+      for (const id of [flow.soundMove, flow.soundAccept, flow.soundBack]) cues.add(id);
+    }
+    const sounds: SoundRequest[] = [];
+    for (const id of cues) if (e.content.has(CueKind, id)) sounds.push(cueSound(id, e.content.get(CueKind, id)).request);
+    for (const id of names.echoes) if (e.content.has(EchoKind, id)) sounds.push(echoSound(g, id).request);
+    return { sounds, next: new Set(names.next) };
+  };
+
+  /** The cues that live entities name: a generator or a system may have made some that the level's content does not. */
+  const entityCues = (world: World): Set<string> => {
+    const cues = new Set<string>();
+    for (const x of world.query(SoundOn)) cues.add(world.get(x, SoundOn)!.cue);
+    for (const x of world.query(Sounds)) {
+      const own = world.get(x, Sounds)!;
+      for (const on of own.on) cues.add(on.cue);
+      for (const id of own.loop) cues.add(id);
+    }
+    return cues;
+  };
+
+  /**
+   * Once a level is in the sim: keeps its sounds and those of the levels it can lead to, drops the rest, and renders in
+   * the background what is missing.
+   */
+  let entered = '';
+  let reloads = 0;
+  const enter = (e: Engine): void => {
+    entered = e.level;
+    reloads = e.content.reloads;
+    if (graph === undefined || bank === undefined) return;
+    const here = wantedFor(e, graph, e.level, entityCues(e.world));
+    const sounds = [...here.sounds];
+    for (const id of here.next) sounds.push(...wantedFor(e, graph, id).sounds);
+    const unique = [...new Set(sounds)];
+    bank.keep(unique);
+    void bank.prepare(unique);
+  };
+
+  const ear = new Vector3();
+  const spot = new Vector3();
+
+  /** Starts and stops looping sources: those in earshot sound, within the limits, and none while the game is paused. */
+  const updateLoops = (e: Engine): void => {
+    const world = e.world;
+    const candidates: LoopCandidate[] = [];
+    const found = new Map<string, { id: string; cue: CueData; entity: Entity; at: Vector3 | undefined }>();
+    const alive = new Set<string>();
+    for (const entity of world.query(Sounds)) {
+      world.get(entity, Sounds)!.loop.forEach((id, i) => {
+        const key = `${entity}|${i}|${id}`;
+        alive.add(key);
+        if (e.paused || (options.hears !== undefined && !options.hears(world, entity))) return;
+        const cue = cueOf(id);
+        if (cue === undefined) return;
+        const at = cue.spatial ? placeOf(entity, spot, true)?.clone() : undefined;
+        const distance = at === undefined ? 0 : at.distanceTo(ear);
+        if (at !== undefined && distance > cue.far) return;
+        found.set(key, { id, cue, entity, at });
+        candidates.push({ key, cue: id, distance, playing: loops.has(key) });
+      });
+    }
+    const chosen = chooseLoops(candidates, (id) => cueOf(id)?.voices ?? 1, settingsRecord().loops);
+    for (const [key, loop] of loops) {
+      if (chosen.has(key)) continue;
+      if (loop.playing !== undefined) stopVoice(loop.playing, LOOP_FADE);
+      loops.delete(key);
+    }
+    for (const key of captioned) if (!alive.has(key)) captioned.delete(key);
+    for (const key of chosen) {
+      if (loops.has(key)) continue;
+      const { id, cue, entity, at } = found.get(key)!;
+      if (!captioned.has(key)) { captioned.add(key); caption(cue); }
+      const buffer = graph === undefined ? undefined : bufferOf(id, cue);
+      const playing = graph === undefined || buffer === undefined ? undefined
+        : startSource(graph, cue, buffer, at, entity, true, () => {});
+      loops.set(key, { playing });
+    }
+  };
+
+  /** Moves a voice to where its entity is drawn now. When the entity has gone, the voice stays where it was. */
+  const follow = (p: Playing): void => {
+    if (p.panner === undefined || p.entity === 0) return;
+    const at = placeOf(p.entity, spot, true);
+    if (at === undefined) p.entity = 0;
+    else move(p.panner, at);
+  };
+
+  const updateEcho = (e: Engine, g: Graph): void => {
+    g.echo.update();
+    const named = echoAt(e.world, ear);
+    const id = named !== null && e.content.has(EchoKind, named) ? named : null;
+    if (id === g.echo.id) return;
+    const record = id === null ? undefined : e.content.get(EchoKind, id);
+    // Leaving for no echo takes as long as coming into the one that is left.
+    const left = g.echo.id !== null && e.content.has(EchoKind, g.echo.id) ? e.content.get(EchoKind, g.echo.id).fade : 0;
+    g.echo.set(id, record?.fade ?? left, record === undefined ? undefined : () => {
+      const { request, key } = echoSound(g, id!);
+      return { impulse: bank!.get(request, key), level: record.level };
+    });
+  };
 
   const client = (e: Engine): ClientPart => {
     engine = e;
@@ -250,8 +465,24 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
           buses[bus] = b.gain;
           meters[bus] = b.meter;
         }
-        graph = { ctx, buses, meters };
+        const effects = ctx.createGain();
+        effects.connect(buses.effects);
+        graph = { ctx, buses, meters, sides: {}, effects, echo: new EchoUnits(ctx, effects, buses.effects) };
         for (const bus of BUSES) buses[bus].gain.value = volumes[bus];
+        bank = new SoundBank<AudioBuffer>({
+          make(channels, rate) {
+            const buffer = ctx.createBuffer(channels.length, channels[0]!.length, rate);
+            channels.forEach((samples, i) => buffer.copyToChannel(samples, i));
+            return buffer;
+          },
+          pool() {
+            const shared = options.procgen?.last?.pool;
+            if (shared !== undefined) return shared;
+            return (ownPool ??= new WorkerPool(options.worker ?? defaultWorker, 1));
+          },
+          cache: new GenCache({ name: 'display-engine-sound-1', limit: CACHE_LIMIT, memoryLimit: CACHE_MEMORY }),
+          warn: (key, m) => warn(key, m),
+        });
       }
     } catch (err) {
       graph = undefined;
@@ -263,14 +494,12 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     doc.addEventListener('pointerdown', wake, true);
     doc.addEventListener('keydown', wake, true);
 
-    // Game events: the two the actions raise, and any event that names an entity with a `sound-on` of its name.
+    // Game events: the two the actions raise, and any event that names an entity with a `sound-on` or a `sounds` of it.
     const world = e.world;
     const stops: (() => void)[] = [];
-    const placeOf = (entity: Entity): Vector3 | undefined =>
-      entity !== 0 && world.isAlive(entity) ? world.get(entity, Transform)?.position.clone() : undefined;
     for (const type of e.sim.registry.events.values()) {
       if (type.name === SoundRequested.name) {
-        stops.push(e.sim.on(SoundRequested, (ev) => { play(ev.cue, placeOf(ev.entity)); }));
+        stops.push(e.sim.on(SoundRequested, (ev) => { play(ev.cue, undefined, ev.entity); }));
         continue;
       }
       if (type.name === MusicRequested.name) {
@@ -284,10 +513,16 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
         for (const f of fields) {
           const entity = data[f] as Entity;
           if (entity === 0 || !world.isAlive(entity)) continue;
-          const on = world.get(entity, SoundOn);
-          if (on === undefined || on.event !== type.name) continue;
+          const single = world.get(entity, SoundOn);
+          const sounds = world.get(entity, Sounds);
+          if (single === undefined && sounds === undefined) continue;
           if (options.hears !== undefined && !options.hears(world, entity)) continue;
-          play(on.cue, placeOf(entity));
+          if (single?.event === type.name) play(single.cue, undefined, entity);
+          for (const on of sounds?.on ?? []) {
+            if (on.event !== type.name || (on.field !== '' && on.field !== f)) continue;
+            const point = on.at === '' ? undefined : data[on.at];
+            play(on.cue, point instanceof Vector3 ? point.clone() : undefined, entity);
+          }
         }
       }));
     }
@@ -322,14 +557,32 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     const up = new Vector3();
     const q = new Quaternion();
     return {
+      async prepareLevel(id, progress) {
+        if (graph !== undefined) await bank?.prepare(wantedFor(e, graph, id).sounds, progress);
+      },
+      levelLoaded() { enter(e); },
+      restored() {
+        // Entity ids may now name other entities: voices stay where they are, and loops start again from the world.
+        for (const v of pool.voices) v.handle.entity = 0;
+        for (const loop of loops.values()) if (loop.playing !== undefined) stopVoice(loop.playing, LOOP_FADE);
+        loops.clear();
+        enter(e);
+      },
       frameEnd() {
+        // A rule changed the level inside a tick, or the content was reloaded.
+        if (e.level !== entered || e.content.reloads !== reloads) enter(e);
+        e.view.getWorldPosition(ear);
+        updateLoops(e);
         if (graph === undefined) return;
+        for (const v of pool.voices) follow(v.handle);
+        for (const loop of loops.values()) if (loop.playing !== undefined) follow(loop.playing);
+        updateEcho(e, graph);
         const l = graph.ctx.listener;
         const view = e.view;
         view.getWorldQuaternion(q);
         forward.set(0, 0, -1).applyQuaternion(q);
         up.set(0, 1, 0).applyQuaternion(q);
-        const p = view.getWorldPosition(new Vector3());
+        const p = ear;
         if (l.positionX !== undefined) {
           l.positionX.value = p.x; l.positionY.value = p.y; l.positionZ.value = p.z;
           l.forwardX.value = forward.x; l.forwardY.value = forward.y; l.forwardZ.value = forward.z;
@@ -344,8 +597,15 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
         doc.removeEventListener('pointerdown', wake, true);
         doc.removeEventListener('keydown', wake, true);
         for (const v of pool.voices) stopVoice(v.handle);
+        for (const loop of loops.values()) if (loop.playing !== undefined) stopVoice(loop.playing);
         pool.clear();
-        buffers.clear();
+        loops.clear();
+        captioned.clear();
+        graph?.echo.dispose();
+        bank?.dispose();
+        bank = undefined;
+        ownPool?.dispose();
+        ownPool = undefined;
         track = null;
         if (graph !== undefined) void graph.ctx.close();
         graph = undefined;
@@ -365,7 +625,7 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     },
     get enabled() { return graph !== undefined; },
     get track() { return track?.id ?? null; },
-    play(cue, opts = {}) { return play(cue, opts.at); },
+    play(cue, opts = {}) { return play(cue, opts.at, opts.entity); },
     music,
     volume(bus) { return volumes[bus]; },
     setVolume,
@@ -374,12 +634,44 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
       graph.meters[bus].getFloatTimeDomainData(meterData);
       return rms(meterData);
     },
+    sides(bus) {
+      if (graph === undefined) return [0, 0];
+      const { ctx } = graph;
+      let sides = graph.sides[bus];
+      if (sides === undefined) {
+        // Two channels whatever plays: a splitter alone would leave the right side empty for a sound with one.
+        const both = ctx.createGain();
+        both.channelCount = 2;
+        both.channelCountMode = 'explicit';
+        const splitter = ctx.createChannelSplitter(2);
+        const make = (channel: number): AnalyserNode => {
+          const meter = ctx.createAnalyser();
+          meter.fftSize = meterData.length;
+          splitter.connect(meter, channel);
+          return meter;
+        };
+        graph.buses[bus].connect(both).connect(splitter);
+        sides = [make(0), make(1)];
+        graph.sides[bus] = sides;
+      }
+      const read = (meter: AnalyserNode): number => {
+        meter.getFloatTimeDomainData(meterData);
+        return rms(meterData);
+      };
+      return [read(sides[0]), read(sides[1])];
+    },
     stats() {
+      let sounding = 0;
+      for (const loop of loops.values()) if (loop.playing !== undefined) sounding += 1;
       return {
         enabled: graph !== undefined,
         state: graph?.ctx.state ?? 'none',
         voices: pool.count,
-        buffers: buffers.size,
+        loops: sounding,
+        sources,
+        echo: graph?.echo.id ?? null,
+        echoes: graph?.echo.count ?? 0,
+        ...(bank?.stats() ?? { buffers: 0, rendered: 0, cached: 0, failed: 0, late: [] }),
         played,
         recent: [...recent],
         track: track?.id ?? null,

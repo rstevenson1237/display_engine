@@ -44,6 +44,8 @@ interface TestHook {
   setting?(id: string, value: number | string): void;
   /** A bus's meter now (E9 checks). */
   meter?(bus: Bus): number;
+  /** A bus's left and right meters now (E18 checks). */
+  sides?(bus: Bus): [number, number];
   /** Plays a cue as client code would (E9 checks). */
   play?(cue: string): boolean;
 }
@@ -54,7 +56,7 @@ const params = new URLSearchParams(location.search);
 /** What a frame may cost (E16): `?debug=1` shows it; checks read it from the hook. */
 const budgets = budgetOverlay();
 /** The levels where the player walks and the camera follows (E4, E5, E10). */
-const WALKING_LEVELS = new Set(['cameras', 'room', 'patrol']);
+const WALKING_LEVELS = new Set(['cameras', 'room', 'patrol', 'sounds']);
 /** The levels that show nav and ai debug lines (E10 design note 5). */
 const NAV_LEVELS = new Set(['crowd', 'patrol']);
 const manual = params.get('loop') === 'manual';
@@ -102,7 +104,7 @@ const controls = controlsPlugin(input);
 const ui = uiPlugin({ input });
 // Sound (docs/design/E9-audio.md section 5): always listed, because the sandbox's prefabs name `sound-on`. It reads
 // volume settings and shows captions through the ui when the ui is on.
-const audio = audioPlugin(withUi ? { ui } : {});
+const audio = audioPlugin(withUi ? { ui, procgen } : { procgen });
 
 /**
  * Fills the values the HUD shows, once a frame, and sets the camera up again when the menus load another level. Reads
@@ -345,6 +347,7 @@ async function start(): Promise<void> {
   hook.rebind = (name, device, slot, c) => input.rebind(name, device, slot, c);
   hook.setting = (id, value) => ui.settings.set(id, value);
   hook.meter = (bus) => audio.level(bus);
+  hook.sides = (bus) => audio.sides(bus);
   hook.play = (cue) => audio.play(cue);
   const lose = () => engine.renderer.getContext().getExtension('WEBGL_lose_context');
   const loseExt = lose();

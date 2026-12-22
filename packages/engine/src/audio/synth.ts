@@ -2,11 +2,15 @@
 // TypeScript, with noise from a stream seeded by the cue's id, so the same cue gives the same samples everywhere.
 
 import { type DataOf } from '../core/index.ts';
-import { CueKind } from './kinds.ts';
+import { type CueKind } from './kinds.ts';
 
 export type CueRecord = DataOf<typeof CueKind.schema>;
+/** What a cue renders from: its other fields only say how it plays. */
+export type CueSamples = Pick<CueRecord, 'synth' | 'volume'>;
 export type SynthLayer = CueRecord['synth'][number];
 
+/** Bump it when the same cue would render to other samples: it is part of every rendered sound's key. */
+export const SYNTH_VERSION = 1;
 /** Changes of a noise layer's value per period of its pitch. */
 const NOISE_STEPS = 32;
 /** Shortest envelope stage, in seconds, so a zero attack or decay does not click. */
@@ -102,7 +106,7 @@ function renderLayer(layer: SynthLayer, out: Float32Array, rate: number, seed: n
  * Renders a cue's layers to mono samples at `rate`, clamped to -1 to 1. `id` seeds the noise, so two cues with the
  * same layers differ and one cue is the same every time.
  */
-export function renderCue(id: string, cue: Pick<CueRecord, 'synth' | 'volume'>, rate: number): Float32Array<ArrayBuffer> {
+export function renderCue(id: string, cue: CueSamples, rate: number): Float32Array<ArrayBuffer> {
   const out = new Float32Array(Math.max(1, Math.ceil(cueLength(cue) * rate)));
   cue.synth.forEach((layer, i) => renderLayer(layer, out, rate, seedOf(`${id}#${i}`)));
   const gain = cue.volume;

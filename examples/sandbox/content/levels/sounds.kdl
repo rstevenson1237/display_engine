@@ -1,0 +1,46 @@
+// Sound playback (docs/design/E18-sound-playback.md section 4). A buzzing ball flies from side to side ahead of the player;
+// put on headphones to hear it pass. The near pad chimes, and stops the ball. The far half of the room is a cave: the
+// second pad's chime rings on there.
+level "sounds" {
+    environment background="#06070c" {
+        fog "#06070c" near=12 far=30
+        ambient "#8090b0" intensity=0.8
+        sun "#fff0d0" intensity=0.9 {
+            direction -0.4 -1 -0.3
+        }
+    }
+    spawn "room-floor"
+    spawn "room-wall" {
+        at 0 0 -6
+    }
+    spawn "room-wall" {
+        at 0 0 6
+    }
+    spawn "room-wall" {
+        at -6 0 0
+        facing 90
+    }
+    spawn "room-wall" {
+        at 6 0 0
+        facing 90
+    }
+    spawn "buzzer" name="buzzer" {
+        at -5 1 2.5
+    }
+    spawn "chime-pad" name="near-pad" {
+        at 0 0 1.5
+    }
+    spawn "chime-pad" name="far-pad" {
+        at 0 0 -4.5
+    }
+    spawn "cavern" {
+        at 0 0 -3
+    }
+    on "trigger" sensor="near-pad" entered=#true {
+        despawn "buzzer"
+    }
+    spawn "hero" name="player" {
+        at 0 0 4
+        facing 180
+    }
+}
