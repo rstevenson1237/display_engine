@@ -367,6 +367,10 @@ packaging and a stable interface.
 never seen by a reviewer. A3 keeps that promise by approving a range and checking samples from it. Without A3, the
 engine uses load-time variants only for parameters a recipe marks as safe.
 
+**Sound (added 2026-12-22).** Robert chose to build a sound generator, `soundgen`, in `image_tools` too, with effects and
+music in one release. Its packages are S1 (the library and sound effects), S2 (music) and S3 (checks and export).
+[The soundgen handoff](handoff/image_tools-soundgen-S1-S3.md) is the whole design. The engine's half is phases E18 to E20.
+
 ## 8. What runs on the graphics card
 
 ### 8.1. The engine is hardware accelerated
@@ -431,8 +435,6 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 |---|---|---|
 | Content packs and mods loaded at run time | Players or you add content with no rebuild | Low, since content is already layered KDL. It would ship the parser. Worth doing after version 1 |
 | Props defined as shapes in KDL | Simple models with no recipe code at all: boxes, capsules and slabs in the art direction's materials | Medium. It is tested as possible in section 3, but it bypasses artgen's review. Better as an artgen feature |
-| Music generated from patterns in KDL | Music with no audio files | Medium. Without it, music is the one asset that still needs files |
-| A sound generator as a sibling of artgen | Reviewed, direction-led sound, as artgen does for art | High. A separate project. The engine's own generator covers effects until then |
 | Dialogue, quests, inventory and cutscenes | Role-playing and story games | Medium each. Best added as a fourth kit when a game needs them |
 | A session driving the game through a tool server | Claude plays the game step by step and sees screenshots | Low once the command-line tool exists. Worth doing in E17 if playtesting by session proves useful |
 | Editing in the running game, written back to KDL | Tune a value in the inspector and save it to the file | Medium. The chosen parser keeps comments and layout on rewrite, so it is possible |
@@ -466,8 +468,12 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E15 | Save, load and replay | S–M | Sonnet | 2–4 |
 | E16 | Effects and graphics performance | M | Sonnet | 4–7 |
 | E17 | Packaging for game repos | M | Sonnet | 3–5 |
+| E18 | Sound playback | M | Sonnet | 3–5 |
+| E19 | Generated sound and music | M | Opus designs, Sonnet builds | 3–5 |
+| E20 | Listening page | S–M | Sonnet | 2–4 |
 
-The total is roughly 65 to 115 windows. Order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
+The total for E0 to E17 is roughly 65 to 115 windows. E18 to E20 were added on 2026-12-22: E18 needs nothing new, and
+E19 and E20 need the `soundgen` release (section 7.3). Order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
 After E11, phases E12 to E17 can be reordered to suit the first real game. For example, pull E17 forward to start a
 game repo early.
 
@@ -476,6 +482,7 @@ those phases start at the build step. [The E3 design](design/E3-render-and-art.m
 artgen packages A1 to A3 and the artgen part of E7. [The artgen 3D breadth design](design/A4-A6-artgen-3d-breadth.md) specifies packages A4 to
 A6 and what E7, E12 and E14 use from them. [The image_tools handoff](handoff/image_tools-artgen-A1-A6.md) joins both
 artgen designs and the engine-facing contract into one document for the `image_tools` project.
+[The soundgen handoff](handoff/image_tools-soundgen-S1-S3.md) does the same for sound packages S1 to S3.
 
 **Work outside this table.** The artgen packages A1 to A6 are built in `image_tools` and sized there. Art for the
 example games is made with artgen: one art direction for this repo, then a batch of recipes per example. It can start
@@ -629,6 +636,29 @@ any time after E3. Until then the examples use greybox shapes and the billboard-
 - **Accept:** in a clean container, the scaffold makes a new repo where `npm run dev` shows a walking placeholder
   character, `npm run content:check` passes and `npm run art:sync` runs.
 
+### E18. Finish sound playback (M)
+
+- **Builds:** cues rendered in the worker pool and cached before a level starts, sounds that follow their entity, looping
+  sources on entities and places, echo by place, and more than one event sound per entity.
+- **Accept:** no cue the level's content names is rendered on the main thread during play. In the browser, a moving
+  source changes its left and right levels, a looping source stops and is released with its entity, and the same cue
+  rings longer in a place with echo. The leak check stays green.
+
+### E19. Play generated sound and music (M)
+
+- **Needs:** the `soundgen` release. Its contract is Part D of [the handoff](handoff/image_tools-soundgen-S1-S3.md).
+- **Builds:** the `sound`, `sound-style` and `tune` kinds, their worker job, `sound=` on a cue, variants that never repeat
+  twice running, and music whose layers fade by an intensity that level rules set. Existing `synth` cues keep working.
+- **Accept:** a test finds no difference between the KDL fields and the library's `FIELDS`. A game event raises the music's
+  intensity and the tune keeps its place. One example game has effects and music with no audio files.
+
+### E20. Add a listening page (S–M)
+
+- **Builds:** a page over a game's `audio.kdl` that plays each sound, variant and tune, shows its waveform, frequency
+  picture and checks, compares it with the version last approved, and records an approval or a note.
+- **Accept:** an approval holds the sound's key, and shows as out of date when the sound, the style or the generator
+  changes. `npm run content:check` warns about unapproved sounds and does not fail for them.
+
 ## 11. How each phase is run
 
 ### 11.1. One phase per session, from a written design
@@ -676,7 +706,7 @@ mistakes instead of re-reading files.
 | Many skinned units are slow | The strategy game misses its frame rate | Levels of detail, sprite stand-ins, batching and palette colour in E16, a 1,000-entity gate in E3. Real hardware is measured with the benchmark page |
 | Character movement feels wrong | First- and third-person games feel poor | Opus builds it in E5 with step, slope and speed tests. Feel is tuned by you in the sandbox |
 | artgen rigs only humanoids | Strategy units and animals lack animation | Static meshes with moving parts, or artgen package A4 |
-| Music has no generator | Games have no music without files | Audio files for music, or the pattern idea in 9.2 |
+| Generated sound or music is not good enough | Games sound cheap | Robert listens before the `soundgen` release. Music files stay supported |
 | Trigonometry differs between browsers | Replays and generated assets differ across browsers | Only matters for multiplayer and shared caches, which are out of scope. Checks run on one browser |
 | Libraries move on | Builds break | E0 pins exact versions. Updates are their own small tasks |
 
