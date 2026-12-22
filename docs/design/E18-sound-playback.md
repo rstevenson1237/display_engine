@@ -3,7 +3,8 @@
 - **Purpose:** Build phase E18: cues rendered in the worker pool and cached before a level starts, sounds that follow
   their entity, looping sources on entities and places, echo by place, and more than one event sound per entity.
 - **For:** The session that builds E18, and E19, which plays `soundgen`'s sounds through the same parts.
-- **Version:** 1, 2026-12-22. A short note: the plan marks E18 as a Sonnet phase with no Opus design step.
+- **Version:** 1, 2026-12-22. A short note: the plan marks E18 as a Sonnet phase with no Opus design step. Status:
+  built 2026-12-22 (sections 6 to 8).
 - **Read first:** [the plan](../PLAN.md) phase E18, [the E9 design](E9-audio.md), and
   [the E7 design](E7-generation.md) section 3.4 (the worker pool and the results cache).
 
@@ -14,6 +15,8 @@ Sound stays client work: the sim gains data only, and nothing a sound does reach
 1. **A level's sounds are found by following references.** Starting from the level's blocks, generators, spawns and
    rules, `levelSounds` follows every `t.ref` field through prefabs, weapons, music and any other record until it
    reaches `cue` and `echo` records. A kit or game that names a cue in a `t.ref('cue')` field needs no code for this.
+   Records of a kind that no field refers to, such as the kits' waves, are found by listing in code, so every level
+   follows those too.
 2. **They render before the level starts.** The plugin's `prepareLevel` sends each to a worker, or reads it from the
    cache, and `engine.loadLevel` waits. A rule's `load-level` changes level inside a tick, when nothing can wait, so the
    sounds of every level that the current one can lead to are prepared in the background once it has loaded.
@@ -93,3 +96,42 @@ In the browser (`tests/accept/sound-playback.spec.ts`, the sandbox's new `sounds
 
 - Doppler, and walls that muffle a sound (occlusion).
 - An echo for each source's own place. One echo plays at a time, the listener's.
+
+## 6. What was built
+
+| Part | Where |
+|---|---|
+| `sounds` (event sounds and loops) and `echo-zone` | `packages/engine/src/audio/sim/index.ts` |
+| The `echo` kind, `loops` in `audio-settings` | `audio/kinds.ts` |
+| The walk that finds a level's sounds, and the levels it leads to | `audio/names.ts` |
+| Sound requests, their keys, impulse responses | `audio/render.ts` |
+| Rendered sounds by key: worker, cache, late list, release | `audio/bank.ts` |
+| The `sound` job | `procgen/pool.ts`, `procgen/serve.ts` |
+| Zones and crossfading convolvers | `audio/echo.ts` |
+| The choice of looping sources | `audio/voices.ts` |
+| Following, loops, echo, preparing levels, `sides`, new `stats` | `audio/plugin.ts` |
+| Starter echoes `room`, `hall`, `cave` | `packages/engine/content-audio/audio.kdl` |
+| The `sounds` level, on the sandbox's Levels menu in English and French | `examples/sandbox/content/` |
+| Node tests | `audio/playback.test.ts` |
+| Browser checks (`npm run accept:sound-playback`), and `late` held empty in the play-throughs of crypt, arena, depths and skirmish | `tests/accept/` |
+
+In one run on the build machine, the sandbox's chime stayed above the check's floor for 634 ms in the open and 2,448 ms in
+the cave.
+
+## 7. Where it differs from the design
+
+- **Records found by listing.** The arena's play-through failed at first: its enemies come from `wave` records, which
+  kit code finds by their set's name, so no reference led to their sounds. The walk now also starts from every record of a
+  kind that no reference field points to.
+- **`sound-requested` takes a `cue` reference.** It was plain text. A rule that emits it by hand is now checked and followed.
+- **`weaponSounds` follows the shooter.** It used to fix the sound where the shot was fired.
+- **An entity with a parent sounds where it is.** E9 read its local position as if it were a world position.
+
+## 8. What was not done
+
+- Section 5: Doppler, occlusion, and an echo for each source.
+- A new sound for an entity that game code makes from an id held as plain text is not found ahead of play. It plays, and
+  `late` lists it.
+- Music files are still fetched when their track starts.
+- No example game but the sandbox uses loops or echo yet. Crypt and depths are the natural first ones.
+- Whether the starter echoes sound right is for a person to judge. The checks measure levels only.

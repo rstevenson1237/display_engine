@@ -25,7 +25,9 @@ const RATE = 8000;
 // A kind and a component of a game's own, as a kit has: the walk must reach a cue through them with no code for them.
 const Tool = defineKind('tool', { sound: t.ref('cue', '') });
 const Holding = defineComponent('Holding', { tool: t.ref('tool') }, { args: ['tool'] });
-const tools: Plugin = { name: 'tools', kinds: [Tool], components: [Holding] };
+// Found by listing, as kit-common's waves are: no field refers to it.
+const Raid = defineKind('raid', { group: t.ref('prefab') });
+const tools: Plugin = { name: 'tools', kinds: [Tool, Raid], components: [Holding] };
 const plugins = [scenePlugin, audioContent, tools];
 
 const cueNodes = (...ids: string[]): string => ids.map((id) => `cue "${id}" {\n    synth wave="sine"\n}\n`).join('');
@@ -33,11 +35,12 @@ const cueNodes = (...ids: string[]): string => ids.map((id) => `cue "${id}" {\n 
 const FILES = {
   'game.kdl': 'game title="Sounds"',
   'audio.kdl': `
-${cueNodes('one', 'two', 'loop', 'child', 'over', 'ruled', 'later', 'sent', 'song', 'tool', 'spawned', 'added', 'far', 'unused')}
+${cueNodes('one', 'two', 'loop', 'child', 'over', 'ruled', 'later', 'sent', 'song', 'tool', 'spawned', 'added', 'far', 'raider', 'unused')}
 music "tune" cue="song"
 echo "cave" seconds=2
 echo "unused" seconds=2
 tool "horn" sound="tool"
+raid "first" group="raider"
 `,
   'levels.kdl': `
 prefab "base" {
@@ -61,6 +64,9 @@ prefab "place" {
     echo-zone "cave" {
         size 4 3 4
     }
+}
+prefab "raider" {
+    sound-on "level-loaded" cue="raider"
 }
 prefab "distant" {
     sound-on "level-loaded" cue="far"
@@ -100,13 +106,13 @@ describe('the sounds a level names', () => {
   it('are found through prefabs, children, overrides, rules, music and a game\'s own records', () => {
     const names = levelSounds(content, registry, 'here');
     expect([...names.cues].sort()).toEqual(
-      ['added', 'child', 'later', 'loop', 'one', 'over', 'ruled', 'sent', 'song', 'spawned', 'tool', 'two']);
+      ['added', 'child', 'later', 'loop', 'one', 'over', 'raider', 'ruled', 'sent', 'song', 'spawned', 'tool', 'two']);
     expect([...names.echoes]).toEqual(['cave']);
   });
 
   it('leave the next level\'s sounds to it', () => {
     expect([...levelSounds(content, registry, 'here').next]).toEqual(['there']);
-    expect([...levelSounds(content, registry, 'there').cues]).toEqual(['far']);
+    expect([...levelSounds(content, registry, 'there').cues]).toEqual(['far', 'raider']);
     expect(levelSounds(content, registry, 'nowhere').cues.size).toBe(0);
   });
 });

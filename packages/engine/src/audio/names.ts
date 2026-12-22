@@ -16,6 +16,26 @@ export interface SoundNames {
 
 type Data = Record<string, unknown>;
 
+/**
+ * Kinds that no reference field points to. Code finds their records by listing them, as the kits' `waves` finds each
+ * `wave` of its set, so nothing in a level says which it uses.
+ */
+function listedKinds(registry: Registry): string[] {
+  const pointed = new Set<string>(['game', 'level', 'prefab']);
+  const visit = (schema: Schema): void => { for (const f of Object.values(schema)) visitField(f); };
+  const visitField = (f: Field<unknown>): void => {
+    if (f.info.refKind !== undefined) pointed.add(f.info.refKind);
+    if (f.info.item !== undefined) visitField(f.info.item);
+    if (f.info.fields !== undefined) visit(f.info.fields);
+  };
+  const owners = [
+    registry.components, registry.kinds.values(), registry.events.values(), registry.actions.values(),
+    registry.levelBlocks.values(), registry.generators.values(),
+  ];
+  for (const list of owners) for (const owner of list) visit(owner.schema);
+  return [...registry.kinds.keys()].filter((k) => !pointed.has(k));
+}
+
 /** The sounds a level's content names, and the levels it can lead to. An unknown level names none. */
 export function levelSounds(content: Content, registry: Registry, level: string): SoundNames {
   const cues = new Set<string>();
@@ -91,6 +111,8 @@ export function levelSounds(content: Content, registry: Registry, level: string)
     }
     record.spawns.forEach(visitSpawn);
     for (const rule of record.rules) rule.actions.forEach(visitAction);
+    // Any level may use these records. One that does not only has a few more sounds ready.
+    for (const kind of listedKinds(registry)) for (const id of content.ids(kind)) follow(kind, id);
   }
   return { cues, echoes, next };
 }
