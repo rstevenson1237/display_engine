@@ -5,7 +5,7 @@
 import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { type Page } from '@playwright/test';
-import { createServer } from 'vite';
+import { build, createServer, preview } from 'vite';
 import { repoRoot } from '../../tools/harness/serve.ts';
 import { expect, test as base } from './fixtures.ts';
 
@@ -26,19 +26,37 @@ const colours = (page: Page, section: string): Promise<number> =>
     return new Set(new Uint32Array(data.buffer)).size;
   });
 
-const test = base.extend<{}, { dev: { url: string; dir: string } }>({
-  // A copy, so that no check changes the arena's own files. It lies in the repository to find the same packages.
+/**
+ * Copies the arena without its approvals, so that checks neither change the arena's files nor depend on what is approved. The
+ * copy lies in the repository to find the same packages.
+ */
+function copyArena(name: string): string {
+  const dir = path.join(repoRoot, '.session', name);
+  rmSync(dir, { recursive: true, force: true });
+  cpSync(path.join(repoRoot, 'examples/arena'), dir, {
+    recursive: true, filter: (from) => !/[\\/](node_modules|dist)$/.test(from) && !from.endsWith('audio-approvals.json'),
+  });
+  writeFileSync(path.join(dir, 'tsconfig.json'), '{}');
+  return dir;
+}
+
+const SERVER = { port: 0, host: '127.0.0.1', open: false };
+
+const test = base.extend<{}, { dev: { url: string; dir: string }; built: { url: string } }>({
   dev: [async ({}, use) => {
-    const dir = path.join(repoRoot, '.session/listening-game');
-    rmSync(dir, { recursive: true, force: true });
-    cpSync(path.join(repoRoot, 'examples/arena'), dir, {
-      recursive: true, filter: (from) => !/[\\/](node_modules|dist)$/.test(from) && !from.endsWith('audio-approvals.json'),
-    });
-    writeFileSync(path.join(dir, 'tsconfig.json'), '{}');
-    const server = await createServer({ root: dir, logLevel: 'warn', server: { port: 0, host: '127.0.0.1', open: false } });
+    const dir = copyArena('listening-dev');
+    const server = await createServer({ root: dir, logLevel: 'warn', server: SERVER });
     await server.listen();
     await use({ url: server.resolvedUrls!.local[0]!, dir });
     await server.close();
+    rmSync(dir, { recursive: true, force: true });
+  }, { scope: 'worker' }],
+  built: [async ({}, use) => {
+    const dir = copyArena('listening-built');
+    await build({ root: dir, logLevel: 'error' });
+    const server = await preview({ root: dir, logLevel: 'warn', preview: SERVER });
+    await use({ url: server.resolvedUrls!.local[0]! });
+    await new Promise((done) => server.httpServer.close(done));
     rmSync(dir, { recursive: true, force: true });
   }, { scope: 'worker' }],
 });
@@ -49,7 +67,6 @@ test('the built page plays every variant and the tune, and shows pictures and ch
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`${example.url}listen/`);
-  await ready(page, 'sound bell-toll');
   await expect(page.getByRole('navigation').getByRole('button')).toHaveCount(9);
   await choose(page, 'sword-hit', 'sound sword-hit');
   expect(await colours(page, 'Listen')).toBeGreaterThan(50);
@@ -86,8 +103,8 @@ test('the built page plays every variant and the tune, and shows pictures and ch
   expect(errors).toEqual([]);
 });
 
-test('the built page keeps answers and gives them as lines (answers)', async ({ page, example }) => {
-  await page.goto(`${example.url}listen/`);
+test('the built page keeps answers and gives them as lines (answers)', async ({ page, built }) => {
+  await page.goto(`${built.url}listen/`);
   await ready(page, 'sound bell-toll');
   await page.getByRole('button', { name: 'Approve', exact: true }).click();
   await page.getByRole('navigation').getByRole('button', { name: /^whoosh/ }).click();
