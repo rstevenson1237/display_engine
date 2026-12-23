@@ -477,6 +477,7 @@ Written `cue "<id>"`.
 | `synth › vibrato-rate` | a number | 6 | config | property |
 | `synth › repeat` | a whole number | 1 | config | property |
 | `synth › gap` | a number | 0 | config | property |
+| `sound` | the id of a sound | "" | config | property |
 | `vary` | a child node | (see fields) | config | child node |
 | `vary › pitch` | a number | 0 | config | property |
 | `vary › volume` | a number | 0 | config | property |
@@ -488,6 +489,7 @@ Written `music "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `cue` | the id of a cue | "" | config | property |
+| `tune` | the id of a tune | "" | config | property |
 | `file` | text | "" | config | property |
 | `volume` | a number | 1 | config | property |
 | `loop` | #true or #false | #true | config | property |
@@ -515,6 +517,117 @@ Written `audio-settings "<id>"`.
 | `loops` | a whole number | 8 | config | property |
 | `sample-rate` | a whole number | 44100 | config | property |
 | `caption-time` | a number | 2.5 | config | property |
+
+### `sound`
+
+Written `sound "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `style` | the id of a sound-style | "" | config | property |
+| `variants` | a whole number | 1 | config | property |
+| `loop` | a number | 0 | config | property |
+| `level` | a number | -14 | config | property |
+| `strike` | a list of a child node | (empty) | config | one `strike` child node per item |
+| `strike › delay` | a number | 0 | config | property |
+| `strike › gain` | a number | 1 | config | property |
+| `strike › vary` | a number | 0.3 | config | property |
+| `strike › material` | one of "metal", "wood", "stone", "glass", "bone", "ice", "cloth", "flesh", "dirt" or #null | #null | config | property, or argument 1 |
+| `strike › size` | a number | 1 | config | property |
+| `strike › pitch` | a number | 0 | config | property |
+| `strike › force` | a number | 1 | config | property |
+| `strike › damp` | a number | 1 | config | property |
+| `scatter` | a list of a child node | (empty) | config | one `scatter` child node per item |
+| `scatter › delay` | a number | 0 | config | property |
+| `scatter › gain` | a number | 1 | config | property |
+| `scatter › vary` | a number | 0.3 | config | property |
+| `scatter › material` | one of "metal", "wood", "stone", "glass", "bone", "ice", "cloth", "flesh", "dirt" or #null | #null | config | property, or argument 1 |
+| `scatter › count` | a whole number | 30 | config | property |
+| `scatter › over` | a number | 0.3 | config | property |
+| `scatter › size` | a number | 0.1 | config | property |
+| `scatter › spread` | a number | 0.5 | config | property |
+| `scatter › force` | a number | 0.5 | config | property |
+| `scatter › fall` | a number | 0.5 | config | property |
+| `scrape` | a list of a child node | (empty) | config | one `scrape` child node per item |
+| `scrape › delay` | a number | 0 | config | property |
+| `scrape › gain` | a number | 1 | config | property |
+| `scrape › vary` | a number | 0.3 | config | property |
+| `scrape › material` | one of "metal", "wood", "stone", "glass", "bone", "ice", "cloth", "flesh", "dirt" or #null | #null | config | property, or argument 1 |
+| `scrape › length` | a number | 1 | config | property |
+| `scrape › size` | a number | 0.4 | config | property |
+| `scrape › rate` | a number | 40 | config | property |
+| `scrape › peak` | a number | 110 | config | property |
+| `scrape › force` | a number | 0.5 | config | property |
+| `flow` | a list of a child node | (empty) | config | one `flow` child node per item |
+| `flow › delay` | a number | 0 | config | property |
+| `flow › gain` | a number | 1 | config | property |
+| `flow › vary` | a number | 0.3 | config | property |
+| `flow › length` | a number | 1 | config | property |
+| `flow › low` | a number | 200 | config | property |
+| `flow › high` | a number | 800 | config | property |
+| `flow › sway` | a number | 0.5 | config | property |
+| `flow › sway-rate` | a number | 0.3 | config | property |
+| `flow › attack` | a number | 0.05 | config | property |
+| `flow › decay` | a number | 0.3 | config | property |
+| `tone` | a list of a child node | (empty) | config | one `tone` child node per item |
+| `tone › delay` | a number | 0 | config | property |
+| `tone › gain` | a number | 1 | config | property |
+| `tone › vary` | a number | 0.3 | config | property |
+| `tone › wave` | one of "sine", "square", "triangle", "saw", "noise" | "sine" | config | property |
+| `tone › pitch` | a number | 440 | config | property |
+| `tone › slide` | a number | 0 | config | property |
+| `tone › attack` | a number | 0.01 | config | property |
+| `tone › hold` | a number | 0 | config | property |
+| `tone › decay` | a number | 0.2 | config | property |
+| `tone › cutoff` | a number | 0 | config | property |
+| `tone › vibrato` | a number | 0 | config | property |
+| `tone › vibrato-rate` | a number | 6 | config | property |
+| `tone › repeat` | a whole number | 1 | config | property |
+| `tone › gap` | a number | 0 | config | property |
+
+### `sound-style`
+
+Written `sound-style "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `brightness` | a number | 0.5 | config | property |
+| `roughness` | a number | 0.3 | config | property |
+| `ring` | a number | 1 | config | property |
+| `key` | text | "C" | config | property |
+| `scale` | one of "major", "minor", "dorian", "phrygian", "lydian", "mixolydian", "harmonic-minor", "minor-pentatonic", "major-pentatonic" | "major" | config | property |
+| `echo` | a number | 0.3 | config | property |
+
+### `tune`
+
+Written `tune "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `style` | the id of a sound-style | "" | config | property |
+| `tempo` | a number | 90 | config | property |
+| `beats` | a whole number | 4 | config | property |
+| `bars` | a whole number | 8 | config | property |
+| `chords` | text | "I" | config | property |
+| `level` | a number | -18 | config | property |
+| `layers` | a list of a child node | (empty) | config | one `layer` child node per item |
+| `layer › id` | text | "" | config | property, or argument 1 |
+| `layer › from` | the id of a intensity | "" | config | property |
+| `layer › instrument` | one of "pad", "pluck", "bass", "bell", "lead", "drone", "drum", "shaker" or #null | #null | config | property |
+| `layer › pattern` | text | "x" | config | property |
+| `layer › notes` | text | "chord" | config | property |
+| `layer › octave` | a whole number | 4 | config | property |
+| `layer › gain` | a number | 1 | config | property |
+| `layer › pan` | a number | 0 | config | property |
+
+### `intensity`
+
+Written `intensity "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `level` | a number | 0 | config | property |
+| `fade` | a number | 1 | config | property |
 
 ### `nav-settings`
 
@@ -1153,6 +1266,13 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `track` | text | "" | config | property |
 | `fade` | a number | -1 | config | property |
 
+### `intensity-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `intensity` | the id of a intensity | "" | config | property |
+| `fade` | a number | -1 | config | property |
+
 ### `nav-arrived`
 
 | Name | Type | Default | Kind | Written as |
@@ -1415,6 +1535,13 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
+| `fade` | a number | -1 | config | property |
+
+### `music-intensity`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `intensity` | the id of a intensity | "" | config | property, or argument 1 |
 | `fade` | a number | -1 | config | property |
 
 ### `nav-goal`

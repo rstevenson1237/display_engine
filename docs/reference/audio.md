@@ -4,7 +4,7 @@
 
 `import { … } from 'display-engine/audio';` Source: `packages/engine/src/audio/index.ts`.
 
-display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D positioning, music with crossfade, sounds from game events and captions (docs/design/E9-audio.md), and sounds rendered before a level starts, sources that move and loop, and echo by place (docs/design/E18-sound-playback.md).
+display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D positioning, music with crossfade, sounds from game events and captions (docs/design/E9-audio.md), and sounds rendered before a level starts, sources that move and loop, and echo by place (docs/design/E18-sound-playback.md), and sounds and layered music that the soundgen library generates (docs/design/E19-generated-sound.md).
 
 ## Functions
 
@@ -17,6 +17,7 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `echoAt`<br>`echoAt(world: World, point: Vector3): string \| null` | The echo at a point: the smallest zone that holds it, or null. A zone of size 0 0 0 is everywhere, and the largest. |
 | `echoRequest`<br>`echoRequest(id: string, echo: EchoSamples, rate: number): SoundRequest` | The request for an echo. A convolver takes only its context's own sample rate, so `rate` must be that. |
 | `layerLength`<br>`layerLength(layer: DataOf<{ wave: Field<"noise" \| "sine" \| "square" \| "triangle" \| "saw">; pitch: Field<number>; slide: Field<number>; delay: Field<number>; at…` | Seconds one play of a layer lasts, from its start to the end of its decay. |
+| `layersAt`<br>`layersAt(layers: readonly TuneLayer[], intensity: string \| null, levelOf: (id: string) => number): boolean[]` | Which layers play at an intensity: those with no `from`, and those whose `from` has a level at or below the current one. With no intensity at all, only layers with no `from` play. |
 | `layerSpan`<br>`layerSpan(layer: DataOf<{ wave: Field<"noise" \| "sine" \| "square" \| "triangle" \| "saw">; pitch: Field<number>; slide: Field<number>; delay: Field<number>; atta…` | Seconds a whole layer lasts, with its delay and repeats. |
 | `levelSounds`<br>`levelSounds(content: Content, registry: Registry, level: string): SoundNames` | The sounds a level's content names, and the levels it can lead to. An unknown level names none. |
 | `randomStream`<br>`randomStream(seed: number): () => number` | Mulberry32: a small seeded random stream, 0 to 1. |
@@ -26,7 +27,11 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `rms`<br>`rms(samples: ArrayLike<number>): number` | Root mean square of samples: 0 for silence. |
 | `samplesHash`<br>`samplesHash(samples: Float32Array<ArrayBufferLike>): string` | A short stable hash of samples, for tests: FNV-1a over the samples rounded to 16 bits. |
 | `seedOf`<br>`seedOf(text: string): number` | FNV-1a of a string: the seed of a cue's noise. |
-| `soundKey`<br>`soundKey(r: SoundRequest): string` | The key of a request: the same samples always have the same key, and an edited record has another. |
+| `soundKey`<br>`soundKey(r: SoundRequest): string` | The key of a request: the same samples always have the same key, and an edited record has another. Generated sounds and tunes have the library's own key, after their type. Throws when the library refuses the request. |
+| `soundRequests`<br>`soundRequests(id: string, sound: DataOf<Schema>, style: StyleSpec, rate: number): SoundRequest[]` | The requests for every variant of a `sound` record, in order. |
+| `soundSpec`<br>`soundSpec(record: DataOf<Schema>): SoundSpec` | The library's spec for a `sound` record: its blocks grouped by kind, each group in file order. |
+| `tuneRequest`<br>`tuneRequest(id: string, tune: DataOf<Schema>, style: StyleSpec, rate: number): SoundRequest` | The request for a `tune` record. |
+| `tuneSpec`<br>`tuneSpec(record: DataOf<Schema>): TuneSpec` | The library's spec for a `tune` record. |
 | `variation`<br>`variation(random: () => number, pitch: number, volume: number): { rate: number; gain: number; }` | One play's playback rate and gain, from fractions `pitch` and `volume` and a random number source. |
 
 ## Classes
@@ -34,6 +39,7 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | Name | What it is |
 |---|---|
 | `SoundBank` |  |
+| `VariantPicker` | Picks which variant of a sound plays next: any but the one before, when there is more than one. |
 | `VoicePool` | The voices playing now, oldest first. |
 
 ## Values
@@ -44,20 +50,28 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `audioContent`<br>`audioContent: Plugin` | The audio kinds and simulation parts, for `content.config.ts` and Node tests. `audioPlugin()` brings the same. |
 | `AudioSettingsKind`<br>`AudioSettingsKind: Kind<{ voices: Field<number>; loops: Field<number>; sampleRate: Field<number>; captionTime: Field<number>; }>` | The module's own numbers. The plugin reads the record `default`. |
 | `audioSim`<br>`audioSim: { components: (Component<{ event: Field<string>; cue: Field<string>; }> \| Component<{ on: Field<DataOf<{ event: Field<string>; cue: Field<string>; fi…` | The simulation parts alone: the components, the actions and the events. |
+| `BLOCK_KINDS`<br>`BLOCK_KINDS: ("strike" \| "scatter" \| "scrape" \| "flow" \| "tone")[]` | The kinds of block a sound is made of, in the order the engine passes them. |
 | `BUSES`<br>`BUSES: readonly ["master", "effects", "music", "interface"]` |  |
 | `CUE_BUSES`<br>`CUE_BUSES: readonly ["effects", "music", "interface"]` | The buses a cue can play on. `master` is above them all and has no cues of its own. |
-| `CueKind`<br>`CueKind: Kind<{ bus: Field<"effects" \| "music" \| "interface">; volume: Field<number>; spatial: Field<boolean>; near: Field<number>; far: Field<number>; voices:…` | A sound: generated layers, the bus it plays on, how it varies and how many may play at once. |
+| `CueKind`<br>`CueKind: Kind<{ bus: Field<"effects" \| "music" \| "interface">; volume: Field<number>; spatial: Field<boolean>; near: Field<number>; far: Field<number>; voices:…` | A sound: generated layers or a `sound` record, the bus it plays on, how it varies and how many may play at once. |
+| `DEFAULT_STYLE`<br>`DEFAULT_STYLE: "default"` | The style records name when they name none. |
 | `EchoKind`<br>`EchoKind: Kind<{ seconds: Field<number>; delay: Field<number>; level: Field<number>; cutoff: Field<number>; fade: Field<number>; }>` | An echo for a place (E18 design note 2): what an `echo-zone` names. It is generated from these numbers, as cues are. |
 | `EchoZone`<br>`EchoZone: Component<{ echo: Field<string>; size: Field<Vector3>; }>` | A place with an echo: while the listener is inside, effects sound with the `echo` record. The box stands on the entity's origin and turns with it, as a shape does; a size of 0 0 0 is everywhere. The smallest zone around the listener wins. |
-| `MusicKind`<br>`MusicKind: Kind<{ cue: Field<string>; file: Field<string>; volume: Field<number>; loop: Field<boolean>; fade: Field<number>; }>` | A music track: a generated cue looped, or a file under the asset base. |
+| `IntensityKind`<br>`IntensityKind: Kind<{ level: Field<number>; fade: Field<number>; }>` | How tense the game is. A tune's layer plays while its `from` is an intensity at or below the current one, by `level`. |
+| `IntensityRequested`<br>`IntensityRequested: EventType<{ intensity: Field<string>; fade: Field<number>; }>` | A rule or a system says how tense the game is now (E19): music brings its layers in or out. `fade` below 0: the intensity's own. |
+| `MusicIntensity`<br>`MusicIntensity: Action` |  |
+| `MusicKind`<br>`MusicKind: Kind<{ cue: Field<string>; tune: Field<string>; file: Field<string>; volume: Field<number>; loop: Field<boolean>; fade: Field<number>; }>` | A music track: a generated tune (E19), a generated cue looped, or a file under the asset base. |
 | `MusicRequested`<br>`MusicRequested: EventType<{ track: Field<string>; fade: Field<number>; }>` | A rule or a system asks for a music track; an empty track fades the music out. `fade` below 0: the track's own. |
 | `PlayMusic`<br>`PlayMusic: Action` |  |
 | `PlaySound`<br>`PlaySound: Action` |  |
+| `SoundKind`<br>`SoundKind: Kind<Schema>` | A generated sound: blocks that play together, and how many variants of it there are. A cue plays it. |
 | `SoundOn`<br>`SoundOn: Component<{ event: Field<string>; cue: Field<string>; }>` | Plays `cue` when an event named `event` names this entity in any of its entity fields. |
 | `SoundRequested`<br>`SoundRequested: EventType<{ cue: Field<string>; entity: Field<number>; }>` | A rule or a system asks for a cue, placed at `entity` when it is spatial and the entity is alive. |
 | `Sounds`<br>`Sounds: Component<{ on: Field<DataOf<{ event: Field<string>; cue: Field<string>; field: Field<string>; at: Field<string>; }>[]>; loop: Field<string[]>; }>` | An entity's sounds (E18 design note 2). Each `on` plays its cue when an event named `event` names this entity, in its entity field `field` (any entity field when empty), at the entity or at the event's point field `at` when set. Each `loop` cue plays over and over while the entity lives, wherever it goes. A place with a sound is an entity with this and no drawing. |
+| `SoundStyleKind`<br>`SoundStyleKind: Kind<Schema>` | Settings shared by a game's sounds. The record `default` holds for every sound and tune that names no other. |
 | `StopMusic`<br>`StopMusic: Action` | Fades the music out over `fade` seconds (below 0: the playing track's own). |
 | `SYNTH_VERSION`<br>`SYNTH_VERSION: 1` | Bump it when the same cue would render to other samples: it is part of every rendered sound's key. |
+| `TuneKind`<br>`TuneKind: Kind<Schema>` | A generated piece of music: layers that play in step. A music track plays it. |
 | `WAVES`<br>`WAVES: readonly ["sine", "square", "triangle", "saw", "noise"]` |  |
 
 ## Interfaces
@@ -71,6 +85,7 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `BankStats` | How sounds were rendered so far, for checks. |
 | `LoopCandidate` | A looping source in earshot. `playing` says whether it holds a voice now. |
 | `SoundNames` |  |
+| `TuneLayer` | What the player needs of a tune's layer: its name, the intensity it joins at (empty: always) and its side. |
 | `Voice` | A voice that is playing: its cue, when it started (a counter) and whatever the player needs to stop it. |
 
 ## Types
@@ -82,6 +97,8 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `CueSamples` | What a cue renders from: its other fields only say how it plays. |
 | `EchoRecord` |  |
 | `EchoSamples` | What an echo renders from: its other fields only say how it is mixed. |
-| `SoundRequest` | A sound to render: a cue to one channel, or an echo's impulse response to two. Plain data, so a worker can take it. |
+| `SoundRecord` |  |
+| `SoundRequest` | A sound to render: a cue or a variant of a generated sound to one channel, an echo's impulse response to two, a tune to one for each layer. Plain data, so a worker can take it. |
 | `SynthLayer` |  |
+| `TuneRecord` |  |
 | `Wave` |  |

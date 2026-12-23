@@ -1,7 +1,11 @@
-// Rendering a sound from its record (docs/design/E18-sound-playback.md section 3): the one call that a worker, the page
+// Rendering a sound from its record (docs/design/E18-sound-playback.md section 3, docs/design/E19-generated-sound.md): the one call that a worker, the page
 // and the tests share. Samples depend only on the request, and so does its key.
 
+import {
+  renderSound as makeSound, renderTune, soundKey as librarySoundKey, tuneKey, type SoundSpec, type StyleSpec, type TuneSpec,
+} from 'soundgen';
 import { canonicalJson, fnv64, type DataOf } from '../core/index.ts';
+import { soundSpec, tuneSpec, type SoundRecord, type TuneRecord } from './generated.ts';
 import { type EchoKind } from './kinds.ts';
 import { randomStream, renderCue, seedOf, SYNTH_VERSION, type CueSamples } from './synth.ts';
 
@@ -9,10 +13,15 @@ export type EchoRecord = DataOf<typeof EchoKind.schema>;
 /** What an echo renders from: its other fields only say how it is mixed. */
 export type EchoSamples = Pick<EchoRecord, 'seconds' | 'delay' | 'cutoff'>;
 
-/** A sound to render: a cue to one channel, or an echo's impulse response to two. Plain data, so a worker can take it. */
+/**
+ * A sound to render: a cue or a variant of a generated sound to one channel, an echo's impulse response to two, a tune to one
+ * for each layer. Plain data, so a worker can take it.
+ */
 export type SoundRequest =
   | { type: 'cue'; id: string; rate: number; data: CueSamples }
-  | { type: 'echo'; id: string; rate: number; data: EchoSamples };
+  | { type: 'echo'; id: string; rate: number; data: EchoSamples }
+  | { type: 'sound'; id: string; rate: number; data: SoundSpec; style: StyleSpec; variant: number }
+  | { type: 'tune'; id: string; rate: number; data: TuneSpec; style: StyleSpec };
 
 /** The request for a cue: only the fields its samples depend on. */
 export function cueRequest(id: string, cue: CueSamples, rate: number): SoundRequest {
@@ -24,13 +33,29 @@ export function echoRequest(id: string, echo: EchoSamples, rate: number): SoundR
   return { type: 'echo', id, rate, data: { seconds: echo.seconds, delay: echo.delay, cutoff: echo.cutoff } };
 }
 
-/** The key of a request: the same samples always have the same key, and an edited record has another. */
+/** The requests for every variant of a `sound` record, in order. */
+export function soundRequests(id: string, sound: SoundRecord, style: StyleSpec, rate: number): SoundRequest[] {
+  const data = soundSpec(sound);
+  return Array.from({ length: Math.max(1, data.variants ?? 1) }, (_, variant) => ({ type: 'sound', id, rate, data, style, variant }));
+}
+
+/** The request for a `tune` record. */
+export function tuneRequest(id: string, tune: TuneRecord, style: StyleSpec, rate: number): SoundRequest {
+  return { type: 'tune', id, rate, data: tuneSpec(tune), style };
+}
+
+/**
+ * The key of a request: the same samples always have the same key, and an edited record has another. Generated sounds and
+ * tunes have the library's own key, after their type. Throws when the library refuses the request.
+ */
 export function soundKey(r: SoundRequest): string {
+  if (r.type === 'sound') return `sound-${librarySoundKey(r.data, r.style, { seed: seedOf(r.id), variant: r.variant, rate: r.rate })}`;
+  if (r.type === 'tune') return `tune-${tuneKey(r.data, r.style, { seed: seedOf(r.id), rate: r.rate })}`;
   return `${r.type}-${fnv64(canonicalJson([SYNTH_VERSION, r.type, r.id, r.rate, r.data]))}`;
 }
 
 /** How many channels a request renders. */
-export const channelsOf = (r: SoundRequest): number => (r.type === 'echo' ? 2 : 1);
+export const channelsOf = (r: SoundRequest): number => (r.type === 'echo' ? 2 : r.type === 'tune' ? r.data.layers.length : 1);
 
 /** Natural log of 1000: a fade by 60 dB. */
 const FADE_60DB = 6.907755;
@@ -58,5 +83,16 @@ export function renderEcho(id: string, echo: EchoSamples, rate: number): Float32
 
 /** Renders a request's samples, one channel after the other. */
 export function renderSound(r: SoundRequest): Float32Array<ArrayBuffer> {
-  return r.type === 'echo' ? renderEcho(r.id, r.data, r.rate) : renderCue(r.id, r.data, r.rate);
+  switch (r.type) {
+    case 'cue': return renderCue(r.id, r.data, r.rate);
+    case 'echo': return renderEcho(r.id, r.data, r.rate);
+    case 'sound': return makeSound(r.data, r.style, { seed: seedOf(r.id), variant: r.variant, rate: r.rate }).samples;
+    case 'tune': {
+      const { layers } = renderTune(r.data, r.style, { seed: seedOf(r.id), rate: r.rate });
+      const length = layers[0]!.samples.length;
+      const out = new Float32Array(length * layers.length);
+      layers.forEach((l, i) => out.set(l.samples, i * length));
+      return out;
+    }
+  }
 }

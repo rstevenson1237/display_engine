@@ -39,7 +39,7 @@ display-engine/nav: grid pathfinding with A*, flow fields, moving obstacles and 
 | `NAV_COMPONENTS`<br>`NAV_COMPONENTS: (Component<{ size: Field<Vector3>; cell: Field<number>; cellHeight: Field<number>; radius: Field<number>; climb: Field<number>; height: Field<n…` |  |
 | `NAV_EVENTS`<br>`NAV_EVENTS: EventType<{ entity: Field<number>; }>[]` |  |
 | `NAV_KINDS`<br>`NAV_KINDS: Kind<{ plansPerTick: Field<number>; flowFields: Field<number>; }>[]` |  |
-| `NavAgent`<br>`NavAgent: Component<{ speed: Field<number>; radius: Field<number>; mode: Field<"path" \| "flow" \| "mesh">; arrive: Field<number>; accel: Field<number>; goal: Fi…` | Something that walks to a goal. Set goals with `setGoal`, never by writing `goal` alone. |
+| `NavAgent`<br>`NavAgent: Component<{ speed: Field<number>; radius: Field<number>; mode: Field<"flow" \| "path" \| "mesh">; arrive: Field<number>; accel: Field<number>; goal: Fi…` | Something that walks to a goal. Set goals with `setGoal`, never by writing `goal` alone. |
 | `NavArrived`<br>`NavArrived: EventType<{ entity: Field<number>; }>` | An agent stopped at its goal. |
 | `navBakeSystem`<br>`navBakeSystem: System` |  |
 | `navContent`<br>`navContent: Plugin` | The nav kinds, components and events with no Recast, for content configs. `navPlugin()` is the whole module. |

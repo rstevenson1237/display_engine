@@ -45,7 +45,7 @@ export class SoundBank<B> {
     if (held !== undefined) return held;
     this.#late.push(request.id);
     this.#wanted.add(key);
-    return this.#hold(key, request, renderSound(request));
+    return this.#hold(key, request, this.#render(request));
   }
 
   /** Renders every sound that is not held, or reads it from the cache. Never fails: at worst the page renders one. */
@@ -97,7 +97,18 @@ export class SoundBank<B> {
       this.#counts.failed += 1;
       warn('audio:worker', `audio: ${request.type} "${request.id}" did not render in a worker, so the page renders it:`
         + ` ${err instanceof Error ? err.message : String(err)}`);
-      this.#arrive(key, request, renderSound(request));
+      this.#arrive(key, request, this.#render(request));
+    }
+  }
+
+  /** Renders on the page. A request that cannot be made becomes silence, and one warning names it. */
+  #render(request: SoundRequest): Float32Array<ArrayBuffer> {
+    try {
+      return renderSound(request);
+    } catch (err) {
+      this.#options.warn(`audio:${request.type}:${request.id}`, `audio: ${request.type} "${request.id}" cannot be made, so it is`
+        + ` silent: ${err instanceof Error ? err.message : String(err)}`);
+      return new Float32Array(channelsOf(request));
     }
   }
 

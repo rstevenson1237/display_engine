@@ -12,11 +12,11 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/artgen](artgen.md) | 22 | display-engine/artgen: the bridge to artgen's exported packs and models (docs/design/E3-render-and-art.md 8), and models generated from art… |
 | [display-engine/artgen/node](artgen-node.md) | 6 | art:sync in Node (docs/design/E3-render-and-art.md section 8.2): run artgen's export when the game has artgen's committed install, read the… |
 | [display-engine/assets](assets.md) | 10 | display-engine/assets: loading, holder counts, level groups and placeholders (docs/design/E3-render-and-art.md 7). |
-| [display-engine/audio](audio.md) | 55 | display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D p… |
+| [display-engine/audio](audio.md) | 72 | display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D p… |
 | [display-engine/content](content.md) | 73 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
 | [display-engine/content/node](content-node.md) | 15 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
 | [display-engine/content/vite](content-vite.md) | 3 | The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In developme… |
-| [display-engine/core](core.md) | 114 | The core module: entities, components, systems, the fixed-tick loop, events, commands, seeded random numbers, resources, plugins, and snaps… |
+| [display-engine/core](core.md) | 115 | The core module: entities, components, systems, the fixed-tick loop, events, commands, seeded random numbers, resources, plugins, and snaps… |
 | [display-engine/debug](debug.md) | 13 | The debug tools (docs/design/E15-save-load-replay.md section 4.4): the replay panel, which shows the recording, downloads it as a replay bu… |
 | [display-engine/effects](effects.md) | 12 | display-engine/effects: shader particles and artgen effect sprites, played at entity anchors when the sim asks (docs/design/E16-effects-and… |
 | [display-engine/effects/sim](effects-sim.md) | 6 | The simulation half of effects (docs/design/E16-effects-and-performance.md section 2): records that say what an effect looks like, the comp… |

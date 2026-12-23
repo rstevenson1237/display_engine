@@ -7,7 +7,7 @@ export {
   t, Field, defineComponent, defineEvent, defineCommand, defineResource, defineKind, defineLevelBlock, defineGenerator, kebab, createData, cloneData,
   saveData, loadData,
   type FieldKind, type FieldInfo, type FieldValue, type Schema, type DataOf, type SaveValue, type FileData, type Component,
-  type ComponentInit, type ComponentOptions, type VersionOptions, type Migration, type EventType, type CommandType, type Resource, type Kind, type LevelBlock, type Generator, type GeneratorRun, type GenerateContext,
+  type ComponentInit, type ComponentOptions, type VersionOptions, type Migration, type EventType, type CommandType, type Resource, type Kind, type KindOptions, type LevelBlock, type Generator, type GeneratorRun, type GenerateContext,
 } from './schema.ts';
 export { indexOf, generationOf, makeId, MAX_ENTITIES, type Entity } from './entity.ts';
 export { World, Query, type Hook, type SpawnPart, type Instantiator } from './world.ts';

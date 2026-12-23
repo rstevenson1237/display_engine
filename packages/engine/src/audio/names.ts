@@ -1,4 +1,4 @@
-// Which sounds a level needs (docs/design/E18-sound-playback.md decision 1): every cue and echo its content names, found
+// Which sounds a level needs (docs/design/E18-sound-playback.md decision 1): every cue, tune and echo its content names, found
 // by following reference fields from the level through the records they point to. It knows no kit: a new kind that names
 // a cue in a `t.ref('cue')` field is followed like the engine's own.
 
@@ -10,6 +10,7 @@ import {
 export interface SoundNames {
   readonly cues: ReadonlySet<string>;
   readonly echoes: ReadonlySet<string>;
+  readonly tunes: ReadonlySet<string>;
   /** Levels that a rule can move to from here. Their sounds are not in the sets above. */
   readonly next: ReadonlySet<string>;
 }
@@ -40,6 +41,7 @@ function listedKinds(registry: Registry): string[] {
 export function levelSounds(content: Content, registry: Registry, level: string): SoundNames {
   const cues = new Set<string>();
   const echoes = new Set<string>();
+  const tunes = new Set<string>();
   const next = new Set<string>();
   const seen = new Set<string>();
   const components = new Map(registry.components.map((c) => [c.name, c.schema]));
@@ -54,6 +56,7 @@ export function levelSounds(content: Content, registry: Registry, level: string)
     if (record === undefined || schema === undefined) return;
     if (kind === 'cue') cues.add(id);
     if (kind === 'echo') echoes.add(id);
+    if (kind === 'tune') tunes.add(id);
     visitData(schema, record as Data, true);
   };
   const visitField = (field: Field<unknown>, value: unknown, defaults: boolean): void => {
@@ -114,5 +117,5 @@ export function levelSounds(content: Content, registry: Registry, level: string)
     // Any level may use these records. One that does not only has a few more sounds ready.
     for (const kind of listedKinds(registry)) for (const id of content.ids(kind)) follow(kind, id);
   }
-  return { cues, echoes, next };
+  return { cues, echoes, tunes, next };
 }

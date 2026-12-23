@@ -11,6 +11,7 @@ travel with the game. This list grows as phases add libraries; the phase that ad
 | [artgen-runtime](https://github.com/rstevenson1237/image_tools) | 1.6.0 | MIT | Loading artgen packs and models (the `artgen` module from E3; the smoke example now) | © rstevenson1237 |
 | [artgen-mapgen](https://github.com/rstevenson1237/image_tools) | 0.15.0 | MIT | Dungeon layouts (the `dungeon` generator from E7), with its dependencies artgen-primitives and artgen-workflow 0.16.0 | © rstevenson1237 |
 | [artgen-generate](https://github.com/rstevenson1237/image_tools) | 0.16.0 | MIT | Generating artgen recipes at load time (E7's artgen part: `bake="load"` models) | © rstevenson1237 |
+| [soundgen](https://github.com/rstevenson1237/image_tools) | 0.1.0 | MIT | Making sounds and tunes (the `audio` module from E19) | © rstevenson1237 |
 | [recast-navigation](https://github.com/isaac-mason/recast-navigation-js) | 0.44.0 | MIT, and zlib for the Recast and Detour code it compiles | Navigation meshes (the `nav` module from E10), with @recast-navigation/core, generators and wasm | © 2025 Isaac Mason; Recast and Detour © 2009 Mikko Mononen |
 
 ## Planned, not yet installed
@@ -56,9 +57,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### artgen-runtime, artgen-mapgen, artgen-generate
+### artgen-runtime, artgen-mapgen, artgen-generate, soundgen
 
-Each artgen package declares the MIT licence in its package file. Their release ships no separate licence text; the MIT text
+Each of these packages declares the MIT licence in its package file. Their release ships no separate licence text; the MIT text
 in this repository's `LICENSE` applies, with the copyright of the image_tools author.
 
 ### recast-navigation

@@ -36,6 +36,10 @@ interface TestHook {
   recording?(): { tick: number; hash: string; records: unknown };
   /** Replays this page's recording in a fresh sim in the page and returns that sim's hash at the same tick. */
   replay?(): Promise<string>;
+  /** Plays a cue, starts or ends the music, and reads the music bus's meter, for the sound checks (E19). */
+  play?(cue: string): boolean;
+  music?(track: string | null, fade: number): void;
+  meter?(): number;
   warnings?: string[];
 }
 const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [] };
@@ -237,6 +241,9 @@ async function start(): Promise<void> {
     report(engine);
   };
   Object.assign(hook, saveCheckHooks(engine, saves, panel));
+  hook.play = (cue) => audio.play(cue);
+  hook.music = (track, fade) => audio.music(track, fade);
+  hook.meter = () => audio.level('music');
   hook.recording = () => ({ tick: engine.world.tick, hash: engine.sim.hash(), records: engine.sim.recording() });
   hook.replay = () => replayHash(engine.sim.recording(), engine.world.tick);
   if (import.meta.hot) {

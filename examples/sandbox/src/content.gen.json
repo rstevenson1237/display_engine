@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "6e236f1d6d56d57d",
+  "hash": "d40401ce08675ef9",
   "kinds": {
     "action": {
       "back": {
@@ -217,6 +217,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -244,6 +245,7 @@
         "caption": "caption-buzz",
         "far": 14,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -276,6 +278,7 @@
         "caption": "caption-chime",
         "far": 25,
         "near": 2,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -305,6 +308,7 @@
         "caption": "",
         "far": 16,
         "near": 1.5,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -327,6 +331,7 @@
         "caption": "",
         "far": 60,
         "near": 2,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -358,6 +363,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -389,6 +395,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -429,6 +436,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -451,6 +459,7 @@
         "caption": "caption-land",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -481,6 +490,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -503,6 +513,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -533,6 +544,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -555,6 +567,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -583,6 +596,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -605,6 +619,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -761,6 +776,20 @@
         "active": true,
         "blocks": false,
         "pointerLock": true
+      }
+    },
+    "intensity": {
+      "calm": {
+        "fade": 4,
+        "level": 0
+      },
+      "explore": {
+        "fade": 3,
+        "level": 1
+      },
+      "fight": {
+        "fade": 0.6,
+        "level": 2
       }
     },
     "isometric-camera": {
@@ -2747,6 +2776,7 @@
         "fade": 1.5,
         "file": "",
         "loop": true,
+        "tune": "",
         "volume": 0.6
       }
     },

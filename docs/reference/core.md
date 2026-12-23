@@ -20,7 +20,7 @@ The core module: entities, components, systems, the fixed-tick loop, events, com
 | `defineComponent`<br>`defineComponent<S extends Schema>(name: string, schema: S, options?: ComponentOptions): Component<S>` | Defines a component. Its KDL node name is its name in kebab case: `CharacterBody` is `character-body`. |
 | `defineEvent`<br>`defineEvent<S extends Schema>(name: string, schema: S): EventType<S>` | Defines an event type. |
 | `defineGenerator`<br>`defineGenerator<S extends Schema, R = unknown>(name: string, schema: S, options?: { args?: string[]; } & GeneratorRun<S, R>): Generator<S, R>` | Registers a generator: `defineGenerator('dungeon', { seed: t.maybe(t.int()), rooms: t.int(8) }, { generate, place })`. A `seed` setting, when the level writes one, fixes the request's seed (E7 design note decision 5). |
-| `defineKind`<br>`defineKind<S extends Schema>(name: string, schema: S, options?: { args?: string[]; }): Kind<S>` | Defines a content kind: `defineKind('cue', { bus: t.oneOf('effects', 'music') })`. |
+| `defineKind`<br>`defineKind<S extends Schema>(name: string, schema: S, options?: KindOptions<S>): Kind<S>` | Defines a content kind: `defineKind('cue', { bus: t.oneOf('effects', 'music') })`. |
 | `defineLevelBlock`<br>`defineLevelBlock<S extends Schema>(name: string, schema: S, options?: { args?: string[]; }): LevelBlock<S>` | Defines a level settings block: `defineLevelBlock('environment', { fog: t.struct({...}) })`. |
 | `defineResource`<br>`defineResource<S extends Schema>(name: string, schema: S, options?: VersionOptions \| undefined): Resource<DataOf<S>>` | Defines a resource. Give a schema for game state, which is saved: `defineResource('Score', { kills: t.int() })`. Give a function for a value rebuilt at start-up and not saved, such as a cache. |
 | `defineSystem`<br>`defineSystem(system: System): System` | Defines a system. |
@@ -107,6 +107,7 @@ The core module: entities, components, systems, the fixed-tick loop, events, com
 | `GeneratorRun` | What runs a generator (E7). A generator with none of these is only a settings schema. |
 | `HeadlessGame` | A game without a page, as each game example's `src/headless.ts` exports it (`HEADLESS`): what the session tool and the replay checks build sims from. |
 | `Kind` | A content kind: named records in KDL files. E2 reads and checks them. |
+| `KindOptions` |  |
 | `LevelBlock` | A settings block in a level file, such as `environment`. At most one of each per level. |
 | `MigrationNotes` | What migration did, in a form the page can log. |
 | `Plugin` | A bundle of components, events, commands, resources, content kinds, actions and systems. |

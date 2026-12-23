@@ -127,6 +127,16 @@ follows the entity. `echo-zone "<echo>" { size … }` on an entity makes a place
 starter layer has the echoes `room`, `hall` and `cave`. `audio.sides(bus)` reads left and right. The sandbox's `sounds`
 level shows all of it.
 
+From E19 (docs/design/E19-generated-sound.md). `sound`, `tune` and `sound-style` records are made by the `soundgen` library,
+and their fields are built from its `FIELDS`. A cue plays one with `sound="<id>"` in place of `synth` layers; music plays one
+with `tune="<id>"`. `variants=6` on a `sound` makes six versions, and no version plays twice running. The library checks
+each record in `content:check` (`E-VALUE`). A tune's layer with `from="<intensity>"` plays while the current intensity is
+at or above that one's `level`; the `music-intensity "<id>"` rule action or `audio.intensity(id)` changes it, and it holds
+across levels, so set it where a level starts its music. The starter layer has `calm`, `explore` and `fight`. Checks read
+`audio.stats().tune` and `.intensity`. A kind may have a `check` of its own: the third argument of `defineKind`. The arena
+shows all of it. You cannot hear: check with `checkSound` and `checkTune`, never say that a sound is good, and leave that to
+Robert.
+
 ## Navigation and AI
 
 From E10 (docs/design/E10-navigation-and-ai.md). Content configs list `navContent` (`display-engine/nav`) and
@@ -248,7 +258,7 @@ artgen updates (docs/artgen-updates.md): nothing picks up a new artgen release. 
 the starter skill. Move all of them, `MAPGEN_VERSION`, NOTICES.md and the artgen findings together, then release a new engine version
 whose CHANGELOG names the artgen version, so games can move their tools and libraries in one step. The engine is on
 artgen 0.16.0; docs/findings/artgen-v0.16.0.md says what that release holds. It is the first with `soundgen` (sound
-effects and music from plain data), which nothing here installs or calls until E19.
+effects and music from plain data), which the audio module calls from E19: move its URL with the others.
 
 ## Add a browser check
 

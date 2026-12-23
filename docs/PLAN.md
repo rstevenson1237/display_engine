@@ -648,7 +648,7 @@ any time after E3. Until then the examples use greybox shapes and the billboard-
 ### E19. Play generated sound and music (M)
 
 - **Needs:** the `soundgen` release. Its contract is Part D of [the handoff](handoff/image_tools-soundgen-S1-S3.md).
-  *Released 2026-12-23* as `soundgen` 0.1.0 with `artgen-v0.16.0`; see [the audit](findings/artgen-v0.16.0.md).
+  *Designed 2026-12-23* in [the E19 design](design/E19-generated-sound.md). *Released 2026-12-23* as `soundgen` 0.1.0 with `artgen-v0.16.0`; see [the audit](findings/artgen-v0.16.0.md).
 - **Builds:** the `sound`, `sound-style` and `tune` kinds, their worker job, `sound=` on a cue, variants that never repeat
   twice running, and music whose layers fade by an intensity that level rules set. Existing `synth` cues keep working.
 - **Accept:** a test finds no difference between the KDL fields and the library's `FIELDS`. A game event raises the music's
