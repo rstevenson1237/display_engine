@@ -97,7 +97,7 @@ display-engine/procgen: generation at load time for the page (docs/design/E7-gen
 | `StorageLike` |  |
 | `TerrainMapResult` | A terrain map's result: E7 terrain on a square of the map's longer side, and its tile grid on the same square. |
 | `TerrainResult` | What the terrain generator makes. `heights` has `(cells + 1)²` values, along x then z; the lowest is 0. |
-| `WorkerLike` | The part of `Worker` the pool uses, so tests can pass a fake. |
+| `WorkerLike` | The part of `Worker` the pool uses. A browser `Worker` is one, and tests can pass a fake. |
 
 ## Types
 

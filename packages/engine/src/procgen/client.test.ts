@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import { type ArtgenOptions } from '../artgen/index.ts';
+import { type AudioOptions } from '../audio/index.ts';
 import { GenCache, type CacheLike, type StorageLike } from './cache.ts';
 import { WorkerPool, type GenJob, type GenReply, type WorkerLike } from './pool.ts';
+import { type ProcgenOptions } from './plugin.ts';
 import { serveGenerators } from './serve.ts';
 import { decodeResult, ENGINE_GENERATORS, type TerrainResult } from './gen/index.ts';
 
@@ -28,6 +31,13 @@ const job = (key: string, generator = 'terrain', settings: Record<string, unknow
   ({ key, generator, settings: settings as never, seed: 1 });
 
 describe('the worker pool', () => {
+  // `npm run check` is what fails if this breaks.
+  it('takes a browser Worker with no cast, in every plugin that has a `worker` option', () => {
+    expectTypeOf<() => Worker>().toExtend<NonNullable<ProcgenOptions['worker']>>();
+    expectTypeOf<() => Worker>().toExtend<NonNullable<AudioOptions['worker']>>();
+    expectTypeOf<() => Worker>().toExtend<NonNullable<ArtgenOptions['worker']>>();
+  });
+
   it('runs no more jobs at once than it has workers, and shares identical keys', async () => {
     FakeWorker.all = [];
     const pool = new WorkerPool(() => new FakeWorker(), 2);

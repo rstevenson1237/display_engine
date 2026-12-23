@@ -46,11 +46,18 @@ export type GenReply =
 /** A job's answer. */
 export interface GenOutput { bytes: ArrayBuffer; ms: number; warnings?: string[] }
 
-/** The part of `Worker` the pool uses, so tests can pass a fake. */
+/**
+ * A handler that reads only the part `E` of its event. It is written as a method because TypeScript compares a method's
+ * parameters loosely: a browser `Worker`'s handlers take a whole `MessageEvent` or `ErrorEvent`, and as a plain function
+ * type this would reject them.
+ */
+type Handler<E> = { handle(event: E): void }['handle'];
+
+/** The part of `Worker` the pool uses. A browser `Worker` is one, and tests can pass a fake. */
 export interface WorkerLike {
   postMessage(message: GenJob): void;
-  onmessage: ((event: { data: GenReply }) => void) | null;
-  onerror: ((event: { message?: string }) => void) | null;
+  onmessage: Handler<{ data: GenReply }> | null;
+  onerror: Handler<{ message?: string }> | null;
   terminate(): void;
 }
 
