@@ -115,7 +115,8 @@ Nothing in kind. Two details were settled while building:
 
 ## 8. What was not done
 
-- **No sound is approved.** The arena's eight sounds and its tune wait for Robert, and `content:check` says so.
+Robert approved the arena's eight sounds and its tune on 2026-12-23, after the phase was merged. Still not done:
+
 - Cues made of `synth` layers and echoes are not on the page.
 - A sound plays without its cue's volume, distance or echo. How loud it is among the others is judged in the game.
 - There are no keyboard shortcuts beyond moving between buttons.

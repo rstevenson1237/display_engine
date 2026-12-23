@@ -1,0 +1,416 @@
+{
+  "format": 1,
+  "sound": {
+    "bell-toll": {
+      "approved": {
+        "key": "sound-002de983c85e6971",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "variants": 6,
+          "loop": 0,
+          "level": -16,
+          "blocks": [
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "material": "metal",
+              "size": 1,
+              "pitch": 330,
+              "force": 0.6,
+              "damp": 3
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1
+        }
+      }
+    },
+    "heavy-whoosh": {
+      "approved": {
+        "key": "sound-4f2640dae3251dc3",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "variants": 6,
+          "loop": 0,
+          "level": -20,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 0.4,
+              "low": 200,
+              "high": 1100,
+              "sway": 0.8,
+              "sway-rate": 2,
+              "attack": 0.16,
+              "decay": 0.2
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1
+        }
+      }
+    },
+    "huge-whoosh": {
+      "approved": {
+        "key": "sound-85a22513e39818a9",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "variants": 4,
+          "loop": 0,
+          "level": -18,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 0.6,
+              "low": 90,
+              "high": 600,
+              "sway": 0.7,
+              "sway-rate": 1.5,
+              "attack": 0.25,
+              "decay": 0.3
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1
+        }
+      }
+    },
+    "punch": {
+      "approved": {
+        "key": "sound-8d97625de1e55de5",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "variants": 6,
+          "loop": 0,
+          "level": -17,
+          "blocks": [
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "material": "flesh",
+              "size": 1,
+              "pitch": 0,
+              "force": 1.5,
+              "damp": 1
+            },
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 0.3,
+              "vary": 0.3,
+              "material": "cloth",
+              "size": 1,
+              "pitch": 0,
+              "force": 1,
+              "damp": 1
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1
+        }
+      }
+    },
+    "sword-hit": {
+      "approved": {
+        "key": "sound-b4c1b4025d8f438b",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "variants": 6,
+          "loop": 0,
+          "level": -14,
+          "blocks": [
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "material": "metal",
+              "size": 1,
+              "pitch": 620,
+              "force": 1,
+              "damp": 0.75
+            },
+            {
+              "kind": "strike",
+              "delay": 0.004,
+              "gain": 0.6,
+              "vary": 0.3,
+              "material": "metal",
+              "size": 1,
+              "pitch": 1130,
+              "force": 1,
+              "damp": 0.5
+            },
+            {
+              "kind": "strike",
+              "delay": 0.035,
+              "gain": 0.25,
+              "vary": 0.3,
+              "material": "metal",
+              "size": 1,
+              "pitch": 890,
+              "force": 1,
+              "damp": 0.5
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1
+        }
+      }
+    },
+    "victory-bells": {
+      "approved": {
+        "key": "sound-0354bde64e2ce4a4",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "variants": 1,
+          "loop": 0,
+          "level": -16,
+          "blocks": [
+            {
+              "kind": "strike",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "material": "metal",
+              "size": 1,
+              "pitch": 294,
+              "force": 0.6,
+              "damp": 3
+            },
+            {
+              "kind": "strike",
+              "delay": 0.18,
+              "gain": 1,
+              "vary": 0.3,
+              "material": "metal",
+              "size": 1,
+              "pitch": 370,
+              "force": 0.6,
+              "damp": 3
+            },
+            {
+              "kind": "strike",
+              "delay": 0.36,
+              "gain": 1,
+              "vary": 0.3,
+              "material": "metal",
+              "size": 1,
+              "pitch": 440,
+              "force": 0.6,
+              "damp": 3
+            },
+            {
+              "kind": "strike",
+              "delay": 0.54,
+              "gain": 1,
+              "vary": 0.3,
+              "material": "metal",
+              "size": 1,
+              "pitch": 587,
+              "force": 0.6,
+              "damp": 3
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1
+        }
+      }
+    },
+    "war-horn": {
+      "approved": {
+        "key": "sound-e956aaf7e8268c03",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "variants": 1,
+          "loop": 0,
+          "level": -16,
+          "blocks": [
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 147,
+              "slide": 0,
+              "attack": 0.08,
+              "hold": 0.6,
+              "decay": 0.4,
+              "cutoff": 1100,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            },
+            {
+              "kind": "tone",
+              "delay": 0,
+              "gain": 0.5,
+              "vary": 0.3,
+              "wave": "saw",
+              "pitch": 220,
+              "slide": 0,
+              "attack": 0.08,
+              "hold": 0.6,
+              "decay": 0.4,
+              "cutoff": 1100,
+              "vibrato": 0,
+              "vibrato-rate": 6,
+              "repeat": 1,
+              "gap": 0
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1
+        }
+      }
+    },
+    "whoosh": {
+      "approved": {
+        "key": "sound-3c265a45f38377c7",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "variants": 6,
+          "loop": 0,
+          "level": -20,
+          "blocks": [
+            {
+              "kind": "flow",
+              "delay": 0,
+              "gain": 1,
+              "vary": 0.3,
+              "length": 0.35,
+              "low": 400,
+              "high": 2400,
+              "sway": 0.8,
+              "sway-rate": 2,
+              "attack": 0.12,
+              "decay": 0.2
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1
+        }
+      }
+    }
+  },
+  "tune": {
+    "last-stand": {
+      "approved": {
+        "key": "tune-52bc01fc905a1222",
+        "date": "2026-12-23",
+        "rate": 44100,
+        "spec": {
+          "tempo": 132,
+          "beats": 4,
+          "bars": 8,
+          "chords": "i i VI VII",
+          "level": -16,
+          "layers": [
+            {
+              "id": "pad",
+              "from": "calm",
+              "instrument": "pad",
+              "pattern": "x",
+              "notes": "chord",
+              "octave": 3,
+              "gain": 0.6,
+              "pan": 0
+            },
+            {
+              "id": "bass",
+              "from": "calm",
+              "instrument": "bass",
+              "pattern": "x.xxx.xx",
+              "notes": "root",
+              "octave": 2,
+              "gain": 1,
+              "pan": 0
+            },
+            {
+              "id": "lead",
+              "from": "fight",
+              "instrument": "lead",
+              "pattern": "X..x..x.",
+              "notes": "scale",
+              "octave": 4,
+              "gain": 1,
+              "pan": 0.2
+            },
+            {
+              "id": "drums",
+              "from": "fight",
+              "instrument": "drum",
+              "pattern": "X..xX...",
+              "notes": "chord",
+              "octave": 4,
+              "gain": 1,
+              "pan": 0
+            },
+            {
+              "id": "shaker",
+              "from": "fight",
+              "instrument": "shaker",
+              "pattern": "xxXxxxXx",
+              "notes": "chord",
+              "octave": 4,
+              "gain": 0.6,
+              "pan": 0.4
+            }
+          ]
+        },
+        "style": {
+          "brightness": 0.5,
+          "roughness": 0.3,
+          "ring": 1,
+          "key": "D",
+          "scale": "minor",
+          "echo": 0.3
+        }
+      }
+    }
+  }
+}
