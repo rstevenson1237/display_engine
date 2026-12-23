@@ -172,6 +172,8 @@ for (const game of GAMES) {
 
 test.describe('crypt replays', () => {
   test('a bundle made in the page replays from the command line and in the debug panel to the same hash', async ({ page }) => {
+    // It plays 900 ticks twice and boots twice: 55 to 90 seconds on most CI machines, and past two minutes on a slow one.
+    test.setTimeout(240_000);
     await served('crypt', async (url) => {
     await open(page, url, '&bot=1&debug=1');
     await run(page, 900);
