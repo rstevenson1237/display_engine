@@ -458,13 +458,25 @@ export interface Kind<S extends Schema = Schema> {
   readonly name: string;
   readonly schema: S;
   readonly args: readonly string[];
+  /** See `KindOptions.check`. */
+  check?(data: DataOf<S>): string[];
+}
+
+export interface KindOptions<S extends Schema> {
+  /** Fields that may be written as arguments after the id, in order. */
+  args?: string[];
+  /**
+   * Finds mistakes that single fields cannot show, such as two fields that exclude each other. The content compiler runs
+   * it on each record whose fields are right, and reports every message as an error at the record.
+   */
+  check?(data: DataOf<S>): string[];
 }
 
 /** Defines a content kind: `defineKind('cue', { bus: t.oneOf('effects', 'music') })`. */
-export function defineKind<S extends Schema>(name: string, schema: S, options: { args?: string[] } = {}): Kind<S> {
+export function defineKind<S extends Schema>(name: string, schema: S, options: KindOptions<S> = {}): Kind<S> {
   const args = options.args ?? [];
   checkArgs(`kind ${name}`, schema, args);
-  return { type: 'kind', name, schema, args };
+  return { type: 'kind', name, schema, args, ...(options.check === undefined ? {} : { check: options.check }) };
 }
 
 /** A settings block in a level file, such as `environment`. At most one of each per level. */

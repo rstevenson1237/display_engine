@@ -72,3 +72,9 @@ cue "hum" bus="music" volume=0.5 voices=1 {
     synth wave="sine" pitch=110.6 attack=1 hold=2 decay=1 volume=0.7
     synth wave="triangle" pitch=220 attack=1 hold=2 decay=1 volume=0.15 vibrato=0.004 vibrato-rate=0.5
 }
+
+// How tense the game is, for music with layers. A `tune` layer names the one it joins at, and the `music-intensity` action
+// changes it. Coming down takes longer than going up, so a fight ends gently.
+intensity "calm" level=0 fade=4
+intensity "explore" level=1 fade=3
+intensity "fight" level=2 fade=0.6

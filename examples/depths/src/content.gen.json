@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "463f21672a7b2b84",
+  "hash": "fa8d18cf2a0a277c",
   "kinds": {
     "action": {
       "back": {
@@ -212,6 +212,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -239,6 +240,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -268,6 +270,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -291,6 +294,7 @@
         "caption": "caption-door",
         "far": 30,
         "near": 2,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -323,6 +327,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -354,6 +359,7 @@
         "caption": "caption-exit",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -391,6 +397,7 @@
         "caption": "",
         "far": 60,
         "near": 2,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -422,6 +429,7 @@
         "caption": "caption-flask",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -444,6 +452,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -475,6 +484,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -506,6 +516,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -546,6 +557,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -568,6 +580,7 @@
         "caption": "caption-key",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -596,6 +609,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -626,6 +640,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -648,6 +663,7 @@
         "caption": "caption-locked",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -672,6 +688,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -702,6 +719,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -732,6 +750,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -754,6 +773,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -782,6 +802,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -804,6 +825,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -825,6 +847,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -1004,6 +1027,20 @@
         "active": true,
         "blocks": false,
         "pointerLock": true
+      }
+    },
+    "intensity": {
+      "calm": {
+        "fade": 4,
+        "level": 0
+      },
+      "explore": {
+        "fade": 3,
+        "level": 1
+      },
+      "fight": {
+        "fade": 0.6,
+        "level": 2
       }
     },
     "kit": {
@@ -2400,6 +2437,7 @@
         "fade": 2,
         "file": "",
         "loop": true,
+        "tune": "",
         "volume": 0.45
       }
     },

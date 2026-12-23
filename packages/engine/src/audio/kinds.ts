@@ -2,6 +2,7 @@
 // the module's settings. Every number a sound needs is here, so a sound is tuned in KDL.
 
 import { defineKind, t, type Plugin } from '../core/index.ts';
+import { IntensityKind, SoundKind, SoundStyleKind, TuneKind } from './generated.ts';
 import { audioSim } from './sim/index.ts';
 
 export const WAVES = ['sine', 'square', 'triangle', 'saw', 'noise'] as const;
@@ -34,7 +35,7 @@ export const synthLayer = t.struct({
   gap: t.num(0),
 });
 
-/** A sound: generated layers, the bus it plays on, how it varies and how many may play at once. */
+/** A sound: generated layers or a `sound` record, the bus it plays on, how it varies and how many may play at once. */
 export const CueKind = defineKind('cue', {
   bus: t.oneOf(...CUE_BUSES),
   volume: t.num(1),
@@ -47,18 +48,25 @@ export const CueKind = defineKind('cue', {
   /** Text shown while it plays, for players who cannot hear it. */
   caption: t.ref('text', ''),
   synth: t.list(synthLayer, { each: 'synth' }),
+  /** The generated sound it plays (E19), in place of `synth` layers. */
+  sound: t.ref('sound', ''),
   /** Each play's pitch and volume vary by up to these fractions. */
   vary: t.struct({ pitch: t.num(0), volume: t.num(0) }),
+}, {
+  check: (cue) => (cue.synth.length > 0 && cue.sound !== '' ? ['write synth layers or sound=, not both'] : []),
 });
 
-/** A music track: a generated cue looped, or a file under the asset base. */
+/** A music track: a generated tune (E19), a generated cue looped, or a file under the asset base. */
 export const MusicKind = defineKind('music', {
   cue: t.ref('cue', ''),
+  tune: t.ref('tune', ''),
   file: t.str(''),
   volume: t.num(1),
   loop: t.bool(true),
   /** Seconds to crossfade into this track. */
   fade: t.num(1.5),
+}, {
+  check: (m) => ([m.cue, m.tune, m.file].filter((v) => v !== '').length > 1 ? ['name one of cue, tune and file'] : []),
 });
 
 /**
@@ -89,7 +97,7 @@ export const AudioSettingsKind = defineKind('audio-settings', {
   captionTime: t.num(2.5),
 });
 
-export const AUDIO_KINDS = [CueKind, MusicKind, EchoKind, AudioSettingsKind];
+export const AUDIO_KINDS = [CueKind, MusicKind, EchoKind, AudioSettingsKind, SoundKind, SoundStyleKind, TuneKind, IntensityKind];
 
 /** The audio kinds and simulation parts, for `content.config.ts` and Node tests. `audioPlugin()` brings the same. */
 export const audioContent: Plugin = { name: 'audio', kinds: AUDIO_KINDS, ...audioSim };

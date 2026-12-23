@@ -5,7 +5,7 @@
 import { InvalidKdlError, parse, type Document, type Node } from '@bgotink/kdl';
 import { Quaternion, Vector3 } from 'three';
 import {
-  canonicalJson, corePlugin, fnv64, kebab, registerPlugins, setYaw, t, type Plugin, type Registry, type SaveValue,
+  canonicalJson, corePlugin, fnv64, kebab, loadData, registerPlugins, setYaw, t, type Plugin, type Registry, type SaveValue,
 } from '../core/index.ts';
 import { decodeFields, placeOf, type DecodeContext, type Partial } from './decode.ts';
 import { Report, suggest, type ContentError, type ContentWarning, type Place } from './errors.ts';
@@ -196,8 +196,13 @@ export function compileContent(
       }
       default: {
         const kind = registry.kinds.get(kindName)!;
+        const before = report.errors.length;
         const partial = decodeFields(found.node, kind.schema, kind.args, kindName === 'game' ? 0 : 1, ctx, owner);
-        value = withDefaults(kind.schema, partial);
+        const filled = withDefaults(kind.schema, partial);
+        value = filled;
+        if (kind.check !== undefined && !report.full && report.errors.length === before) {
+          for (const problem of kind.check(loadData(kind.schema, filled, owner))) report.error(found.at, 'E-VALUE', `${owner}: ${problem}`);
+        }
       }
     }
     if (isWinner) (kinds[kindName] ??= {})[id] = value;

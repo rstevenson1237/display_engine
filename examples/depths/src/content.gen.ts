@@ -119,6 +119,13 @@ export const InputContexts = {
 } as const;
 export type InputContextId = keyof typeof InputContexts;
 
+export const Intensities = {
+  "calm": "calm",
+  "explore": "explore",
+  "fight": "fight",
+} as const;
+export type IntensityId = keyof typeof Intensities;
+
 export const Kits = {
   "crypt-kit": "crypt-kit",
 } as const;

@@ -52,6 +52,26 @@ HUD values with `ui.values.set(name, value)` in a client plugin's `frameEnd`, li
 `sounds { on "<event>" "<cue>"; loop "<cue>" }` plays cues on its events and loops others where it stands; an entity with
 `echo-zone "cave" { size x y z }` makes that box echo. Cues that content names are rendered before the level starts.
 
+Sounds and music can be generated, with no audio files. A `sound` record is made of blocks (`strike`, `scatter`, `scrape`,
+`flow`, `tone`), and a cue plays it. A `tune` record has layers, and a `music` record plays it:
+
+```kdl
+sound-style "default" key="D" scale="minor"
+sound "sword-hit" variants=6 {
+    strike "metal" pitch=620 damp=0.75
+}
+cue "clash" bus="effects" volume=0.6 spatial=#true sound="sword-hit"
+tune "battle" tempo=120 chords="i VI iv v" {
+    layer "pad" instrument="pad" octave=3
+    layer "drums" from="fight" instrument="drum" pattern="x..xx..x"
+}
+music "battle" tune="battle" fade=2
+```
+
+In a level's rules, `play-music "battle"` starts it, and `music-intensity "fight"` brings in the layers that join at `fight`
+(`calm`, `explore` and `fight` come with `AUDIO_CONTENT`). `npm run content:check` finds mistakes. You cannot hear: ask the
+person to listen.
+
 ## Use a genre kit
 
 The kits give a whole genre: `kit-fps` (first person: weapons, enemies, doors), `kit-tps` (third person: melee, target
@@ -71,9 +91,12 @@ binary is committed without a way to make it again.
 
 ## artgen's sound skill
 
-artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their `soundgen` library. This engine version does
-not play soundgen's specs: write sounds as `cue` records, as above. Use that skill only to try out ideas as WAV files, and
-skip its "In the game" section, whose sounds would miss the engine's volume settings and captions.
+artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their `soundgen` library,
+which the engine plays from KDL as above. Use that skill to design sounds and to make WAV files to listen to. Then write its
+JSON as KDL: each block is a child node named by its `kind`, and every other field keeps its name. A block's details depend on
+its place among the blocks, and the engine puts them in the order `strike`, `scatter`, `scrape`, `flow`, `tone`: keep that
+order in the JSON too, and the ids and style the same, so the game plays what the person heard. Skip the skill's "In the game"
+section: the engine does all of it, and code that calls `soundgen` itself would miss the volume settings and captions.
 
 ## Update artgen
 

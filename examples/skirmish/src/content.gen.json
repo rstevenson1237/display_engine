@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "3718e86d87dbb6b0",
+  "hash": "2f0f2bde4f8e875d",
   "kinds": {
     "action": {
       "add": {
@@ -289,6 +289,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -316,6 +317,7 @@
         "caption": "caption-built",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -345,6 +347,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -374,6 +377,7 @@
         "caption": "",
         "far": 60,
         "near": 2,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -405,6 +409,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -436,6 +441,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -476,6 +482,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -498,6 +505,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -528,6 +536,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -550,6 +559,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -580,6 +590,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -603,6 +614,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": true,
         "synth": [
           {
@@ -625,6 +637,7 @@
         "caption": "caption-trained",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -647,6 +660,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -675,6 +689,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -697,6 +712,7 @@
         "caption": "",
         "far": 30,
         "near": 1,
+        "sound": "",
         "spatial": false,
         "synth": [
           {
@@ -836,6 +852,20 @@
         "active": true,
         "blocks": false,
         "pointerLock": false
+      }
+    },
+    "intensity": {
+      "calm": {
+        "fade": 4,
+        "level": 0
+      },
+      "explore": {
+        "fade": 3,
+        "level": 1
+      },
+      "fight": {
+        "fade": 0.6,
+        "level": 2
       }
     },
     "language": {

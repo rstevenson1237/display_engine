@@ -557,6 +557,7 @@ content/prefabs/warden.kdl:4:12 E-UNKNOWN-PROP unknown property "hp-max" on heal
 | `E-CYCLE` | Prefabs `use` each other in a loop |
 | `E-UNKNOWN-EVENT`, `E-UNKNOWN-ACTION` | A rule names an event or action that is not registered |
 | `E-FILTER` | A rule filter names a field the event does not have |
+| `E-VALUE` | A record breaks a rule of its kind that no single field shows, such as a tune over 60 seconds (E19) |
 
 ### 5.8. Reload during development
 

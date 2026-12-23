@@ -1,7 +1,7 @@
 // audioPlugin (docs/design/E9-audio.md section 2.3, docs/design/E18-sound-playback.md): sound as a client plugin. It
 // hears the sim's events after each tick and plays the cues content names, through four volume buses with meters, with
 // captions through the ui. Voices follow their entities, looping sources play while they are in earshot, and effects
-// echo in the listener's place. A level's sounds are rendered before it starts. The plugin reads the world and never
+// echo in the listener's place. Generated tunes bring their layers in with the game's intensity (E19). A level's sounds are rendered before it starts. The plugin reads the world and never
 // writes it. With no audio device it plays nothing, and nothing fails.
 
 import { Matrix4, Quaternion, Vector3 } from 'three';
@@ -15,11 +15,13 @@ import { WorkerPool, type WorkerLike } from '../procgen/pool.ts';
 import { FlowKind, SettingKind, type UiPlugin } from '../ui/index.ts';
 import { SoundBank, type BankStats } from './bank.ts';
 import { echoAt, EchoUnits } from './echo.ts';
+import { DEFAULT_STYLE, IntensityKind, SoundKind, SoundStyleKind, TuneKind, VariantPicker } from './generated.ts';
 import { AUDIO_KINDS, AudioSettingsKind, BUSES, CueKind, EchoKind, MusicKind, type Bus } from './kinds.ts';
 import { levelSounds } from './names.ts';
-import { cueRequest, echoRequest, soundKey, type SoundRequest } from './render.ts';
-import { MusicRequested, SoundOn, SoundRequested, Sounds, audioSim } from './sim/index.ts';
+import { cueRequest, echoRequest, soundKey, soundRequests, tuneRequest, type SoundRequest } from './render.ts';
+import { IntensityRequested, MusicRequested, SoundOn, SoundRequested, Sounds, audioSim } from './sim/index.ts';
 import { cueLength, randomStream, rms } from './synth.ts';
+import { layersAt, startTune, type TuneLayer, type TunePlayer } from './tune.ts';
 import { chooseLoops, VoicePool, variation, type LoopCandidate } from './voices.ts';
 
 export interface AudioOptions {
@@ -57,6 +59,10 @@ export interface AudioStats extends BankStats {
   /** The last 16 cues asked for, oldest first, whether or not they could play. */
   recent: string[];
   track: string | null;
+  /** The intensity music plays at (E19), or null when the content has none. */
+  intensity: string | null;
+  /** The generated tune playing: seconds into its loop, and each layer's loudness now from 0 to 1. Null for other music. */
+  tune: { at: number; layers: Record<string, number> } | null;
 }
 
 export interface AudioPlugin extends ClientPlugin {
@@ -69,6 +75,11 @@ export interface AudioPlugin extends ClientPlugin {
   play(cue: string, options?: { at?: Vector3; entity?: Entity }): boolean;
   /** Crossfades to a music track over `fade` seconds (default: the track's own), or fades out with null. */
   music(track: string | null, fade?: number): void;
+  /**
+   * Sets how tense the game is: the playing tune's layers fade in or out over `fade` seconds (default: the intensity's
+   * own), and the tune plays on from where it is. It holds for later tracks and levels too.
+   */
+  intensity(id: string, fade?: number): void;
   /** The track playing, or null. */
   readonly track: string | null;
   volume(bus: Bus): number;
@@ -109,6 +120,9 @@ interface Loop {
   playing: Playing | undefined;
 }
 
+/** A request and its key. */
+interface Keyed { request: SoundRequest; key: string }
+
 /** Seconds a volume change takes. */
 const VOLUME_RAMP = 0.02;
 const RECENT = 16;
@@ -140,7 +154,9 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
   const captioned = new Set<string>();
   let sources = 0;
   let played = 0;
-  let track: { id: string; playing: Playing | undefined; gain: GainNode | undefined } | null = null;
+  let track: { id: string; playing: Playing | undefined; tune: { player: TunePlayer; layers: TuneLayer[] } | undefined } | null = null;
+  /** The intensity last asked for. Until then, the lowest one there is. */
+  let asked: string | null = null;
   let warn: (key: string, message: string) => void = (_k, m) => console.warn(m);
 
   const cueOf = (id: string): CueData | undefined => {
@@ -156,26 +172,71 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     return content?.has(AudioSettingsKind, 'default') ? content.get(AudioSettingsKind, 'default') : fallback;
   };
 
-  /** Each record's request and key, made once: content hands out one frozen object for each record until it reloads. */
-  const requests = new WeakMap<object, { request: SoundRequest; key: string }>();
-  const requestOf = (record: object, make: () => SoundRequest): { request: SoundRequest; key: string } => {
+  /**
+   * Each record's requests and keys, made once: content hands out one frozen object for each record until it reloads. Empty
+   * when the library refuses the record, which is then silent.
+   */
+  const requests = new WeakMap<object, Keyed[]>();
+  const requestsOf = (what: string, record: object, make: () => SoundRequest[]): Keyed[] => {
     let r = requests.get(record);
     if (r === undefined) {
-      const request = make();
-      r = { request, key: soundKey(request) };
+      try {
+        r = make().map((request) => ({ request, key: soundKey(request) }));
+      } catch (err) {
+        r = [];
+        warn(`audio:refused:${what}`, `audio: ${what} cannot be made, so it is silent: ${err instanceof Error ? err.message : String(err)}`);
+      }
       requests.set(record, r);
     }
     return r;
   };
-  const cueSound = (id: string, cue: CueData) => requestOf(cue, () => cueRequest(id, cue, settingsRecord().sampleRate));
-  const echoSound = (g: Graph, id: string) => {
+  const styleOf = (id: string): Record<string, unknown> => {
+    const content = engine!.content;
+    const style = id === '' ? DEFAULT_STYLE : id;
+    return content.has(SoundStyleKind, style) ? content.get(SoundStyleKind, style) : {};
+  };
+  /** A cue's sounds: one, or one for each variant of the generated sound it names. */
+  const cueSounds = (id: string, cue: CueData): Keyed[] => {
+    const rate = settingsRecord().sampleRate;
+    if (cue.sound === '') return requestsOf(`cue "${id}"`, cue, () => [cueRequest(id, cue, rate)]);
+    const content = engine!.content;
+    if (!content.has(SoundKind, cue.sound)) {
+      warn(`audio:sound:${cue.sound}`, `audio: no sound "${cue.sound}" in the content, so cue "${id}" is silent`);
+      return [];
+    }
+    const sound = content.get(SoundKind, cue.sound);
+    return requestsOf(`sound "${cue.sound}"`, sound, () => soundRequests(cue.sound, sound, styleOf(sound['style'] as string), rate));
+  };
+  const tuneSounds = (id: string): Keyed[] => {
+    const content = engine!.content;
+    if (!content.has(TuneKind, id)) { warn(`audio:tune:${id}`, `audio: no tune "${id}" in the content, so it is silent`); return []; }
+    const tune = content.get(TuneKind, id);
+    return requestsOf(`tune "${id}"`, tune, () => [tuneRequest(id, tune, styleOf(tune['style'] as string), settingsRecord().sampleRate)]);
+  };
+  const echoSound = (g: Graph, id: string): Keyed => {
     const echo = engine!.content.get(EchoKind, id);
-    return requestOf(echo, () => echoRequest(id, echo, g.ctx.sampleRate));
+    return requestsOf(`echo "${id}"`, echo, () => [echoRequest(id, echo, g.ctx.sampleRate)])[0]!;
   };
 
+  const variants = new VariantPicker(random);
+  /** What a cue plays now. A generated sound plays another variant each time. */
   const bufferOf = (id: string, cue: CueData): AudioBuffer | undefined => {
-    const { request, key } = cueSound(id, cue);
-    return bank?.get(request, key);
+    const sounds = cueSounds(id, cue);
+    const pick = sounds[variants.next(cue.sound, sounds.length)];
+    return pick === undefined ? undefined : bank?.get(pick.request, pick.key);
+  };
+  /** A cue's volume, for a gain. The samples of synth layers have it already. */
+  const volumeOf = (cue: CueData): number => (cue.sound === '' ? 1 : cue.volume);
+
+  /** An intensity's place in the order. One the content lacks is below them all. */
+  const intensityLevel = (id: string): number =>
+    (engine?.content.has(IntensityKind, id) ? engine.content.get(IntensityKind, id).level : -Infinity);
+  const intensityNow = (): string | null => {
+    const content = engine?.content;
+    if (content === undefined) return null;
+    if (asked !== null && content.has(IntensityKind, asked)) return asked;
+    return content.ids(IntensityKind).reduce<string | null>((low, id) =>
+      (low === null || intensityLevel(id) < intensityLevel(low) ? id : low), null);
   };
 
   const stopVoice = (p: Playing, fade = 0.01): void => {
@@ -214,6 +275,7 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     source.buffer = buffer;
     source.loop = loop;
     const v = variation(random, cue.vary.pitch, cue.vary.volume);
+    v.gain *= volumeOf(cue);
     source.playbackRate.value = v.rate;
     const gain = ctx.createGain();
     source.connect(gain);
@@ -252,8 +314,10 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     return playing;
   };
 
-  const caption = (cue: CueData): void => {
-    if (cue.caption !== '' && ui !== undefined) ui.caption(cue.caption, Math.max(cueLength(cue), settingsRecord().captionTime));
+  /** Shows a cue's caption while it plays, and never for less than the settings say. */
+  const caption = (cue: CueData, buffer: AudioBuffer | undefined): void => {
+    if (cue.caption === '' || ui === undefined) return;
+    ui.caption(cue.caption, Math.max(buffer?.duration ?? cueLength(cue), settingsRecord().captionTime));
   };
 
   const play = (id: string, at?: Vector3, entity: Entity = 0): boolean => {
@@ -261,10 +325,9 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     if (recent.length > RECENT) recent.shift();
     const cue = cueOf(id);
     if (cue === undefined) return false;
-    caption(cue);
-    if (graph === undefined) return false;
-    const buffer = bufferOf(id, cue);
-    if (buffer === undefined) return false;
+    const buffer = graph === undefined ? undefined : bufferOf(id, cue);
+    caption(cue, buffer);
+    if (graph === undefined || buffer === undefined) return false;
     // A sound with a point of its own stays there; one from an entity goes with it.
     const place = at ?? placeOf(entity, new Vector3(), false);
     const playing = startSource(graph, cue, buffer, place, at === undefined ? entity : 0, false, (p) => pool.end(p));
@@ -282,11 +345,11 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     const seconds = Math.max(0.01, fade !== undefined && fade >= 0 ? fade : record?.fade ?? 1.5);
     const old = track;
     if (old?.playing !== undefined) stopVoice(old.playing, seconds);
-    track = id === null ? null : { id, playing: undefined, gain: undefined };
+    track = id === null ? null : { id, playing: undefined, tune: undefined };
     if (graph === undefined || record === undefined || track === null) return;
     const mine = track;
     const g = graph;
-    const start = (buffer: AudioBuffer): void => {
+    const start = (buffer: AudioBuffer, volume = 1): void => {
       if (track !== mine || graph !== g) return;
       const source = g.ctx.createBufferSource();
       source.buffer = buffer;
@@ -294,21 +357,35 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
       const gain = g.ctx.createGain();
       const now = g.ctx.currentTime;
       gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(record.volume, now + seconds);
+      gain.gain.linearRampToValueAtTime(record.volume * volume, now + seconds);
       source.connect(gain).connect(g.buses.music);
       source.onended = () => { sources -= 1; source.disconnect(); gain.disconnect(); };
       source.start();
       sources += 1;
       mine.playing = { source, gain, entity: 0 };
-      mine.gain = gain;
     };
+    if (record.tune !== '') {
+      const sound = tuneSounds(record.tune)[0];
+      const buffer = sound === undefined ? undefined : bank?.get(sound.request, sound.key);
+      if (sound?.request.type !== 'tune' || buffer === undefined) return;
+      const layers = sound.request.data.layers.map((l) => ({ id: l.id, from: l.from ?? '', pan: l.pan ?? 0 }));
+      const player = startTune(g.ctx, buffer, layers, layersAt(layers, intensityNow(), intensityLevel), record.loop, g.buses.music);
+      const now = g.ctx.currentTime;
+      player.gain.gain.setValueAtTime(0, now);
+      player.gain.gain.linearRampToValueAtTime(record.volume, now + seconds);
+      player.source.onended = () => { sources -= 1; player.disconnect(); };
+      sources += 1;
+      mine.playing = { source: player.source, gain: player.gain, entity: 0 };
+      mine.tune = { player, layers };
+      return;
+    }
     if (record.cue !== '') {
       const cue = cueOf(record.cue);
       const buffer = cue === undefined ? undefined : bufferOf(record.cue, cue);
-      if (buffer !== undefined) start(buffer);
+      if (cue !== undefined && buffer !== undefined) start(buffer, volumeOf(cue));
       return;
     }
-    if (record.file === '') { warn(`audio:music:${id}`, `audio: music "${id}" names neither a cue nor a file`); return; }
+    if (record.file === '') { warn(`audio:music:${id}`, `audio: music "${id}" names no cue, tune or file`); return; }
     const url = `${base}${record.file}`;
     fetch(url)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
@@ -317,6 +394,18 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
       .catch((err: unknown) => {
         warn(`audio:file:${url}`, `audio: music file ${url} is missing: ${err instanceof Error ? err.message : String(err)}`);
       });
+  };
+
+  const intensity = (id: string, fade?: number): void => {
+    const content = engine?.content;
+    if (content === undefined) return;
+    if (!content.has(IntensityKind, id)) { warn(`audio:intensity:${id}`, `audio: no intensity "${id}" in the content`); return; }
+    if (id === intensityNow()) { asked = id; return; }
+    asked = id;
+    const tune = track?.tune;
+    if (tune === undefined) return;
+    const seconds = fade !== undefined && fade >= 0 ? fade : content.get(IntensityKind, id).fade;
+    tune.player.set(layersAt(tune.layers, id, intensityLevel), seconds);
   };
 
   const setVolume = (bus: Bus, value: number): void => {
@@ -342,7 +431,8 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
       for (const id of [flow.soundMove, flow.soundAccept, flow.soundBack]) cues.add(id);
     }
     const sounds: SoundRequest[] = [];
-    for (const id of cues) if (e.content.has(CueKind, id)) sounds.push(cueSound(id, e.content.get(CueKind, id)).request);
+    for (const id of cues) if (e.content.has(CueKind, id)) sounds.push(...cueSounds(id, e.content.get(CueKind, id)).map((s) => s.request));
+    for (const id of names.tunes) sounds.push(...tuneSounds(id).map((s) => s.request));
     for (const id of names.echoes) if (e.content.has(EchoKind, id)) sounds.push(echoSound(g, id).request);
     return { sounds, next: new Set(names.next) };
   };
@@ -410,8 +500,8 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     for (const key of chosen) {
       if (loops.has(key)) continue;
       const { id, cue, entity, at } = found.get(key)!;
-      if (!captioned.has(key)) { captioned.add(key); caption(cue); }
       const buffer = graph === undefined ? undefined : bufferOf(id, cue);
+      if (!captioned.has(key)) { captioned.add(key); caption(cue, buffer); }
       const playing = graph === undefined || buffer === undefined ? undefined
         : startSource(graph, cue, buffer, at, entity, true, () => {});
       loops.set(key, { playing });
@@ -504,6 +594,10 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
       }
       if (type.name === MusicRequested.name) {
         stops.push(e.sim.on(MusicRequested, (ev) => music(ev.track, ev.fade)));
+        continue;
+      }
+      if (type.name === IntensityRequested.name) {
+        stops.push(e.sim.on(IntensityRequested, (ev) => intensity(ev.intensity, ev.fade)));
         continue;
       }
       const fields = Object.entries(type.schema).filter(([, f]) => f.kind === 'entity').map(([k]) => k);
@@ -627,6 +721,7 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     get track() { return track?.id ?? null; },
     play(cue, opts = {}) { return play(cue, opts.at, opts.entity); },
     music,
+    intensity,
     volume(bus) { return volumes[bus]; },
     setVolume,
     level(bus) {
@@ -675,6 +770,8 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
         played,
         recent: [...recent],
         track: track?.id ?? null,
+        intensity: intensityNow(),
+        tune: track?.tune === undefined ? null : { at: track.tune.player.at(), layers: track.tune.player.levels() },
       };
     },
   };

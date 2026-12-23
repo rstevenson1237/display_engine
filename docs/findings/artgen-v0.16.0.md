@@ -11,7 +11,7 @@
 ## 1. Summary
 
 Nothing blocks the engine and nothing in it had to change but version numbers. The release is mostly map drawing, which
-the engine does not use, and `soundgen`, which it does not use yet. **E19 and E20 are now unblocked.**
+the engine does not use, and `soundgen`, which it did not use yet. **E19 and E20 are now unblocked.**
 
 ## 2. What changes for the engine
 
@@ -60,6 +60,6 @@ What E19 should know, from image_tools' notes:
 
 - The three library URLs, in the engine and the smoke example, and `MAPGEN_VERSION`.
 - The `artgen-dist-v0.16.0` tag for new games (`ARTGEN_DIST` and the starter skill).
-- `soundgen` is **not** installed. Nothing calls it until E19, and every game would download it.
+- `soundgen` was not installed with this update. [Phase E19](../design/E19-generated-sound.md) installed it.
 - The committed art fixtures are unchanged: art output did not change.
 - All four [open findings for artgen](artgen-upstream.md) still stand. The code and examples they name did not change.

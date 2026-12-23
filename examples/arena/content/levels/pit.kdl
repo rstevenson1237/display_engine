@@ -101,13 +101,16 @@ level "pit" {
     }
 
     on "level-loaded" {
-        play-music "pit-drone"
+        play-music "pit-battle"
+        music-intensity "calm"
     }
     on "wave-started" {
         play-sound "horn"
+        music-intensity "fight"
     }
     on "wave-cleared" {
         play-sound "wave-cleared"
+        music-intensity "calm"
     }
     on "waves-done" once=#true {
         play-sound "victory"

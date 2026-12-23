@@ -49,9 +49,16 @@ export const StopMusic = defineAction('stop-music', { fade: t.num(-1) }, (world,
   world.emit(MusicRequested, { track: '', fade: data['fade'] as number });
 });
 
+/** A rule or a system says how tense the game is now (E19): music brings its layers in or out. `fade` below 0: the intensity's own. */
+export const IntensityRequested = defineEvent('intensity-requested', { intensity: t.ref('intensity'), fade: t.num(-1) });
+
+export const MusicIntensity = defineAction('music-intensity', { intensity: t.ref('intensity'), fade: t.num(-1) }, (world, data) => {
+  world.emit(IntensityRequested, { intensity: data['intensity'] as string, fade: data['fade'] as number });
+}, { args: ['intensity'] });
+
 /** The simulation parts alone: the components, the actions and the events. */
 export const audioSim = {
   components: [SoundOn, Sounds, EchoZone],
-  events: [SoundRequested, MusicRequested],
-  actions: [PlaySound, PlayMusic, StopMusic],
+  events: [SoundRequested, MusicRequested, IntensityRequested],
+  actions: [PlaySound, PlayMusic, StopMusic, MusicIntensity],
 } satisfies Omit<Plugin, 'name'>;

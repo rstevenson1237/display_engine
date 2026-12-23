@@ -112,6 +112,13 @@ export const InputContexts = {
 } as const;
 export type InputContextId = keyof typeof InputContexts;
 
+export const Intensities = {
+  "calm": "calm",
+  "explore": "explore",
+  "fight": "fight",
+} as const;
+export type IntensityId = keyof typeof Intensities;
+
 export const Languages = {
   "en": "en",
 } as const;
@@ -135,7 +142,7 @@ export const Models = {
 export type ModelId = keyof typeof Models;
 
 export const Musics = {
-  "pit-drone": "pit-drone",
+  "pit-battle": "pit-battle",
 } as const;
 export type MusicId = keyof typeof Musics;
 
@@ -199,6 +206,23 @@ export const Settings = {
 } as const;
 export type SettingId = keyof typeof Settings;
 
+export const Sounds = {
+  "bell-toll": "bell-toll",
+  "heavy-whoosh": "heavy-whoosh",
+  "huge-whoosh": "huge-whoosh",
+  "punch": "punch",
+  "sword-hit": "sword-hit",
+  "victory-bells": "victory-bells",
+  "war-horn": "war-horn",
+  "whoosh": "whoosh",
+} as const;
+export type SoundId = keyof typeof Sounds;
+
+export const SoundStyles = {
+  "default": "default",
+} as const;
+export type SoundStyleId = keyof typeof SoundStyles;
+
 export const Themes = {
   "default": "default",
 } as const;
@@ -208,6 +232,11 @@ export const ThirdPersonCameras = {
   "follow": "follow",
 } as const;
 export type ThirdPersonCameraId = keyof typeof ThirdPersonCameras;
+
+export const Tunes = {
+  "last-stand": "last-stand",
+} as const;
+export type TuneId = keyof typeof Tunes;
 
 export const Waves = {
   "first": "first",
