@@ -370,6 +370,7 @@ engine uses load-time variants only for parameters a recipe marks as safe.
 **Sound (added 2026-12-22).** Robert chose to build a sound generator, `soundgen`, in `image_tools` too, with effects and
 music in one release. Its packages are S1 (the library and sound effects), S2 (music) and S3 (checks and export).
 [The soundgen handoff](handoff/image_tools-soundgen-S1-S3.md) is the whole design. The engine's half is phases E18 to E20.
+S1 to S3 were released on 2026-12-23 as `soundgen` 0.1.0, in `artgen-v0.16.0`: [the audit](findings/artgen-v0.16.0.md).
 
 ## 8. What runs on the graphics card
 

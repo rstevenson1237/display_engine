@@ -170,7 +170,9 @@ publish anchors (`entrance`, `far`, `room-N`, `door-N`); hand ones are `anchor "
 with the rule action `load-level "<id>" at="<anchor>"`; entities with `persist` go along. Content configs list
 `KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…; a `door` with `swing=` turns on
 its `hinge` away from its opener, and kit doors do; `double` map doors use the kit's double pieces). `FpsBot` (`kit-fps/sim`) walks a
-level to an anchor for checks. `examples/depths` shows all of it.
+level to an anchor for checks. `examples/depths` shows all of it. From artgen 0.16.0 a dungeon file may also hold open-air
+rooms (`fill: "open"`: plain floor here, and `ceiling=#true` roofs them), `flooded` rooms and ship `hulls` (both ignored),
+and `shaft-up`/`shaft-down` exits (anchors and `symbol` prefabs, as stairs are). No test covers these.
 
 ## Third-person games
 
@@ -243,8 +245,10 @@ and plays it. A new or changed doc comment on an export changes `docs/reference/
 
 artgen updates (docs/artgen-updates.md): nothing picks up a new artgen release. The libraries are pinned by URL in
 `packages/engine/package.json`; the scaffold's `--artgen` install is pinned by `ARTGEN_DIST` (create-game `cli.ts`) and
-the starter skill. Move all of them, NOTICES.md and the artgen findings together, then release a new engine version
-whose CHANGELOG names the artgen version, so games can move their tools and libraries in one step.
+the starter skill. Move all of them, `MAPGEN_VERSION`, NOTICES.md and the artgen findings together, then release a new engine version
+whose CHANGELOG names the artgen version, so games can move their tools and libraries in one step. The engine is on
+artgen 0.16.0; docs/findings/artgen-v0.16.0.md says what that release holds. It is the first with `soundgen` (sound
+effects and music from plain data), which nothing here installs or calls until E19.
 
 ## Add a browser check
 

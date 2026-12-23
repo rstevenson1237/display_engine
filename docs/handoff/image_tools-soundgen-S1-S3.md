@@ -6,6 +6,8 @@
 - **Version:** 1, 2026-12-22. Written against `image_tools` at commit `a32fa50` (release `artgen-v0.15.0`).
 - **Source:** The engine repo, `rstevenson1237/display_engine`. Its plan (`docs/PLAN.md`) holds the engine's half, phases
   E18 to E20. Where the two differ on the interface in Part D, this document wins.
+- **Status:** Built, and released 2026-12-23 as `soundgen` 0.1.0 in `artgen-v0.16.0`. image_tools' copy, its
+  `docs/SOUNDGEN.md`, adds what was built and where it differs; [the audit](../findings/artgen-v0.16.0.md) sums it up.
 
 ## Contents
 

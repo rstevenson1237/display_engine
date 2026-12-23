@@ -69,6 +69,12 @@ set an art direction and make assets. `npm run art:sync` then exports into `publ
 use a model in a prefab with `art-model "<model>"` and animate it with `animator`. Models come from recipes, so nothing
 binary is committed without a way to make it again.
 
+## artgen's sound skill
+
+artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their `soundgen` library. This engine version does
+not play soundgen's specs: write sounds as `cue` records, as above. Use that skill only to try out ideas as WAV files, and
+skip its "In the game" section, whose sounds would miss the engine's volume settings and captions.
+
 ## Update artgen
 
 artgen comes in two parts, and neither updates by itself. Its libraries (`artgen-runtime`, `artgen-mapgen`,
