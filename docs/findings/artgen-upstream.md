@@ -1,7 +1,8 @@
 # Findings for artgen
 
 What the engine found in artgen that artgen should fix or add, and what the engine does meanwhile
-([feedback.md](../feedback.md)). Remove an entry when an artgen release fixes it and the work-around is gone.
+([feedback.md](../feedback.md)). Remove an entry when an artgen release fixes it and the work-around is gone. All entries still
+stand in 0.16.0.
 
 | Found | artgen version | Finding | Engine work-around |
 |---|---|---|---|

@@ -22,9 +22,9 @@ async function loadBarrel(): Promise<LoadedRecipe> {
   return finish ? { entry, module, finish } : { entry, module };
 }
 
-describe('artgen-generate 0.15.0 (handoff D1 to D3)', () => {
+describe('artgen-generate 0.16.0 (handoff D1 to D3)', () => {
   it('is the release at GENERATION 1, with the calls D2 lists', () => {
-    expect(generate.VERSION).toBe('0.15.0');
+    expect(generate.VERSION).toBe('0.16.0');
     expect(generate.GENERATION).toBe(1);
     for (const name of ['generateModel', 'generateSprites', 'requestKey', 'generateModelArrays', 'glbToArrays', 'arraysToGlb']) {
       expect(typeof (generate as Record<string, unknown>)[name], name).toBe('function');

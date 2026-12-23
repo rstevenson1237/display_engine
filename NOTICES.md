@@ -9,8 +9,8 @@ travel with the game. This list grows as phases add libraries; the phase that ad
 |---|---|---|---|---|
 | [three.js](https://github.com/mrdoob/three.js) | 0.187.0 | MIT | Every module that draws, and the maths classes in the core | © 2010-2026 three.js authors |
 | [artgen-runtime](https://github.com/rstevenson1237/image_tools) | 1.6.0 | MIT | Loading artgen packs and models (the `artgen` module from E3; the smoke example now) | © rstevenson1237 |
-| [artgen-mapgen](https://github.com/rstevenson1237/image_tools) | 0.14.1 | MIT | Dungeon layouts (the `dungeon` generator from E7), with its dependencies artgen-primitives and artgen-workflow 0.15.0 | © rstevenson1237 |
-| [artgen-generate](https://github.com/rstevenson1237/image_tools) | 0.15.0 | MIT | Generating artgen recipes at load time (E7's artgen part; installed, not yet called by the engine) | © rstevenson1237 |
+| [artgen-mapgen](https://github.com/rstevenson1237/image_tools) | 0.15.0 | MIT | Dungeon layouts (the `dungeon` generator from E7), with its dependencies artgen-primitives and artgen-workflow 0.16.0 | © rstevenson1237 |
+| [artgen-generate](https://github.com/rstevenson1237/image_tools) | 0.16.0 | MIT | Generating artgen recipes at load time (E7's artgen part: `bake="load"` models) | © rstevenson1237 |
 | [recast-navigation](https://github.com/isaac-mason/recast-navigation-js) | 0.44.0 | MIT, and zlib for the Recast and Detour code it compiles | Navigation meshes (the `nav` module from E10), with @recast-navigation/core, generators and wasm | © 2025 Isaac Mason; Recast and Detour © 2009 Mikko Mononen |
 
 ## Planned, not yet installed
