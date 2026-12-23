@@ -18,6 +18,9 @@ release notes, so write it for someone updating a game: what is new, what change
 - **artgen 0.16.0** (from 0.15.0): `artgen-generate` 0.16.0, `artgen-mapgen` 0.15.0, `artgen-runtime` 1.6.0 as before.
   Generated dungeons and models are the same; cached dungeons and terrain maps are made again once. A game with artgen's
   tools moves them too: `npx -y github:rstevenson1237/image_tools#artgen-dist-v0.16.0 update`.
+- **Fixed: a game's own worker compiles** (#31): the `worker` option of `procgenPlugin`, `audioPlugin` and
+  `artgenPlugin` accepts `() => new Worker(...)` under strict TypeScript. A game that casts its worker to `WorkerLike` can
+  remove the cast.
 
 ## 0.1.0
 

@@ -56,7 +56,7 @@ export interface ProcgenPlugin extends ClientPlugin {
 
 /** Makes one of the engine's own workers, which serve the engine's generators and artgen recipes. */
 export const defaultWorker = (): WorkerLike =>
-  new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'display-engine-gen' }) as unknown as WorkerLike;
+  new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'display-engine-gen' });
 
 /** The procgen plugin: list it in `createEngine`'s plugins. Content configs and Node tests list `procgenContent`. */
 export function procgenPlugin(options: ProcgenOptions = {}): ProcgenPlugin {
