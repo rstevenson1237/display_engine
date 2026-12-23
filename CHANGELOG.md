@@ -9,6 +9,9 @@ release notes, so write it for someone updating a game: what is new, what change
   entity; an entity's `sounds` holds any number of event sounds and looping sources; `echo-zone` gives a place an `echo`.
   A game changes nothing to get the first two. A game with procgen may pass it, `audioPlugin({ ui, procgen })`, to share
   its workers. `weaponSounds` now follows the shooter.
+- **artgen 0.16.0** (from 0.15.0): `artgen-generate` 0.16.0, `artgen-mapgen` 0.15.0, `artgen-runtime` 1.6.0 as before.
+  Generated dungeons and models are the same; cached dungeons and terrain maps are made again once. A game with artgen's
+  tools moves them too: `npx -y github:rstevenson1237/image_tools#artgen-dist-v0.16.0 update`.
 
 ## 0.1.0
 

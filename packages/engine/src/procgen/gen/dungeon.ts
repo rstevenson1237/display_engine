@@ -15,9 +15,9 @@ import { KitKind, piecesOf } from './kit.ts';
 import { planDungeon, snapDoor } from './plan.ts';
 
 /** The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. */
-export const MAPGEN_VERSION = '0.14.1';
+export const MAPGEN_VERSION = '0.15.0';
 
-/** A generator version from an artgen-mapgen release: `10000 + minor * 100 + patch` (0.14.1 is 11401). */
+/** A generator version from an artgen-mapgen release: `10000 + minor * 100 + patch` (0.15.0 is 11500). */
 function mapgenVersion(release: string): number {
   const [, minor, patch] = release.split('.').map(Number);
   return 10000 + minor! * 100 + patch!;
