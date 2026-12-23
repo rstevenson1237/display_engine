@@ -3,7 +3,25 @@
 One section per release, newest first. The release workflow publishes the section for the tagged version as the
 release notes, so write it for someone updating a game: what is new, what changed, and what a game must do.
 
-## Unreleased
+## 0.2.0
+
+Generated sound and music, a page to listen to them, and artgen 0.16.0.
+
+### Install
+
+A new game: `npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.2.0/create-display-game-0.2.0.tgz create-display-game my-game`.
+A game on 0.1.0: `npx npm@11 install https://github.com/rstevenson1237/display_engine/releases/download/v0.2.0/display-engine-0.2.0.tgz`,
+then `npm run content:build` and `npm run check`.
+
+### When you update a game
+
+- Rename any kind, event or action of your own that is named `sound`, `sound-style`, `tune`, `intensity`,
+  `intensity-requested` or `music-intensity`: the engine now uses these names.
+- If the game has artgen's tools, move them too: `npx -y github:rstevenson1237/image_tools#artgen-dist-v0.16.0 update`.
+- Remove any cast of your own worker to `WorkerLike` (#31). It is no longer needed.
+- To use the listening page on a published site, add `"audio:review": "display-engine audio review"` to the game's scripts.
+
+### What is new and changed
 
 - **Sound playback** (E18): a level's sounds are rendered in a worker and cached before it starts; sounds follow their
   entity; an entity's `sounds` holds any number of event sounds and looping sources; `echo-zone` gives a place an `echo`.
@@ -12,20 +30,15 @@ release notes, so write it for someone updating a game: what is new, what change
 - **Generated sound and music** (E19): `sound`, `sound-style` and `tune` records, made by the new `soundgen` 0.1.0 dependency
   while a level loads. A cue plays a sound with `sound=`, with variants that never repeat twice running; music plays a tune
   with `tune=`. The `music-intensity` rule action, or `audio.intensity(id)`, fades a tune's layers in and out without
-  restarting it. `synth` cues and music files work as before. A game that has a kind, event or action of its own named `sound`,
-  `sound-style`, `tune`, `intensity`, `intensity-requested` or `music-intensity` must rename it. `defineKind` takes an optional
-  `check`.
+  restarting it. `synth` cues and music files work as before. `defineKind` takes an optional `check`.
 - **Listening page** (E20): `npm run dev` serves `/listen/`, where a person plays each `sound` and `tune`, compares it with the version
   last approved, and approves it or leaves a note. Answers are kept in `audio-approvals.json`, and `content check` warns about
   sounds nobody approved. `listen: true` in `content.config.ts` puts the page in the built site too; answers given there come
-  as lines for `display-engine audio review <file>` (add `"audio:review": "display-engine audio review"` to an existing game's
-  scripts). `contentPlugin` now returns a list of Vite plugins, which `plugins: [contentPlugin(config)]` takes as before.
+  as lines for `display-engine audio review <file>`. `contentPlugin` now returns a list of Vite plugins, which `plugins: [contentPlugin(config)]` takes as before.
 - **artgen 0.16.0** (from 0.15.0): `artgen-generate` 0.16.0, `artgen-mapgen` 0.15.0, `artgen-runtime` 1.6.0 as before.
-  Generated dungeons and models are the same; cached dungeons and terrain maps are made again once. A game with artgen's
-  tools moves them too: `npx -y github:rstevenson1237/image_tools#artgen-dist-v0.16.0 update`.
+  Generated dungeons and models are the same; cached dungeons and terrain maps are made again once.
 - **Fixed: a game's own worker compiles** (#31): the `worker` option of `procgenPlugin`, `audioPlugin` and
-  `artgenPlugin` accepts `() => new Worker(...)` under strict TypeScript. A game that casts its worker to `WorkerLike` can
-  remove the cast.
+  `artgenPlugin` accepts `() => new Worker(...)` under strict TypeScript.
 
 ## 0.1.0
 

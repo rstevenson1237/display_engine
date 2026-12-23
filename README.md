@@ -9,7 +9,7 @@ The design and the build order are in [docs/PLAN.md](docs/PLAN.md); every phase,
 ## Start a game
 
 ```bash
-npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.1.0/create-display-game-0.1.0.tgz create-display-game my-game
+npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.2.0/create-display-game-0.2.0.tgz create-display-game my-game
 cd my-game && npm run dev
 ```
 
