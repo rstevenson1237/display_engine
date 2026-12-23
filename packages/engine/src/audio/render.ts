@@ -2,7 +2,8 @@
 // and the tests share. Samples depend only on the request, and so does its key.
 
 import {
-  renderSound as makeSound, renderTune, soundKey as librarySoundKey, tuneKey, type SoundSpec, type StyleSpec, type TuneSpec,
+  checkSound, checkTune, renderSound as makeSound, renderTune, soundKey as librarySoundKey, tuneKey, type Check, type SoundSpec,
+  type StyleSpec, type TuneSpec,
 } from 'soundgen';
 import { canonicalJson, fnv64, type DataOf } from '../core/index.ts';
 import { soundSpec, tuneSpec, type SoundRecord, type TuneRecord } from './generated.ts';
@@ -95,4 +96,11 @@ export function renderSound(r: SoundRequest): Float32Array<ArrayBuffer> {
       return out;
     }
   }
+}
+
+/** The library's checks of a generated sound, over all its variants, or of a tune. Cues and echoes have none. */
+export function checkRequest(r: SoundRequest): Check[] {
+  if (r.type === 'sound') return checkSound(r.data, r.style, { seed: seedOf(r.id), rate: r.rate });
+  if (r.type === 'tune') return checkTune(r.data, r.style, { seed: seedOf(r.id), rate: r.rate });
+  return [];
 }

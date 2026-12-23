@@ -12,7 +12,7 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/artgen](artgen.md) | 22 | display-engine/artgen: the bridge to artgen's exported packs and models (docs/design/E3-render-and-art.md 8), and models generated from art… |
 | [display-engine/artgen/node](artgen-node.md) | 6 | art:sync in Node (docs/design/E3-render-and-art.md section 8.2): run artgen's export when the game has artgen's committed install, read the… |
 | [display-engine/assets](assets.md) | 10 | display-engine/assets: loading, holder counts, level groups and placeholders (docs/design/E3-render-and-art.md 7). |
-| [display-engine/audio](audio.md) | 72 | display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D p… |
+| [display-engine/audio](audio.md) | 96 | display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D p… |
 | [display-engine/content](content.md) | 73 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
 | [display-engine/content/node](content-node.md) | 15 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
 | [display-engine/content/vite](content-vite.md) | 3 | The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In developme… |
@@ -29,9 +29,10 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/kit-rts/sim](kit-rts-sim.md) | 95 | display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design/E14-strategy-kit.md section 2): sides and stock, order que… |
 | [display-engine/kit-tps](kit-tps.md) | 42 | display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the simulation half, the controls a… |
 | [display-engine/kit-tps/sim](kit-tps-sim.md) | 36 | display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md section 2): the player's movem… |
+| [display-engine/listen](listen.md) | 9 | display-engine/listen: the page on which a person hears a game's generated sounds and tunes, sees what can be measured about them, and appr… |
 | [display-engine/nav](nav.md) | 43 | display-engine/nav: grid pathfinding with A*, flow fields, moving obstacles and navigation meshes through Recast, and the agents that walk … |
 | [display-engine/physics](physics.md) | 36 | display-engine/physics: Rapier bodies and colliders kept in step with components, casts, events, layers, debug lines, state save, and the c… |
-| [display-engine/procgen](procgen.md) | 76 | display-engine/procgen: generation at load time for the page (docs/design/E7-generation.md). The generators themselves are simulation code … |
+| [display-engine/procgen](procgen.md) | 77 | display-engine/procgen: generation at load time for the page (docs/design/E7-generation.md). The generators themselves are simulation code … |
 | [display-engine/procgen/gen](procgen-gen.md) | 44 | The simulation half of the procgen module (docs/design/E7-generation.md): the engine's generators, the components their entities carry, and… |
 | [display-engine/procgen/serve](procgen-serve.md) | 1 | The worker side of the pool (E7 design note 3.4). A worker entry calls `serveGenerators` with the generators it can run; the engine's own e… |
 | [display-engine/render](render.md) | 59 | display-engine/render: the browser host, views, greybox shapes, lights, display profiles, quality, context recovery and debug lines (docs/d… |

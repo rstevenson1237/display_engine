@@ -64,6 +64,11 @@ export interface ContentConfig {
    * that content names, such as a glTF scene, are looked up here after the layer folders (E12 design note 2.1).
    */
   assets?: string;
+  /**
+   * Also build the listening page (docs/design/E20-listening-page.md) into the site, at `listen/`, so that people can hear and
+   * approve the game's generated sounds with no development server. Default false.
+   */
+  listen?: boolean;
 }
 
 /** Type help for `content.config.ts`. */

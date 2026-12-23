@@ -15,6 +15,11 @@ release notes, so write it for someone updating a game: what is new, what change
   restarting it. `synth` cues and music files work as before. A game that has a kind, event or action of its own named `sound`,
   `sound-style`, `tune`, `intensity`, `intensity-requested` or `music-intensity` must rename it. `defineKind` takes an optional
   `check`.
+- **Listening page** (E20): `npm run dev` serves `/listen/`, where a person plays each `sound` and `tune`, compares it with the version
+  last approved, and approves it or leaves a note. Answers are kept in `audio-approvals.json`, and `content check` warns about
+  sounds nobody approved. `listen: true` in `content.config.ts` puts the page in the built site too; answers given there come
+  as lines for `display-engine audio review <file>` (add `"audio:review": "display-engine audio review"` to an existing game's
+  scripts). `contentPlugin` now returns a list of Vite plugins, which `plugins: [contentPlugin(config)]` takes as before.
 - **artgen 0.16.0** (from 0.15.0): `artgen-generate` 0.16.0, `artgen-mapgen` 0.15.0, `artgen-runtime` 1.6.0 as before.
   Generated dungeons and models are the same; cached dungeons and terrain maps are made again once. A game with artgen's
   tools moves them too: `npx -y github:rstevenson1237/image_tools#artgen-dist-v0.16.0 update`.

@@ -93,6 +93,7 @@ display-engine/procgen: generation at load time for the page (docs/design/E7-gen
 | `RecipeJob` | A model from an artgen recipe (E7 design note 9): the recipe's bundle entry and art direction, the absolute URLs of its modules, and the request. The key is `artgen-generate`'s `requestKey`; the worker refuses a result whose key differs. The reply's bytes are the `.glb`. |
 | `ScatterResult` |  |
 | `SolidBox` | An axis-aligned box in the dungeon's frame: centre and half sizes. |
+| `SoundCheckJob` | The library's checks of a generated sound or tune (E20). The reply's bytes are the list as JSON in UTF-8. |
 | `SoundJob` | A cue or an echo to render to samples (E18). The reply's bytes are 32-bit floats, one channel after the other. |
 | `StorageLike` |  |
 | `TerrainMapResult` | A terrain map's result: E7 terrain on a square of the map's longer side, and its tile grid on the same square. |

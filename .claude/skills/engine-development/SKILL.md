@@ -137,6 +137,13 @@ across levels, so set it where a level starts its music. The starter layer has `
 shows all of it. You cannot hear: check with `checkSound` and `checkTune`, never say that a sound is good, and leave that to
 Robert.
 
+From E20 (docs/design/E20-listening-page.md). Robert listens on the listening page: `/listen/` under `npx vite` in any example, and
+`arena/listen/` on the published site (`listen: true` in a game's `content.config.ts` builds it). It covers `sound` and `tune`
+records. Approvals and notes are in the game's `audio-approvals.json`, beside `content.config.ts`: never write an approval
+yourself. When Robert sends lines that start with `listening review:`, save them to a file unchanged and run
+`npm run audio:review -- <file>`. `content:check` warns about sounds that are not approved, have changed, or have a note;
+that is not a failure. A new example with `sound` or `tune` records sets `listen: true`.
+
 ## Navigation and AI
 
 From E10 (docs/design/E10-navigation-and-ai.md). Content configs list `navContent` (`display-engine/nav`) and
