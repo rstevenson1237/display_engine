@@ -12,7 +12,9 @@ import { scenePlugin } from '../../scene/index.ts';
 import { inputContent } from '../../input/kinds.ts';
 import { physicsContent } from '../../physics/kinds.ts';
 import { uiContent } from '../../ui/kinds.ts';
+import { approvalWarnings, listenItems, parseAnswers } from '../../audio/approvals.ts';
 import { audioContent } from '../../audio/kinds.ts';
+import { APPROVALS_FILE, readApprovals, saveReview } from './listen.ts';
 import { artgenState, artLayerFile, runArtgenExport, type ArtConfig } from '../../artgen/dev/node.ts';
 
 /** Which games a command covers. */
@@ -53,6 +55,13 @@ export async function contentCommand(command: 'check' | 'build', games: Games): 
     }
     for (const [file, text] of outputsOf(dir, config, result)) files.set(file, text);
     log(`${path.relative(root, dir) || '.'}: content compiles (hash ${result.content.hash})`);
+    // Whether a sound is good is a person's to say, so an unapproved one is a warning (E20). A broken file is an error.
+    try {
+      for (const w of approvalWarnings(listenItems(result.content), readApprovals(dir))) log(`${path.relative(root, dir) || '.'}: sound warning: ${w}`);
+    } catch (err) {
+      log(`${path.relative(root, path.join(dir, APPROVALS_FILE))}: ${err instanceof Error ? err.message : String(err)}`);
+      failed++;
+    }
   }
   if (command === 'build') {
     for (const file of writeChanged(files)) log(`wrote ${path.relative(root, file)}`);
@@ -104,4 +113,34 @@ export async function artCommand(command: 'check' | 'sync', games: Games): Promi
   }
   log(`Art: ${checked} game(s) checked, no problems.`);
   return 0;
+}
+
+/**
+ * `audio review`: saves a listener's answers, copied from a published listening page (docs/design/E20-listening-page.md), in
+ * the approvals file of the game they name. Returns the exit code: 1 when an answer was refused.
+ */
+export async function reviewCommand(text: string, games: Games): Promise<number> {
+  const { root } = games;
+  try {
+    const { game } = parseAnswers(text);
+    const titles: string[] = [];
+    for (const dir of games.dirs) {
+      const config = await configOf<ContentConfig>(dir);
+      titles.push(config.title);
+      if (config.title !== game) continue;
+      const { content, errors } = compileGame(dir, config, root);
+      if (content === undefined) {
+        for (const e of errors) log(formatError(e));
+        return 1;
+      }
+      const { applied, refused } = saveReview(dir, content, game, text);
+      for (const r of refused) log(`refused: ${r}`);
+      log(`${path.relative(root, path.join(dir, APPROVALS_FILE))}: ${applied} answer(s) saved, ${refused.length} refused.`);
+      return refused.length > 0 ? 1 : 0;
+    }
+    log(`No game has the title "${game}". Known: ${titles.join(', ')}.`);
+  } catch (err) {
+    log(err instanceof Error ? err.message : String(err));
+  }
+  return 1;
 }

@@ -5,12 +5,14 @@
 //   display-engine content check|build   compile the game's content; check fails on errors or stale generated files
 //   display-engine art check|sync        write the generated art layer from artgen's export (sync runs the export first
 //                                        when artgen is installed)
+//   display-engine audio review <file>   save the answers copied from the game's listening page (- for standard input)
 //   display-engine feedback "<title>"    write a report for the engine under feedback/ and print the issue link
 //   display-engine version               print the engine version
 
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ENGINE_VERSION } from '../../core/version.ts';
-import { artCommand, contentCommand, type Games } from './commands.ts';
+import { artCommand, contentCommand, reviewCommand, type Games } from './commands.ts';
 import { rootGame } from './games.ts';
 import { writeReport } from './feedback.ts';
 
@@ -18,6 +20,7 @@ const USAGE = `display-engine ${ENGINE_VERSION}
 
   display-engine content check|build
   display-engine art check|sync
+  display-engine audio review <file>
   display-engine feedback "<title>"
   display-engine version`;
 
@@ -53,6 +56,9 @@ async function main(args: string[]): Promise<number> {
   const games: Games = { root, dirs };
   if (area === 'content' && (command === 'check' || command === 'build')) return contentCommand(command, games);
   if (area === 'art' && (command === 'check' || command === 'sync')) return artCommand(command, games);
+  if (area === 'audio' && command === 'review' && args[2] !== undefined) {
+    return reviewCommand(readFileSync(args[2] === '-' ? 0 : args[2], 'utf8'), games);
+  }
   console.error(`Unknown command "${args.join(' ')}".\n\n${USAGE}`);
   return 2;
 }

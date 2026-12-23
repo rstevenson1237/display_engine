@@ -658,6 +658,7 @@ any time after E3. Until then the examples use greybox shapes and the billboard-
 
 - **Builds:** a page over a game's `audio.kdl` that plays each sound, variant and tune, shows its waveform, frequency
   picture and checks, compares it with the version last approved, and records an approval or a note.
+  *Built 2026-12-23*: [the E20 design](design/E20-listening-page.md).
 - **Accept:** an approval holds the sound's key, and shows as out of date when the sound, the style or the generator
   changes. `npm run content:check` warns about unapproved sounds and does not fail for them.
 

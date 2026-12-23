@@ -36,7 +36,14 @@ export interface SoundJob {
   sound: SoundRequest;
 }
 
-export type GenJob = GeneratorJob | RecipeJob | SoundJob;
+/** The library's checks of a generated sound or tune (E20). The reply's bytes are the list as JSON in UTF-8. */
+export interface SoundCheckJob {
+  kind: 'sound-check';
+  key: string;
+  sound: SoundRequest;
+}
+
+export type GenJob = GeneratorJob | RecipeJob | SoundJob | SoundCheckJob;
 
 /** What a worker sends back. `warnings` names failed checks of a generated model. */
 export type GenReply =

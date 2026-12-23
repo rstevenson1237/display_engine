@@ -1,12 +1,13 @@
 // The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the
 // generated files. In development it watches the content folders, recompiles on a change, and sends the compiled
 // content to the page as the custom event `display-engine:content`, which the page applies between ticks with
-// `reloadContent`. A change to game.kdl reloads the page instead.
+// `reloadContent`. A change to game.kdl reloads the page instead. The listening page (E20) comes with it: listen.ts.
 
 import path from 'node:path';
 import { type Plugin as VitePlugin } from 'vite';
 import { formatError } from '../errors.ts';
 import { type CompiledContent } from '../kinds.ts';
+import { listenPlugin } from './listen.ts';
 import { compileGame, outputsOf, writeChanged, type ContentConfig } from './node.ts';
 
 /** The custom HMR event that carries newly compiled content to the page. */
@@ -14,7 +15,11 @@ export const CONTENT_EVENT = 'display-engine:content';
 /** The custom HMR event that carries content errors to the page, one formatted line each. */
 export const CONTENT_ERROR_EVENT = 'display-engine:content-error';
 
-export function contentPlugin(config: ContentConfig): VitePlugin {
+/**
+ * Compiles a game's content for Vite, and serves the listening page (docs/design/E20-listening-page.md) at `/listen/` in
+ * development. List it in `plugins` in `vite.config.ts`.
+ */
+export function contentPlugin(config: ContentConfig): VitePlugin[] {
   let root = process.cwd();
   let last: CompiledContent | undefined;
   const generated = (file: string): boolean => /content\.gen\.(json|ts)$/.test(file) || file.endsWith('content-reference.md');
@@ -25,7 +30,8 @@ export function contentPlugin(config: ContentConfig): VitePlugin {
     return result;
   };
 
-  return {
+  const listen = listenPlugin({ title: config.title, build: config.listen === true, content: () => last });
+  return [{
     name: 'display-engine-content',
     // The engine's generation worker is a module worker that imports artgen-generate only when a recipe job comes
     // (E7 design note 9), which needs module workers in the build too. A game's own setting wins.
@@ -81,5 +87,5 @@ export function contentPlugin(config: ContentConfig): VitePlugin {
       if (generated(ctx.file) || ctx.file.endsWith('.kdl')) return [];
       return undefined;
     },
-  };
+  }, listen];
 }

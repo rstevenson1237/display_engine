@@ -72,6 +72,12 @@ In a level's rules, `play-music "battle"` starts it, and `music-intensity "fight
 (`calm`, `explore` and `fight` come with `AUDIO_CONTENT`). `npm run content:check` finds mistakes. You cannot hear: ask the
 person to listen.
 
+They do that on the listening page, which `npm run dev` serves at `/listen/`: it plays every `sound` and `tune`, compares a changed
+one with the version last approved, and saves approvals and notes to `audio-approvals.json`. Commit that file, never write an
+approval into it yourself, and read the notes that `npm run content:check` prints. A person with no development server can use
+the published site's `listen/` once `content.config.ts` has `listen: true`: they send you lines, which
+`npm run audio:review -- <file>` saves.
+
 ## Use a genre kit
 
 The kits give a whole genre: `kit-fps` (first person: weapons, enemies, doors), `kit-tps` (third person: melee, target

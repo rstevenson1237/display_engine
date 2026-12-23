@@ -6,7 +6,7 @@
 //   serveGenerators([...ENGINE_GENERATORS, MyGen]);
 
 import { loadData, type Generator } from '../core/index.ts';
-import { renderSound } from '../audio/render.ts';
+import { checkRequest, renderSound } from '../audio/render.ts';
 import { encodeResult } from './gen/codec.ts';
 import { type GenJob, type GenReply, type RecipeJob } from './pool.ts';
 
@@ -66,6 +66,12 @@ export function serveGenerators(generators: readonly Generator<any, any>[], scop
       if (job.kind === 'sound') {
         const start = performance.now();
         const bytes = renderSound(job.sound).buffer;
+        self.postMessage({ key: job.key, bytes, ms: performance.now() - start }, [bytes]);
+        return;
+      }
+      if (job.kind === 'sound-check') {
+        const start = performance.now();
+        const bytes = new TextEncoder().encode(JSON.stringify(checkRequest(job.sound))).buffer;
         self.postMessage({ key: job.key, bytes, ms: performance.now() - start }, [bytes]);
         return;
       }

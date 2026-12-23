@@ -36,6 +36,7 @@ npx playwright install chromium   # once, for the browser checks
 | `npm run lint:boundaries` | Checks the layer rules and the simulation-code rules |
 | `npm run accept:smoke` | Draws the smoke scene in headless Chromium and compares it to the stored picture |
 | `npm run accept` | Every browser check |
+| `npm run audio:review -- <file>` | Saves the answers copied from an example's listening page, such as `/display_engine/arena/listen/` |
 | `npm run release:pack` | Builds the engine and scaffold release files into `.release/` |
 | `npm run reference:build` | Writes the reference pages in `docs/reference/` |
 | `npm run pages:build` | Builds every example under `/display_engine/<example>/` with a landing page, into `_site/` |

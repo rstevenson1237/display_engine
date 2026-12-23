@@ -137,3 +137,10 @@ test('npm run dev shows the main menu, and Play walks the placeholder character 
   expect(info.tick).toBe(tick);
   expect(warnings).toEqual([]);
 });
+
+test('npm run dev serves the listening page, which says that the starter game has no generated sounds', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto(`${url}listen/`);
+  await expect(page.getByRole('heading', { name: 'Listen: Moon Base' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/nothing to approve/)).toBeVisible();
+});
