@@ -3,7 +3,7 @@
 - **Purpose:** Build phase E19: sounds and tunes from `soundgen` written in KDL, made in the workers, played through the
   parts E18 built, with music that rises and falls with the game.
 - **For:** The session that builds E19, and E20 (the listening page), which reads the same records and keys.
-- **Version:** 1, 2026-12-23. Status: designed.
+- **Version:** 1, 2026-12-23. Status: built 2026-12-23 (sections 6 to 8).
 - **Read first:** [the plan](../PLAN.md) phase E19, [the E18 design](E18-sound-playback.md), Part D of
   [the soundgen handoff](../handoff/image_tools-soundgen-S1-S3.md), and section 3 of
   [the 0.16.0 findings](../findings/artgen-v0.16.0.md).
@@ -106,3 +106,39 @@ The arena becomes the example with generated effects and music.
 
 - A change of intensity fades at once. It does not wait for the next bar.
 - The music and its intensity are not saved with a game, as the track was not before.
+
+## 6. What was built
+
+| Part | Where |
+|---|---|
+| `sound`, `sound-style`, `tune` and `intensity` kinds, specs from records, the variant picker | `packages/engine/src/audio/generated.ts` |
+| `sound=` on `cue`, `tune=` on `music` | `audio/kinds.ts` |
+| `music-intensity` and `intensity-requested` | `audio/sim/index.ts` |
+| `sound` and `tune` requests, keyed by the library | `audio/render.ts` |
+| The tune player | `audio/tune.ts` |
+| Variants, styles, intensity and the new `stats` | `audio/plugin.ts` |
+| `check` on a kind, and the error `E-VALUE` | `core/schema.ts`, `content/compile.ts` |
+| Starter intensities `calm`, `explore`, `fight` | `packages/engine/content-audio/audio.kdl` |
+| Generated effects and music in the arena | `examples/arena/content/audio.kdl`, `levels/pit.kdl` |
+| Node tests | `audio/generated.test.ts` |
+| Browser checks (`npm run accept:generated-sound`) | `tests/accept/generated-sound.spec.ts` |
+
+The arena's tune and four of its sounds are from `soundgen`'s bench set. The rest are new or carry over the old cues'
+numbers. All pass the library's own checks.
+
+In one run each on the build machine, the arena's first visit took 1.5 s to be ready, against 0.8 s with its old sounds.
+The second visit, from the cache, took 0.5 s against 0.4 s. The music's level rose from 0.019 to 0.031 when a wave began,
+before the track's `volume` was raised from 0.5 to 0.8.
+
+## 7. Where it differs from the design
+
+- **"Leaving returns every count"** is checked by ending the music and letting the sounds finish. The arena has one level,
+  so there is no other to leave for.
+
+## 8. What was not done
+
+- Section 5: changes of intensity on the bar, and saving the music with a game.
+- Only the arena uses generated sounds. The starter cues and the other examples keep their `synth` layers.
+- A tune is held as 32-bit samples for each layer: the arena's 14.5 seconds in five layers take 13 MB. The longest allowed,
+  60 seconds in eight layers, would take 85 MB, most of the 100 MB sound cache.
+- Whether the arena sounds right is for a person to judge. The checks measure levels and faults only.
