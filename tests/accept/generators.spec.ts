@@ -15,10 +15,15 @@ test('20 terrain maps and 20 dungeons are the same in the browser as in Node', a
   test.setTimeout(240_000);
   const map = JSON.parse(readFileSync(
     path.join(here, '../../packages/engine/src/procgen/gen/fixtures/keep.map.json'), 'utf8')) as object;
+  // Vite's build sets NODE_ENV to production in this process, and Playwright runs the next files in the same one: there npm
+  // would leave out a new game's development packages (scaffold.spec.ts).
+  const env = process.env['NODE_ENV'];
   const built = await build({
     root: here, configFile: false, logLevel: 'error',
     build: { write: false, lib: { entry: 'generators.entry.ts', formats: ['iife'], name: 'generators' } },
   });
+  if (env === undefined) delete process.env['NODE_ENV'];
+  else process.env['NODE_ENV'] = env;
   const [output] = Array.isArray(built) ? built : [built];
   if (!('output' in output!)) throw new Error('vite built nothing');
   await page.addScriptTag({ content: output.output[0].code });
