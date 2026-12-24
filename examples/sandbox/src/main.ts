@@ -5,7 +5,7 @@
 import { Vector3 } from 'three';
 import { ENGINE_VERSION, Transform } from 'display-engine/core';
 import { findByName, Generated, LevelAnchors, type CompiledContent, reloadContent } from 'display-engine/content';
-import { ArtModel, scenePlugin } from 'display-engine/scene';
+import { ArtModel, scenePlugin, TopDownCameraKind } from 'display-engine/scene';
 import { budgetOverlay } from 'display-engine/debug';
 import { createEngine, type Engine } from 'display-engine/render';
 import { artgenPlugin, type ModelView, type SpriteView } from 'display-engine/artgen';
@@ -75,6 +75,11 @@ function placeCamera(engine: Engine, extra: number): void {
   engine.camera.updateProjectionMatrix();
 }
 
+/** A level with a top-down rig of its own name uses it (`pixels`); the others have no rig, and `placeCamera` serves them. */
+function useLevelRig(engine: Engine): void {
+  engine.cameras.use(content.has(TopDownCameraKind, engine.level) ? engine.level : null);
+}
+
 function addMovers(engine: Engine, count: number): void {
   const s = content.get(Stress, 'default');
   const world = engine.world;
@@ -121,7 +126,7 @@ const hudValues = {
       if (engine.level === seenLevel || seenLevel === '') { seenLevel = engine.level; return; }
       seenLevel = engine.level;
       if (WALKING_LEVELS.has(engine.level)) controls.start();
-      else { engine.cameras.use(null); placeCamera(engine, 0); }
+      else { useLevelRig(engine); placeCamera(engine, 0); }
     },
   }),
 };
@@ -315,6 +320,7 @@ async function start(): Promise<void> {
   if (movers > 0) addMovers(engine, movers);
   // The walking levels drive the camera with rigs; the others keep E3's fixed orbit, so their pictures stay.
   if (WALKING_LEVELS.has(engine.level)) controls.start();
+  else useLevelRig(engine);
   engine.sim.on(Trigger, (e) => { if (e.entered) triggers++; });
 
   hook.step = (ticks, alpha = 0) => {

@@ -140,9 +140,16 @@ export function outputsOf(gameDir: string, config: ContentConfig, result: Compil
   return out;
 }
 
-/** Compiles a game's content. `base` is where error paths start. */
+/**
+ * Compiles a game's content. `base` is where error paths start. A layer whose folder does not exist counts as empty, with a
+ * warning.
+ */
 export function compileGame(gameDir: string, config: ContentConfig, base = gameDir): CompileResult {
-  return compileContent(readLayers(gameDir, config.layers, base), config.plugins, { files: dataFiles(gameDir, config, base) });
+  const result = compileContent(readLayers(gameDir, config.layers, base), config.plugins, { files: dataFiles(gameDir, config, base) });
+  const file = path.relative(base, path.join(gameDir, 'content.config.ts')).split(path.sep).join('/');
+  const missing = config.layers.filter((l) => !existsSync(path.resolve(gameDir, l)))
+    .map((l) => ({ file, line: 1, column: 1, message: `the layer "${l}" is not a folder, so nothing is read from it` }));
+  return missing.length === 0 ? result : { ...result, warnings: [...missing, ...result.warnings] };
 }
 
 /** Writes the files that differ from what is on disk. Returns the paths written. */

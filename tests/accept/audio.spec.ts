@@ -24,6 +24,17 @@ type Hook = {
 
 async function open(page: Page, url: string): Promise<string[]> {
   const errors: string[] = [];
+  // Keeps the page's audio context where `audioTime` can read its clock.
+  await page.addInitScript(() => {
+    const Base = globalThis.AudioContext as typeof AudioContext | undefined;
+    if (Base === undefined) return;
+    globalThis.AudioContext = class extends Base {
+      constructor(options?: AudioContextOptions) {
+        super(options);
+        (globalThis as unknown as { __audioContext: AudioContext }).__audioContext = this;
+      }
+    };
+  });
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 960, height: 600 });
@@ -53,6 +64,16 @@ const peak = (page: Page, bus: string, ms: number): Promise<number> => page.eval
   }
   return max;
 }, [bus, ms] as const);
+
+/**
+ * Waits until the audio clock has moved on by `seconds`. Volume ramps and sounds run on that clock, which falls behind real
+ * time on a loaded machine, so a wait in real time can end before a ramp has.
+ */
+const audioTime = (page: Page, seconds: number): Promise<void> => page.evaluate(async (s) => {
+  const ctx = (globalThis as unknown as { __audioContext: AudioContext }).__audioContext;
+  const until = ctx.currentTime + s;
+  while (ctx.currentTime < until) await new Promise((r) => setTimeout(r, 5));
+}, seconds);
 
 async function tap(page: Page, code: string, times = 1): Promise<Info> {
   let info: Info | undefined;
@@ -119,16 +140,15 @@ test('the effects volume setting changes the output on its bus (volume)', async 
   await setting(page, 'volume-music', 0);
   await enterRoom(page);
   await setting(page, 'volume-effects', 0);
-  // The bus ramps to the new volume on the audio clock, as `loudness` below waits for: give it that time before the
-  // landing thud and the chime play, or under load they start while the bus is still loud.
-  await page.waitForTimeout(100);
+  // Let the bus ramp to silence before the landing thud and the chime play, or they start while it is still loud.
+  await audioTime(page, 0.1);
   const info = await walkOntoPad(page);
   expect(info.audio.played).toBeGreaterThan(0);
   expect(await peak(page, 'effects', 300)).toBeLessThan(0.0005);
 
   const loudness = async (volume: number): Promise<number> => {
     await setting(page, 'volume-effects', volume);
-    await page.waitForTimeout(100);
+    await audioTime(page, 0.1);
     await page.evaluate(() => (globalThis as unknown as { __engineTest: Hook }).__engineTest.play('chime'));
     const level = await peak(page, 'effects', 250);
     await page.waitForTimeout(600);

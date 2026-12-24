@@ -111,3 +111,10 @@ test('1,000 moving entities hold the tick budget in the browser too (stress)', a
   expect(info.timings.ticks / 30).toBeLessThan(4);
   console.log(`1,000 movers: ${(info.timings.ticks / 30).toFixed(2)} ms a tick, ${info.timings.draw.toFixed(1)} ms to draw`);
 });
+
+test('flat sprites from straight above keep whole pixels, and the lower row covers the upper (pixel art)', async ({ page, example }) => {
+  await open(page, example.url, '&level=pixels');
+  const info = await step(page, 2);
+  expect(info.level).toBe('pixels');
+  await expect(page.locator('canvas')).toHaveScreenshot('sandbox-pixels.png');
+});

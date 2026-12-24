@@ -147,6 +147,7 @@ export const Levels = {
   "outdoors": "outdoors",
   "outdoors-large": "outdoors-large",
   "patrol": "patrol",
+  "pixels": "pixels",
   "room": "room",
   "sandbox": "sandbox",
   "sounds": "sounds",
@@ -197,6 +198,9 @@ export const Prefabs = {
   "crate-body": "crate-body",
   "crowd-field": "crowd-field",
   "crowd-wall": "crowd-wall",
+  "flat-bed": "flat-bed",
+  "flat-floor": "flat-floor",
+  "flat-ghoul": "flat-ghoul",
   "floor": "floor",
   "ghost": "ghost",
   "ghoul": "ghoul",
@@ -295,6 +299,7 @@ export type ThirdPersonCameraId = keyof typeof ThirdPersonCameras;
 
 export const TopDownCameras = {
   "above": "above",
+  "pixels": "pixels",
 } as const;
 export type TopDownCameraId = keyof typeof TopDownCameras;
 
