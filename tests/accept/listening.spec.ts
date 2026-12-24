@@ -56,7 +56,7 @@ const test = base.extend<{}, { dev: { url: string; dir: string }; built: { url: 
     await build({ root: dir, logLevel: 'error' });
     const server = await preview({ root: dir, logLevel: 'warn', preview: SERVER });
     await use({ url: server.resolvedUrls!.local[0]! });
-    await new Promise((done) => server.httpServer.close(done));
+    await server.close();
     rmSync(dir, { recursive: true, force: true });
   }, { scope: 'worker' }],
 });

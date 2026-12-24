@@ -39,7 +39,9 @@ export async function serveExample(name: string, opts: { build?: boolean } = {})
   return {
     name,
     url,
-    close: () => new Promise<void>((resolve, reject) => server.httpServer.close((e) => (e ? reject(e) : resolve()))),
+    // Vite's own close also ends open connections. The HTTP server's close waits for them, and a browser can hold a spare one
+    // that never carries a request, so it would wait for as long as the page is open.
+    close: () => server.close(),
   };
 }
 
