@@ -1,7 +1,6 @@
 // Flow fields (docs/design/E10-navigation-and-ai.md section 2.3): one search outward from a goal gives every open cell
 // its cost to the goal and a direction to walk. Agents with the same goal share one field from the cache.
 
-import { sameHypot } from '../core/index.ts';
 import { DX, DZ, type NavGrid } from './grid.ts';
 import { CellHeap } from './heap.ts';
 
@@ -83,7 +82,7 @@ export class FlowField {
       sx += this.dirX[i]! * w;
       sz += this.dirZ[i]! * w;
     }
-    const len = sameHypot(sx, sz);
+    const len = Math.sqrt(sx * sx + sz * sz);
     if (len < 1e-6) {
       if (own < 0) return false;
       out.x = this.dirX[own]!;

@@ -5,12 +5,12 @@
 import { InvalidKdlError, parse, type Document, type Node } from '@bgotink/kdl';
 import { Quaternion, Vector3 } from 'three';
 import {
-  canonicalJson, corePlugin, fnv64, kebab, loadData, registerPlugins, setYaw, t, type Plugin, type Registry, type SaveValue,
+  corePlugin, kebab, loadData, registerPlugins, setYaw, t, type Plugin, type Registry, type SaveValue,
 } from '../core/index.ts';
 import { decodeFields, placeOf, type DecodeContext, type Partial } from './decode.ts';
 import { Report, suggest, type ContentError, type ContentWarning, type Place } from './errors.ts';
 import {
-  CONTENT_FORMAT, type CompiledContent, type ComponentsRecord, type GenerateRecord, type LevelRecord, type RuleRecord,
+  CONTENT_FORMAT, contentHash, type CompiledContent, type ComponentsRecord, type GenerateRecord, type LevelRecord, type RuleRecord,
   type SpawnRecord,
 } from './kinds.ts';
 import { decodeSpawn } from './level.ts';
@@ -251,7 +251,7 @@ export function compileContent(
   }
   const sortedKinds = sortKeys(kinds) as Record<string, Record<string, unknown>>;
   const sortedText = sortKeys(text) as Record<string, Record<string, string>>;
-  const hash = fnv64(canonicalJson({ format: CONTENT_FORMAT, kinds: sortedKinds, text: sortedText } as unknown as SaveValue));
+  const hash = contentHash({ kinds: sortedKinds, text: sortedText });
   return {
     content: { format: CONTENT_FORMAT, hash, kinds: sortedKinds, text: sortedText },
     errors: [], warnings: report.warnings, registry,
@@ -462,9 +462,10 @@ export function sortKeys(value: unknown): unknown {
 // ---------------------------------------------------------------------------------------------------------------
 // Output files
 
-/** `content.gen.json`: the compiled content, pretty-printed with sorted keys. */
+/** `content.gen.json`: the compiled content without its hash, pretty-printed with sorted keys. */
 export function contentJson(content: CompiledContent): string {
-  return `${JSON.stringify(sortKeys(content), null, 2)}\n`;
+  const { hash: _hash, ...rest } = content;
+  return `${JSON.stringify(sortKeys(rest), null, 2)}\n`;
 }
 
 function pascal(name: string): string {

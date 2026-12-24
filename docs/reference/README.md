@@ -13,7 +13,7 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/artgen/node](artgen-node.md) | 6 | art:sync in Node (docs/design/E3-render-and-art.md section 8.2): run artgen's export when the game has artgen's committed install, read the… |
 | [display-engine/assets](assets.md) | 10 | display-engine/assets: loading, holder counts, level groups and placeholders (docs/design/E3-render-and-art.md 7). |
 | [display-engine/audio](audio.md) | 96 | display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D p… |
-| [display-engine/content](content.md) | 73 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
+| [display-engine/content](content.md) | 74 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
 | [display-engine/content/node](content-node.md) | 15 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
 | [display-engine/content/vite](content-vite.md) | 3 | The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In developme… |
 | [display-engine/core](core.md) | 115 | The core module: entities, components, systems, the fixed-tick loop, events, commands, seeded random numbers, resources, plugins, and snaps… |
@@ -31,6 +31,7 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/kit-tps/sim](kit-tps-sim.md) | 36 | display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md section 2): the player's movem… |
 | [display-engine/listen](listen.md) | 9 | display-engine/listen: the page on which a person hears a game's generated sounds and tunes, sees what can be measured about them, and appr… |
 | [display-engine/nav](nav.md) | 43 | display-engine/nav: grid pathfinding with A*, flow fields, moving obstacles and navigation meshes through Recast, and the agents that walk … |
+| [display-engine/nav/grid](nav-grid.md) | 6 | display-engine/nav/grid: the grid pathfinders alone, for game code that keeps its own grid: A* and line tests, and flow fields. Plain arith… |
 | [display-engine/physics](physics.md) | 36 | display-engine/physics: Rapier bodies and colliders kept in step with components, casts, events, layers, debug lines, state save, and the c… |
 | [display-engine/procgen](procgen.md) | 77 | display-engine/procgen: generation at load time for the page (docs/design/E7-generation.md). The generators themselves are simulation code … |
 | [display-engine/procgen/gen](procgen-gen.md) | 44 | The simulation half of the procgen module (docs/design/E7-generation.md): the engine's generators, the components their entities carry, and… |

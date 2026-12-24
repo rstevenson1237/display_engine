@@ -153,7 +153,9 @@ tick; nothing baked is saved. Agents are `nav-agent "path"|"flow"|"mesh"`; send 
 `nav-goal` rule action (`prefab=` orders a whole crowd); add `steering` for separation and crowd arrival. A
 `nav-obstacle` blocks grid cells while it stands. State machines and behaviour trees are code: `defineMachine` and
 `defineBehaviour` return systems for the game's plugin; `brain` and `behaviour` components pick them. `sight`,
-`hearing` and `noticeable` raise `spotted`, `lost` and `heard`. Debug lines: `navOf(world).debug`, `aiOf(world).debug`.
+`hearing` and `noticeable` raise `spotted`, `lost` and `heard`. Game code that keeps its
+own grid imports `NavGrid` and `FlowField` from `display-engine/nav/grid`, which must import nothing else (a test checks).
+Debug lines: `navOf(world).debug`, `aiOf(world).debug`.
 The sandbox's `crowd` and `patrol` levels show all of it; `tests/accept/nav.spec.ts` checks them.
 
 ## First-person games and the kits

@@ -3,7 +3,7 @@
 // `prefab`, `level` and `language` have bodies with their own rules (sections 5.3, 5.4 and 5.9), so their schemas are
 // empty and the compiler reads them specially. `game` is an ordinary record with no id, and there is one.
 
-import { defineKind, t, type DataOf, type SaveValue } from '../core/index.ts';
+import { canonicalJson, defineKind, fnv64, t, type DataOf, type SaveValue } from '../core/index.ts';
 import { type Partial } from './decode.ts';
 
 /** A prefab: what a thing is made of. Its body holds component nodes, `use`, `without` and `child`. */
@@ -91,13 +91,22 @@ export interface LevelRecord {
   anchors: { name: string; at: number[] }[];
 }
 
-/** The whole compiled content: `content.gen.json`. */
+/** The whole compiled content: `content.gen.json`, but for the hash. */
 export interface CompiledContent {
   format: 1;
-  hash: string;
+  /**
+   * The content hash (`contentHash`). The compiler gives it, and `content.gen.json` leaves it out: a line that every content
+   * change rewrites makes any two branches conflict (issue 43). `Content.hash` works it out when it is absent.
+   */
+  hash?: string;
   /** Records by kind, then id. The one `game` record has the id "". */
   kinds: Record<string, Record<string, unknown>>;
   text: Record<string, Record<string, string>>;
 }
 
 export const CONTENT_FORMAT = 1;
+
+/** The hash that saves, replays and caches know the content by: FNV-1a 64 of its canonical JSON, 16 hexadecimal digits. */
+export function contentHash(content: Pick<CompiledContent, 'kinds' | 'text'>): string {
+  return fnv64(canonicalJson({ format: CONTENT_FORMAT, kinds: content.kinds, text: content.text } as unknown as SaveValue));
+}

@@ -3,6 +3,33 @@
 One section per release, newest first. The release workflow publishes the section for the tagged version as the
 release notes, so write it for someone updating a game: what is new, what changed, and what a game must do.
 
+## 0.3.0
+
+Merges without conflicts in generated content, and the grid pathfinder on its own.
+
+### Install
+
+A new game: `npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.3.0/create-display-game-0.3.0.tgz create-display-game my-game`.
+A game on 0.2.0 or 0.2.1: `npx npm@11 install https://github.com/rstevenson1237/display_engine/releases/download/v0.3.0/display-engine-0.3.0.tgz`,
+then `npm run content:build` and `npm run check`. A game on 0.2.0 reads the 0.2.1 notes below too.
+
+### When you update a game
+
+- **Run `npm run content:build` and commit the result.** `content.gen.json` loses its `hash` line. The content hash itself does not
+  change, so saves and replays still match. Branches made before the update conflict on that line once more: take either
+  side and build again.
+- `CompiledContent.hash` may now be absent. Code that read it from the file reads `content.hash` instead, on the loaded content.
+- `NavGrid.cost` is a `Float32Array`, not a `Uint8Array`. Only code that names the array's type needs a change. Values are no
+  longer rounded down or cut off at 255.
+
+### What is new and changed
+
+- **Branches that change unrelated content merge cleanly** (#43): the content hash, which every change rewrote, is worked out when
+  the game loads instead of being kept in the committed file.
+- **`display-engine/nav/grid`** (#41): `NavGrid`, `FlowField` and `FlowCache` with no other imports, for a game that keeps its own grid.
+  `display-engine/nav` exports them as before.
+- **Fractional path costs** (#41): a cell may cost 2.2. An open cell must cost at least 1.
+
 ## 0.2.1
 
 The content folders that 0.2.0 left out, and better documents.

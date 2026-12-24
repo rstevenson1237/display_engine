@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { compileContent, contentTs, plural } from './compile.ts';
+import { compileContent, contentJson, contentTs, plural } from './compile.ts';
 import { formatError, type ErrorCode } from './errors.ts';
 import { APPENDIX_B, gameLayer, standIns } from './fixtures.ts';
+import { type CompiledContent } from './kinds.ts';
+import { loadContent } from './plugin.ts';
 
 describe('compileContent', () => {
   it('checks and compiles the five files of Appendix B (test 1)', () => {
@@ -29,6 +31,16 @@ describe('compileContent', () => {
     const a = compileContent([{ name: 'game', files: APPENDIX_B }], [standIns]).content!;
     const b = compileContent([{ name: 'game', files: [...APPENDIX_B].reverse() }], [standIns]).content!;
     expect(a.hash).toBe(b.hash);
+  });
+
+  it('leaves the hash out of content.gen.json, and loading works out the same one (issue 43)', () => {
+    const c = compileContent([{ name: 'game', files: APPENDIX_B }], [standIns]).content!;
+    const saved = JSON.parse(contentJson(c)) as CompiledContent;
+    expect(saved).not.toHaveProperty('hash');
+    expect(loadContent(saved).hash).toBe(c.hash);
+    const other = structuredClone(saved);
+    other.text['en']!['vault-alarm'] = 'Changed.';
+    expect(loadContent(other).hash).not.toBe(c.hash);
   });
 
   it('writes typed ids per kind', () => {

@@ -18,8 +18,11 @@ export class NavGrid {
   /** The world x and z of the grid's lowest corner. */
   readonly x0: number;
   readonly z0: number;
-  /** Cost to enter each cell: 0 blocked, otherwise a multiplier of the step length. */
-  readonly cost: Uint8Array;
+  /**
+   * Cost to enter each cell: 0 blocked, otherwise a multiplier of the step length, fractions included (a marsh at 2.2). An
+   * open cell must cost at least 1: below that, A* may miss the cheapest path.
+   */
+  readonly cost: Float32Array;
   /** The ground height at each cell's centre. */
   readonly ground: Float32Array;
   /** How many moving obstacles cover each cell. A covered cell is blocked. */
@@ -43,7 +46,7 @@ export class NavGrid {
     this.x0 = x0;
     this.z0 = z0;
     const n = width * depth;
-    this.cost = new Uint8Array(n).fill(1);
+    this.cost = new Float32Array(n).fill(1);
     this.ground = new Float32Array(n).fill(y);
     this.obstacles = new Uint16Array(n);
     this.#g = new Float64Array(n);
