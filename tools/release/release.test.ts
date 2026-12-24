@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ENGINE_VERSION } from '../../packages/engine/src/core/version.ts';
-import { compiledExports, releasedCreatePackage, releasedEnginePackage, releaseUrl, repoRoot, rewriteWorkerUrls } from './pack.ts';
+import { compiledExports, releasedCreatePackage, releasedEnginePackage, releaseUrl, repoRoot, rewriteDocLinks, rewriteWorkerUrls } from './pack.ts';
 import { notesFor } from './notes.ts';
 
 const json = (file: string): Record<string, unknown> => JSON.parse(readFileSync(path.join(repoRoot, file), 'utf8')) as Record<string, unknown>;
@@ -34,6 +34,18 @@ describe('the release files', () => {
     expect(released['dependencies']).toEqual(source['dependencies']);
     expect((released['peerDependencies'] as Record<string, string>)['vite']).toBe((json('package.json')['devDependencies'] as Record<string, string>)['vite']);
     expect(released['files']).toContain('docs');
+  });
+
+  it('point documents at GitHub for files that are not shipped, and refuse a link that leads nowhere', () => {
+    const shipped = new Set(['docs/feedback.md', 'docs/reference/nav.md']);
+    const exists = (p: string): boolean => shipped.has(p) || ['docs/design/E9-audio.md', 'docs/PLAN.md'].includes(p);
+    const rewrite = (text: string): string => rewriteDocLinks(text, 'docs/reference/nav.md', '1.2.3', shipped, exists);
+    const at = 'https://github.com/rstevenson1237/display_engine/blob/v1.2.3/docs';
+    expect(rewrite('[a](../design/E9-audio.md#4-cues) and [b](../feedback.md)')).toBe(`[a](${at}/design/E9-audio.md#4-cues) and [b](../feedback.md)`);
+    expect(rewrite('(docs/design/E9-audio.md section 4), PLAN.md 9.1')).toBe(`(${at}/design/E9-audio.md section 4), ${at}/PLAN.md 9.1`);
+    const same = `[c](https://x.dev/docs/design/E9-audio.md) [d](#here) docs/feedback.md docs/design/`;
+    expect(rewrite(same)).toBe(same);
+    expect(() => rewrite('[e](gone.md)')).toThrow(/docs\/reference\/nav\.md links to gone\.md/);
   });
 
   it('pin the scaffold\'s artgen install to the tag the starter skill names', async () => {

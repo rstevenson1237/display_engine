@@ -95,6 +95,37 @@ set an art direction and make assets. `npm run art:sync` then exports into `publ
 use a model in a prefab with `art-model "<model>"` and animate it with `animator`. Models come from recipes, so nothing
 binary is committed without a way to make it again.
 
+## Pixel-art games
+
+The engine draws artgen's sprites as well as its models, so a 2D game needs no painting code of its own. Make sprites with
+artgen as above, and put one on an entity with `art-sprite "<sprite>"` in place of `art-model`; `animator` plays its states,
+and a tile sprite covers a floor with `art-surface "<tile>" tile-size=<metres>`. `palette` records with `recolor` draw one
+sprite in several colours.
+
+**Whole, even pixels.** Set `profile="pixel"` in `content/game.kdl`. It draws 200 pixels high, enlarged with hard edges; for
+another height, replace its record: `display "pixel" internal-height=240 max-pixel-ratio=1 antialias=#false`. Look
+straight down with a rig that has no perspective, and give it a `view-height` of internal height / the pack's
+`pixels-per-metre`, so that one texel is one pixel. At 200 high and 24 pixels a metre:
+
+```kdl
+top-down-camera "map" height=9 view-height=8.3333
+```
+
+A floor tile's `tile-size` is its width in pixels / `pixels-per-metre`. Half that `view-height` makes each texel two pixels. Values between give uneven pixels, and so does showing the canvas at
+a size that is not a whole multiple of the internal height.
+
+**What covers what.** From straight above, the higher entity covers the lower. Stand sprites above the floor (y 0.1), and
+have a system raise each one a little by its row, `y = 0.1 + z * 0.01`, so that a character lower on the screen covers
+the one behind. Two sprites at one height are drawn in the order they were made.
+
+**Leave out `lit=#true` in this view.** A lit sprite takes the scene's lights, but it stands upright and turns to the camera:
+from straight above it is edge-on and cannot be seen. In views from the side, lit sprites that overlap in one row cut
+through each other: stand one a little nearer the camera. Plain sprites do not have this problem.
+
+**When to paint your own.** Use artgen when the art is a set of sprites and tiles with fixed states. Paint in the game when
+the pictures are made from the game's state (a character built from its equipment, say), and expect to write the drawing,
+its tests and its release of textures yourself. The engine repo's sandbox example has a `pixels` level that shows this set-up.
+
 ## artgen's sound skill
 
 artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their `soundgen` library,
@@ -129,7 +160,9 @@ key presses or the second press is lost. To add Playwright: `npx npm@11 install 
 ## Saves and replays
 
 `?debug=1` shows the replay panel, which downloads a bundle (seed, content hash, commands). The engine repo replays one
-with `npm run session -- replay <file>`. For save slots, see `display-engine/save` (`saveSlots`) and the example games.
+with `npm run session -- replay <file>`. One limit: the `dungeon` and `terrain-map` generators may give a slightly different level in
+another browser, because artgen's map code uses `Math` functions that browsers may round differently. Node and Chromium agreed in
+every map compared; Firefox and Safari are untested. Replay such a level in the browser that recorded it. For save slots, see `display-engine/save` (`saveSlots`) and the example games.
 
 ## Report engine problems
 

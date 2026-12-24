@@ -12,6 +12,20 @@ prefab "ghoul" {
     art-sprite "ghoul" lit=#true
     animator state="walk"
 }
+// Sprites with no `lit`, for the `pixels` level: a lit sprite stands upright, so it is edge-on from straight above.
+prefab "flat-ghoul" {
+    art-sprite "ghoul"
+}
+// A 32-pixel tile at 24 pixels a metre is 1.3333 metres.
+prefab "flat-floor" {
+    shape "plane" {
+        size 8 0 8
+    }
+    art-surface "linoleum" tile-size=1.3333
+}
+prefab "flat-bed" {
+    art-sprite "iron-bed"
+}
 prefab "ghost" {
     art-model "ghost"
 }

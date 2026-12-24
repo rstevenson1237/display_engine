@@ -10,7 +10,7 @@ Reading content folders and writing the generated files, in Node. Shared by `npm
 
 | Name | What it is |
 |---|---|
-| `compileGame`<br>`compileGame(gameDir: string, config: ContentConfig, base?: string): CompileResult` | Compiles a game's content. `base` is where error paths start. |
+| `compileGame`<br>`compileGame(gameDir: string, config: ContentConfig, base?: string): CompileResult` | Compiles a game's content. `base` is where error paths start. A layer whose folder does not exist counts as empty, with a warning. |
 | `contractLinkOf`<br>`contractLinkOf(gameDir: string): string` | Where a game's content-reference.md links for the data contract: the relative path for an example in the engine repo, the engine repo on GitHub for a game repo (E17). |
 | `dataFiles`<br>`dataFiles(gameDir: string, config: Pick<ContentConfig, "layers" \| "assets">, base?: string): DataFiles` | Data files for a game's content: each layer folder, last first, then the asset folder. Paths are relative to the folder that holds them, and may not climb out of it. |
 | `defineContentConfig`<br>`defineContentConfig(config: ContentConfig): ContentConfig` | Type help for `content.config.ts`. |

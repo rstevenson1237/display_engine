@@ -259,6 +259,8 @@ Content and art commands are `contentCommand`/`artCommand` in `content/dev/comma
 the `display-engine` bin. The starter game is `packages/create-game/template/` (top-level `_x` becomes `.x`;
 placeholders `{{name}}`, `{{title}}`, `{{engine}}`, `{{version}}`); `npm run accept:scaffold` packs, scaffolds from npm
 and plays it. A new or changed doc comment on an export changes `docs/reference/`: run `npm run reference:build`.
+Packing fails if npm leaves out a staged file or a shipped document links to a path that does not exist, and turns paths to
+files that are not shipped (`docs/design/…`) into GitHub addresses at the release's tag.
 
 artgen updates (docs/artgen-updates.md): nothing picks up a new artgen release. The libraries are pinned by URL in
 `packages/engine/package.json`; the scaffold's `--artgen` install is pinned by `ARTGEN_DIST` (create-game `cli.ts`) and

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "d40401ce08675ef9",
+  "hash": "c8d7ee1b424fb457",
   "kinds": {
     "action": {
       "back": {
@@ -1831,6 +1831,99 @@
           }
         ]
       },
+      "pixels": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 16777215,
+              "intensity": 3
+            },
+            "background": 395020
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "flat-floor",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -1.5,
+                  0.1,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "flat-bed",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -1.1,
+                  0.11,
+                  0.4
+                ]
+              }
+            },
+            "count": 1,
+            "name": "left",
+            "prefab": "flat-ghoul",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0.7,
+                  0.1,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": "right",
+            "prefab": "flat-ghoul",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  1.1,
+                  0.11,
+                  0.4
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "flat-bed",
+            "spacing": 0
+          }
+        ]
+      },
       "room": {
         "anchors": [],
         "blocks": {
@@ -3101,6 +3194,39 @@
           }
         }
       },
+      "flat-bed": {
+        "children": [],
+        "components": {
+          "ArtSprite": {
+            "sprite": "iron-bed"
+          }
+        }
+      },
+      "flat-floor": {
+        "children": [],
+        "components": {
+          "ArtSurface": {
+            "tile": "linoleum",
+            "tileSize": 1.3333
+          },
+          "Shape": {
+            "kind": "plane",
+            "size": [
+              8,
+              0,
+              8
+            ]
+          }
+        }
+      },
+      "flat-ghoul": {
+        "children": [],
+        "components": {
+          "ArtSprite": {
+            "sprite": "ghoul"
+          }
+        }
+      },
       "floor": {
         "children": [],
         "components": {
@@ -4239,6 +4365,21 @@
         "viewHeight": 8,
         "yaw": 0,
         "zoom": "zoom",
+        "zoomStep": 1
+      },
+      "pixels": {
+        "fov": 70,
+        "height": 9,
+        "look": "",
+        "lookSpeed": 0.003490658503988659,
+        "move": "",
+        "near": 0.05,
+        "panSpeed": 1,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 8.3333,
+        "yaw": 0,
+        "zoom": "",
         "zoomStep": 1
       }
     }

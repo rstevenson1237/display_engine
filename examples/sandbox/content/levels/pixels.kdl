@@ -1,0 +1,16 @@
+// A pixel-art view (issue 46): flat sprites seen from straight above by an orthographic rig. The pack has 24 pixels a metre
+// and the pixel profile draws 200 pixels high, so a view 200 / 24 = 8.3333 metres high shows each texel as one pixel.
+top-down-camera "pixels" height=9 view-height=8.3333
+
+level "pixels" {
+    environment background="#06070c" {
+        ambient "#ffffff" intensity=3
+    }
+    spawn "flat-floor"
+    // From straight above, height decides what covers what. Everything stands above the floor, and a lower row on the
+    // screen (a larger z) stands a little higher, so it covers the row behind it.
+    spawn "flat-bed" { at -1.5 0.1 0; }
+    spawn "flat-ghoul" name="left" { at -1.1 0.11 0.4; }
+    spawn "flat-ghoul" name="right" { at 0.7 0.1 0; }
+    spawn "flat-bed" { at 1.1 0.11 0.4; }
+}

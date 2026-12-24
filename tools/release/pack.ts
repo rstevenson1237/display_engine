@@ -3,7 +3,7 @@
 // GitHub release. Run with `npm run release:pack`; the files land in `.release/`.
 
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,7 +37,8 @@ export function releasedEnginePackage(source: Json): Json {
     ...rest,
     exports: { ...compiledExports(exports as Record<string, string>), './package.json': './package.json' },
     bin: { 'display-engine': './dist/content/dev/bin.js' },
-    files: ['dist', 'content', 'content-*', 'docs', 'README.md', 'LICENSE', 'NOTICES.md', 'CHANGELOG.md'],
+    // `content-*` alone would name the folders and pack nothing from them (issue 40).
+    files: ['dist', 'content', 'content-*/**', 'docs', 'README.md', 'LICENSE', 'NOTICES.md', 'CHANGELOG.md'],
     repository: { type: 'git', url: `git+https://github.com/${REPOSITORY}.git` },
     bugs: { url: `https://github.com/${REPOSITORY}/issues` },
     homepage: `https://github.com/${REPOSITORY}#readme`,
@@ -91,10 +92,38 @@ function tsc(project: string, outDir: string): void {
   execFileSync(process.execPath, [path.join(repoRoot, 'node_modules/typescript/bin/tsc'), '-p', project, '--outDir', outDir], { stdio: 'inherit' });
 }
 
+/** Packs a staged folder, and fails when npm left out a file that was staged. */
 function npmPack(dir: string, out: string): string {
   const raw = execFileSync('npm', ['pack', '--json', '--pack-destination', out], { cwd: dir, encoding: 'utf8' });
-  const [info] = JSON.parse(raw) as { filename: string }[];
+  const [info] = JSON.parse(raw) as { filename: string; files: { path: string }[] }[];
+  const packed = new Set(info!.files.map((f) => f.path));
+  const missing = files(dir).map((f) => path.relative(dir, f).split(path.sep).join('/')).filter((f) => !packed.has(f));
+  if (missing.length > 0) throw new Error(`${info!.filename} lacks ${missing.length} staged file(s): ${missing.join(', ')}`);
   return path.join(out, info!.filename);
+}
+
+/**
+ * A shipped document with its paths to files that are not shipped turned into GitHub addresses at the release's tag
+ * (issue 45). `doc` is the document's path in the engine repo, `shipped` holds the repo paths of every shipped file, and
+ * `exists` says whether the repo has a path. A link that leads nowhere is an error.
+ */
+export function rewriteDocLinks(
+  text: string, doc: string, version: string, shipped: ReadonlySet<string>, exists: (repoPath: string) => boolean,
+): string {
+  const address = (repoPath: string): string => `https://github.com/${REPOSITORY}/blob/v${version}/${repoPath}`;
+  const linked = text.replace(/\]\(([^)\s]+)\)/g, (whole, target: string) => {
+    if (/^([a-z]+:|#)/.test(target)) return whole;
+    const [file, anchor] = target.split('#') as [string, string | undefined];
+    const repoPath = path.posix.join(path.posix.dirname(doc), file);
+    if (shipped.has(repoPath)) return whole;
+    if (!exists(repoPath)) throw new Error(`${doc} links to ${target}, which does not exist`);
+    return `](${address(repoPath)}${anchor === undefined ? '' : `#${anchor}`})`;
+  });
+  // The same files named in plain text, as in `docs/design/E9-audio.md section 4`, or `PLAN.md` for the plan.
+  return linked.replace(/(?<![\w/.-])(?:docs\/[\w./-]+\.md|PLAN\.md)(?![\w/])/g, (name) => {
+    const repoPath = name === 'PLAN.md' ? 'docs/PLAN.md' : name;
+    return shipped.has(repoPath) || !exists(repoPath) ? name : address(repoPath);
+  });
 }
 
 export interface PackResult {
@@ -133,6 +162,15 @@ export function pack(out = path.join(repoRoot, '.release')): PackResult {
   for (const name of ['LICENSE', 'NOTICES.md', 'CHANGELOG.md']) cpSync(path.join(repoRoot, name), path.join(engineOut, name));
   const engineJson = readJson(path.join(engineSrc, 'package.json'));
   const version = engineJson['version'] as string;
+  // The package's `docs/` and top-level files sit where they do in the repo, but for the README, which is the engine's.
+  const documents = files(engineOut).map((f) => path.relative(engineOut, f).split(path.sep).join('/')).filter((f) => f.endsWith('.md'));
+  const repoPathOf = (file: string): string => (file === 'README.md' ? 'packages/engine/README.md' : file);
+  const shipped = new Set(documents.map(repoPathOf));
+  for (const file of documents) {
+    const full = path.join(engineOut, file);
+    const text = readFileSync(full, 'utf8');
+    writeFileSync(full, rewriteDocLinks(text, repoPathOf(file), version, shipped, (p) => existsSync(path.join(repoRoot, p))));
+  }
   writeJson(path.join(engineOut, 'package.json'), releasedEnginePackage(engineJson));
 
   // The scaffold: its compiled command and the template folder.

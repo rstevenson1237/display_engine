@@ -1,7 +1,7 @@
 // The views for `ArtModel` and `ArtSprite` (docs/design/E3-render-and-art.md sections 6 and 8.1).
 
 import {
-  Euler, Matrix4, Object3D, Quaternion, Vector3, type AnimationMixer, type Material, type Mesh, type Skeleton,
+  Euler, Matrix4, Object3D, Quaternion, Vector3, type AnimationMixer, type Camera, type Material, type Mesh, type Skeleton,
   type SkinnedMesh,
 } from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
@@ -331,6 +331,23 @@ class ModelView implements View {
   }
 }
 
+/**
+ * The angle for a sprite's `face`, from its entity's heading as the camera sees it. A camera with no perspective sees every
+ * entity from the same side, so its own direction counts and not the way from it to the entity, which would turn sprites by
+ * where they stand on the screen. Looking straight down it has no direction along the ground: the top of the screen is
+ * ahead.
+ */
+export function facingAngle(heading: number, entity: Object3D, camera: Camera): number {
+  if (!(camera as { isOrthographicCamera?: boolean }).isOrthographicCamera) return billboardAngle(heading, entity, camera);
+  camera.getWorldQuaternion(quat);
+  const ahead = nodeAt.set(0, 0, -1).applyQuaternion(quat).setY(0);
+  if (ahead.lengthSq() < 1e-6) ahead.set(0, 1, 0).applyQuaternion(quat).setY(0);
+  ahead.normalize();
+  const hx = Math.sin(heading), hz = Math.cos(heading);
+  // The camera's right along the ground is (-ahead.z, ahead.x).
+  return Math.atan2(-(hx * ahead.x + hz * ahead.z), hz * ahead.x - hx * ahead.z);
+}
+
 class SpriteView implements View {
   readonly object = new Object3D();
   readonly #store: AssetStore;
@@ -391,7 +408,7 @@ class SpriteView implements View {
     const root = this.object.parent ?? this.object;
     const heading = yawOf(root);
     root.getWorldQuaternion(this.object.quaternion).invert();
-    sprite.face(billboardAngle(heading, this.object, frame.camera));
+    sprite.face(facingAngle(heading, this.object, frame.camera));
     // A lit billboard turns to the camera in its own onBeforeRender, which three.js calls after it has worked out the
     // frame's matrices, so the turn would show one frame late. Turn it here as well, before the frame is drawn.
     if (this.#lit) {

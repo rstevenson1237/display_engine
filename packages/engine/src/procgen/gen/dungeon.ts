@@ -63,6 +63,10 @@ export const DungeonMap = defineComponent('DungeonMap', {
   navCell: t.num(0.4),
 });
 
+/**
+ * Rooms, corridors and doors from a seed or an artgen dungeon file. The replay promise does not cover it yet, as for
+ * `terrain-map` (docs/findings/artgen-upstream.md).
+ */
 export const DungeonGen = defineGenerator('dungeon', {
   seed: t.maybe(t.int()),
   cols: t.int(40),

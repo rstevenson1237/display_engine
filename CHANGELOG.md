@@ -3,6 +3,34 @@
 One section per release, newest first. The release workflow publishes the section for the tagged version as the
 release notes, so write it for someone updating a game: what is new, what changed, and what a game must do.
 
+## 0.2.1
+
+The content folders that 0.2.0 left out, and better documents.
+
+### Install
+
+A new game: `npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.2.1/create-display-game-0.2.1.tgz create-display-game my-game`.
+A game on 0.2.0: `npx npm@11 install https://github.com/rstevenson1237/display_engine/releases/download/v0.2.1/display-engine-0.2.1.tgz`,
+then `npm run content:build` and `npm run check`.
+
+### When you update a game
+
+- **Run `npm run content:build`.** If the game lists `AUDIO_CONTENT` or a `KIT_*_CONTENT` layer, its records arrive now: 0.2.0
+  read those layers as empty. Records the game wrote itself still win. Delete the ones that only stood in for the missing layers.
+
+### What is fixed
+
+- **The package holds the starter sounds and the kits' content** (#40): `content-audio`, `content-kit-common`, `content-kit-fps`,
+  `content-kit-tps` and `content-kit-rts`. `content check` now warns when a listed layer's folder does not exist, and
+  packing fails if a file is left out.
+- **Links in the packaged documents open** (#45): those to design notes and findings go to GitHub, at this release's tag.
+- **Sprites seen by a camera with no perspective face the right way**: an `art-sprite`'s facing no longer changes with where it
+  stands on the screen under a `top-down-camera`, an `isometric-camera` or any rig with a `view-height`.
+- **The starter skill covers pixel-art games** (#46): sprites, whole pixels, and what covers what. A game already made can copy
+  the section from the new starter's `SKILL.md`.
+- **A limit is written down** (#42): generated dungeons and terrain maps may differ between browsers, so the replay promise does
+  not cover them yet. The fix has to come from artgen. A new check compares 20 of each in Node and Chromium.
+
 ## 0.2.0
 
 Generated sound and music, a page to listen to them, and artgen 0.16.0.
