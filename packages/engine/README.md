@@ -20,7 +20,7 @@ for CI and GitHub Pages.
 | Path | What it is |
 |---|---|
 | `dist/` | The engine, compiled, with type declarations. Import by entry point: `display-engine/core`, `display-engine/render`, `display-engine/kit-fps`… |
-| `contracts/` | What a module must do, for parts that a game may write itself: `first-person/SKILL.md` and `third-person/SKILL.md` |
+| `contracts/` | What a module must do, for parts that a game may write itself, each with an example module. `display-engine contract list` |
 | `docs/reference/` | One page per entry point: what it exports, with signatures and doc comments |
 | `docs/content-reference.md` | Every KDL record and component the engine defines |
 | `docs/contracts.md` | What belongs in a contract, and how a game's report changes one |
@@ -29,7 +29,8 @@ for CI and GitHub Pages.
 | `content*/` | The engine's content layers (`ENGINE_CONTENT`, `AUDIO_CONTENT`, `KIT_*_CONTENT`) |
 | `CHANGELOG.md` | What each release changed |
 
-The `display-engine` command runs from a game's root: `content check|build`, `art check|sync`, `audio review <file>`, `feedback "<title>"`,
+The `display-engine` command runs from a game's root: `content check|build`, `art check|sync`, `audio review <file>`,
+`contract list|add|sync|check`, `feedback "<title>"`,
 `version`.
 
 Needs Node 22.18 or later. npm 10 cannot install the tree; use `npx npm@11 install` (then `npm ci` works).

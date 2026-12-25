@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { ENGINE_VERSION } from '../../packages/engine/src/core/version.ts';
 import { compiledExports, releasedCreatePackage, releasedEnginePackage, releaseUrl, repoRoot, rewriteDocLinks, rewriteWorkerUrls } from './pack.ts';
 import { notesFor } from './notes.ts';
+import { entryOf, exampleFiles, rewriteImports } from './examples.ts';
+import { engineContracts } from '../../packages/engine/src/content/dev/contracts.ts';
 
 const json = (file: string): Record<string, unknown> => JSON.parse(readFileSync(path.join(repoRoot, file), 'utf8')) as Record<string, unknown>;
 
@@ -52,6 +54,28 @@ describe('the release files', () => {
     const { ARTGEN_DIST } = await import('../../packages/create-game/src/cli.ts');
     const skill = readFileSync(path.join(repoRoot, 'packages/create-game/template/_claude/skills/game-development/SKILL.md'), 'utf8');
     expect(skill).toContain(`npx -y ${ARTGEN_DIST} init`);
+  });
+
+  it('ship each contract\'s example with imports that a game can follow, and without its tests', () => {
+    const exports = json('packages/engine/package.json')['exports'] as Record<string, string>;
+    const third = engineContracts().get('third-person')!;
+    const kit = { ...third, manifest: { ...third.manifest, example: { source: 'packages/engine/src/kit-tps', module: { file: 'sim/index.ts', export: 'kitTpsModule' } } } };
+    for (const contract of [...engineContracts().values(), kit]) {
+      const files = exampleFiles(repoRoot, contract, exports);
+      if (contract.manifest.example === undefined) continue;
+      expect(files.has(contract.manifest.example.module.file)).toBe(true);
+      expect([...files.keys()].filter((f) => f.endsWith('.test.ts'))).toEqual([]);
+      for (const [file, text] of files) {
+        for (const [, target] of text.matchAll(/\bfrom '([^']+)'/g)) {
+          if (target!.startsWith('display-engine/')) expect(exports[`./${target!.slice('display-engine/'.length)}`], `${file}: ${target}`).toBeDefined();
+          else if (target!.startsWith('.')) expect(files.has(path.posix.join(path.posix.dirname(file), target!)), `${file}: ${target}`).toBe(true);
+        }
+      }
+    }
+    expect(entryOf('contracts/third-person/sim/names.ts', exports)).toBe('display-engine/contracts/third-person/sim');
+    expect(entryOf('nowhere/x.ts', exports)).toBeUndefined();
+    expect(() => rewriteImports("import { x } from '../headless.ts';", 'examples/arena/src/third-person/a.ts', 'examples/arena/src/third-person', exports))
+      .toThrow(/which a game cannot/);
   });
 
   it('release the scaffold with its command', () => {

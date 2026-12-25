@@ -1,8 +1,9 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { issueUrl, reportText, slugOf, writeReport } from './feedback.ts';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it, vi } from 'vitest';
+import { CONTRACT_TEMPLATE, contractReportText, feedbackCommand, issueUrl, reportText, slugOf, writeReport } from './feedback.ts';
 
 describe('engine feedback from a game repo', () => {
   it('names a report from its title', () => {
@@ -32,5 +33,40 @@ describe('engine feedback from a game repo', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('files a report on a contract under its name, version and rule, with the rules the game does not meet', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'feedback-'));
+    const lines: string[] = [];
+    const log = vi.spyOn(console, 'log').mockImplementation((line: string) => { lines.push(line); });
+    const error = vi.spyOn(console, 'error').mockImplementation((line: string) => { lines.push(line); });
+    try {
+      expect(feedbackCommand(['Enemies block doorways', '--contract', 'third-person', '--rule', 'E3'], dir)).toBe(0);
+      const url = new URL(lines.at(-1)!);
+      expect(Object.fromEntries(url.searchParams)).toMatchObject({ template: CONTRACT_TEMPLATE, title: 'third-person: Enemies block doorways', rule: 'E3' });
+      expect(url.searchParams.get('contract')).toMatch(/^third-person, version \d+$/);
+      const [file] = readdirSync(path.join(dir, 'feedback'));
+      expect(file).toMatch(/third-person-enemies-block-doorways\.md$/);
+      expect(feedbackCommand(['x', '--contract', 'nope'], dir)).toBe(1);
+      expect(feedbackCommand(['x', '--contract', 'third-person', '--rule', 'Q9'], dir)).toBe(1);
+      expect(lines.at(-1)).toContain('no rule Q9');
+      expect(feedbackCommand(['x', '--rule', 'E3'], dir)).toBe(2);
+      expect(feedbackCommand(['--contract', 'third-person'], dir)).toBe(2);
+      expect(readdirSync(path.join(dir, 'feedback'))).toHaveLength(1);
+    } finally {
+      log.mockRestore();
+      error.mockRestore();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('gives a contract report the headings and fields of its issue form', () => {
+    const text = contractReportText('T', 'g', 'd', { name: 'third-person', version: 1, exceptions: { E3: 'a pack' } });
+    const form = readFileSync(fileURLToPath(new URL(`../../../../../.github/ISSUE_TEMPLATE/${CONTRACT_TEMPLATE}`, import.meta.url)), 'utf8');
+    const headings = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]!);
+    expect(headings).toHaveLength(5);
+    for (const heading of headings) expect(form).toContain(`label: ${heading}\n`);
+    for (const field of ['contract', 'rule', 'version', 'game']) expect(form).toContain(`id: ${field}\n`);
+    expect(text).toContain('- E3: a pack');
   });
 });

@@ -24,12 +24,24 @@ those must not differ between games.
 
 - **The engine owns every contract.** Its text, names and checks are changed only in this repository.
 - **A game owns its module.** It takes the contract as released, never edits it, and may do more than it asks.
-- **A game that does not agree with a rule** leaves that check failing by name, says why in its own notes, and reports it. It does not change
-  the check.
+- **A game that does not agree with a rule** leaves that check failing by name, with the reason under `exceptions` in its `contracts.json`, and reports it. It
+  does not change the check. Its tests then expect that check to fail.
+
+### In a game
+
+| Command | What it does |
+|---|---|
+| `npm run contract -- list` | The engine's contracts, and what this game follows |
+| `npm run contract -- add <name>` | Copies the text to `.claude/skills/`, adds the test that runs the checks, and records the version. `--example` also copies a module to start from |
+| `npm run contract -- sync` | Copies the texts again after an engine update |
+| `npm run content:check` | Fails when a copy was edited by hand or is behind the engine |
+
+A game made before these commands calls `npx display-engine contract …`, and adds `display-engine contract check` to its `content:check` script.
 
 ## 3. How a game reports back
 
-A game's session sends a report ([feedback.md](feedback.md)) when it finds one of these. The title starts with the contract's name.
+A game's session sends a report when it finds one of these: `npm run feedback -- "<title>" --contract <name> --rule <rule>`
+([feedback.md](feedback.md)). The title then starts with the contract's name.
 
 | What it found | What the report holds |
 |---|---|
@@ -61,4 +73,5 @@ A contract's version is one whole number.
 - It **stays** when the text gets clearer, a fact is added or a choice is left to the module.
 - The changelog names each contract that rose, the rules that changed and the issue that asked for it.
 
-A game follows the version in the engine release it installs. After an update, its own `npm test` shows which rules its module no longer meets.
+A game follows the version in the engine release it installs. After an update, `contract sync` brings the new
+text and says which versions rose, and the game's own `npm test` shows which rules its module no longer meets.
