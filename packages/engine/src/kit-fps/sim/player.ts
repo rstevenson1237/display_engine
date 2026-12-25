@@ -4,7 +4,7 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineSystem, sameCos, sameHypot, sameSin, setYaw, t, Transform, type Entity, type World,
+  defineComponent, defineSystem, sameCos, sameHypot, sameSin, setYaw, t, Transform, type Entity, type World,
 } from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { FirstPersonCameraKind } from '../../scene/index.ts';
@@ -13,30 +13,16 @@ import { makeNoise } from '../../ai/index.ts';
 import {
   carriedWeapons, Died, Door, fireWeapon, Health, nextWeapon, openDoor, PlayerDied, Shot, switchWeapon, weaponOf,
 } from '../../kit-common/sim/index.ts';
+import { FPS_PLAYER_FIELDS, FpsFire, FpsJump, FpsMove, FpsSwitch, FpsUse } from '../../contracts/first-person/sim/names.ts';
 
-export { PlayerDied };
+export { FpsFire, FpsJump, FpsMove, FpsSwitch, FpsUse, PlayerDied };
 
 /** The player's body: its camera rig, walking speed and how far `use` reaches. */
 export const FpsPlayer = defineComponent('FpsPlayer', {
-  /** The `first-person-camera` record whose eye height the player fires and uses from. */
-  camera: t.ref('first-person-camera'),
-  speed: t.num(4),
-  reach: t.num(2),
-  player: t.int(0),
+  ...FPS_PLAYER_FIELDS,
   dirX: t.num(0).state(),
   dirZ: t.num(0).state(),
 });
-
-/** A walking direction on the ground in world space, length at most 1, sent when it changes. */
-export const FpsMove = defineCommand('fps-move', { x: t.num(0), z: t.num(0) });
-export const FpsJump = defineCommand('fps-jump', {});
-/** Fires along the rig's aim: yaw 0 looks along -z, pitch above 0 looks up (E4 rig convention). */
-export const FpsFire = defineCommand('fps-fire', { yaw: t.angle(0), pitch: t.angle(0) });
-/** Uses what the aim falls on within reach, such as a door. */
-export const FpsUse = defineCommand('fps-use', { yaw: t.angle(0), pitch: t.angle(0) });
-/** Takes another carried weapon in hand: `slot` 1 for the first carried, or `step` +1 / -1 for the next or last. */
-export const FpsSwitch = defineCommand('fps-switch', { slot: t.int(0), step: t.int(0) });
-
 
 const UP = new Vector3(0, 1, 0);
 const eye = new Vector3();

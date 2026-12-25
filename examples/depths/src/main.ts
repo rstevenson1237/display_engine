@@ -18,8 +18,9 @@ import { uiPlugin } from 'display-engine/ui';
 import { audioPlugin } from 'display-engine/audio';
 import { artgenPlugin } from 'display-engine/artgen';
 import { DungeonMap, Ground, KitPieces, procgenPlugin, Terrain } from 'display-engine/procgen';
-import { Door, Health, kitCommon, weaponSounds, worldLabels } from 'display-engine/kit-common';
-import { findPlayer, fpsControls, fpsHud, kitFps, PlayerDied, weaponView } from 'display-engine/kit-fps';
+import { Door, Health, kitCommon, PlayerDied, weaponSounds, worldLabels } from 'display-engine/kit-common';
+import { firstPerson } from './first-person.ts';
+import { firstPersonView } from './first-person-view.ts';
 import { content, StrategyCameras } from './content.gen.ts';
 import { depths, Escaped } from './sim/game.ts';
 import { DepthsBot, type BotSend } from './bot.ts';
@@ -62,10 +63,10 @@ const input = inputPlugin();
 const saves = saveSlots({ game: HEADLESS.id });
 const panel = replayPanel({ game: HEADLESS.id });
 const ui = uiPlugin({ input, saves });
-const controls = fpsControls(input);
+const controls = firstPersonView.controls(input);
 const labels = worldLabels({ ui });
-const weapon = weaponView();
-const hud = fpsHud(ui);
+const weapon = firstPersonView.weapon();
+const hud = firstPersonView.hud(ui);
 // Generation in workers, and the kit model generated from its recipe in the same workers (E7 design note 9).
 const procgen = procgenPlugin();
 const audio = audioPlugin({ ui, procgen });
@@ -81,7 +82,7 @@ const follow: ClientPlugin = {
   name: 'depths-follow',
   client: (engine: Engine) => ({
     frameStart() {
-      const player: Entity = findPlayer(engine.world);
+      const player: Entity = firstPersonView.findPlayer(engine.world);
       // A player kept from the last level is the same entity, so only a new player or a level with none changes the rig.
       const key = player === 0 ? `level ${engine.level}` : `player ${player}`;
       if (key === following) return;
@@ -118,7 +119,7 @@ let died = false;
 
 function report(engine: Engine): void {
   const world = engine.world;
-  const player = findPlayer(world);
+  const player = firstPersonView.findPlayer(world);
   const dungeon = world.query(DungeonMap).first();
   const kit = dungeon === 0 ? undefined : engine.views.viewOf(dungeon, 'dungeon');
   const terrain = world.query(Terrain, Ground).first();
@@ -164,7 +165,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgen, kitCommon, kitFps, depths, art, input, follow, controls,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgen, kitCommon, firstPerson.plugin, depths, art, input, follow, controls,
       botDriver, hud, ui, labels, audio, weaponSounds(audio), weapon],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
