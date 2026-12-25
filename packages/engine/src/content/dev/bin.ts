@@ -6,22 +6,29 @@
 //   display-engine art check|sync        write the generated art layer from artgen's export (sync runs the export first
 //                                        when artgen is installed)
 //   display-engine audio review <file>   save the answers copied from the game's listening page (- for standard input)
-//   display-engine feedback "<title>"    write a report for the engine under feedback/ and print the issue link
+//   display-engine contract list|add|sync|check
+//                                        the engine's contracts and the ones this game follows (E30)
+//   display-engine feedback "<title>"    write a report for the engine under feedback/ and print the issue link;
+//                                        with --contract <name> [--rule <rule>], a report on that contract
 //   display-engine version               print the engine version
 
 import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import { ENGINE_VERSION } from '../../core/version.ts';
 import { artCommand, contentCommand, reviewCommand, type Games } from './commands.ts';
 import { rootGame } from './games.ts';
-import { writeReport } from './feedback.ts';
+import { contractCommand } from './contracts.ts';
+import { feedbackCommand } from './feedback.ts';
 
 const USAGE = `display-engine ${ENGINE_VERSION}
 
   display-engine content check|build
   display-engine art check|sync
   display-engine audio review <file>
-  display-engine feedback "<title>"
+  display-engine contract list
+  display-engine contract add <name> [--example] [--module <file>]
+  display-engine contract sync [--force]
+  display-engine contract check
+  display-engine feedback "<title>" [--contract <name> [--rule <rule>]]
   display-engine version`;
 
 async function main(args: string[]): Promise<number> {
@@ -35,20 +42,9 @@ async function main(args: string[]): Promise<number> {
     console.log(USAGE);
     return area === undefined ? 2 : 0;
   }
+  if (area === 'feedback') return feedbackCommand(args.slice(1), root);
+  if (area === 'contract') return contractCommand(args.slice(1), root);
   const dirs = rootGame(root);
-  if (area === 'feedback') {
-    const title = args.slice(1).join(' ').trim();
-    if (title === '') {
-      console.error('Give the report a title: display-engine feedback "Doors flicker in lamp light"');
-      return 2;
-    }
-    const game = path.basename(root);
-    const date = new Date().toISOString().slice(0, 10);
-    const { file, url, existed } = writeReport(root, title, game, date);
-    console.log(`${existed ? 'kept' : 'wrote'} ${path.relative(root, file)}: fill it in, then open the issue:`);
-    console.log(url);
-    return 0;
-  }
   if (dirs.length === 0) {
     console.error(`No content.config.ts in ${root}. Run display-engine from the game's root.`);
     return 2;

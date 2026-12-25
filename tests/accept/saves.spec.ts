@@ -29,6 +29,7 @@ interface Hooks {
   recordingLength(): number;
   commandsFrom(index: number): CommandRecord[];
   queueCommands(records: CommandRecord[]): void;
+  liveInput(on: boolean): void;
   replayBundle(note?: string): ReplayBundle;
   playReplay(bundle: unknown): Promise<void>;
   replayState(): { recording: { from: number; ticks: number; commands: number }; playback: null | { status: string; tick: number; end: number; firstMismatch: number | null; checked: number } };
@@ -162,6 +163,8 @@ for (const game of GAMES) {
       const report = await call(page, (hook) => hook.loadSlot('check'));
       expect(report.contentChanged).toBe(false);
       expect(await call(page, (hook) => hook.tick())).toBe(saved.tick);
+      // The recorded commands only: controls may send the keys held now, which are none, once a save is loaded.
+      await call(page, (hook) => hook.liveInput(false));
       await call(page, (hook, records: CommandRecord[]) => hook.queueCommands(records), later);
       await run(page, game.after);
       expect(await call(page, (hook) => hook.tick())).toBe(end);
