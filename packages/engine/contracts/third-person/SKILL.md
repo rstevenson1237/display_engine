@@ -150,6 +150,8 @@ No check in Node covers these. Test them in a browser, starting from the main me
 - **V5** `hud` shows one element with the class `de-lock-marker` in the ui's `de-layer-world` over the held target, in the `play` state only,
   and reports its place as `marker`.
 - **V6** Leaving the page part removes the marker and lets the camera go.
+- **V7** After a save is loaded, `controls` sends the direction of the keys held now, even when it is none. Otherwise a save made while walking
+  leaves the player walking with no key held.
 
 ## 4. How it fits with the rest
 
