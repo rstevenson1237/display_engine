@@ -4,35 +4,13 @@
 
 import { Vector3 } from 'three';
 import { Transform, type Entity, type World } from '../core/index.ts';
-import { forwardOf, rightOf, type ClientPlugin, type Engine } from '../render/index.ts';
+import { forwardOf, rightOf, type Engine } from '../render/index.ts';
 import { type InputPlugin } from '../input/index.ts';
 import { alive } from '../kit-common/sim/index.ts';
+import { type TpsControls, type TpsControlsOptions } from '../contracts/third-person/view.ts';
 import { TpsAttack, TpsDodge, TpsJump, TpsLock, TpsMove, TpsPlayer } from './sim/index.ts';
 
-export interface TpsControlsOptions {
-  /**
-   * Action and axis names. Defaults: `move`, `attack`, `lock`, `jump`, `dodge`, and `lock-next` and `lock-last`, which
-   * move a held lock to the next target right or left.
-   */
-  move?: string;
-  attack?: string;
-  lock?: string;
-  jump?: string;
-  dodge?: string;
-  lockNext?: string;
-  lockLast?: string;
-  /** The player number whose body the camera follows. Default 0. */
-  player?: number;
-  /** Metres above the target's feet the camera keeps in view. Default 1. */
-  lockHeight?: number;
-}
-
-export interface TpsControls extends ClientPlugin {
-  /** Makes the player's rig active, following it. Call after a level loads. */
-  start(): void;
-  /** The player's entity, or 0. */
-  readonly player: Entity;
-}
+export type { TpsControls, TpsControlsOptions };
 
 /** The first entity with a `tps-player` for this player number, or 0. */
 export function findTpsPlayer(world: World, player = 0): Entity {

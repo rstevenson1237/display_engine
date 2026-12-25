@@ -48,6 +48,10 @@ export const ENGINE_AREAS: Record<string, Area> = {
   'effects/': { layer: 'client', sim: false },
   // Save slots in browser storage (E15): client state, never seen by the sim.
   'save/': { layer: 'client', sim: false },
+  // Contracts (E23): the names a module of a game shares with the rest, and the checks it must pass. They sit with the
+  // kits, which use them. The checks measure time, so only the `sim/` halves follow the simulation rules.
+  'contracts/': { layer: 'kit', sim: false },
+  'contracts/third-person/sim/': { layer: 'kit', sim: true },
 };
 
 /** Kit modules. Each kit has a simulation half in `<kit>/sim/` and a view half everywhere else. */

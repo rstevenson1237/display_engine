@@ -11,6 +11,6 @@ export {
   headingOf, headingTo, meleeSystem,
 } from './melee.ts';
 export { TpsEnemy, tpsEnemyMachine, tpsEnemyAlarmSystem } from './enemy.ts';
-export { kitTps, kitTpsContent } from './plugin.ts';
+export { kitTps, kitTpsContent, kitTpsModule } from './plugin.ts';
 export { TpsBot, type TpsBotOptions, type TpsBotSend, type TpsBotState } from './bot.ts';
 export { PlayerDied } from '../../kit-common/sim/index.ts';

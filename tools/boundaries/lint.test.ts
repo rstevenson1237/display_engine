@@ -21,6 +21,15 @@ describe('placeOf', () => {
     expect(placeOf('packages/engine/src/kit-fps/view/hud.ts')).toMatchObject({ layer: 'kit', sim: false });
   });
 
+  it('puts contracts with the kits, with their names under the sim rules', () => {
+    expect(placeOf('packages/engine/src/contracts/third-person/sim/names.ts')).toMatchObject({ layer: 'kit', sim: true });
+    expect(placeOf('packages/engine/src/contracts/third-person/checks/index.ts')).toMatchObject({ layer: 'kit', sim: false });
+    expect(rules('packages/engine/src/kit-tps/sim/melee.ts', `import { Swing } from '../../contracts/third-person/sim/names.ts';`)).toEqual([]);
+    expect(rules('packages/engine/src/contracts/third-person/sim/bot.ts', `import { x } from '../../../kit-tps/sim/melee.ts';`)).toEqual(['kit-to-kit']);
+    // A game's own module takes the names by package name.
+    expect(rules('examples/arena/src/third-person/sim/melee.ts', `import { Swing } from 'display-engine/contracts/third-person/sim';`)).toEqual([]);
+  });
+
   it('treats example games as the game layer, with sim/ folders under the sim rules', () => {
     expect(placeOf('examples/crypt/src/main.ts')).toMatchObject({ layer: 'game', sim: false });
     expect(placeOf('examples/crypt/src/sim/regen.ts')).toMatchObject({ layer: 'game', sim: true });
