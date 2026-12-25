@@ -10,10 +10,10 @@ display-engine/contracts/third-person/checks: the third-person contract's tests 
 
 | Name | What it is |
 |---|---|
-| `thirdPersonChecks`<br>`thirdPersonChecks: readonly ContractCheck[]` | Every check of the contract, in the order of its rules. |
+| `thirdPersonChecks`<br>`thirdPersonChecks: readonly ContractCheck<ThirdPersonSim>[]` | Every check of the contract, in the order of its rules. |
 
 ## Interfaces
 
 | Name | What it is |
 |---|---|
-| `ContractCheck` |  |
+| `ContractCheck` | One check of a contract, for modules of the shape `M`. |
