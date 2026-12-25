@@ -372,12 +372,6 @@ music in one release. Its packages are S1 (the library and sound effects), S2 (m
 [The soundgen handoff](handoff/image_tools-soundgen-S1-S3.md) is the whole design. The engine's half is phases E18 to E20.
 S1 to S3 were released on 2026-12-23 as `soundgen` 0.1.0, in `artgen-v0.16.0`: [the audit](findings/artgen-v0.16.0.md).
 
-**Families (added 2026-12-25, not built).** Robert wants artgen to be the general tool for making and managing art, so that
-games stop writing their own painters. The first step lets one recipe draw a whole cast from a table of named records. Its
-packages are F1 (records and drawing), F2 (review and approval) and F3 (export), and it is tested on `crpg`'s people before
-any release. [The families handoff](handoff/image_tools-artgen-families.md) is the whole design. If the pilot passes, the
-engine's half becomes a phase of its own.
-
 **The engine now uses** artgen 0.17.0, whose generated maps are the same in every browser and whose kit pieces meet exactly:
 [the audit](findings/artgen-v0.17.0.md). [Moving to a new artgen release](artgen-updates.md) has the steps.
 
@@ -494,7 +488,6 @@ artgen packages A1 to A3 and the artgen part of E7. [The artgen 3D breadth desig
 A6 and what E7, E12 and E14 use from them. [The image_tools handoff](handoff/image_tools-artgen-A1-A6.md) joins both
 artgen designs and the engine-facing contract into one document for the `image_tools` project.
 [The soundgen handoff](handoff/image_tools-soundgen-S1-S3.md) does the same for sound packages S1 to S3.
-[The families handoff](handoff/image_tools-artgen-families.md) does it for artgen packages F1 to F3 and their pilot.
 
 **Work outside this table.** The artgen packages A1 to A6 were built in `image_tools` and sized there. The example games still use
 greybox shapes and art copied from the `image_tools` examples. Art of their own has not been made.
