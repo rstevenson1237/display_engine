@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20 and E24 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23, E24 and E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -204,6 +204,12 @@ From E23 (docs/design/E23-contract-trial.md). A contract says what a module must
 a rule, change the text, its check and the broken copy in `teeth.test.ts` together, and raise the version if a module that passed may now
 fail. State what, never how. `third-person` is the first; the arena plugs in a module of its own,
 written from the contract, through `src/third-person.ts`.
+
+From E30 (docs/design/E30-contracts-in-games.md). A game takes a contract with `display-engine contract add <name>` (`content/dev/contracts.ts`).
+The command reads the front matter, the version line and the `- **S2**` rules of `SKILL.md`, so keep their form. `contract.json` beside it names
+the exports and the example module. `example.source` is any module in this repo that passes the checks: packing copies it to
+`contracts/<name>/example/` without its tests, and rewrites imports that leave its folder. `accept:scaffold` adds every contract's example to a new
+game and runs its checks there, so a new contract is covered without a check of its own.
 
 ## Third-person games
 

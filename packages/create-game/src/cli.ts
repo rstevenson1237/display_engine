@@ -2,7 +2,8 @@
 // create-display-game (docs/design/E17-packaging.md section 4): makes a new game repo on display-engine from the
 // template folder beside this package's dist/, then installs it, builds its content and starts its git history.
 //
-//   create-display-game <folder> [--title "<title>"] [--engine <npm spec>] [--artgen] [--no-install] [--no-git]
+//   create-display-game <folder> [--title "<title>"] [--engine <npm spec>] [--contract <name>]... [--example] [--artgen]
+//                                [--no-install] [--no-git]
 //
 // Runs from the release file with npx, so it uses only Node's own modules.
 
@@ -32,6 +33,9 @@ export interface Options {
   install: boolean;
   git: boolean;
   artgen: boolean;
+  /** The engine's contracts the game takes (docs/design/E30-contracts-in-games.md), each with its example module or without. */
+  contracts: string[];
+  example: boolean;
 }
 
 /** This package's version, which is the engine version it makes games for. */
@@ -55,10 +59,13 @@ export function titleOf(dir: string): string {
     .map((w) => w[0]!.toUpperCase() + w.slice(1)).join(' ') || 'Game';
 }
 
-const USAGE = `create-display-game <folder> [--title "<title>"] [--engine <npm spec>] [--artgen] [--no-install] [--no-git]
+const USAGE = `create-display-game <folder> [--title "<title>"] [--engine <npm spec>] [--contract <name>]... [--example] [--artgen]
+                             [--no-install] [--no-git]
 
   --title       the game's title (default: from the folder name)
   --engine      what package.json names for display-engine (default: the release file for this version)
+  --contract    take one of the engine's contracts, such as third-person; may be repeated
+  --example     with --contract: start from the engine's example module, not from an empty place
   --artgen      also run artgen's committed install (${ARTGEN_DIST})
   --no-install  skip npm install and the first content build
   --no-git      skip git init and the first commit`;
@@ -68,23 +75,29 @@ export function parseArgs(args: readonly string[]): Options | string {
   let dir: string | undefined;
   let title: string | undefined;
   let engine: string | undefined;
-  let install = true, git = true, artgen = false;
+  let install = true, git = true, artgen = false, example = false;
+  const contracts: string[] = [];
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!;
-    if (a === '--title' || a === '--engine') {
+    if (a === '--title' || a === '--engine' || a === '--contract') {
       const value = args[++i];
       if (value === undefined) return `${a} needs a value.\n\n${USAGE}`;
-      if (a === '--title') title = value; else engine = value;
+      if (a === '--title') title = value;
+      else if (a === '--engine') engine = value;
+      else contracts.push(value);
     } else if (a === '--no-install') install = false;
     else if (a === '--no-git') git = false;
     else if (a === '--artgen') artgen = true;
+    else if (a === '--example') example = true;
     else if (a === '--help' || a === '-h') return USAGE;
     else if (a.startsWith('-')) return `Unknown option ${a}.\n\n${USAGE}`;
     else if (dir === undefined) dir = a;
     else return `Only one folder, please: got ${dir} and ${a}.\n\n${USAGE}`;
   }
   if (dir === undefined) return USAGE;
-  return { dir: path.resolve(dir), name: packageName(dir), title: title ?? titleOf(dir), engine: engine ?? engineUrl(ownVersion()), install, git, artgen };
+  if (contracts.length > 0 && !install) return `--contract needs the engine installed, so it does not go with --no-install.\n\n${USAGE}`;
+  if (example && contracts.length === 0) return `--example needs --contract <name>.\n\n${USAGE}`;
+  return { dir: path.resolve(dir), name: packageName(dir), title: title ?? titleOf(dir), engine: engine ?? engineUrl(ownVersion()), install, git, artgen, contracts, example };
 }
 
 /** Template files that are text, and so get their placeholders filled. Anything else is copied as it is. */
@@ -149,6 +162,13 @@ export function create(opts: Options): number {
     // npm 11 writes a lockfile that `npm ci` with npm 10 then installs.
     if (!run(opts.dir, 'npx', ['-y', 'npm@11', 'install'])) return 1;
     if (!run(opts.dir, 'npm', ['run', 'art:sync'])) return 1;
+    for (const name of opts.contracts) {
+      if (!run(opts.dir, 'npm', ['run', 'contract', '--', 'add', name, ...(opts.example ? ['--example'] : [])])) return 1;
+    }
+    if (opts.contracts.length === 0) {
+      console.log('\nContracts this game can take, for a genre or another large part:');
+      if (!run(opts.dir, 'npm', ['run', '--silent', 'contract', '--', 'list'])) return 1;
+    }
   }
   if (opts.artgen && !run(opts.dir, 'npx', ['-y', ARTGEN_DIST, 'init'])) return 1;
   if (opts.git) {

@@ -1,0 +1,61 @@
+name: Report on a contract
+description: Something a game learned about one of the engine's contracts. `npm run feedback -- "<title>" --contract <name>` in a game repo opens this form.
+labels: ["game-feedback"]
+body:
+  - type: input
+    id: contract
+    attributes:
+      label: Contract
+      description: Its name and version, as `npx display-engine contract list` prints them. The title starts with the name.
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The number of the rule, such as `S4`, if there is one.
+  - type: input
+    id: version
+    attributes:
+      label: Engine version
+      description: "`npx display-engine version` in the game repo."
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: The game repo, or its name if it is private.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of finding
+      options:
+        - a fault that every check missed
+        - a rule that is unclear or silent
+        - a rule that is wrong for this game
+        - something built beyond the contract
+        - a fact that cost time
+    validations:
+      required: true
+  - type: textarea
+    id: found
+    attributes:
+      label: What was found
+    validations:
+      required: true
+  - type: textarea
+    id: does
+    attributes:
+      label: What this game does
+      description: What the module chose or does instead, and how it played.
+  - type: textarea
+    id: check
+    attributes:
+      label: A check that would catch it
+      description: For a fault, a check that fails now, if you can write one.
+  - type: textarea
+    id: exceptions
+    attributes:
+      label: Rules this game does not meet
+      description: The exceptions in the game's `contracts.json`, with their reasons.

@@ -3,11 +3,12 @@
 // page, start from the main menu and walk the placeholder character.
 
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test, expect, type Page } from '@playwright/test';
+import { engineContracts, type TakenContracts } from '../../packages/engine/src/content/dev/contracts.ts';
 import { pack } from '../../tools/release/pack.ts';
 import { waitForHook } from '../../tools/harness/hook.ts';
 import { stepHook } from './fixtures.ts';
@@ -55,6 +56,8 @@ test.beforeAll(async () => {
   const files = pack(path.join(work, 'release'));
   const out = run(work, 'npx', ['-y', '--package', files.create, 'create-display-game', game, '--engine', `file:${files.engine}`]);
   expect(out).toContain('Moon Base is ready');
+  // With no --contract, the starter lists what there is to take.
+  expect(out).toContain('third-person, version');
 
   const port = await freePort();
   dev = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { cwd: game, stdio: 'pipe', detached: true });
@@ -143,4 +146,55 @@ test('npm run dev serves the listening page, which says that the starter game ha
   await page.goto(`${url}listen/`);
   await expect(page.getByRole('heading', { name: 'Listen: Moon Base' })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText(/nothing to approve/)).toBeVisible();
+});
+
+// E30 (docs/design/E30-contracts-in-games.md section 7). Last, because it adds files to the game.
+test('the game takes each contract with one command, runs its checks, and reports a copy edited by hand', () => {
+  test.setTimeout(600_000);
+  const contracts = [...engineContracts().values()].filter((c) => c.manifest.example !== undefined);
+  expect(contracts.map((c) => c.name)).toContain('third-person');
+  for (const c of contracts) {
+    expect(run(game, 'npm', ['run', 'contract', '--', 'add', c.name, '--example'])).toContain(`npm test now runs the contract's checks on src/${c.name}.ts`);
+  }
+  run(game, 'npm', ['run', 'check']);
+  const tests = run(game, 'npm', ['test']);
+  // One test for each rule that has a check, and the starter's own two.
+  const passed = Number(/Tests\s+(\d+) passed/.exec(tests)?.[1]);
+  expect(passed).toBeGreaterThan(2 + contracts.length * 10);
+  expect(tests).not.toMatch(/failed|skipped/);
+  expect(run(game, 'npm', ['run', 'content:check'])).toContain(`Contracts: ${contracts.length} followed, no problems.`);
+
+  const copy = path.join(game, '.claude/skills/third-person-contract/SKILL.md');
+  appendFileSync(copy, '\n- A rule of our own.\n');
+  expect(() => run(game, 'npm', ['run', 'content:check'])).toThrow(/third-person-contract\/SKILL\.md was edited by hand/);
+  expect(() => run(game, 'npm', ['run', 'contract', '--', 'sync'])).toThrow(/edited by hand/);
+  run(game, 'npm', ['run', 'contract', '--', 'sync', '--force']);
+  expect(run(game, 'npm', ['run', 'content:check'])).toContain('no problems');
+});
+
+test('a rule under exceptions must fail its check, and a report goes under the right contract', () => {
+  test.setTimeout(120_000);
+  const file = path.join(game, 'contracts.json');
+  const kept = readFileSync(file, 'utf8');
+  const taken = JSON.parse(kept) as TakenContracts;
+  taken['third-person']!.exceptions = { N1: 'A trial of the check' };
+  writeFileSync(file, JSON.stringify(taken));
+  // The module meets N1, so the exception is one too many.
+  const n1 = ['vitest', 'run', 'src/third-person.contract.test.ts', '-t', 'N1 '];
+  expect(() => run(game, 'npx', n1)).toThrow(/Expect test to fail/);
+  const plug = path.join(game, 'src/third-person.ts');
+  const module = readFileSync(plug, 'utf8');
+  writeFileSync(plug, `import { thirdPerson as whole } from './third-person/sim/index.ts';\nexport const thirdPerson = { ...whole, plugin: { ...whole.plugin, name: 'mine' } };\n`);
+  expect(run(game, 'npx', n1)).toContain('1 expected fail');
+  writeFileSync(plug, module);
+
+  const out = run(game, 'npm', ['run', 'feedback', '--', 'Enemies block doorways', '--contract', 'third-person', '--rule', 'E3']);
+  const url = new URL(/https:\S+/.exec(out)![0]);
+  expect(url.searchParams.get('template')).toBe('contract-feedback.yml');
+  expect(url.searchParams.get('title')).toBe('third-person: Enemies block doorways');
+  const report = readdirSync(path.join(game, 'feedback')).find((f) => f.endsWith('third-person-enemies-block-doorways.md'))!;
+  const text = readFileSync(path.join(game, 'feedback', report), 'utf8');
+  expect(text).toContain('- Rule: E3');
+  expect(text).toContain('- N1: A trial of the check');
+  writeFileSync(file, kept);
 });
