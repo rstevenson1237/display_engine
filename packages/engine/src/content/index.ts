@@ -7,7 +7,7 @@ export {
 } from './errors.ts';
 export { type Partial, type DecodeContext, resolveEntities } from './decode.ts';
 export {
-  PrefabKind, LevelKind, LanguageKind, GameKind, CORE_KINDS, CONTENT_FORMAT,
+  PrefabKind, LevelKind, LanguageKind, GameKind, CORE_KINDS, CONTENT_FORMAT, contentHash,
   type GameSettings, type CompiledContent, type PrefabRecord, type ChildRecord, type SpawnRecord, type RuleRecord,
   type ActionRecord, type LevelRecord, type GenerateRecord, type ComponentsRecord,
 } from './kinds.ts';

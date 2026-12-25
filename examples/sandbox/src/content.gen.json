@@ -1,6 +1,5 @@
 {
   "format": 1,
-  "hash": "c8d7ee1b424fb457",
   "kinds": {
     "action": {
       "back": {
@@ -815,100 +814,6 @@
       "fr": {}
     },
     "level": {
-      "barrels": {
-        "anchors": [],
-        "blocks": {
-          "environment": {
-            "ambient": {
-              "color": 11581640,
-              "intensity": 0.8
-            },
-            "background": 1711396,
-            "sun": {
-              "color": 16773596,
-              "direction": [
-                -0.4,
-                -1,
-                -0.5
-              ],
-              "intensity": 1.6
-            }
-          }
-        },
-        "generate": [],
-        "rules": [],
-        "spawns": [
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {},
-            "count": 1,
-            "name": null,
-            "prefab": "floor",
-            "spacing": 0
-          },
-          {
-            "anchor": null,
-            "columns": 5,
-            "components": {
-              "Transform": {
-                "position": [
-                  -2,
-                  0,
-                  -2.5
-                ]
-              }
-            },
-            "count": 20,
-            "name": null,
-            "prefab": "barrel-varied",
-            "spacing": 1
-          },
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {
-              "Transform": {
-                "position": [
-                  0,
-                  0,
-                  1.6
-                ]
-              }
-            },
-            "count": 1,
-            "name": "plain",
-            "prefab": "barrel-plain",
-            "spacing": 0
-          }
-        ]
-      },
-      "barrels-refused": {
-        "anchors": [],
-        "blocks": {},
-        "generate": [],
-        "rules": [],
-        "spawns": [
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {},
-            "count": 1,
-            "name": null,
-            "prefab": "floor",
-            "spacing": 0
-          },
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {},
-            "count": 1,
-            "name": "refused",
-            "prefab": "barrel-refused",
-            "spacing": 0
-          }
-        ]
-      },
       "cameras": {
         "anchors": [],
         "blocks": {
@@ -2770,33 +2675,103 @@
             "spacing": 0
           }
         ]
+      },
+      "urns": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11581640,
+              "intensity": 0.8
+            },
+            "background": 1711396,
+            "sun": {
+              "color": 16773596,
+              "direction": [
+                -0.4,
+                -1,
+                -0.5
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "floor",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 5,
+            "components": {
+              "Transform": {
+                "position": [
+                  -2,
+                  0,
+                  -2.5
+                ]
+              }
+            },
+            "count": 20,
+            "name": null,
+            "prefab": "urn-varied",
+            "spacing": 1
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  1.6
+                ]
+              }
+            },
+            "count": 1,
+            "name": "plain",
+            "prefab": "urn-plain",
+            "spacing": 0
+          }
+        ]
+      },
+      "urns-refused": {
+        "anchors": [],
+        "blocks": {},
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "floor",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": "refused",
+            "prefab": "urn-refused",
+            "spacing": 0
+          }
+        ]
       }
     },
     "model": {
-      "barrel": {
-        "bounds": {
-          "max": [
-            0.316301,
-            1.124989,
-            0.316301
-          ],
-          "min": [
-            -0.316301,
-            0.000011,
-            -0.316301
-          ]
-        },
-        "clips": [],
-        "file": "",
-        "height": 1.125,
-        "lods": [
-          0,
-          4.5,
-          13.5
-        ],
-        "rigged": false,
-        "variants": 64
-      },
       "ghost": {
         "bounds": {
           "max": [
@@ -2816,6 +2791,30 @@
         "lods": [],
         "rigged": true,
         "variants": 0
+      },
+      "urn": {
+        "bounds": {
+          "max": [
+            0.420193,
+            1.25698,
+            0.420193
+          ],
+          "min": [
+            -0.420193,
+            0.000029,
+            -0.420193
+          ]
+        },
+        "clips": [],
+        "file": "",
+        "height": 1.257,
+        "lods": [
+          0,
+          5.03,
+          15.08
+        ],
+        "rigged": false,
+        "variants": 64
       },
       "warden": {
         "bounds": {
@@ -2874,13 +2873,6 @@
       }
     },
     "orbit": {
-      "barrels": {
-        "angle": 0.2617993877991494,
-        "fov": 60,
-        "height": 3,
-        "radius": 4.8,
-        "targetHeight": 0.2
-      },
       "crowd": {
         "angle": 1.2217304763960306,
         "fov": 60,
@@ -2929,6 +2921,13 @@
         "height": 8,
         "radius": 9,
         "targetHeight": 0
+      },
+      "urns": {
+        "angle": 0.2617993877991494,
+        "fov": 60,
+        "height": 3,
+        "radius": 4.8,
+        "targetHeight": 0.2
       }
     },
     "pack": {
@@ -2963,40 +2962,6 @@
               0.4,
               0.4
             ]
-          }
-        }
-      },
-      "barrel-plain": {
-        "children": [],
-        "components": {
-          "ArtModel": {
-            "bake": "load",
-            "model": "barrel"
-          }
-        }
-      },
-      "barrel-refused": {
-        "children": [],
-        "components": {
-          "ArtModel": {
-            "bake": "load",
-            "model": "barrel",
-            "params": [
-              {
-                "name": "hoops",
-                "value": 2
-              }
-            ]
-          }
-        }
-      },
-      "barrel-varied": {
-        "children": [],
-        "components": {
-          "ArtModel": {
-            "bake": "load",
-            "model": "barrel",
-            "vary": true
           }
         }
       },
@@ -3632,6 +3597,40 @@
           }
         }
       },
+      "urn-plain": {
+        "children": [],
+        "components": {
+          "ArtModel": {
+            "bake": "load",
+            "model": "urn"
+          }
+        }
+      },
+      "urn-refused": {
+        "children": [],
+        "components": {
+          "ArtModel": {
+            "bake": "load",
+            "model": "urn",
+            "params": [
+              {
+                "name": "neck",
+                "value": 0.35
+              }
+            ]
+          }
+        }
+      },
+      "urn-varied": {
+        "children": [],
+        "components": {
+          "ArtModel": {
+            "bake": "load",
+            "model": "urn",
+            "vary": true
+          }
+        }
+      },
       "wall": {
         "children": [],
         "components": {
@@ -3817,8 +3816,8 @@
           },
           {
             "do": "play",
-            "target": "barrels",
-            "text": "level-barrels",
+            "target": "urns",
+            "text": "level-urns",
             "type": "button"
           },
           {
@@ -4404,13 +4403,13 @@
       "hud-tick": "Tick {tick}",
       "language-en": "English",
       "language-fr": "French",
-      "level-barrels": "Generated barrels",
       "level-cameras": "Camera rigs",
       "level-dungeon": "Generated dungeon",
       "level-outdoors": "Generated terrain",
       "level-room": "Physics room",
       "level-sandbox": "Shapes and art",
       "level-sounds": "Sounds and echoes",
+      "level-urns": "Generated urns",
       "levels-title": "Levels",
       "loading-title": "Loading",
       "main-controls": "Controls",
@@ -4461,13 +4460,13 @@
       "hud-tick": "Instant {tick}",
       "language-en": "Anglais",
       "language-fr": "Français",
-      "level-barrels": "Tonneaux générés",
       "level-cameras": "Caméras",
       "level-dungeon": "Donjon généré",
       "level-outdoors": "Terrain généré",
       "level-room": "Salle de physique",
       "level-sandbox": "Formes et dessins",
       "level-sounds": "Sons et échos",
+      "level-urns": "Urnes générées",
       "levels-title": "Niveaux",
       "loading-title": "Chargement",
       "main-controls": "Commandes",

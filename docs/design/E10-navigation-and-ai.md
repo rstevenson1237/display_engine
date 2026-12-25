@@ -286,6 +286,9 @@ With `aiOf(world).debug` on, `ai-debug` draws each sight cone and a line to each
   crosses a cell edge, so the field is rebuilt then (139 fields in 450 ticks). Each costs about a millisecond on an
   80 × 128 grid; a game with many obstacles would want fields that patch the changed cells.
 
+- **`display-engine/nav/grid`** (added in 0.3.0, issue 41) exports `NavGrid`, `FlowField` and `FlowCache` alone, from
+  `nav/pure.ts`. Costs are 32-bit floats, so a cell may cost 2.2; an open cell must cost at least 1.
+
 ## 10. What was not done
 
 - Labels over characters (E8's leftover) stay undone: section 7.

@@ -90,7 +90,7 @@ matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.c
 ## Art
 
 Without art, things are greybox shapes and the player is a capsule. For art, install artgen (once, from the repo root):
-`npx -y github:rstevenson1237/image_tools#artgen-dist-v0.16.0 init`, commit what it adds, and follow its own skills to
+`npx -y github:rstevenson1237/image_tools#artgen-dist-v0.17.0 init`, commit what it adds, and follow its own skills to
 set an art direction and make assets. `npm run art:sync` then exports into `public/assets` and writes `art.gen/art.kdl`;
 use a model in a prefab with `art-model "<model>"` and animate it with `animator`. Models come from recipes, so nothing
 binary is committed without a way to make it again.
@@ -145,7 +145,9 @@ CHANGELOG names, or the tools may write an export the libraries can't read:
 1. Change the display-engine release URL in `package.json` and run `npx npm@11 install` (the new libraries come with it).
 2. With artgen's tools installed: `npx -y github:rstevenson1237/image_tools#artgen-dist-v<new> update` (it keeps files
    the game edited; `--dry-run` shows the plan).
-3. `npm run art:sync`, then the checks. Commit the lockfile, `tools/artgen/` and `art.gen/` together.
+3. If the game has recipes that load in the page (`bake="load"`), run `artgen export --recipes`: a new artgen generation needs its
+   own export, and the page warns when it has an old one.
+4. `npm run art:sync`, then the checks. Commit the lockfile, `tools/artgen/` and `art.gen/` together.
 
 Details: `node_modules/display-engine/docs/artgen-updates.md`.
 
@@ -160,9 +162,8 @@ key presses or the second press is lost. To add Playwright: `npx npm@11 install 
 ## Saves and replays
 
 `?debug=1` shows the replay panel, which downloads a bundle (seed, content hash, commands). The engine repo replays one
-with `npm run session -- replay <file>`. One limit: the `dungeon` and `terrain-map` generators may give a slightly different level in
-another browser, because artgen's map code uses `Math` functions that browsers may round differently. Node and Chromium agreed in
-every map compared; Firefox and Safari are untested. Replay such a level in the browser that recorded it. For save slots, see `display-engine/save` (`saveSlots`) and the example games.
+with `npm run session -- replay <file>`. Generated levels are part of the promise: `dungeon` and `terrain-map` give the same level in
+every browser and in Node. For save slots, see `display-engine/save` (`saveSlots`) and the example games.
 
 ## Report engine problems
 

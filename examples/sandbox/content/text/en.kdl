@@ -12,7 +12,7 @@ language "en" {
     text "level-room" "Physics room"
     text "level-outdoors" "Generated terrain"
     text "level-dungeon" "Generated dungeon"
-    text "level-barrels" "Generated barrels"
+    text "level-urns" "Generated urns"
     text "level-sounds" "Sounds and echoes"
     text "common-back" "Back"
     text "common-no" "No"

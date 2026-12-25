@@ -386,3 +386,12 @@ Not done: double doors whose two leaves each swing (they would need two door ent
 one); portcullises; `stairs-down` pieces, which need a level with a second storey under the stairs, since the kit's
 colliders give a flat floor there; tile variants and outdoor tiles, which wait for an artgen tile set with more than one
 frame.
+
+## 14. artgen 0.17.0, 2026-12-25
+
+- **No more scaling.** Kit pieces now end exactly on the cell's edge and posts stand 5 mm proud of the walls, so the kit view draws
+  every piece at its own size. The stretch and the wider posts of sections 10 and 12 are gone. The gap check still finds none.
+- **The crypt kit stays.** An example now has an approved kit, but it is a hospital ward. The depths keep the crypt kit and its script;
+  the engine's tests use the ward kit as released.
+- **The same level in every browser.** artgen's map generators use only exact maths, so the replay promise covers dungeons and terrain maps.
+- **Correction to section 13:** artgen has map tiles with several variants. Drawing them is the engine's own open work.

@@ -136,8 +136,6 @@ export const Languages = {
 export type LanguageId = keyof typeof Languages;
 
 export const Levels = {
-  "barrels": "barrels",
-  "barrels-refused": "barrels-refused",
   "cameras": "cameras",
   "crowd": "crowd",
   "dungeon": "dungeon",
@@ -151,12 +149,14 @@ export const Levels = {
   "room": "room",
   "sandbox": "sandbox",
   "sounds": "sounds",
+  "urns": "urns",
+  "urns-refused": "urns-refused",
 } as const;
 export type LevelId = keyof typeof Levels;
 
 export const Models = {
-  "barrel": "barrel",
   "ghost": "ghost",
+  "urn": "urn",
   "warden": "warden",
 } as const;
 export type ModelId = keyof typeof Models;
@@ -167,7 +167,6 @@ export const Musics = {
 export type MusicId = keyof typeof Musics;
 
 export const Orbits = {
-  "barrels": "barrels",
   "crowd": "crowd",
   "default": "default",
   "dungeon": "dungeon",
@@ -175,6 +174,7 @@ export const Orbits = {
   "outdoors": "outdoors",
   "outdoors-large": "outdoors-large",
   "patrol": "patrol",
+  "urns": "urns",
 } as const;
 export type OrbitId = keyof typeof Orbits;
 
@@ -186,9 +186,6 @@ export type PackId = keyof typeof Packs;
 export const Prefabs = {
   "anchor-marker": "anchor-marker",
   "ball": "ball",
-  "barrel-plain": "barrel-plain",
-  "barrel-refused": "barrel-refused",
-  "barrel-varied": "barrel-varied",
   "block": "block",
   "buzzer": "buzzer",
   "cart": "cart",
@@ -222,6 +219,9 @@ export const Prefabs = {
   "spike": "spike",
   "steep-ramp": "steep-ramp",
   "tree": "tree",
+  "urn-plain": "urn-plain",
+  "urn-refused": "urn-refused",
+  "urn-varied": "urn-varied",
   "wall": "wall",
   "warden": "warden",
 } as const;
@@ -322,13 +322,13 @@ export const Texts = {
   "hud-tick": "hud-tick",
   "language-en": "language-en",
   "language-fr": "language-fr",
-  "level-barrels": "level-barrels",
   "level-cameras": "level-cameras",
   "level-dungeon": "level-dungeon",
   "level-outdoors": "level-outdoors",
   "level-room": "level-room",
   "level-sandbox": "level-sandbox",
   "level-sounds": "level-sounds",
+  "level-urns": "level-urns",
   "levels-title": "levels-title",
   "loading-title": "loading-title",
   "main-controls": "main-controls",

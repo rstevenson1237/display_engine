@@ -514,12 +514,12 @@ syntax.
 
 A record in a later layer replaces a record of the same kind and id in an earlier layer, whole.
 
-`content.gen.json` has this shape. Vectors are arrays, angles are radians, and prefabs are already flattened.
+`content.gen.json` has this shape. Vectors are arrays, angles are radians, and prefabs are already flattened. The
+content hash is not in it: `Content.hash` works it out from the rest, so that branches with unrelated changes merge cleanly.
 
 ```json
 {
   "format": 1,
-  "hash": "9f2c…",
   "kinds": {
     "prefab": { "warden": { "components": { "Health": { "hp": 60, "max": 60 } }, "children": [] } },
     "cue": { "grunt": { "bus": "effects", "spatial": true } }

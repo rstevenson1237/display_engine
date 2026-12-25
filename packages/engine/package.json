@@ -1,6 +1,6 @@
 {
   "name": "display-engine",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "A reusable three.js game engine: a browser-free core, optional client modules and genre kits.",
@@ -28,6 +28,7 @@
     "./effects/sim": "./src/effects/sim/index.ts",
     "./effects": "./src/effects/index.ts",
     "./nav": "./src/nav/index.ts",
+    "./nav/grid": "./src/nav/pure.ts",
     "./ai": "./src/ai/index.ts",
     "./kit-common/sim": "./src/kit-common/sim/index.ts",
     "./kit-common": "./src/kit-common/index.ts",
@@ -44,10 +45,10 @@
   "dependencies": {
     "@bgotink/kdl": "0.4.2",
     "@dimforge/rapier3d-deterministic-compat": "0.21.0",
-    "artgen-generate": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.16.0/artgen-generate-0.16.0.tgz",
-    "artgen-mapgen": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.16.0/artgen-mapgen-0.15.0.tgz",
-    "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.16.0/artgen-runtime-1.6.0.tgz",
+    "artgen-generate": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.17.0/artgen-generate-0.17.0.tgz",
+    "artgen-mapgen": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.17.0/artgen-mapgen-0.16.0.tgz",
+    "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.17.0/artgen-runtime-1.6.0.tgz",
     "recast-navigation": "0.44.0",
-    "soundgen": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.16.0/soundgen-0.1.0.tgz"
+    "soundgen": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.17.0/soundgen-0.1.0.tgz"
   }
 }

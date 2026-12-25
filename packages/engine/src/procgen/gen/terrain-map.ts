@@ -33,10 +33,7 @@ export const Ground = defineComponent('Ground', {
   outside: t.color('#3a5e7a'),
 });
 
-/**
- * Terrain from an artgen terrain map. The replay promise does not cover it yet: artgen-mapgen uses `Math` functions that
- * browsers may round differently, so another browser may give another map (docs/findings/artgen-upstream.md).
- */
+/** Terrain from an artgen terrain map. The same map file gives the same ground in every browser. */
 export const TerrainMapGen = defineGenerator('terrain-map', {
   map: t.file(),
   cell: t.num(2),

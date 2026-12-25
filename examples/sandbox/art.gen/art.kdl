@@ -51,12 +51,12 @@ sprite "wheelchair" pack="main" kind="prop" facings=1 {
     size 32 32
     anchor 16 31
 }
-model "barrel" file="" rigged=#false height=1.125 variants=64 {
+model "urn" file="" rigged=#false height=1.257 variants=64 {
     bounds {
-        min -0.316301 0.000011 -0.316301
-        max 0.316301 1.124989 0.316301
+        min -0.420193 0.000029 -0.420193
+        max 0.420193 1.25698 0.420193
     }
-    lods 0 4.5 13.5
+    lods 0 5.03 15.08
 }
 model "warden" file="warden.rigged.glb" rigged=#true height=1.686 {
     bounds {

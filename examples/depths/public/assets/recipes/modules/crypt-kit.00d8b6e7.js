@@ -14,6 +14,9 @@ export const meta = { brief: 'crypt-kit', pass: 'r1', notes: 'template kit (dung
 /** One model unit in metres, and the voxels per unit. */
 const UNIT = 0.1, K = 2;
 
+/** How far a post's faces stand out from the walls' (model units: 5 mm). */
+const PROUD = 0.05;
+
 /** The kit's dimensions in model units, and the openings sized from them. */
 function dims(ctx) {
   const kb = ctx.brief.kit ?? ctx.lib.kit.DEFAULT, u = m => m / UNIT;
@@ -107,7 +110,11 @@ function pieceSpecs(d, p, O) {
       break;
     }
     case 'post':
-      put(p.name, { type: 'box', name: 'post', mat: 'stone', x: ox - T / 2, y: oy - T / 2, z: oz, w: T, d: T, h: H });
+      // the core stands a little proud of the walls beside it (faces in one plane flicker); as an sdf it fills the same voxels
+      put(p.name, {
+        type: 'sdf', name: 'post', mat: 'stone', bbox: [ox - T / 2 - PROUD, oy - T / 2 - PROUD, oz, ox + T / 2 + PROUD, oy + T / 2 + PROUD, oz + H],
+        fn: (x, y, z) => box(x, y, z, ox, oy, oz + H / 2, T / 2 + PROUD, T / 2 + PROUD, H / 2),
+      });
       put(p.name, { type: 'box', name: 'base', mat: 'stone', x: ox - T / 2 - 1, y: oy - T / 2 - 1, z: oz, w: T + 2, d: T + 2, h: 2 });
       put(p.name, { type: 'box', name: 'capital', mat: 'stone', x: ox - T / 2 - 1, y: oy - T / 2 - 1, z: oz + H - 2, w: T + 2, d: T + 2, h: 2 });
       break;

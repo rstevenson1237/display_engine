@@ -94,7 +94,7 @@ Models from artgen recipes (E7 design note 9): write `art-model "<recipe>" bake=
 variant from the entity's seed, `param "<name>" <value>` for an `open` parameter). The recipe bundle goes in the
 export folder's `recipes/`; `npm run art:sync` writes the `model` record with its approved `variants`. The page passes
 `artgenPlugin({ procgen })` to share the workers. Checks read `art.last.stats()` and `art.last.results()`; the sandbox's
-`barrels` level shows it.
+`urns` level shows it.
 
 ## Menus, HUD, settings and the flow
 
@@ -153,7 +153,9 @@ tick; nothing baked is saved. Agents are `nav-agent "path"|"flow"|"mesh"`; send 
 `nav-goal` rule action (`prefab=` orders a whole crowd); add `steering` for separation and crowd arrival. A
 `nav-obstacle` blocks grid cells while it stands. State machines and behaviour trees are code: `defineMachine` and
 `defineBehaviour` return systems for the game's plugin; `brain` and `behaviour` components pick them. `sight`,
-`hearing` and `noticeable` raise `spotted`, `lost` and `heard`. Debug lines: `navOf(world).debug`, `aiOf(world).debug`.
+`hearing` and `noticeable` raise `spotted`, `lost` and `heard`. Game code that keeps its
+own grid imports `NavGrid` and `FlowField` from `display-engine/nav/grid`, which must import nothing else (a test checks).
+Debug lines: `navOf(world).debug`, `aiOf(world).debug`.
 The sandbox's `crowd` and `patrol` levels show all of it; `tests/accept/nav.spec.ts` checks them.
 
 ## First-person games and the kits
@@ -265,9 +267,11 @@ files that are not shipped (`docs/design/…`) into GitHub addresses at the rele
 artgen updates (docs/artgen-updates.md): nothing picks up a new artgen release. The libraries are pinned by URL in
 `packages/engine/package.json`; the scaffold's `--artgen` install is pinned by `ARTGEN_DIST` (create-game `cli.ts`) and
 the starter skill. Move all of them, `MAPGEN_VERSION`, NOTICES.md and the artgen findings together, then release a new engine version
-whose CHANGELOG names the artgen version, so games can move their tools and libraries in one step. The engine is on
-artgen 0.16.0; docs/findings/artgen-v0.16.0.md says what that release holds. It is the first with `soundgen` (sound
-effects and music from plain data), which the audio module calls from E19: move its URL with the others.
+whose CHANGELOG names the artgen version, so games can move their tools and libraries in one step. `soundgen`'s URL, which the
+audio module calls, moves with the others. When artgen's `GENERATION` changes, every committed recipe bundle needs a new export: the
+sandbox's, the depths' and the test fixtures' (each folder's README says how). The engine is on artgen 0.17.0;
+docs/findings/artgen-v0.17.0.md says what that release holds. Its generated maps are the same in every browser, and its kit
+pieces fill their cell exactly, so the kit view draws them unscaled.
 
 ## Add a browser check
 

@@ -7,14 +7,11 @@ These files are build outputs of artgen, copied from the billboard-crawler examp
 |---|---|---|---|
 | `main/pack.json`, `main/main-0.png`, `main/main-0.n.png`, `main/main-0.aseprite.json` | `artgen export` | `examples/billboard-crawler/art/` | commit `c659e8f` (release `artgen-v0.14.0`), through `examples/smoke` |
 | `models/warden.rigged.glb`, `models/models.json` | `artgen export --models` | `examples/billboard-crawler/art/assets/character/warden` | commit `5fdc603` |
-| `recipes/recipes.json`, `recipes/modules/barrel.77cec0f8.js`, `recipes/modules/barrel.finish.77cec0f8.js` | `artgen export --recipes` | `examples/iso-dungeon/art/assets/prop/barrel` | commit `a32fa50` (release `artgen-v0.15.0`), through `packages/engine/src/artgen/fixtures/recipes` |
+| `recipes/recipes.json`, `recipes/modules/urn.aa5cd462.js`, `recipes/modules/urn.finish.aa5cd462.js` | `artgen export --recipes` | `examples/iso-dungeon/art/assets/prop/urn` | commit `0b94d68` (release `artgen-v0.17.0`) |
 
-The recipe bundle holds only the barrel, and its entry has one addition: a `vary` block approving variants 1 to 64 with
-`bulge` open (`{ "variants": 64, "open": { "bulge": { "min": 0.05, "max": 0.2 } }, "sourceHash": "77cec0f8b73b2be0",
-"direction": 2, "swept": 76 }`). That is the approval image_tools' own sweep test (`sweep.test.ts`, its GENERATE.md
-section 11) gives a copy of this barrel after `artgen sweep` passes; the released example has no approved variants. A
-game gets the block from `artgen sweep barrel` and `artgen approve barrel`, then `artgen export --recipes`. The
-sandbox's `barrels` level generates these models while it loads (docs/design/E7-generation.md section 9).
+The recipe bundle is the example's `public/assets/recipes/recipes.json` with every recipe but `urn` removed. The urn is approved
+for variants 1 to 64 with `belly` and `lid` open. The sandbox's `urns` level generates these models while it loads
+(docs/design/E7-generation.md section 9).
 
 They are test fixtures, kept so the sandbox's checks run with no network and no artgen install. The plan's rule that
 every binary asset has a recipe (docs/PLAN.md section 11.3) is met by the recipes in image_tools.

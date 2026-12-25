@@ -1,6 +1,6 @@
-// Models generated at load time (docs/design/E7-generation.md section 9): twenty barrels from one varied prefab, and
+// Models generated at load time (docs/design/E7-generation.md section 9): twenty urns from one varied prefab, and
 // one at variant 0. Nothing here names a model file.
-level "barrels" {
+level "urns" {
     environment background="#1a1d24" {
         ambient "#b0b8c8" intensity=0.8
         sun "#fff1dc" intensity=1.6 {
@@ -8,16 +8,16 @@ level "barrels" {
         }
     }
     spawn "floor"
-    spawn "barrel-varied" count=20 columns=5 spacing=1 {
+    spawn "urn-varied" count=20 columns=5 spacing=1 {
         at -2 0 -2.5
     }
-    spawn "barrel-plain" name="plain" {
+    spawn "urn-plain" name="plain" {
         at 0 0 1.6
     }
 }
 
 // A request the recipe's approval refuses.
-level "barrels-refused" {
+level "urns-refused" {
     spawn "floor"
-    spawn "barrel-refused" name="refused"
+    spawn "urn-refused" name="refused"
 }

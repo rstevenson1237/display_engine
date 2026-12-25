@@ -12,7 +12,8 @@ The content module: KDL content files checked against the schemas plugins regist
 |---|---|
 | `compileContent`<br>`compileContent(layers: readonly ContentLayer[], plugins: readonly Plugin[], options?: CompileOptions): CompileResult` | Compiles content layers against the schemas the plugins register. Collects up to 50 errors across all files. |
 | `compileRegistry`<br>`compileRegistry(plugins: readonly Plugin[]): Registry` | Every plugin the compiler registers: the core, the content module, then the game's. |
-| `contentJson`<br>`contentJson(content: CompiledContent): string` | `content.gen.json`: the compiled content, pretty-printed with sorted keys. |
+| `contentHash`<br>`contentHash(content: Pick<CompiledContent, "text" \| "kinds">): string` | The hash that saves, replays and caches know the content by: FNV-1a 64 of its canonical JSON, 16 hexadecimal digits. |
+| `contentJson`<br>`contentJson(content: CompiledContent): string` | `content.gen.json`: the compiled content without its hash, pretty-printed with sorted keys. |
 | `contentOf`<br>`contentOf(world: World): { content: Content; registry: Registry; }` | The content and registry a sim was made with. Throws when the sim has no content. |
 | `contentPluginFor`<br>`contentPluginFor(content: Content): Plugin` | The plugin a `Content` brings to `createSim`: the base, plus `world.instantiate` bound to that content. |
 | `contentReference`<br>`contentReference(registry: Registry, title?: string): string` | The reference as Markdown. `title` names whose content it describes. |
@@ -75,7 +76,7 @@ The content module: KDL content files checked against the schemas plugins regist
 |---|---|
 | `ActionRecord` | One action of a rule. `data` follows the action's schema; core actions hold a few extra keys. |
 | `ChildRecord` | A `child` of a prefab: a named entity whose `Parent` is the prefab's entity. |
-| `CompiledContent` | The whole compiled content: `content.gen.json`. |
+| `CompiledContent` | The whole compiled content: `content.gen.json`, but for the hash. |
 | `CompileOptions` | What a compile may read besides KDL. |
 | `CompileResult` |  |
 | `ContentError` | One mistake in a content file. |

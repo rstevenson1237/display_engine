@@ -1,7 +1,8 @@
 // Writes public/assets/recipes/ (recipes.json and the kit's module) from image_tools' crypt-kit bench recipe, the way
 // `artgen export --recipes` would for a game whose art folder held it (docs/design/E12-levels-from-maps.md section 3.2).
-// No released image_tools example has an approved kit, so the depths take the bench kit and approve it here; the
-// generator's own checks, kit-seams among them, must all pass first.
+// The depths are a stone crypt, and the released examples' approved kit is a hospital ward, so they take the bench kit and
+// approve it here; the generator's own checks, kit-seams and kit-edges among them, must all pass first. The engine's tests
+// use the ward kit as released (packages/engine/src/artgen/fixtures/kit-recipes).
 //
 //   node examples/depths/recipes/kit-bundle.ts <image_tools checkout>
 

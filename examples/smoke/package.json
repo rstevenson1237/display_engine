@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.16.0/artgen-runtime-1.6.0.tgz",
-    "display-engine": "0.2.1",
+    "artgen-runtime": "https://github.com/rstevenson1237/image_tools/releases/download/artgen-v0.17.0/artgen-runtime-1.6.0.tgz",
+    "display-engine": "0.3.0",
     "three": "0.187.0"
   }
 }

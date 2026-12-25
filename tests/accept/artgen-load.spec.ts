@@ -1,5 +1,5 @@
 // E7's artgen part (docs/design/E7-generation.md section 9; accept list in docs/design/A1-A3-artgen-generation.md
-// section 7.4): models generated from artgen's barrel recipe while the sandbox's `barrels` level loads.
+// section 7.4): models generated from artgen's urn recipe while the sandbox's `urns` level loads.
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +21,7 @@ interface Info {
   };
 }
 
-const CACHE = 'display-engine-art-1';
+const CACHE = 'display-engine-art-2';
 
 async function open(page: Page, url: string, level: string): Promise<void> {
   await page.setViewportSize({ width: 960, height: 600 });
@@ -41,55 +41,55 @@ const call = (page: Page, name: 'save' | 'restore'): Promise<Info> => page.evalu
   return hook.info;
 }, name) as Promise<Info>;
 
-/** Variant 0 of the barrel, generated in Node from the sandbox's recipe bundle: the hash of its `.glb`. */
+/** Variant 0 of the urn, generated in Node from the sandbox's recipe bundle: the hash of its `.glb`. */
 async function nodeVariantZero(): Promise<string> {
   const dir = new URL('../../examples/sandbox/public/assets/recipes/', import.meta.url);
   const bundle = JSON.parse(readFileSync(new URL('recipes.json', dir), 'utf8')) as {
     direction: Direction; recipes: Record<string, RecipeEntry>;
   };
-  const entry = bundle.recipes['barrel']!;
+  const entry = bundle.recipes['urn']!;
   const module = await import(fileURLToPath(new URL(entry.module, dir))) as AssetModule;
   const finish = await import(fileURLToPath(new URL(entry.finish!, dir))) as FinishModule;
   const glb = generateModel({ entry, module, finish }, bundle.direction).glb;
   return hashBytes(glb.slice().buffer);
 }
 
-const barrels = (info: Info) => info.art.models.filter((m) => m.key.startsWith('model-gen:barrel/'));
+const urns = (info: Info) => info.art.models.filter((m) => m.key.startsWith('model-gen:urn/'));
 
-test('twenty barrels from one varied prefab load as at least ten distinct models (picture)', async ({ page, example }) => {
+test('twenty urns from one varied prefab load as at least ten distinct models (picture)', async ({ page, example }) => {
   await open(page, example.url, 'sandbox');
   await page.evaluate((name) => caches.delete(name), CACHE);
-  await loadLevel(page, 'barrels');
+  await loadLevel(page, 'urns');
   const info = await stepHook<Info>(page, 1);
-  const varied = barrels(info).filter((m) => m.key !== 'model-gen:barrel/0');
+  const varied = urns(info).filter((m) => m.key !== 'model-gen:urn/0');
   expect(varied).toHaveLength(20);
   expect(new Set(varied.map((m) => m.key)).size).toBeGreaterThanOrEqual(10);
   // loadLevel waited for every model: none is a greybox now.
-  expect(barrels(info).every((m) => m.drawn)).toBe(true);
+  expect(urns(info).every((m) => m.drawn)).toBe(true);
   expect(info.art.stats).toMatchObject({ failed: 0, cacheHits: 0 });
-  expect(info.art.stats!.generated).toBe(new Set(barrels(info).map((m) => m.key)).size);
-  await expect(page.locator('canvas')).toHaveScreenshot('artgen-barrels.png');
+  expect(info.art.stats!.generated).toBe(new Set(urns(info).map((m) => m.key)).size);
+  await expect(page.locator('canvas')).toHaveScreenshot('artgen-urns.png');
 });
 
 test('a reload generates nothing and reads every model from the cache', async ({ page, example }) => {
   await open(page, example.url, 'sandbox');
   await page.evaluate((name) => caches.delete(name), CACHE);
-  const first = await loadLevel(page, 'barrels');
-  const distinct = new Set(barrels(first).map((m) => m.key)).size;
+  const first = await loadLevel(page, 'urns');
+  const distinct = new Set(urns(first).map((m) => m.key)).size;
   expect(first.art.stats!.generated).toBe(distinct);
   await page.reload();
   await waitForHook(page);
-  const second = await loadLevel(page, 'barrels');
+  const second = await loadLevel(page, 'urns');
   expect(second.art.stats).toMatchObject({ generated: 0, cacheHits: distinct, failed: 0 });
   expect(second.art.results).toEqual(first.art.results);
 });
 
-test('saving and restoring keeps each barrel its variant', async ({ page, example }) => {
-  await open(page, example.url, 'barrels');
+test('saving and restoring keeps each urn its variant', async ({ page, example }) => {
+  await open(page, example.url, 'urns');
   const saved = await call(page, 'save');
-  const keys = (info: Info) => Object.fromEntries(barrels(info).map((m) => [m.entity, m.key]));
-  // Loading the level again draws new seeds, so the barrels change; the restore brings the saved ones back.
-  const reloaded = await loadLevel(page, 'barrels');
+  const keys = (info: Info) => Object.fromEntries(urns(info).map((m) => [m.entity, m.key]));
+  // Loading the level again draws new seeds, so the urns change; the restore brings the saved ones back.
+  const reloaded = await loadLevel(page, 'urns');
   expect(keys(reloaded)).not.toEqual(keys(saved));
   await call(page, 'restore');
   const restored = await stepHook<Info>(page, 1);
@@ -101,17 +101,17 @@ test('a request the recipe refuses draws a greybox and one clear warning', async
   page.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') messages.push(m.text()); });
   await open(page, example.url, 'sandbox');
   messages.length = 0;
-  await loadLevel(page, 'barrels-refused');
+  await loadLevel(page, 'urns-refused');
   const info = await stepHook<Info>(page, 2);
-  const refused = barrels(info);
-  expect(refused).toEqual([expect.objectContaining({ key: 'model-gen:barrel/0?hoops=2', drawn: false })]);
+  const refused = urns(info);
+  expect(refused).toEqual([expect.objectContaining({ key: 'model-gen:urn/0?neck=0.35', drawn: false })]);
   expect(info.art.stats!.failed).toBe(1);
-  const about = messages.filter((m) => m.includes('barrel'));
+  const about = messages.filter((m) => m.includes('urn'));
   expect(about).toHaveLength(1);
-  expect(about[0]).toContain('hoops is not an open parameter');
+  expect(about[0]).toContain('neck is not an open parameter');
 });
 
-test('generating the barrels never blocks the page for more than 50 ms', async ({ page, example }) => {
+test('generating the urns never blocks the page for more than 50 ms', async ({ page, example }) => {
   await open(page, example.url, 'sandbox');
   await page.evaluate((name) => caches.delete(name), CACHE);
   const measured = await page.evaluate(async () => {
@@ -123,13 +123,13 @@ test('generating the barrels never blocks the page for more than 50 ms', async (
     }).__engineTest;
     const start = performance.now();
     // Loading only: the first frame that draws twenty new models compiles and uploads them, which is drawing.
-    await hook.loadLevel('barrels', false);
+    await hook.loadLevel('urns', false);
     const took = performance.now() - start;
     await new Promise((r) => setTimeout(r, 100));
     observer.disconnect();
     return { tasks, took, stats: hook.info.art.stats };
   });
-  console.log(`barrels: ${measured.stats.generated} models in ${measured.took.toFixed(0)} ms, workers`
+  console.log(`urns: ${measured.stats.generated} models in ${measured.took.toFixed(0)} ms, workers`
     + ` ${measured.stats.workerMs.toFixed(0)} ms, page parsing ${measured.stats.mainMs.toFixed(0)} ms, longest task`
     + ` ${Math.max(0, ...measured.tasks).toFixed(0)} ms`);
   expect(measured.stats.generated).toBeGreaterThanOrEqual(10);
@@ -137,17 +137,17 @@ test('generating the barrels never blocks the page for more than 50 ms', async (
 });
 
 test('variant 0 generated in the browser is the same file Node generates', async ({ page, example }) => {
-  await open(page, example.url, 'barrels');
+  await open(page, example.url, 'urns');
   const info = await stepHook<Info>(page, 1);
-  expect(info.art.results['barrel/0']?.hash).toBe(await nodeVariantZero());
+  expect(info.art.results['urn/0']?.hash).toBe(await nodeVariantZero());
 });
 
-test('leaving the barrels frees their models', async ({ page, example }) => {
-  // The sun's shadow map is made the first time a level has a sun, and kept: visit the barrels once first.
-  await open(page, example.url, 'barrels');
+test('leaving the urns frees their models', async ({ page, example }) => {
+  // The sun's shadow map is made the first time a level has a sun, and kept: visit the urns once first.
+  await open(page, example.url, 'urns');
   await loadLevel(page, 'sandbox');
   const before = await stepHook<Info>(page, 1);
-  await loadLevel(page, 'barrels');
+  await loadLevel(page, 'urns');
   await loadLevel(page, 'sandbox');
   const after = await stepHook<Info>(page, 1);
   expect(after.stats.geometries).toBe(before.stats.geometries);

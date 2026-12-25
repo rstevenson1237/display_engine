@@ -6,7 +6,7 @@ import {
 } from '../core/index.ts';
 import { resolveEntities, type Partial } from './decode.ts';
 import {
-  GameKind, type ChildRecord, type CompiledContent, type ComponentsRecord, type GameSettings, type LevelRecord,
+  contentHash, GameKind, type ChildRecord, type CompiledContent, type ComponentsRecord, type GameSettings, type LevelRecord,
   type PrefabRecord,
 } from './kinds.ts';
 
@@ -24,6 +24,7 @@ function deepFreeze<T>(value: T): T {
  */
 export class Content implements ContentSource {
   #data: CompiledContent;
+  #hash: string | undefined;
   readonly #cache = new Map<Kind<any>, Map<string, unknown>>();
   readonly #plugins: readonly Plugin[];
   /** How many times reload has replaced the content. A session that reloaded cannot be replayed from its recording. */
@@ -34,8 +35,9 @@ export class Content implements ContentSource {
     this.#plugins = [makePlugin(this)];
   }
 
+  /** The content hash, worked out on first use when the data does not hold it (`content.gen.json` does not). */
   get hash(): string {
-    return this.#data.hash;
+    return (this.#hash ??= this.#data.hash ?? contentHash(this.#data));
   }
 
   get plugins(): readonly Plugin[] {
@@ -102,6 +104,7 @@ export class Content implements ContentSource {
   /** @internal Replaces the data, for reload in development. */
   replace(data: CompiledContent): void {
     this.#data = data;
+    this.#hash = undefined;
     this.#cache.clear();
     this.reloads++;
   }
