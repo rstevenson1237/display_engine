@@ -3,7 +3,7 @@
 - **Purpose:** Say what a strategy module and a computer opponent must do, so that a session can write either for a game, and prove that
   the present kit does it.
 - **For:** The session that builds E29, and E30 and E31, which bring contracts to game repositories and take the kits out of the entry points.
-- **Version:** 1, 2026-12-25. Status: designed.
+- **Version:** 1, 2026-12-25. Status: built.
 - **Read first:** [the plan](../PLAN.md) phase E29, [the E23 design](E23-contract-trial.md) for what a contract is,
   [contracts.md](../contracts.md) for what belongs in one, and [the E14 design](E14-strategy-kit.md) for the kit.
 
@@ -62,3 +62,37 @@ only the contract.
 
 - A fresh build from the contract. The plan makes the first game that uses it the trial.
 - Taking `kit-rts` out of the entry points (E31).
+
+## 6. What was built
+
+- **Two contracts**, each at version 1. `strategy` has 37 checked rules and twelve for the page. `strategy-opponent` has 17 checked rules.
+- **The kit passes both.** It offers itself as `kitRtsModule` and `kitRtsView`, and takes its names from the contract. The opponent is now a
+  module of its own, `kit-rts-opponent`, made for a strategy module by `rtsOpponent(module)`.
+- **A broken copy fails each rule's check**, 52 copies in all. The two whole-match checks have none.
+- **The skirmish knows both only through the contracts**, in `src/strategy.ts` and `src/strategy-view.ts`, and runs both sets of checks.
+- **The match is the same.** State hashes over eleven moments of the three levels were equal before and after the kit took its names from
+  the contract. After the opponent's memory moved, every other saved value was still equal.
+- **`contract.json`** beside each text names the checks, the types and the example module, for the commands that E30 builds.
+
+Cost in Node: the kit's systems take 0.17 ms a tick in the fifty-a-side battle, 6 ms at most, and the opponent 0.006 ms.
+
+### A fault that the checks found
+
+The kit's opponent never defended its buildings while the enemy had one. It looked for the nearest enemy of any kind, and buildings came first. Rule
+A1 failed, and the fix is a commit of its own, after the comparison above. Matches against the computer now go another way: with two
+computers in the skirmish, red wins after 10 minutes and not 8.
+
+## 7. Where it differs from the design
+
+- **The checks for the skirmish's modules run in the skirmish**, because the lint rightly stops one kit from importing another, even in a test.
+- **Four broken copies got past their checks at first.** The checks for a dead building's training and for idle gatherers were too weak and are now
+  stricter. For an opponent's saves and maths, the copies did not break anything, so better ones took their place.
+- **The shared maths test was too strict** for `atan2` with a zero argument, which is exact everywhere. It leaves those alone now.
+
+## 8. What was not done
+
+- A fresh build. The first game that uses a contract is its trial.
+- The page rules, V1 to V12, have no check that a game can run. The skirmish's browser checks cover selecting, orders, groups, placing, the command
+  card, the minimap, the fog, edge panning and the one draw call for bars.
+- The limits on time are measured, not checked.
+- What a match feels like against an opponent that defends. Only a person can judge that.

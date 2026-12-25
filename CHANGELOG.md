@@ -16,6 +16,10 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   `display-engine/soundgen`. The engine no longer brings the old packages with it, so an import of one that the game's own
   `package.json` does not list stops working.
 - Saves, replays, seeds, cached levels and sound approvals stay valid.
+- A strategy game with a computer side must now list the opponent itself. After `kitRts`, add `rtsOpponent(kitRtsModule).plugin`, with
+  `rtsOpponent` from `display-engine/kit-rts-opponent/sim` and `kitRtsModule` from `display-engine/kit-rts/sim`. In `content.config.ts` add its
+  `.content` after `kitRtsContent`. Without it, a side with `ai` does nothing. An old save of such a match still loads, but an attack under way starts
+  afresh, and an old replay no longer ends the same.
 - Copy the new `NOTICES.md`: it adds fflate and drops the three packages.
 
 ### What is new and changed
@@ -23,6 +27,10 @@ The maps, the sound generator and the sprite player are now part of the engine. 
 - **`display-engine/maps`**: terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and
   LDtk files. Settlement maps stay in image_tools, but an existing one can be turned into tiles.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.
+- **Two contracts for strategy games**, version 1: `contracts/strategy` (sides, orders, fighting, gathering, building, training, sight and
+  winning) and `contracts/strategy-opponent` (a computer player for any module that follows the first). Their names, scripted player and checks are in
+  `display-engine/contracts/strategy` and `display-engine/contracts/strategy-opponent`.
+- The strategy kit's computer opponent now defends its buildings. Before, it did so only once the enemy had no buildings left.
 - `artgen-generate` is the only artgen package the engine still installs.
 
 ## 0.3.0

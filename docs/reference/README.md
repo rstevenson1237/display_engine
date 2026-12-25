@@ -16,6 +16,11 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/content](content.md) | 74 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
 | [display-engine/content/node](content-node.md) | 15 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
 | [display-engine/content/vite](content-vite.md) | 3 | The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In developme… |
+| [display-engine/contracts/strategy](contracts-strategy.md) | 54 | display-engine/contracts/strategy: the strategy contract for pages: the simulation half's names, and the shape of the controls, the HUD, th… |
+| [display-engine/contracts/strategy-opponent/checks](contracts-strategy-opponent-checks.md) | 1 | display-engine/contracts/strategy-opponent/checks: the tests of a computer opponent for strategy games (docs/design/E29-strategy-contract.m… |
+| [display-engine/contracts/strategy-opponent/sim](contracts-strategy-opponent-sim.md) | 2 | display-engine/contracts/strategy-opponent/sim: what any computer opponent for strategy games shares (docs/design/E29-strategy-contract.md). |
+| [display-engine/contracts/strategy/checks](contracts-strategy-checks.md) | 1 | display-engine/contracts/strategy/checks: the strategy contract's tests (docs/design/E29-strategy-contract.md). They see a module only thro… |
+| [display-engine/contracts/strategy/sim](contracts-strategy-sim.md) | 43 | display-engine/contracts/strategy/sim: what the simulation code of any strategy module shares: the names, the shape of a module, and the sc… |
 | [display-engine/contracts/third-person](contracts-third-person.md) | 25 | display-engine/contracts/third-person: the third-person contract for pages: the simulation half's names, and the shape of the controls and … |
 | [display-engine/contracts/third-person/checks](contracts-third-person-checks.md) | 2 | display-engine/contracts/third-person/checks: the third-person contract's tests (docs/design/E23-contract-trial.md). They see a module only… |
 | [display-engine/contracts/third-person/sim](contracts-third-person-sim.md) | 20 | display-engine/contracts/third-person/sim: what the simulation code of any third-person module shares: the names, the shape of a module, an… |
@@ -29,7 +34,8 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/kit-fps](kit-fps.md) | 31 | display-engine/kit-fps: the first-person kit for pages (docs/design/E11-first-person-kit.md section 3): the simulation half, the controls, … |
 | [display-engine/kit-fps/sim](kit-fps-sim.md) | 24 | display-engine/kit-fps/sim: the simulation half of the first-person kit (docs/design/E11-first-person-kit.md section 3.1): the player's mov… |
 | [display-engine/kit-rts](kit-rts.md) | 114 | display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit.md section 3): the simulation half, the controls, the over… |
-| [display-engine/kit-rts/sim](kit-rts-sim.md) | 95 | display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design/E14-strategy-kit.md section 2): sides and stock, order que… |
+| [display-engine/kit-rts-opponent/sim](kit-rts-opponent-sim.md) | 2 | display-engine/kit-rts-opponent/sim: a computer opponent for any module that follows the strategy contract (docs/design/E29-strategy-contra… |
+| [display-engine/kit-rts/sim](kit-rts-sim.md) | 94 | display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design/E14-strategy-kit.md section 2): sides and stock, order que… |
 | [display-engine/kit-tps](kit-tps.md) | 44 | display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the simulation half, the controls a… |
 | [display-engine/kit-tps/sim](kit-tps-sim.md) | 37 | display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md section 2): the player's movem… |
 | [display-engine/listen](listen.md) | 9 | display-engine/listen: the page on which a person hears a game's generated sounds and tunes, sees what can be measured about them, and appr… |

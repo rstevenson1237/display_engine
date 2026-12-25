@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20 and E24 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23, E24 and E29 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -205,6 +205,10 @@ a rule, change the text, its check and the broken copy in `teeth.test.ts` togeth
 fail. State what, never how. `third-person` is the first; the arena plugs in a module of its own,
 written from the contract, through `src/third-person.ts`.
 
+From E29 (docs/design/E29-strategy-contract.md): `strategy` and `strategy-opponent` (a computer player for any strategy module). The skirmish names
+its modules in `src/strategy.ts` and runs both sets of checks in `src/contract.test.ts`. A contract's `contract.json` names its checks, types
+and example module for tools. When a kit takes its names from a contract, first compare the game's state hash before and after.
+
 ## Third-person games
 
 From E13 (docs/design/E13-third-person-kit.md). Content configs list `kitCommonContent` and `kitTpsContent`; sims and
@@ -219,12 +223,13 @@ clearance every frame. `tps-dodge` gives a short guard (kit-common `health guard
 
 ## Strategy games
 
-From E14 (docs/design/E14-strategy-kit.md). Content configs list `kitCommonContent` and `kitRtsContent`; sims and pages
-list `kitCommon` then `kitRts` (after nav and ai; physics because kit-common needs it). A level holds an entity with
+From E14 (docs/design/E14-strategy-kit.md). Content configs list `kitCommonContent`, then the `content` of
+the strategy module and of the opponent; sims and pages list `kitCommon`, then the `plugin` of each (after nav and ai; physics because kit-common
+needs it). The kit's are `kitRtsModule` (`kit-rts/sim`) and `rtsOpponent(kitRtsModule)` (`kit-rts-opponent/sim`). A level holds an entity with
 `rts-map` (and a `nav-grid` over it), one `rts-side "<team>" player=` per side (`ai="<rts-ai>"` for a computer side),
 and units and buildings whose `team` names their side. Costs, times and hotkeys are `rts-type` records; producers list
 `trains`, builders `builds`. Players send `rts-order`, `rts-build`, `rts-train`, `rts-cancel`; the opponent calls
-`orderUnits`, `placeBuilding` and `train` directly. Selection and control groups live in the page's `rtsControls`,
+the module's `order`, `place` and `train`, and code that asks about a match uses its `unit`, `building`, `stock` and `match`. Selection and control groups live in the page's `rtsControls`,
 not the sim. The page lists `rtsControls(input)`, `rtsHud(ui, controls)` before the ui, then `rtsOverlay(controls)`,
 `fogView(controls)` and `rtsMinimap(ui, controls)`; call `controls.start()` once the level has its sides. Fog is saved
 sim state; only the view reads it. `examples/skirmish` is the whole game; its `battle` level is the fifty-a-side
