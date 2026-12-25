@@ -31,6 +31,10 @@ The maps, the sound generator and the sprite player are now part of the engine. 
 - **`display-engine/maps`**: terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and
   LDtk files. Settlement maps stay in image_tools, but an existing one can be turned into tiles.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.
+- **The first-person contract**, version 1, in `contracts/first-person/SKILL.md`: what a first-person module must do, for a game that writes its
+  own. Its names are in `display-engine/contracts/first-person` and its checks in `display-engine/contracts/first-person/checks`.
+- A first-person enemy with a long-range weapon no longer stops behind a wall near its target. It comes until it sees it.
+- A first-person game saved while walking and loaded with no key held no longer walks on by itself.
 - `artgen-generate` is the only artgen package the engine still installs.
 
 ## 0.3.0

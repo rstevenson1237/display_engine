@@ -1,0 +1,10 @@
+{
+  "checks": "firstPersonChecks",
+  "module": { "type": "FirstPersonSim", "export": "firstPerson" },
+  "view": { "type": "FirstPersonView", "export": "firstPersonView" },
+  "example": {
+    "source": "packages/engine/src/kit-fps",
+    "module": { "file": "sim/index.ts", "export": "kitFpsModule" },
+    "view": { "file": "index.ts", "export": "kitFpsView" }
+  }
+}
