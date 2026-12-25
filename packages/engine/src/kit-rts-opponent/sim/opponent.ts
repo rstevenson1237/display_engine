@@ -108,20 +108,17 @@ function findSpot(world: World, m: StrategySim, type: string, x: number, z: numb
   return undefined;
 }
 
-/** The nearest living enemy building to a point, or else the nearest enemy unit, or 0. */
-function nearestEnemy(world: World, m: StrategySim, team: string, x: number, z: number): Entity {
+/** The living enemy with a component (a building, or a unit) nearest to a point, or 0. */
+function nearestEnemy(world: World, component: StrategySim['Unit'], team: string, x: number, z: number): Entity {
   let best = 0, bestD = Infinity;
-  for (const pass of [m.Building, m.Unit]) {
-    for (const e of world.query(pass, Transform)) {
-      const side = sideOf(world, e);
-      if (side === team || side === '' || !alive(world, e)) continue;
-      const p = pos(world, e);
-      const d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
-      if (d < bestD) { bestD = d; best = e; }
-    }
-    if (best !== 0) return best;
+  for (const e of world.query(component, Transform)) {
+    const side = sideOf(world, e);
+    if (side === team || side === '' || !alive(world, e)) continue;
+    const p = pos(world, e);
+    const d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z);
+    if (d < bestD) { bestD = d; best = e; }
   }
-  return 0;
+  return best;
 }
 
 /** One decision round for a computer side. */
@@ -192,13 +189,13 @@ function decide(world: World, m: StrategySim, team: string, record: string, memo
     }
   }
 
-  // 5. Defence: an enemy near its buildings draws the idle army.
+  // 5. Defence: an enemy unit near its buildings draws the idle army.
   const waiting = f.army.filter((e) => idle(world, m, e));
   if (!memory.attacking && waiting.length > 0) {
     for (const b of f.buildings) {
       const bp = pos(world, b);
-      const enemy = nearestEnemy(world, m, team, bp.x, bp.z);
-      if (enemy === 0 || !world.has(enemy, m.Unit)) continue;
+      const enemy = nearestEnemy(world, m.Unit, team, bp.x, bp.z);
+      if (enemy === 0) continue;
       const ep = pos(world, enemy);
       if ((ep.x - bp.x) * (ep.x - bp.x) + (ep.z - bp.z) * (ep.z - bp.z) > ai.defend * ai.defend) continue;
       m.order(world, team, waiting, { order: 'attack-move', x: ep.x, z: ep.z });
@@ -217,7 +214,7 @@ function decide(world: World, m: StrategySim, team: string, record: string, memo
     let cx = 0, cz = 0;
     for (const e of waiting) { cx += pos(world, e).x; cz += pos(world, e).z; }
     cx /= waiting.length; cz /= waiting.length;
-    const enemy = nearestEnemy(world, m, team, cx, cz);
+    const enemy = nearestEnemy(world, m.Building, team, cx, cz) || nearestEnemy(world, m.Unit, team, cx, cz);
     if (enemy === 0) return;
     const ep = pos(world, enemy);
     m.order(world, team, waiting, { order: 'attack-move', x: ep.x, z: ep.z });
