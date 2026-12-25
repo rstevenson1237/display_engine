@@ -216,6 +216,8 @@ export interface SaveCheckHooks {
   commandsFrom(index: number): CommandRecord[];
   /** Queues recorded commands, as a replay does. */
   queueCommands(records: CommandRecord[]): void;
+  /** Lets the page's own controls send commands, or shuts them out, as a replay does. */
+  liveInput(on: boolean): void;
   /** The replay bundle from the last mark to now. */
   replayBundle(note?: string): ReplayBundle;
   /** Plays a bundle in the page through the panel. */
@@ -234,6 +236,7 @@ export function saveCheckHooks(engine: Engine, saves: SaveSlots, panel: ReplayPa
     recordingLength: () => engine.sim.recording().length,
     commandsFrom: (index) => engine.sim.recording().slice(index).map((c) => [...c] as CommandRecord),
     queueCommands: (records) => engine.sim.replay(records),
+    liveInput: (on) => { engine.sim.liveInput = on; },
     replayBundle: (note) => panel.bundle(note),
     playReplay: (bundle) => panel.play(bundle),
     replayState: () => panel.state,

@@ -264,6 +264,22 @@ test('Escape pauses play and the pause menu resumes it', async ({ page, example 
   expect(info.tick).toBe(tick + 10);
 });
 
+test('a game saved while walking and loaded with no key held leaves the fighter standing', async ({ page, example }) => {
+  await open(page, example.url, '');
+  await page.keyboard.down('KeyW');
+  await step(page, 10);
+  const slot = (name: 'saveSlot' | 'loadSlot'): Promise<void> => page.evaluate(async (n) => {
+    await (globalThis as unknown as { __engineTest: Record<string, (slot: string) => unknown> }).__engineTest[n]!('walking');
+  }, name);
+  await slot('saveSlot');
+  await page.keyboard.up('KeyW');
+  await step(page, 5);
+  await slot('loadSlot');
+  const from = (await step(page, 5)).player!.at;
+  const to = (await step(page, 30)).player!.at;
+  expect(flat(to, from)).toBeLessThan(0.05);
+});
+
 test('Shift dodges a few metres, and E moves a held lock to another grunt', async ({ page, example }) => {
   let info = await open(page, example.url, '');
   info = await step(page, 5);

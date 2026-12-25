@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The E13 arena: a small third-person game on kit-common and kit-tps. Survive three waves in the pit with a blade, target lock and footwork.",
+  "description": "The E13 arena: a small third-person game on kit-common and a third-person module of its own. Survive three waves in the pit with a blade, target lock and footwork.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

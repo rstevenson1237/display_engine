@@ -1,6 +1,6 @@
 # display-engine
 
-A three.js game engine, built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases E0 to E20 and E24 are built. Before
+A three.js game engine, built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases E0 to E20, E23 and E24 are built. Before
 changing a module, read its design note in docs/design/. New features get a phase of their own: add it to the plan, with a design
 note, before writing code. For how to run a phase, add a module, add an example or add a browser check, load the
 `engine-development` skill.
@@ -30,6 +30,11 @@ Let the checks find mistakes instead of re-reading files. After a failure, re-ru
 - A feature moves from a kit into a shared module only when a second kit needs it.
 - Every drawable and every loaded asset is released when its entity or level goes. Tests check for leaks.
 - A missing asset shows a placeholder and a warning. It never stops the game.
+
+## Contracts
+
+A contract says what a module must do, and a game writes the module. [docs/contracts.md](docs/contracts.md) says what belongs in engine code, in a
+contract or in a game, and how a game's report changes a contract.
 
 ## Layers (PLAN.md 5.1)
 
