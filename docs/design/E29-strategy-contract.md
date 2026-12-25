@@ -35,7 +35,7 @@ Decisions, beyond E23's:
    module's own state.
 2. **Commands and functions do the same thing.** `order`, `place`, `train` and `cancel` are the four commands without the player number. An opponent
    calls them, so it plays by the same rules and pays the same costs.
-3. **An opponent is made for a module:** `opponent.plugin(strategy)`. It keeps its memory in a component of its own, not in `rts-side`.
+3. **An opponent names the module it plays on** (`opponent.strategy`), and uses it only through the contract. It keeps its memory in a component of its own, not in `rts-side`.
 4. **The `rts-ai` record belongs to `strategy`,** because the `ai` field of `rts-side` names it. A game without an opponent still compiles.
 5. **The checks play with a scripted player.** `StrategyBot` sends only commands, as `ThirdPersonBot` does. Two of them play a match against each other
    for the repeatability rules, so `strategy` needs no opponent to be checked.

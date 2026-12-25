@@ -13,16 +13,7 @@ import { ResourceNode, RtsBuilding, RtsFog, RtsResourceKind, RtsSide, RtsUnit, R
 import { groundAt, halfSize, mapOf, sideEntity, sideOf } from './sim/common.ts';
 import { bitAt } from './sim/fog.ts';
 import { groundPoint } from './ground.ts';
-import { type RtsControls } from './controls.ts';
-
-export interface RtsMinimap extends ClientPlugin {
-  /** The canvas, for checks; undefined until the first frame of play. */
-  readonly canvas: HTMLCanvasElement | undefined;
-  /** CSS pixels on the page for a map point, for checks that click the minimap. */
-  pagePoint(x: number, z: number): { x: number; y: number } | null;
-  /** How many times it was drawn. */
-  readonly draws: number;
-}
+import { type RtsControls, type RtsMinimap } from '../contracts/strategy/view.ts';
 
 const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
 

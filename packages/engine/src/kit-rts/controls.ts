@@ -8,51 +8,14 @@ import { type ClientPlugin, type Engine } from '../render/index.ts';
 import { type InputPlugin } from '../input/index.ts';
 import { controlLabel } from '../ui/index.ts';
 import { alive, hostile } from '../kit-common/sim/index.ts';
+import { type ControlMode, type ControlRequest, type Picked, type RtsControls, type RtsControlsOptions } from '../contracts/strategy/view.ts';
 import {
   Builder, Producer, RtsBuild, RtsBuilding, RtsControlsKind, RtsOrder, RtsTrain, RtsTypeKind, RtsUnit,
 } from './sim/components.ts';
 import { sideOf, teamOfPlayer } from './sim/common.ts';
 import { canPlace } from './sim/economy.ts';
 import { exploredBy, visibleTo } from './sim/fog.ts';
-import { drawnAt, groundPoint, pick, type Picked } from './ground.ts';
-
-export type ControlMode = { kind: 'normal' } | { kind: 'attack-move' } | { kind: 'place'; type: string };
-
-export interface RtsControlsOptions {
-  /** The command player the controls send as. Default 0. */
-  player?: number;
-  /** The strategy camera rig to make active. Default: the first `strategy-camera`. */
-  camera?: string;
-}
-
-/** A command the HUD or the minimap asks for; done in the next `frameStart`. */
-export type ControlRequest =
-  | { kind: 'type'; type: string }
-  | { kind: 'focus'; x: number; z: number }
-  | { kind: 'order'; x: number; z: number };
-
-export interface RtsControls extends ClientPlugin {
-  /** Makes the strategy rig active, looking at `focus` (or the player's first building, or first unit). */
-  start(focus?: { x: number; z: number }): void;
-  /** The team the player controls, or ''. */
-  readonly team: string;
-  /** The selection, in the order it was made. */
-  readonly selection: readonly Entity[];
-  readonly groups: ReadonlyMap<number, readonly Entity[]>;
-  readonly mode: ControlMode;
-  /** What the pointer is over. */
-  readonly hover: Picked | null;
-  /** The selection box in CSS pixels while dragging. */
-  readonly box: { left: number; top: number; right: number; bottom: number } | null;
-  /** The building being placed, where, and whether it may stand there. */
-  readonly ghost: { type: string; x: number; y: number; z: number; ok: boolean } | null;
-  /** Asks for a command; the HUD's buttons and the minimap use it. */
-  request(r: ControlRequest): void;
-  /** True when an enemy entity may be shown to the player (it stands where the player sees). */
-  shown(e: Entity): boolean;
-  /** The first key bound to an input action, as the controls screen shows it ('' when unbound). */
-  keyOf(action: string): string;
-}
+import { drawnAt, groundPoint, pick } from './ground.ts';
 
 /** The types the selection can train (own finished producers) or build (own builders). */
 export function selectionTypes(world: World, team: string, selection: readonly Entity[]): { train: string[]; build: string[] } {

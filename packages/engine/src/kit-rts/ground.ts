@@ -4,6 +4,7 @@
 import { Plane, Ray, Vector3 } from 'three';
 import { type Entity, Transform, type World } from '../core/index.ts';
 import { type Engine } from '../render/index.ts';
+import { type Picked } from '../contracts/strategy/view.ts';
 import { groundAt, halfSize } from './sim/common.ts';
 import { ResourceNode, RtsBuilding, RtsUnit } from './sim/components.ts';
 
@@ -39,12 +40,6 @@ export function groundPoint(engine: Engine, x: number, y: number, out = new Vect
     last = h;
   }
   return null;
-}
-
-/** Something under the pointer, for selection and orders. */
-export interface Picked {
-  entity: Entity;
-  kind: 'unit' | 'building' | 'node';
 }
 
 const screen = new Vector3();

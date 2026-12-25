@@ -60,10 +60,12 @@ export const ENGINE_AREAS: Record<string, Area> = {
   // kits, which use them. The checks measure time, so only the `sim/` halves follow the simulation rules.
   'contracts/': { layer: 'kit', sim: false },
   'contracts/third-person/sim/': { layer: 'kit', sim: true },
+  'contracts/strategy/sim/': { layer: 'kit', sim: true },
+  'contracts/strategy-opponent/sim/': { layer: 'kit', sim: true },
 };
 
 /** Kit modules. Each kit has a simulation half in `<kit>/sim/` and a view half everywhere else. */
-export const KITS = ['kit-common', 'kit-fps', 'kit-tps', 'kit-rts'] as const;
+export const KITS = ['kit-common', 'kit-fps', 'kit-tps', 'kit-rts', 'kit-rts-opponent'] as const;
 
 /**
  * Names that simulation code may not use as free identifiers. Clocks and timers make runs differ, and browser objects

@@ -349,6 +349,8 @@ export interface StrategySim {
   sees(world: World, team: string, x: number, z: number): boolean;
   /** Whether a team has ever seen a point. True outside the map. */
   explored(world: World, team: string, x: number, z: number): boolean;
+  /** Whether a team has lost. */
+  defeated(world: World, team: string): boolean;
   /** Whether the match is over, and who won: '' while it lasts, and when nobody did. */
   match(world: World): { over: boolean; winner: string };
 }

@@ -48,7 +48,13 @@
     "./kit-rts": "./src/kit-rts/index.ts",
     "./contracts/third-person/sim": "./src/contracts/third-person/sim/index.ts",
     "./contracts/third-person/checks": "./src/contracts/third-person/checks/index.ts",
-    "./contracts/third-person": "./src/contracts/third-person/index.ts"
+    "./contracts/third-person": "./src/contracts/third-person/index.ts",
+    "./contracts/strategy/sim": "./src/contracts/strategy/sim/index.ts",
+    "./contracts/strategy/checks": "./src/contracts/strategy/checks/index.ts",
+    "./contracts/strategy": "./src/contracts/strategy/index.ts",
+    "./contracts/strategy-opponent/sim": "./src/contracts/strategy-opponent/sim/index.ts",
+    "./contracts/strategy-opponent/checks": "./src/contracts/strategy-opponent/checks/index.ts",
+    "./kit-rts-opponent/sim": "./src/kit-rts-opponent/sim/index.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"

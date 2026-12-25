@@ -1,10 +1,11 @@
-// The skirmish (docs/design/E14-strategy-kit.md section 5): a small strategy game on kit-common and kit-rts. People get
+// The skirmish (docs/design/E14-strategy-kit.md section 5): a small strategy game on kit-common and the strategy module that
+// strategy.ts names. People get
 // the main menu, which offers three scenarios, each with its briefing; browser checks run it in manual mode through the
 // test hook, which steps ticks and reports state. `?level=` picks a level (`skirmish`, `battle`, `drill`) and, with
 // menus, opens its briefing. The play itself comes only from the mouse and keys.
 
 import { Vector3 } from 'three';
-import { ENGINE_VERSION, Transform, type Entity } from 'display-engine/core';
+import { ENGINE_VERSION, Transform, type Entity, type World } from 'display-engine/core';
 import { type CompiledContent, LevelLoaded, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { saveSlots } from 'display-engine/save';
@@ -18,13 +19,13 @@ import { aiPlugin } from 'display-engine/ai';
 import { ScreenKind, uiPlugin } from 'display-engine/ui';
 import { audioPlugin } from 'display-engine/audio';
 import { procgenPlugin } from 'display-engine/procgen';
-import { alive, Health, kitCommon } from 'display-engine/kit-common';
-import {
-  canPlace, drawnAt, fogView, kitRts, MatchOver, Producer, RtsArmed, RtsBuilding, RtsMatch, RtsSide, RtsUnit, rtsControls,
-  groundAt, rtsHud, rtsMinimap, rtsOverlay, sideOf, stockOf,
-} from 'display-engine/kit-rts';
+import { alive, Health, kitCommon, Team } from 'display-engine/kit-common';
+import { MatchOver } from 'display-engine/contracts/strategy';
+import { heightAt } from 'display-engine/procgen/gen';
 import { content } from './content.gen.ts';
 import { HEADLESS, replayHash, SEED } from './headless.ts';
+import { opponent, strategy } from './strategy.ts';
+import { strategyView } from './strategy-view.ts';
 
 interface TestHook {
   ready: boolean;
@@ -57,14 +58,14 @@ const input = inputPlugin();
 const saves = saveSlots({ game: HEADLESS.id });
 const panel = replayPanel({ game: HEADLESS.id });
 const ui = uiPlugin({ input, saves });
-const controls = rtsControls(input);
+const controls = strategyView.controls(input);
 // The other side's units are heard only where the player can see them.
 const procgen = procgenPlugin();
 const audio = audioPlugin({ ui, procgen, hears: (_world, e) => controls.shown(e) });
-const overlay = rtsOverlay(controls);
-const fog = fogView(controls);
-const minimap = rtsMinimap(ui, controls);
-const hud = rtsHud(ui, controls);
+const overlay = strategyView.overlay(controls);
+const fog = strategyView.fog(controls);
+const minimap = strategyView.minimap(ui, controls);
+const hud = strategyView.hud(ui, controls);
 
 /** Starts the controls on each newly loaded level, once its first tick has run. */
 let fresh = true;
@@ -74,7 +75,7 @@ const follow: ClientPlugin = {
     const stop = engine.sim.on(LevelLoaded, () => { fresh = true; });
     return {
       frameStart() {
-        if (!fresh || engine.world.query(RtsSide).size === 0) return;
+        if (!fresh || engine.world.query(strategy.Side).size === 0) return;
         fresh = false;
         controls.start();
       },
@@ -100,8 +101,8 @@ const objective: ClientPlugin = {
         let id = `objective-${engine.level}`;
         if (engine.level === 'drill' && team !== '') {
           const ours = (e: Entity): boolean => alive(world, e) && sideOf(world, e) === team;
-          const gathering = world.query(RtsUnit).entities().some((e) => ours(e) && world.get(e, RtsUnit)!.busy === 'gather');
-          const barracks = world.query(RtsBuilding).entities().some((e) => ours(e) && world.get(e, RtsBuilding)!.type === 'barracks' && world.get(e, RtsBuilding)!.done);
+          const gathering = world.query(strategy.Unit).entities().some((e) => ours(e) && strategy.unit(world, e)!.doing === 'gather');
+          const barracks = world.query(strategy.Building).entities().some((e) => ours(e) && typeOf(world, e) === 'barracks' && strategy.building(world, e)!.done);
           if (drillStep === 1 && gathering) drillStep = 2;
           if (drillStep <= 2 && barracks) drillStep = 3;
           id = `objective-drill-${drillStep}`;
@@ -115,6 +116,9 @@ const objective: ClientPlugin = {
   },
 };
 
+/** The `rts-type` of a building. */
+const typeOf = (world: World, e: Entity): string => (world.get(e, strategy.Building) as { type: string }).type;
+const sideOf = (world: World, e: Entity): string => world.get(e, Team)?.name ?? '';
 const r = (n: number): number => Math.round(n * 1000) / 1000;
 let matchOver: string | null = null;
 
@@ -122,27 +126,29 @@ function report(engine: Engine): void {
   const world = engine.world;
   const at = new Vector3();
   const screen = (e: Entity, lift = 0): number[] | null => {
-    if (drawnAt(engine, e, at) === null) return null;
-    at.y += lift;
+    const root = engine.views.rootOf(e)?.position ?? world.get(e, Transform)?.position;
+    if (root === undefined) return null;
+    at.copy(root).y += lift;
     const p = engine.screenPoint(at);
     return p.z < -1 || p.z > 1 ? null : [r(p.x), r(p.y)];
   };
   const team = controls.team;
-  const units = world.query(RtsUnit, Transform).entities().filter((e) => alive(world, e)).map((e) => {
-    const u = world.get(e, RtsUnit)!;
+  const units = world.query(strategy.Unit, Transform).entities().filter((e) => alive(world, e)).map((e) => {
+    const u = strategy.unit(world, e)!;
+    const { type, height } = world.get(e, strategy.Unit) as { type: string; height: number };
     const p = world.get(e, Transform)!.position;
     return {
-      entity: e, type: u.type, team: sideOf(world, e), at: [r(p.x), r(p.z)], screen: screen(e, u.height / 2),
-      hp: world.get(e, Health)?.hp ?? 0, busy: u.busy, orders: u.orders.length, shots: world.get(e, RtsArmed)?.shots ?? 0,
+      entity: e, type, team: sideOf(world, e), at: [r(p.x), r(p.z)], screen: screen(e, height / 2),
+      hp: world.get(e, Health)?.hp ?? 0, busy: u.doing, orders: u.orders,
       shown: controls.shown(e),
     };
   });
-  const buildings = world.query(RtsBuilding, Transform).entities().filter((e) => alive(world, e)).map((e) => {
-    const b = world.get(e, RtsBuilding)!;
+  const buildings = world.query(strategy.Building, Transform).entities().filter((e) => alive(world, e)).map((e) => {
+    const b = strategy.building(world, e)!;
     const p = world.get(e, Transform)!.position;
     return {
-      entity: e, type: b.type, team: sideOf(world, e), at: [r(p.x), r(p.z)], screen: screen(e, 1), done: b.done,
-      progress: r(b.progress), queue: world.get(e, Producer)?.queue ?? [], hp: world.get(e, Health)?.hp ?? 0,
+      entity: e, type: typeOf(world, e), team: sideOf(world, e), at: [r(p.x), r(p.z)], screen: screen(e, 1), done: b.done,
+      progress: r(b.progress), queue: [...b.queue], hp: world.get(e, Health)?.hp ?? 0,
       shown: controls.shown(e),
     };
   });
@@ -153,7 +159,7 @@ function report(engine: Engine): void {
     tick: world.tick,
     paused: engine.paused,
     team,
-    stock: team === '' ? 0 : stockOf(world, team, 'crystal'),
+    stock: team === '' ? 0 : strategy.stock(world, team, 'crystal'),
     selection: [...controls.selection],
     groups: Object.fromEntries([...controls.groups].map(([k, v]) => [k, [...v]])),
     mode: controls.mode,
@@ -161,7 +167,7 @@ function report(engine: Engine): void {
     hover: controls.hover,
     units,
     buildings,
-    match: { ...world.resource(RtsMatch) },
+    match: strategy.match(world),
     matchOver,
     camera: { focus: focus === undefined ? null : [r(focus.x), r(focus.z)], active: engine.cameras.active },
     overlay: overlay.stats(),
@@ -185,7 +191,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgen, kitCommon, kitRts, input, follow, objective, controls, hud, ui,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, aiPlugin(), procgen, kitCommon, strategy.plugin, opponent.plugin, input, follow, objective, controls, hud, ui,
       overlay, fog, minimap, audio],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -219,14 +225,14 @@ async function start(): Promise<void> {
   };
   Object.assign(hook, saveCheckHooks(engine, saves, panel));
   hook.screenOf = (x, z) => {
-    const p = engine.screenPoint(new Vector3(x, groundAt(engine.world, x, z) ?? 0, z));
+    const p = engine.screenPoint(new Vector3(x, heightAt(engine.world, x, z) ?? 0, z));
     return p.z < -1 || p.z > 1 ? null : { x: r(p.x), y: r(p.y) };
   };
   hook.minimapOf = (x, z) => minimap.pagePoint(x, z);
   hook.placeNear = (type, x, z) => {
     for (let d = 0; d <= 12; d += 1) {
       for (const [dx, dz] of [[0, 0], [d, 0], [-d, 0], [0, d], [0, -d], [d, d], [-d, -d], [d, -d], [-d, d]]) {
-        const spot = canPlace(engine.world, type, x + dx!, z + dz!);
+        const spot = strategy.canPlace(engine.world, type, x + dx!, z + dz!);
         if (spot.ok) return { x: spot.x, z: spot.z };
       }
     }
