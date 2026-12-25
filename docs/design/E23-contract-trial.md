@@ -87,7 +87,7 @@ The arena now plays on the new module, in `examples/arena/src/third-person/`.
 
 ### The contract
 
-As in section 2, with 36 checked rules and six for the page. The kit now takes its names from the contract and offers itself as `kitTpsModule`
+As in section 2, with 36 checked rules and seven for the page. The kit now takes its names from the contract and offers itself as `kitTpsModule`
 and `kitTpsView`. `TpsBot` is the contract's scripted player with the kit filled in. The arena knows its third-person module only through
 the contract. The arena played for 2,500 ticks by the scripted player ends in the same state hash as before the change.
 
@@ -97,12 +97,16 @@ kit that swapped them passed. The check now uses three.
 ## 7. Where it differs from the design
 
 The builder's questions showed four places where the contract said nothing: early attacks, swinging during a dodge, which damage staggers, and how fast
-enemies turn. The text now answers them or says that the choice is the module's. No check changed, so the version stays 1.
+enemies turn. The text now answers them or says that the choice is the module's.
+
+The builder also found a fault in the old kit that no check had caught: a game saved while walking and then loaded left the player walking with no key
+held. It is now rule V7, with a browser check in the arena, and is fixed in `kit-tps`. The version stays 1, because no release has carried
+the contract yet.
 
 ## 8. What was not done
 
 - Taking `kit-tps` out of the engine's entry points. That is phase E31.
-- The page rules, V1 to V6, have no check that a game can run. The arena's browser check covers walking, the lock, its marker and the HUD values.
+- The page rules, V1 to V7, have no check that a game can run. The arena's browser check covers walking, the lock, its marker and the HUD values.
 - The limit on time per tick is measured (0.07 ms for the present kit with 40 enemies), not checked.
 - Contracts for the other kits. Each is a phase of its own.
 - Contracts for `kit-common` and `ai`. They stay code, because contracts fit together through them ([contracts.md](../contracts.md) section 1).
