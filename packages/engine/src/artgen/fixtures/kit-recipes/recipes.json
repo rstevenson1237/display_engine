@@ -1,0 +1,820 @@
+{
+  "format": 1,
+  "generator": "artgen 0.17.0",
+  "generation": 2,
+  "direction": {
+    "theme": {
+      "pitch": "Hollow Ward - a retro first-person crawler through a haunted asylum ward at night. Ghouls and sleepwalking orderlies are 8-direction billboard sprites; rooms are lit by cold moonlight through barred windows and the player's flickering lamp.",
+      "mood": [
+        "night",
+        "haunted",
+        "cold",
+        "clinical"
+      ],
+      "era": "1920s",
+      "notes": "mix mix1: B as the base, palette from C. user choice (simulated for the fixture): B's chunky selout style with C's darker palette | v2 (simulated user): colder moonlit cloth, warmer lamp. simulated user: colder moonlight, warmer lamp"
+    },
+    "camera": {
+      "light": [
+        -1,
+        -1,
+        1
+      ],
+      "directions": 8,
+      "pixelScale": 3,
+      "view": "fp"
+    },
+    "scale": {
+      "character": [
+        32,
+        32
+      ],
+      "prop": [
+        32,
+        32
+      ],
+      "tile": 32,
+      "effect": [
+        32,
+        32
+      ],
+      "large": [
+        64,
+        64
+      ],
+      "proportions": {
+        "headRatio": 0.5
+      }
+    },
+    "palette": {
+      "shadow": {
+        "color": "#09150f",
+        "alpha": 0.35
+      },
+      "materials": {
+        "cloth": "cloth",
+        "skin": "skin",
+        "hair": "hair",
+        "leather": "leather",
+        "metal": "metal",
+        "steel": "metal",
+        "wood": "wood",
+        "stone": "stone",
+        "dirt": "dirt",
+        "ground": "dirt",
+        "grass": "grass",
+        "foliage": "grass",
+        "accent": "accent",
+        "gold": "accent",
+        "glow": "glow",
+        "fx": "glow"
+      },
+      "perKindMax": {
+        "character": 19,
+        "creature": 19,
+        "prop": 16,
+        "tile": 10,
+        "effect": 6
+      },
+      "perKind": {
+        "character": [
+          "skin",
+          "hair",
+          "cloth",
+          "leather",
+          "metal",
+          "accent"
+        ],
+        "creature": [
+          "skin",
+          "hair",
+          "cloth",
+          "leather",
+          "grass",
+          "accent"
+        ],
+        "prop": [
+          "wood",
+          "metal",
+          "stone",
+          "leather",
+          "accent"
+        ],
+        "tile": [
+          "dirt",
+          "grass",
+          "stone"
+        ],
+        "effect": [
+          "accent",
+          "glow"
+        ]
+      },
+      "source": "generated",
+      "maxColors": 32,
+      "ramps": {
+        "skin": [
+          "#dcded6",
+          "#9fa88c",
+          "#5c684c"
+        ],
+        "hair": [
+          "#767c5a",
+          "#434a30",
+          "#10130c"
+        ],
+        "cloth": [
+          "#7f9ea6",
+          "#4c6b75",
+          "#22323a"
+        ],
+        "leather": [
+          "#868c63",
+          "#525a39",
+          "#1e2215"
+        ],
+        "metal": [
+          "#a8afb1",
+          "#758288",
+          "#4a5257"
+        ],
+        "wood": [
+          "#919b6c",
+          "#5e6b40",
+          "#2a331d"
+        ],
+        "stone": [
+          "#8e9799",
+          "#5f696d",
+          "#34393c"
+        ],
+        "dirt": [
+          "#5c626a",
+          "#30333a",
+          "#090a0b"
+        ],
+        "grass": [
+          "#5f7266",
+          "#34443b",
+          "#0e130f"
+        ],
+        "accent": [
+          "#ead2a0",
+          "#e28e30",
+          "#8a4410"
+        ],
+        "glow": [
+          "#efe6bd",
+          "#f5ab37"
+        ]
+      },
+      "outline": "#111814"
+    },
+    "line": {
+      "outer": "selout",
+      "inner": "selective",
+      "weight": 1
+    },
+    "shading": {
+      "bands": 3,
+      "hueShift": 22,
+      "dither": "none",
+      "highlight": "rich",
+      "aa": false
+    },
+    "detail": {
+      "density": "high",
+      "minFeaturePx": 2
+    },
+    "pipeline": {
+      "revisionPasses": 3,
+      "finishPass": true,
+      "raster": {
+        "directMaxPx": 32,
+        "ss": 8
+      },
+      "procedural": [
+        "rimLight"
+      ],
+      "finish": {
+        "allow": [
+          "patch",
+          "fix",
+          "fx",
+          "light",
+          "outline"
+        ]
+      }
+    },
+    "effects": {
+      "fps": 12,
+      "maxFrames": 8,
+      "palette": [
+        "glow",
+        "accent"
+      ]
+    },
+    "anchors": [
+      "anchors/character.png",
+      "anchors/prop.png",
+      "anchors/tile.png",
+      "anchors/effect.png"
+    ],
+    "rules": {
+      "do": [
+        "billboards read against dark corridors",
+        "big readable shapes at 32px"
+      ],
+      "dont": [
+        "bright saturated colours outside the lamp"
+      ]
+    },
+    "id": "hollow-ward",
+    "version": 2,
+    "status": "locked",
+    "background": "#1d1e21"
+  },
+  "directionHash": "856b27f69efbd4d8",
+  "recipes": {
+    "ward-kit": {
+      "id": "ward-kit",
+      "kind": "kit",
+      "brief": {
+        "id": "ward-kit",
+        "template": "fp/kit",
+        "review": {
+          "scale": 4,
+          "sym": "none"
+        },
+        "kind": "kit",
+        "size": [
+          176,
+          144
+        ],
+        "priority": 13,
+        "importance": "hero",
+        "notes": "the ward's building pieces on a 2 m grid, one model (artgen mesh): checkered linoleum, plaster walls over a green tiled dado, a barred window, blue ward doors",
+        "reads": "a room of the ward: checkered floor, green tiled dado, barred window, blue door",
+        "kit": {
+          "cell": 2,
+          "height": 3,
+          "wall": 0.4,
+          "floor": 0.2,
+          "pieces": [
+            "floor",
+            "wall",
+            "post",
+            "doorway",
+            "door",
+            "doorway-double",
+            "door-double",
+            "arch",
+            "stairs-down",
+            "ceiling"
+          ],
+          "variants": {
+            "floor": 3,
+            "wall": 3
+          }
+        }
+      },
+      "module": "modules/ward-kit.16e791c8.js",
+      "finish": "modules/ward-kit.finish.16e791c8.js",
+      "version": "base.v4",
+      "sourceHash": "16e791c8ff0cd6e2",
+      "status": "approved",
+      "can": [
+        "model",
+        "kit",
+        "sprites"
+      ],
+      "params": {},
+      "model": {
+        "height": 6.4,
+        "bounds": [
+          -1,
+          -3.1999430656433105,
+          -1,
+          40,
+          3.2000222206115723,
+          1
+        ],
+        "clips": {
+          "idle": {
+            "duration": 2,
+            "loop": true
+          }
+        },
+        "lods": [
+          0
+        ],
+        "game": {
+          "collision": {
+            "shape": "none"
+          },
+          "sockets": [],
+          "pieces": {
+            "floor": [
+              {
+                "shape": "box",
+                "size": [
+                  2,
+                  0.200044,
+                  2
+                ],
+                "centre": [
+                  0,
+                  -0.1,
+                  0
+                ]
+              }
+            ],
+            "floor_2": [
+              {
+                "shape": "box",
+                "size": [
+                  2,
+                  0.200044,
+                  2
+                ],
+                "centre": [
+                  0,
+                  -0.1,
+                  0
+                ]
+              }
+            ],
+            "floor_3": [
+              {
+                "shape": "box",
+                "size": [
+                  2,
+                  0.200044,
+                  2
+                ],
+                "centre": [
+                  0,
+                  -0.1,
+                  0
+                ]
+              }
+            ],
+            "wall": [
+              {
+                "shape": "box",
+                "size": [
+                  2,
+                  3.000098,
+                  0.399811
+                ],
+                "centre": [
+                  0,
+                  1.5,
+                  0
+                ]
+              }
+            ],
+            "wall_2": [
+              {
+                "shape": "box",
+                "size": [
+                  2,
+                  2.999881,
+                  0.399826
+                ],
+                "centre": [
+                  0,
+                  1.5,
+                  0
+                ]
+              }
+            ],
+            "wall_3": [
+              {
+                "shape": "box",
+                "size": [
+                  2,
+                  3.000098,
+                  0.399811
+                ],
+                "centre": [
+                  0,
+                  1.5,
+                  0
+                ]
+              }
+            ],
+            "post": [
+              {
+                "shape": "box",
+                "size": [
+                  0,
+                  3.000098,
+                  0.410116
+                ],
+                "centre": [
+                  -0.205058,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0,
+                  3.000098,
+                  0.410116
+                ],
+                "centre": [
+                  0.205058,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.410117,
+                  1.864755,
+                  0.410116
+                ],
+                "centre": [
+                  0,
+                  2.067671,
+                  0
+                ]
+              }
+            ],
+            "doorway": [
+              {
+                "shape": "box",
+                "size": [
+                  0.500015,
+                  2.999908,
+                  0.400177
+                ],
+                "centre": [
+                  -0.749992,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.500015,
+                  2.999908,
+                  0.400177
+                ],
+                "centre": [
+                  0.749992,
+                  1.5,
+                  0
+                ]
+              }
+            ],
+            "door": [
+              {
+                "shape": "box",
+                "size": [
+                  0.899969,
+                  2.050173,
+                  0.149836
+                ],
+                "centre": [
+                  0.45,
+                  1.025,
+                  0
+                ],
+                "part": "door_leaf"
+              }
+            ],
+            "doorway-double": [
+              {
+                "shape": "box",
+                "size": [
+                  0.25007,
+                  2.999908,
+                  0.400177
+                ],
+                "centre": [
+                  -0.874965,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.25007,
+                  2.999908,
+                  0.400177
+                ],
+                "centre": [
+                  0.874965,
+                  1.5,
+                  0
+                ]
+              }
+            ],
+            "door-double": [
+              {
+                "shape": "box",
+                "size": [
+                  0.67493,
+                  2.050173,
+                  0.149836
+                ],
+                "centre": [
+                  0.337498,
+                  1.025,
+                  0
+                ],
+                "part": "door-double_l"
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.67493,
+                  2.050173,
+                  0.149836
+                ],
+                "centre": [
+                  -0.337498,
+                  1.025,
+                  0
+                ],
+                "part": "door-double_r"
+              }
+            ],
+            "arch": [
+              {
+                "shape": "box",
+                "size": [
+                  0.499948,
+                  2.999881,
+                  0.399826
+                ],
+                "centre": [
+                  -0.750026,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.499948,
+                  2.999881,
+                  0.399826
+                ],
+                "centre": [
+                  0.750026,
+                  1.5,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.941187,
+                  0.495755,
+                  0.399826
+                ],
+                "centre": [
+                  0,
+                  2.027122,
+                  0
+                ]
+              }
+            ],
+            "stairs-down": [
+              {
+                "shape": "box",
+                "size": [
+                  0.458334,
+                  3.199902,
+                  2
+                ],
+                "centre": [
+                  -0.770833,
+                  -1.599992,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.458334,
+                  3.199902,
+                  2
+                ],
+                "centre": [
+                  0.770833,
+                  -1.599992,
+                  0
+                ]
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.083331,
+                  2.040948,
+                  1.666143
+                ],
+                "centre": [
+                  0,
+                  -1.020515,
+                  0.166929
+                ]
+              }
+            ],
+            "ceiling": [
+              {
+                "shape": "box",
+                "size": [
+                  2,
+                  0.200044,
+                  2
+                ],
+                "centre": [
+                  0,
+                  3.1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "kit": {
+        "cell": 2,
+        "height": 3,
+        "wall": 0.4,
+        "floor": 0.2,
+        "pieces": [
+          {
+            "name": "floor",
+            "kind": "floor",
+            "variant": 1,
+            "origin": "cell centre, top of the floor at y = 0",
+            "leaves": []
+          },
+          {
+            "name": "floor_2",
+            "kind": "floor",
+            "variant": 2,
+            "origin": "cell centre, top of the floor at y = 0",
+            "leaves": []
+          },
+          {
+            "name": "floor_3",
+            "kind": "floor",
+            "variant": 3,
+            "origin": "cell centre, top of the floor at y = 0",
+            "leaves": []
+          },
+          {
+            "name": "wall",
+            "kind": "wall",
+            "variant": 1,
+            "origin": "edge midpoint at y = 0, spanning x across the cell, thickness centred on z = 0, room side +z",
+            "leaves": []
+          },
+          {
+            "name": "wall_2",
+            "kind": "wall",
+            "variant": 2,
+            "origin": "edge midpoint at y = 0, spanning x across the cell, thickness centred on z = 0, room side +z",
+            "leaves": []
+          },
+          {
+            "name": "wall_3",
+            "kind": "wall",
+            "variant": 3,
+            "origin": "edge midpoint at y = 0, spanning x across the cell, thickness centred on z = 0, room side +z",
+            "leaves": []
+          },
+          {
+            "name": "post",
+            "kind": "post",
+            "variant": 1,
+            "origin": "grid corner at y = 0",
+            "leaves": []
+          },
+          {
+            "name": "doorway",
+            "kind": "doorway",
+            "variant": 1,
+            "origin": "as wall, with an opening",
+            "leaves": []
+          },
+          {
+            "name": "door",
+            "kind": "door",
+            "variant": 1,
+            "origin": "as wall; the leaf turns on a hinge at the opening's edge",
+            "leaves": [
+              {
+                "name": "door_leaf",
+                "parent": "door",
+                "kind": "hinge",
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ],
+                "limits": [
+                  0,
+                  100
+                ],
+                "radius": null,
+                "pivot": [
+                  -0.45,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doorway-double",
+            "kind": "doorway-double",
+            "variant": 1,
+            "origin": "as wall, with a double opening",
+            "leaves": []
+          },
+          {
+            "name": "door-double",
+            "kind": "door-double",
+            "variant": 1,
+            "origin": "as wall; two leaves on hinges at the opening's edges",
+            "leaves": [
+              {
+                "name": "door-double_l",
+                "parent": "door-double",
+                "kind": "hinge",
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ],
+                "limits": [
+                  0,
+                  100
+                ],
+                "radius": null,
+                "pivot": [
+                  -0.7,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "door-double_r",
+                "parent": "door-double",
+                "kind": "hinge",
+                "axis": [
+                  0,
+                  -1,
+                  0
+                ],
+                "limits": [
+                  -100,
+                  0
+                ],
+                "radius": null,
+                "pivot": [
+                  0.7,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "arch",
+            "kind": "arch",
+            "variant": 1,
+            "origin": "as wall, with an opening and no door",
+            "leaves": []
+          },
+          {
+            "name": "stairs-down",
+            "kind": "stairs-down",
+            "variant": 1,
+            "origin": "as floor, descending one storey toward -z",
+            "leaves": []
+          },
+          {
+            "name": "ceiling",
+            "kind": "ceiling",
+            "variant": 1,
+            "origin": "cell centre at y = 0 (as floor); the slab hangs with its underside at y = height, facing down",
+            "leaves": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "generator": "artgen 0.14.0",
-  "generation": 1,
+  "generator": "artgen 0.17.0",
+  "generation": 2,
   "direction": {
     "theme": {
       "pitch": "Torchdeep - an isometric, turn-based dungeon crawler. A small party pushes down through torch-lit crypts, fighting skeleton knights in tight tactical rooms and looting iron-banded chests. Cold blue-grey stone, warm torchlight, glints of gold.",
@@ -291,7 +291,7 @@
         "height": 1.125,
         "bounds": [
           -0.31630123445793284,
-          1.1477439875307027e-05,
+          0.000011477439875307027,
           -0.31630123445793284,
           0.31630123445793284,
           1.1249885201454162,
@@ -349,44 +349,179 @@
               ],
               [
                 -0.316405,
-                4.6e-05,
+                0.000046,
                 0.152616
               ],
               [
                 0.152616,
-                4.6e-05,
+                0.000046,
                 -0.316405
               ],
               [
                 -0.095852,
-                4.6e-05,
+                0.000046,
                 0.313721
               ],
               [
                 -0.262166,
-                4.6e-05,
+                0.000046,
                 -0.262166
               ],
               [
                 0.313721,
-                4.6e-05,
+                0.000046,
                 -0.095852
               ],
               [
                 0.220887,
-                4.6e-05,
+                0.000046,
                 0.220887
               ],
               [
                 -0.316405,
-                4.6e-05,
+                0.000046,
                 -0.187938
               ],
               [
                 -0.187938,
-                4.6e-05,
+                0.000046,
                 -0.316405
               ]
+            ]
+          },
+          "sockets": []
+        }
+      }
+    },
+    "urn": {
+      "id": "urn",
+      "kind": "prop",
+      "brief": {
+        "id": "urn",
+        "template": "iso/prop",
+        "review": {
+          "scale": 6,
+          "sym": "none",
+          "iso": true
+        },
+        "kind": "prop",
+        "priority": 11,
+        "notes": "burial urn of cold stone with a painted band and a lid; its belly, neck, band and lid vary, so a crypt shelf never repeats",
+        "importance": "hero",
+        "height": 1.3,
+        "reads": "a lidded burial urn: narrow foot, wide shoulder, small neck",
+        "vary": {
+          "variants": 64,
+          "open": {
+            "belly": {
+              "min": 0.92,
+              "max": 1.1
+            },
+            "lid": [
+              true,
+              false
+            ]
+          }
+        },
+        "mesh": {
+          "budget": 1600
+        },
+        "game": {
+          "collision": "cylinder"
+        }
+      },
+      "module": "modules/urn.aa5cd462.js",
+      "finish": "modules/urn.finish.aa5cd462.js",
+      "version": "base.v4",
+      "sourceHash": "aa5cd462e9c45ed5",
+      "status": "approved",
+      "can": [
+        "model",
+        "sprites"
+      ],
+      "params": {
+        "belly": {
+          "type": "range",
+          "min": 0.92,
+          "max": 1.1,
+          "default": 1
+        },
+        "shoulder": {
+          "type": "range",
+          "min": 4.6,
+          "max": 6.6,
+          "default": 5.6
+        },
+        "neck": {
+          "type": "range",
+          "min": 0.26,
+          "max": 0.4,
+          "default": 0.31
+        },
+        "clay": {
+          "type": "swap",
+          "options": [
+            "stone",
+            "wood",
+            "metal"
+          ],
+          "default": "stone"
+        },
+        "band": {
+          "type": "choice",
+          "options": [
+            "one",
+            "two",
+            "none"
+          ],
+          "default": "one"
+        },
+        "lid": {
+          "type": "toggle",
+          "default": true
+        }
+      },
+      "vary": {
+        "variants": 64,
+        "open": {
+          "belly": {
+            "min": 0.92,
+            "max": 1.1
+          },
+          "lid": [
+            true,
+            false
+          ]
+        },
+        "sourceHash": "aa5cd462e9c45ed5",
+        "direction": 2,
+        "swept": 64
+      },
+      "model": {
+        "height": 1.257,
+        "bounds": [
+          -0.42019306182861327,
+          0.000029468201100826265,
+          -0.42019306182861327,
+          0.42019306182861327,
+          1.2569802856445313,
+          0.42019306182861327
+        ],
+        "clips": {},
+        "lods": [
+          0,
+          5.03,
+          15.08
+        ],
+        "game": {
+          "collision": {
+            "shape": "cylinder",
+            "radius": 0.42262,
+            "height": 1.256951,
+            "centre": [
+              0,
+              0.628505,
+              0
             ]
           },
           "sockets": []

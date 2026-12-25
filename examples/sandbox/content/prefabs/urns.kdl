@@ -1,0 +1,19 @@
+// Urns generated from artgen's urn recipe while the level loads (docs/design/E7-generation.md section 9). The
+// recipe is in public/assets/recipes/; art:sync wrote its `model` record, with the 64 variants it is approved for.
+
+// Each urn picks a variant from its entity's seed.
+prefab "urn-varied" {
+    art-model "urn" bake="load" vary=#true
+}
+
+// Variant 0, the recipe's defaults: the same model `artgen mesh` writes for it.
+prefab "urn-plain" {
+    art-model "urn" bake="load"
+}
+
+// `neck` is not an open parameter of the recipe, so the library refuses the request: a greybox and one warning.
+prefab "urn-refused" {
+    art-model "urn" bake="load" {
+        param "neck" 0.35
+    }
+}

@@ -18,7 +18,7 @@ const packageDir = path.resolve(here, '..');
 /** The engine repo, whose releases hold both packages. */
 export const REPOSITORY = 'rstevenson1237/display_engine';
 /** The artgen release a new game installs with `--artgen`: the committed install, its tag fixed. */
-export const ARTGEN_DIST = 'github:rstevenson1237/image_tools#artgen-dist-v0.16.0';
+export const ARTGEN_DIST = 'github:rstevenson1237/image_tools#artgen-dist-v0.17.0';
 
 export interface Options {
   /** The new repo's folder. */

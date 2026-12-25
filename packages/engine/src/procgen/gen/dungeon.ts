@@ -15,9 +15,9 @@ import { KitKind, piecesOf } from './kit.ts';
 import { planDungeon, snapDoor } from './plan.ts';
 
 /** The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. */
-export const MAPGEN_VERSION = '0.15.0';
+export const MAPGEN_VERSION = '0.16.0';
 
-/** A generator version from an artgen-mapgen release: `10000 + minor * 100 + patch` (0.15.0 is 11500). */
+/** A generator version from an artgen-mapgen release: `10000 + minor * 100 + patch` (0.16.0 is 11600). */
 function mapgenVersion(release: string): number {
   const [, minor, patch] = release.split('.').map(Number);
   return 10000 + minor! * 100 + patch!;
@@ -63,10 +63,7 @@ export const DungeonMap = defineComponent('DungeonMap', {
   navCell: t.num(0.4),
 });
 
-/**
- * Rooms, corridors and doors from a seed or an artgen dungeon file. The replay promise does not cover it yet, as for
- * `terrain-map` (docs/findings/artgen-upstream.md).
- */
+/** Rooms, corridors and doors from a seed or an artgen dungeon file. The same request gives the same level in every browser. */
 export const DungeonGen = defineGenerator('dungeon', {
   seed: t.maybe(t.int()),
   cols: t.int(40),

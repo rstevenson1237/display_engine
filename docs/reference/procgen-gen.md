@@ -33,7 +33,7 @@ The simulation half of the procgen module (docs/design/E7-generation.md): the en
 
 | Name | What it is |
 |---|---|
-| `DungeonGen`<br>`DungeonGen: Generator<{ seed: Field<number \| null>; cols: Field<number>; rows: Field<number>; rooms: Field<number>; minSize: Field<number>; maxSize: Field<numb…` | Rooms, corridors and doors from a seed or an artgen dungeon file. The replay promise does not cover it yet, as for `terrain-map` (docs/findings/artgen-upstream.md). |
+| `DungeonGen`<br>`DungeonGen: Generator<{ seed: Field<number \| null>; cols: Field<number>; rows: Field<number>; rooms: Field<number>; minSize: Field<number>; maxSize: Field<numb…` | Rooms, corridors and doors from a seed or an artgen dungeon file. The same request gives the same level in every browser. |
 | `DungeonMap`<br>`DungeonMap: Component<{ key: Field<string>; cols: Field<number>; rows: Field<number>; cell: Field<number>; wallHeight: Field<number>; floor: Field<number>; wal…` | A generated dungeon: `cols × rows` cells of `cell` metres, centred on the entity, its cells in the results store. |
 | `DungeonPlans`<br>`DungeonPlans: Resource<Map<string, DungeonPlan>>` | Plans by result key and kit, for the level now loaded. Not saved: planned again from the store after a restore. |
 | `ENGINE_GENERATORS`<br>`ENGINE_GENERATORS: readonly Generator<any, any>[]` | The engine's generators, as a worker serves them. |
@@ -41,14 +41,14 @@ The simulation half of the procgen module (docs/design/E7-generation.md): the en
 | `Grounds`<br>`Grounds: Resource<Map<string, { at: Vector3; result: TerrainResult; }>>` | The terrains of the level now loaded, by key: where each stands. Filled by `publish`, so `heightAt` works at once. |
 | `KitKind`<br>`KitKind: Kind<{ cell: Field<number>; height: Field<number>; wall: Field<number>; floor: Field<number>; doorWidth: Field<number>; doorHeight: Field<number>; dou…` |  |
 | `KitPiece`<br>`KitPiece: Component<{ kit: Field<string>; piece: Field<string>; }>` | Draws one kit piece at the entity, following its transform: a door, for one. |
-| `MAPGEN_VERSION`<br>`MAPGEN_VERSION: "0.15.0"` | The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. |
+| `MAPGEN_VERSION`<br>`MAPGEN_VERSION: "0.16.0"` | The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. |
 | `PIECE_KINDS`<br>`PIECE_KINDS: readonly ["floor", "ceiling", "wall", "post", "doorway", "door", "doorway-double", "door-double", "arch", "portcullis", "stairs-down", "stairs-up"]` | The piece kinds of a kit, from artgen's fixed list. |
 | `procgenContent`<br>`procgenContent: Plugin` | What content configs and Node tests list: the generators and their components. The page lists `procgenPlugin()`. |
 | `SCATTER_LIMIT`<br>`SCATTER_LIMIT: 4096` | The most points one scatter makes. A request for more gets this many and a warning when placed. |
 | `ScatterGen`<br>`ScatterGen: Generator<{ seed: Field<number \| null>; prefab: Field<string>; density: Field<number>; spacing: Field<number>; radius: Field<number>; clear: Field<…` |  |
 | `Terrain`<br>`Terrain: Component<{ key: Field<string>; size: Field<number>; cells: Field<number>; low: Field<number>; high: Field<number>; }>` | A generated terrain: a square `size` metres across, centred on the entity, its heights in the results store. |
 | `TerrainGen`<br>`TerrainGen: Generator<{ seed: Field<number \| null>; size: Field<number>; cells: Field<number>; height: Field<number>; feature: Field<number>; octaves: Field<nu…` |  |
-| `TerrainMapGen`<br>`TerrainMapGen: Generator<{ map: Field<FileData \| null>; cell: Field<number>; height: Field<number>; detail: Field<number>; at: Field<Vector3>; outside: Field<n…` | Terrain from an artgen terrain map. The replay promise does not cover it yet: artgen-mapgen uses `Math` functions that browsers may round differently, so another browser may give another map (docs/findings/artgen-upstream.md). |
+| `TerrainMapGen`<br>`TerrainMapGen: Generator<{ map: Field<FileData \| null>; cell: Field<number>; height: Field<number>; detail: Field<number>; at: Field<Vector3>; outside: Field<n…` | Terrain from an artgen terrain map. The same map file gives the same ground in every browser. |
 
 ## Interfaces
 

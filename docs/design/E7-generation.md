@@ -351,6 +351,9 @@ Unchanged from [the artgen generation design](A1-A3-artgen-generation.md) sectio
   `artgen-generate` lazily, which classic workers cannot do in a build.
 - **The cache is its own**, `display-engine-art-<generation>` (artgen note 7.3), apart from the generators' cache.
 
+- **From artgen 0.17.0** the `barrels` level is `urns`: the released urn has approved variants of its own, so the approval added by
+  hand is gone. The cache is `display-engine-art-2`, because artgen's generation is 2.
+
 ## 12. What was not done
 
 - **The artgen part, not done.** Sprites from recipes (`generateSprites`); arrays transferred from the worker

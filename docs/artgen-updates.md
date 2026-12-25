@@ -27,6 +27,9 @@ data, with its own version line. The engine makes a game's `sound` and `tune` re
    artgen browser checks (`accept:artgen-load`, `accept:depths`) cover the export format and the libraries.
    Then compare what the old and new libraries generate from the same seeds and recipes, and write the result, with
    anything new the engine could use, in `docs/findings/artgen-v<x>.md`.
+   If artgen's `GENERATION` changed, export the committed recipe bundles again: `examples/sandbox/public/assets/recipes`,
+   `examples/depths/public/assets/recipes` and `packages/engine/src/artgen/fixtures`. The README in or above each says how. Then
+   update the keys pinned in `generate.test.ts` and the cache name in `tests/accept/artgen-load.spec.ts`.
 3. Update the artgen rows in `NOTICES.md`.
 4. Change the `artgen-dist-v<x>` tag in `ARTGEN_DIST` (`packages/create-game/src/cli.ts`) and in the starter game's
    skill (`packages/create-game/template/_claude/skills/game-development/SKILL.md`).
@@ -43,8 +46,10 @@ data, with its own version line. The engine makes a game's `sound` and `tune` re
 2. If the game has artgen's tools: `npx -y github:rstevenson1237/image_tools#artgen-dist-v<new> update`. It replaces the
    files the game has not edited and keeps the ones it has (`--dry-run` shows the plan first). Use the artgen version
    the engine release names.
-3. `npm run art:sync`, then `npm run check`, `npm test` and `npm run content:check`.
-4. Commit the lockfile, `tools/artgen/` and the regenerated `art.gen/` together.
+3. If the game has recipes that load in the page (`bake="load"`), export them again with `artgen export --recipes`. The page warns
+   when a bundle is from another artgen generation.
+4. `npm run art:sync`, then `npm run check`, `npm test` and `npm run content:check`.
+5. Commit the lockfile, `tools/artgen/` and the regenerated `art.gen/` together.
 
 ## Move the tools and the libraries together
 

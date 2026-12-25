@@ -1,5 +1,5 @@
 // Models generated at load time (E7 design note 9): asset keys, variants from seeds, and the worker's recipe job run
-// against the pinned artgen-generate with the iso-dungeon barrel (fixtures/recipes/README.md).
+// against the pinned artgen-generate with the iso-dungeon barrel and urn (fixtures/recipes/README.md).
 
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -17,11 +17,8 @@ const bundle = JSON.parse(readFileSync(new URL('recipes.json', dir), 'utf8')) as
   direction: Direction & { version: number }; directionHash: string; recipes: Record<string, RecipeEntry>;
 };
 const plain = bundle.recipes['barrel']!;
-/** The barrel approved for 64 variants with `bulge` open, as image_tools' own sweep test approves it. */
-const varied: RecipeEntry = {
-  ...plain,
-  vary: { variants: 64, open: { bulge: { min: 0.05, max: 0.2 } }, sourceHash: plain.sourceHash, direction: bundle.direction.version, swept: 76 },
-};
+/** The urn, approved for 64 variants with `belly` open. */
+const varied = bundle.recipes['urn']!;
 
 describe('generated model keys and variants', () => {
   it('names a request in its asset key and reads it back', () => {
@@ -108,9 +105,9 @@ describe("the worker's recipe job", () => {
   });
 
   it('returns the bytes artgen-generate makes for the request, under its key', async () => {
-    const reply = await serve(job(varied, { variant: 5, params: { bulge: 0.15 } }));
+    const reply = await serve(job(varied, { variant: 5, params: { belly: 1.05 } }));
     if (!('bytes' in reply)) throw new Error(reply.error);
-    const direct = generateModel(await loaded(varied), bundle.direction, { variant: 5, params: { bulge: 0.15 } });
+    const direct = generateModel(await loaded(varied), bundle.direction, { variant: 5, params: { belly: 1.05 } });
     expect(reply.key).toBe(direct.key);
     expect(Buffer.from(reply.bytes).equals(Buffer.from(direct.glb))).toBe(true);
     expect(reply.ms).toBeGreaterThan(0);
@@ -119,8 +116,8 @@ describe("the worker's recipe job", () => {
   it('answers a refused request with the library\'s reason', async () => {
     const reply = await serve(job(plain, { variant: 3 }));
     expect('error' in reply && reply.error).toMatch(/barrel: .*refused/);
-    const hoops = await serve(job(varied, { variant: 0, params: { hoops: 2 } }));
-    expect('error' in hoops && hoops.error).toMatch(/hoops is not an open parameter/);
+    const neck = await serve(job(varied, { variant: 0, params: { neck: 0.35 } }));
+    expect('error' in neck && neck.error).toMatch(/neck is not an open parameter/);
   });
 
   it('refuses a result whose key differs from the page\'s', async () => {

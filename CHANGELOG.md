@@ -5,45 +5,44 @@ release notes, so write it for someone updating a game: what is new, what change
 
 ## 0.3.0
 
-Merges without conflicts in generated content, and the grid pathfinder on its own.
+artgen 0.17.0, levels that generate the same in every browser, merges without conflicts in generated content, and the content folders
+that 0.2.0 left out. It includes everything prepared as 0.2.1, which was not published.
 
 ### Install
 
 A new game: `npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.3.0/create-display-game-0.3.0.tgz create-display-game my-game`.
-A game on 0.2.0 or 0.2.1: `npx npm@11 install https://github.com/rstevenson1237/display_engine/releases/download/v0.3.0/display-engine-0.3.0.tgz`,
-then `npm run content:build` and `npm run check`. A game on 0.2.0 reads the 0.2.1 notes below too.
+A game on 0.2.0: `npx npm@11 install https://github.com/rstevenson1237/display_engine/releases/download/v0.3.0/display-engine-0.3.0.tgz`,
+then follow the list below and run `npm run check`.
 
 ### When you update a game
 
-- **Run `npm run content:build` and commit the result.** `content.gen.json` loses its `hash` line. The content hash itself does not
-  change, so saves and replays still match. Branches made before the update conflict on that line once more: take either
-  side and build again.
+- If the game has artgen's tools, move them too: `npx -y github:rstevenson1237/image_tools#artgen-dist-v0.17.0 update`.
+- **If the game has recipes that load in the page (`bake="load"`), run `artgen export --recipes`, then `npm run art:sync`.** artgen's
+  generation is now 2, and the page warns about an older bundle. Cached models and levels are made again once.
+- **A kit made with an older artgen needs that new export.** The engine no longer stretches kit pieces to hide hairline gaps, because
+  artgen now makes them fit. If posts flicker against walls, make the edit to the kit's `post` that artgen's 0.17.0 notes describe.
+- **Run `npm run content:build` and commit the result.** `content.gen.json` loses its `hash` line. The way the hash is worked out does
+  not change, so saves and replays of unchanged content still match. Branches made before the update conflict on that line once more:
+  take either side and build again.
+- If the game lists `AUDIO_CONTENT` or a `KIT_*_CONTENT` layer, its records arrive now: 0.2.0 read those layers as empty. Records the game
+  wrote itself still win. Delete the ones that only stood in for the missing layers.
 - `CompiledContent.hash` may now be absent. Code that read it from the file reads `content.hash` instead, on the loaded content.
 - `NavGrid.cost` is a `Float32Array`, not a `Uint8Array`. Only code that names the array's type needs a change. Values are no
   longer rounded down or cut off at 255.
 
 ### What is new and changed
 
+- **artgen 0.17.0** (from 0.16.0): `artgen-generate` 0.17.0, `artgen-mapgen` 0.16.0, `artgen-runtime` 1.6.0 and `soundgen` 0.1.0 as before.
+- **Generated dungeons and terrain maps are the same in every browser** (#42), so replays and shared seeds cover them. A check compares
+  20 of each in Node and Chromium.
+- **Kit pieces meet exactly**, and posts no longer flicker against the walls beside them.
 - **Branches that change unrelated content merge cleanly** (#43): the content hash, which every change rewrote, is worked out when
   the game loads instead of being kept in the committed file.
 - **`display-engine/nav/grid`** (#41): `NavGrid`, `FlowField` and `FlowCache` with no other imports, for a game that keeps its own grid.
   `display-engine/nav` exports them as before.
 - **Fractional path costs** (#41): a cell may cost 2.2. An open cell must cost at least 1.
-
-## 0.2.1
-
-The content folders that 0.2.0 left out, and better documents.
-
-### Install
-
-A new game: `npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.2.1/create-display-game-0.2.1.tgz create-display-game my-game`.
-A game on 0.2.0: `npx npm@11 install https://github.com/rstevenson1237/display_engine/releases/download/v0.2.1/display-engine-0.2.1.tgz`,
-then `npm run content:build` and `npm run check`.
-
-### When you update a game
-
-- **Run `npm run content:build`.** If the game lists `AUDIO_CONTENT` or a `KIT_*_CONTENT` layer, its records arrive now: 0.2.0
-  read those layers as empty. Records the game wrote itself still win. Delete the ones that only stood in for the missing layers.
+- **The starter skill covers pixel-art games** (#46): sprites, whole pixels, and what covers what. A game already made can copy
+  the section from the new starter's `SKILL.md`.
 
 ### What is fixed
 
@@ -53,10 +52,6 @@ then `npm run content:build` and `npm run check`.
 - **Links in the packaged documents open** (#45): those to design notes and findings go to GitHub, at this release's tag.
 - **Sprites seen by a camera with no perspective face the right way**: an `art-sprite`'s facing no longer changes with where it
   stands on the screen under a `top-down-camera`, an `isometric-camera` or any rig with a `view-height`.
-- **The starter skill covers pixel-art games** (#46): sprites, whole pixels, and what covers what. A game already made can copy
-  the section from the new starter's `SKILL.md`.
-- **A limit is written down** (#42): generated dungeons and terrain maps may differ between browsers, so the replay promise does
-  not cover them yet. The fix has to come from artgen. A new check compares 20 of each in Node and Chromium.
 
 ## 0.2.0
 

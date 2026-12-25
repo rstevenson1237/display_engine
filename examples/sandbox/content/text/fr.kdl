@@ -12,7 +12,7 @@ language "fr" {
     text "level-room" "Salle de physique"
     text "level-outdoors" "Terrain généré"
     text "level-dungeon" "Donjon généré"
-    text "level-barrels" "Tonneaux générés"
+    text "level-urns" "Urnes générées"
     text "level-sounds" "Sons et échos"
     text "common-back" "Retour"
     text "common-no" "Non"
