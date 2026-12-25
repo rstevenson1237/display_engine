@@ -8,8 +8,9 @@ import { findByName } from 'display-engine/content';
 import {
   alive, Damaged, Died, findWaves, Health, PlayerDied, WaveCleared, Waves, WavesDone, WaveStarted,
 } from 'display-engine/kit-common/sim';
-import { Struck, TpsBot, TpsEnemy, type TpsBotSend } from 'display-engine/kit-tps/sim';
+import { Struck, ThirdPersonBot, type TpsBotSend } from 'display-engine/contracts/third-person/sim';
 import { headlessArena, replayHash } from './headless.ts';
+import { thirdPerson } from './third-person.ts';
 
 /** Ticks the run may take: three minutes at 60 a second. */
 const LIMIT = 10_800;
@@ -25,7 +26,7 @@ interface Run {
 }
 
 /** Plays with the bot until the arena is won or lost or the limit; `until` stops it early at a tick. */
-function play(sim: Sim, bot = new TpsBot(), until = LIMIT): Run {
+function play(sim: Sim, bot = new ThirdPersonBot(thirdPerson), until = LIMIT): Run {
   const run: Run = { log: [], ticks: 0, won: false, died: false, hurt: 0, struck: 0, lowest: 100 };
   const w = sim.world;
   const player = findByName(w, 'player');
@@ -48,7 +49,7 @@ function play(sim: Sim, bot = new TpsBot(), until = LIMIT): Run {
 describe('the arena', () => {
   it('is survived by the bot: every wave falls to movement, swings and target lock', async () => {
     const sim = await headlessArena();
-    const bot = new TpsBot();
+    const bot = new ThirdPersonBot(thirdPerson);
     const run = play(sim, bot);
     console.log(`arena: ${run.ticks} ticks, hurt ${run.hurt} times, lowest ${run.lowest}, struck ${run.struck}, counts ${JSON.stringify(bot.counts)}`);
     const waves = run.log.filter((l) => !l.startsWith('foe'));
@@ -57,7 +58,7 @@ describe('the arena', () => {
     expect(run.log.filter((l) => l === 'foe down')).toHaveLength(10);
     expect(sim.world.get(findWaves(sim.world), Waves)!.phase).toBe('done');
     expect(sim.world.get(findByName(sim.world, 'player'), Health)!.hp).toBeGreaterThan(0);
-    expect(sim.world.query(TpsEnemy).entities().filter((e) => alive(sim.world, e))).toEqual([]);
+    expect(sim.world.query(thirdPerson.Enemy).entities().filter((e) => alive(sim.world, e))).toEqual([]);
     // It used all three: locks (a dead target's lock passes to the next nearest by itself, so few are sent), swings that
     // landed, and steps away from swings.
     expect(bot.counts.locks).toBeGreaterThanOrEqual(3);
@@ -83,7 +84,7 @@ describe('the arena', () => {
     const half = Math.floor(wholeRun.ticks / 2);
 
     const first = await headlessArena();
-    const bot = new TpsBot();
+    const bot = new ThirdPersonBot(thirdPerson);
     play(first, bot, half);
     const saved = first.snapshot();
     const restored = await headlessArena();

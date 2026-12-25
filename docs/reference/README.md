@@ -16,6 +16,9 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/content](content.md) | 74 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
 | [display-engine/content/node](content-node.md) | 15 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
 | [display-engine/content/vite](content-vite.md) | 3 | The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In developme… |
+| [display-engine/contracts/third-person](contracts-third-person.md) | 25 | display-engine/contracts/third-person: the third-person contract for pages: the simulation half's names, and the shape of the controls and … |
+| [display-engine/contracts/third-person/checks](contracts-third-person-checks.md) | 2 | display-engine/contracts/third-person/checks: the third-person contract's tests (docs/design/E23-contract-trial.md). They see a module only… |
+| [display-engine/contracts/third-person/sim](contracts-third-person-sim.md) | 20 | display-engine/contracts/third-person/sim: what the simulation code of any third-person module shares: the names, the shape of a module, an… |
 | [display-engine/core](core.md) | 115 | The core module: entities, components, systems, the fixed-tick loop, events, commands, seeded random numbers, resources, plugins, and snaps… |
 | [display-engine/debug](debug.md) | 13 | The debug tools (docs/design/E15-save-load-replay.md section 4.4): the replay panel, which shows the recording, downloads it as a replay bu… |
 | [display-engine/effects](effects.md) | 12 | display-engine/effects: shader particles and artgen effect sprites, played at entity anchors when the sim asks (docs/design/E16-effects-and… |
@@ -27,8 +30,8 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/kit-fps/sim](kit-fps-sim.md) | 24 | display-engine/kit-fps/sim: the simulation half of the first-person kit (docs/design/E11-first-person-kit.md section 3.1): the player's mov… |
 | [display-engine/kit-rts](kit-rts.md) | 114 | display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit.md section 3): the simulation half, the controls, the over… |
 | [display-engine/kit-rts/sim](kit-rts-sim.md) | 95 | display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design/E14-strategy-kit.md section 2): sides and stock, order que… |
-| [display-engine/kit-tps](kit-tps.md) | 42 | display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the simulation half, the controls a… |
-| [display-engine/kit-tps/sim](kit-tps-sim.md) | 36 | display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md section 2): the player's movem… |
+| [display-engine/kit-tps](kit-tps.md) | 44 | display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the simulation half, the controls a… |
+| [display-engine/kit-tps/sim](kit-tps-sim.md) | 37 | display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md section 2): the player's movem… |
 | [display-engine/listen](listen.md) | 9 | display-engine/listen: the page on which a person hears a game's generated sounds and tunes, sees what can be measured about them, and appr… |
 | [display-engine/nav](nav.md) | 43 | display-engine/nav: grid pathfinding with A*, flow fields, moving obstacles and navigation meshes through Recast, and the agents that walk … |
 | [display-engine/nav/grid](nav-grid.md) | 6 | display-engine/nav/grid: the grid pathfinders alone, for game code that keeps its own grid: A* and line tests, and flow fields. Plain arith… |

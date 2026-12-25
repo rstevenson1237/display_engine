@@ -130,7 +130,7 @@ export function lintFile(file: SourceFile): Violation[] {
       return;
     }
     const fromKit = place.owner.replace('engine:', ''), toKit = targetPlace.owner.replace('engine:', '');
-    if (place.layer === 'kit' && targetPlace.layer === 'kit' && fromKit !== toKit && toKit !== 'kit-common') {
+    if (place.layer === 'kit' && targetPlace.layer === 'kit' && fromKit !== toKit && toKit !== 'kit-common' && toKit !== 'contracts') {
       report(node, 'kit-to-kit',
         `${fromKit} may not import ${toKit}: kits share code only through kit-common, and only once a second kit needs it`);
     }

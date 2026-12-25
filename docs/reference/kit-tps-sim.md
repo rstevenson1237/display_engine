@@ -33,7 +33,8 @@ display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/de
 | `Dodged`<br>`Dodged: EventType<{ entity: Field<number>; }>` | The player started a dodge: for sounds and animation. |
 | `kitTps`<br>`kitTps: Plugin` |  |
 | `kitTpsContent`<br>`kitTpsContent: Plugin` |  |
-| `Melee`<br>`Melee: Component<{ attack: Field<string>; hurt: Field<number>; stagger: Field<boolean>; swing: Field<number>; length: Field<number>; aim: Field<number>; wait: …` | Fights hand to hand with one attack from the melee table. |
+| `kitTpsModule`<br>`kitTpsModule: ThirdPersonSim` | This kit as the third-person contract describes one (docs/design/E23-contract-trial.md). |
+| `Melee`<br>`Melee: Component<{ swing: Field<number>; length: Field<number>; aim: Field<number>; wait: Field<number>; stun: Field<number>; struck: Field<number[]>; attack: …` | Fights hand to hand with one attack from the melee table: the contract's fields, and the swing under way. |
 | `MeleeAttackKind`<br>`MeleeAttackKind: Kind<{ damage: Field<number>; reach: Field<number>; arc: Field<number>; height: Field<number>; hitFrom: Field<number>; hitTo: Field<number>; c…` | A row of the melee table. |
 | `meleeSystem`<br>`meleeSystem: System` | Counts down waits and staggers, advances swings and lands their hits, and keeps the walk and idle clips. |
 | `PlayerDied`<br>`PlayerDied: EventType<{ entity: Field<number>; }>` | A player's health reached 0. Raised by the kit that owns the player (kit-fps, kit-tps). |
@@ -44,7 +45,7 @@ display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/de
 | `TpsAttack`<br>`TpsAttack: CommandType<{}>` | Swings at what the player faces, or at its locked target. |
 | `tpsDeathsSystem`<br>`tpsDeathsSystem: System` |  |
 | `TpsDodge`<br>`TpsDodge: CommandType<{ x: Field<number>; z: Field<number>; }>` | Dodges along a ground direction in world space; with none, steps back from the way it faces. |
-| `TpsEnemy`<br>`TpsEnemy: Component<{ notice: Field<number>; repath: Field<number>; rest: Field<number>; restJitter: Field<number>; crowd: Field<number>; space: Field<number>;…` | An enemy's tuning and its memory of what it is after. |
+| `TpsEnemy`<br>`TpsEnemy: Component<{ target: Field<number>; provoked: Field<boolean>; left: Field<number>; retarget: Field<number>; notice: Field<number>; repath: Field<numbe…` | An enemy's tuning and its memory of what it is after. |
 | `tpsEnemyAlarmSystem`<br>`tpsEnemyAlarmSystem: System` | Hurt enemies go after what hurt them. |
 | `tpsEnemyMachine`<br>`tpsEnemyMachine: System` |  |
 | `TpsJump`<br>`TpsJump: CommandType<{}>` |  |
@@ -52,7 +53,7 @@ display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/de
 | `tpsLockSystem`<br>`tpsLockSystem: System` | Lets go of a dead or distant target; with `relock`, a dead one's place goes to the next nearest. |
 | `TpsMove`<br>`TpsMove: CommandType<{ x: Field<number>; z: Field<number>; }>` | A walking direction on the ground in world space, length at most 1, sent when it changes. |
 | `tpsMoveSystem`<br>`tpsMoveSystem: System` |  |
-| `TpsPlayer`<br>`TpsPlayer: Component<{ camera: Field<string>; speed: Field<number>; turnRate: Field<number>; swingSpeed: Field<number>; lockRange: Field<number>; relock: Field…` | The player's body: its camera rig, speeds and how far it locks on. |
+| `TpsPlayer`<br>`TpsPlayer: Component<{ dirX: Field<number>; dirZ: Field<number>; facing: Field<number>; placed: Field<boolean>; target: Field<number>; dodging: Field<number>; …` | The player's body: the contract's fields, and what this kit remembers. |
 
 ## Interfaces
 

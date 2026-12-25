@@ -2,7 +2,7 @@
 
 - **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
 - **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: every phase, E0 to E20, is built.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: every phase, E0 to E20, is built. E23 is under way.
 - **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
   differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
@@ -43,7 +43,8 @@ Each kit is proved by a small example game.
   current desktop browser.
 
 **The build.** Twenty-one phases, E0 to E20, each sized for Opus or Sonnet sessions and each ending on automated checks. The first
-eighteen were in the approved plan. E18 to E20, for sound, were added on 2026-12-22.
+eighteen were in the approved plan. E18 to E20, for sound, were added on 2026-12-22. E23, the trial of a kit as a contract, was added on
+2026-12-25.
 
 **Status.** You approved all thirteen decisions in [section 4](#4-decisions) on 2026-11-15. The additions in
 [section 9.1](#91-added-to-the-plan) were built with it. All phases were finished by 2026-12-23. The [changelog](../CHANGELOG.md) lists the
@@ -448,8 +449,9 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**All of these are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
-feature becomes the next phase, E21.
+**E0 to E20 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+feature becomes a new phase. E21 and E22 are taken by the picture review design, which is on hold, and E24 by moving the map, sound and sprite code
+in from `image_tools`. The next free number is E25.
 
 Sizes follow the artgen plans: S is about one session, M is two or three, L is four or more. "Windows" are five-hour
 usage windows, as in the artgen tooling plan, and are guesses. Every phase ends with all checks green (section 11.2).
@@ -478,6 +480,7 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E18 | Sound playback | M | Sonnet | 3–5 |
 | E19 | Generated sound and music | M | Opus designs, Sonnet builds | 3–5 |
 | E20 | Listening page | S–M | Sonnet | 2–4 |
+| E23 | The third-person kit as a contract, and its trial | M | Opus | 2–3 |
 
 The total for E0 to E17 is roughly 65 to 115 windows. E18 to E20 were added on 2026-12-22: E18 needed nothing new, and
 E19 and E20 needed the `soundgen` release (section 7.3). Planned order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
@@ -664,6 +667,14 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
   *Built 2026-12-23*: [the E20 design](design/E20-listening-page.md).
 - **Accept:** an approval holds the sound's key, and shows as out of date when the sound, the style or the generator
   changes. `npm run content:check` warns about unapproved sounds and does not fail for them.
+
+### E23. Try a kit as a contract (M)
+
+- **Builds:** the third-person kit described as a contract: rules, shared names, and checks that any version of the kit must pass. A fresh
+  session then writes the kit from the contract alone, and the two are compared in the arena. [The E23 design](design/E23-contract-trial.md)
+  has the terms.
+- **Accept:** the present kit passes every check, and a copy that breaks a rule fails that rule's check. The trial has its own four
+  tests, the last of which is Robert playing both.
 
 ## 11. How each phase is run
 

@@ -4,44 +4,22 @@
 
 import { Vector3 } from 'three';
 import {
-  defineComponent, defineEvent, defineKind, defineSystem, sameAtan2, sameCos, sameHypot, sameSin, t, Transform, type Entity, type World,
+  defineComponent, defineSystem, sameAtan2, sameCos, sameHypot, sameSin, t, Transform, type Entity, type World,
 } from '../../core/index.ts';
 import { contentOf } from '../../content/index.ts';
 import { Animator, ArtModel, ModelKind } from '../../scene/index.ts';
 import { CharacterBody } from '../../physics/index.ts';
 import { alive, damage, Health, hostile } from '../../kit-common/sim/index.ts';
+import { MELEE_FIELDS, MeleeAttackKind, Staggered, Struck, Swing } from '../../contracts/third-person/sim/names.ts';
 
-const deg = (d: number): number => (d * Math.PI) / 180;
 /** Sums of tick lengths drift: a wait this close to 0 is over. */
 const EPSILON = 1e-9;
 
-/** A row of the melee table. */
-export const MeleeAttackKind = defineKind('melee-attack', {
-  damage: t.num(10),
-  /** Metres from the attacker's centre to the edge of the target's body. */
-  reach: t.num(1.8),
-  /** Degrees across the attacker's facing that the swing covers. */
-  arc: t.angle(deg(120)),
-  /** Metres of height between the two that still count. */
-  height: t.num(1.5),
-  /** The hit window, as fractions of the swing. */
-  hitFrom: t.num(0.35),
-  hitTo: t.num(0.6),
-  /** Seconds after a swing before the next. */
-  cooldown: t.num(0.2),
-  /** The animation state that times the swing. */
-  clip: t.str('attack'),
-  /** Seconds a swing lasts when the attacker's model has no such clip, or it has no model. */
-  duration: t.num(0.6),
-});
+export { MeleeAttackKind, Staggered, Struck, Swing };
 
-/** Fights hand to hand with one attack from the melee table. */
+/** Fights hand to hand with one attack from the melee table: the contract's fields, and the swing under way. */
 export const Melee = defineComponent('Melee', {
-  attack: t.ref('melee-attack'),
-  /** Seconds a stagger lasts when the model has no `hurt` clip. */
-  hurt: t.num(0.3),
-  /** Hits interrupt its swings and stagger it. */
-  stagger: t.bool(true),
+  ...MELEE_FIELDS,
   /** Seconds into the current swing; below 0 when not swinging. */
   swing: t.num(-1).state(),
   length: t.num(0).state(),
@@ -51,13 +29,6 @@ export const Melee = defineComponent('Melee', {
   stun: t.num(0).state(),
   struck: t.list(t.entity()).state(),
 });
-
-/** A swing started. */
-export const Swing = defineEvent('swing', { entity: t.entity(), attack: t.str() });
-/** A swing landed. */
-export const Struck = defineEvent('struck', { attacker: t.entity(), target: t.entity(), amount: t.num() });
-/** A hit interrupted the entity and it stands for its `hurt` clip. */
-export const Staggered = defineEvent('staggered', { entity: t.entity() });
 
 const FORWARD = new Vector3(0, 0, 1);
 const scratch = new Vector3();

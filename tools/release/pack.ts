@@ -38,7 +38,7 @@ export function releasedEnginePackage(source: Json): Json {
     exports: { ...compiledExports(exports as Record<string, string>), './package.json': './package.json' },
     bin: { 'display-engine': './dist/content/dev/bin.js' },
     // `content-*` alone would name the folders and pack nothing from them (issue 40).
-    files: ['dist', 'content', 'content-*/**', 'docs', 'README.md', 'LICENSE', 'NOTICES.md', 'CHANGELOG.md'],
+    files: ['dist', 'content', 'content-*/**', 'contracts', 'docs', 'README.md', 'LICENSE', 'NOTICES.md', 'CHANGELOG.md'],
     repository: { type: 'git', url: `git+https://github.com/${REPOSITORY}.git` },
     bugs: { url: `https://github.com/${REPOSITORY}/issues` },
     homepage: `https://github.com/${REPOSITORY}#readme`,
@@ -143,7 +143,7 @@ export function pack(out = path.join(repoRoot, '.release')): PackResult {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
 
-  // The engine: compiled modules, the content layers, the generated reference pages and the licence files.
+  // The engine: compiled modules, the content layers, the contracts, the generated reference pages and the licence files.
   tsc(path.join(engineSrc, 'tsconfig.build.json'), path.join(engineOut, 'dist'));
   for (const file of files(path.join(engineOut, 'dist'))) {
     if (!file.endsWith('.js')) continue;
@@ -152,7 +152,7 @@ export function pack(out = path.join(repoRoot, '.release')): PackResult {
     if (next !== code) writeFileSync(file, next);
   }
   for (const name of readdirSync(engineSrc)) {
-    if (name === 'content' || name.startsWith('content-')) cpSync(path.join(engineSrc, name), path.join(engineOut, name), { recursive: true });
+    if (name === 'contracts' || name === 'content' || name.startsWith('content-')) cpSync(path.join(engineSrc, name), path.join(engineOut, name), { recursive: true });
   }
   cpSync(path.join(repoRoot, 'docs/reference'), path.join(engineOut, 'docs/reference'), { recursive: true });
   cpSync(path.join(repoRoot, 'docs/content-reference.md'), path.join(engineOut, 'docs/content-reference.md'));
@@ -164,7 +164,7 @@ export function pack(out = path.join(repoRoot, '.release')): PackResult {
   const version = engineJson['version'] as string;
   // The package's `docs/` and top-level files sit where they do in the repo, but for the README, which is the engine's.
   const documents = files(engineOut).map((f) => path.relative(engineOut, f).split(path.sep).join('/')).filter((f) => f.endsWith('.md'));
-  const repoPathOf = (file: string): string => (file === 'README.md' ? 'packages/engine/README.md' : file);
+  const repoPathOf = (file: string): string => (file === 'README.md' || file.startsWith('contracts/') ? `packages/engine/${file}` : file);
   const shipped = new Set(documents.map(repoPathOf));
   for (const file of documents) {
     const full = path.join(engineOut, file);
