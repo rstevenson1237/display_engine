@@ -6,6 +6,8 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { engineContracts } from '../../packages/engine/src/content/dev/contracts.ts';
+import { exampleFiles } from './examples.ts';
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -163,6 +165,14 @@ export function pack(out = path.join(repoRoot, '.release')): PackResult {
   for (const name of ['LICENSE', 'NOTICES.md', 'CHANGELOG.md']) cpSync(path.join(repoRoot, name), path.join(engineOut, name));
   const engineJson = readJson(path.join(engineSrc, 'package.json'));
   const version = engineJson['version'] as string;
+  // Each contract's example module, which a game copies with `display-engine contract add <name> --example`.
+  for (const contract of engineContracts().values()) {
+    for (const [file, text] of exampleFiles(repoRoot, contract, engineJson['exports'] as Record<string, string>)) {
+      const full = path.join(engineOut, 'contracts', contract.name, 'example', file);
+      mkdirSync(path.dirname(full), { recursive: true });
+      writeFileSync(full, text);
+    }
+  }
   // The package's `docs/` and top-level files sit where they do in the repo, but for the README, which is the engine's.
   const documents = files(engineOut).map((f) => path.relative(engineOut, f).split(path.sep).join('/')).filter((f) => f.endsWith('.md'));
   const repoPathOf = (file: string): string => (file === 'README.md' || file.startsWith('contracts/') ? `packages/engine/${file}` : file);

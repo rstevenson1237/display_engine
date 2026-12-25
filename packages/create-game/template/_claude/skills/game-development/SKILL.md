@@ -78,6 +78,28 @@ approval into it yourself, and read the notes that `npm run content:check` print
 the published site's `listen/` once `content.config.ts` has `listen: true`: they send you lines, which
 `npm run audio:review -- <file>` saves.
 
+## Build a part from a contract
+
+`npm run contract -- list` shows the engine's contracts and what this game follows. To take one:
+
+1. `npm run contract -- add third-person`. It writes the contract's text as a skill, a test that runs its checks, and an entry in
+   `contracts.json`. Add `--example` to start from the engine's example module, or `--module <file>` to put the module elsewhere.
+2. Load the new skill and write the module it describes. `npm test` fails until the module passes every check. How it works
+   inside is yours to choose, and it may do more than the contract asks.
+3. Plug it in: its `content` in `content.config.ts`, its `plugin` in the page and in `src/headless.ts`, and its page half in
+   `src/main.ts`. The rest of the game imports only `display-engine/contracts/<name>` and the module's one file, so that another
+   module can take its place. The engine repo's `examples/arena` shows this for `third-person`.
+4. Ask the person to play it. Passing the checks does not make it feel good.
+
+**A rule that is wrong for this game:** put it in `contracts.json` with the reason, as in `"exceptions": { "E3": "Bosses fight as a pack" }`.
+The test then expects that check to fail, and tells you when it no longer does. Report it too.
+
+**After an engine update:** `npm run contract -- sync` copies the new texts and says which versions rose. `npm test` shows the rules that the
+module no longer meets.
+
+**Report what you learn,** with `npm run feedback -- "<short title>" --contract <name> --rule <rule>`. What is worth a report is in
+`node_modules/display-engine/docs/contracts.md` section 3.
+
 ## Use a genre kit
 
 The kits give a whole genre: `kit-fps` (first person: weapons, enemies, doors), `kit-tps` (third person: melee, target
@@ -175,4 +197,4 @@ every browser and in Node. For save slots, see `display-engine/save` (`saveSlots
 
 When the cause is in the engine, not the game: `npm run feedback -- "<short title>"`, fill in the file it writes under
 `feedback/` (what happened, what was expected, how to see it, where the cause is, the work-around), and give the person
-the printed link. Never edit `node_modules/display-engine`.
+the printed link. For a contract, add `--contract <name>`. Never edit `node_modules/display-engine`.
