@@ -5,8 +5,17 @@ import { defineComponent, t, type Entity, type World } from '../core/index.ts';
 
 /** A greybox shape. `size` is its bounding box in metres; it stands on the entity's origin, a plane lies at y = 0. */
 export const Shape = defineComponent('Shape', {
-  kind: t.oneOf('box', 'sphere', 'capsule', 'cylinder', 'cone', 'plane'),
+  kind: t.oneOf('box', 'sphere', 'capsule', 'cylinder', 'cone', 'plane', 'icosahedron'),
   size: t.vec3(1, 1, 1),
+  /**
+   * How finely a round shape is cut (E32 design note 2). A sphere, capsule, cylinder or cone has this many sides, 3 to 64;
+   * 0 is its usual number. An `icosahedron` has its 20 faces split this many times, 0 to 5. Other kinds ignore it.
+   */
+  detail: t.int(0),
+  /** `flat` shows each face, `smooth` hides them. `auto` is flat for a plain colour and smooth under an `art-surface`. */
+  shading: t.oneOf('auto', 'flat', 'smooth'),
+  /** A `shape-form` to draw in place of `kind`, scaled to `size`. Colliders still go by `kind` (E32 design note 3). */
+  form: t.ref('shape-form'),
   color: t.color('#a0a0a0'),
   castShadow: t.bool(true),
   receiveShadow: t.bool(true),

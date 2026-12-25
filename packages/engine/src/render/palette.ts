@@ -52,8 +52,13 @@ const FRAGMENT_SWAP = /* glsl */ `
     }
   }
 }
-#include <color_fragment>
 `;
+
+/**
+ * Marks a material whose vertex colours are its colours (`userData[VERTEX_KEYS] = true`), as a shape-form's are. Its palette
+ * swap reads them; for any other material they tint what the palette has already swapped.
+ */
+export const VERTEX_KEYS = 'vertexKeys';
 
 /** Palette materials, shared by source material, palette and row. */
 export class Palettes {
@@ -122,6 +127,7 @@ export class Palettes {
     const m = source.clone() as M;
     m.defines = { ...(m.defines ?? {}), PALETTE_KEY_COUNT: keyCount, PALETTE_ROW_COUNT: rowCount };
     if (instanced) m.defines['PALETTE_INSTANCED'] = '';
+    const vertexKeys = source.userData[VERTEX_KEYS] === true;
     const before = source.onBeforeCompile.bind(source);
     m.onBeforeCompile = (shader: Shader, renderer) => {
       // A source with a shader patch of its own, such as a stand-in, keeps it.
@@ -133,9 +139,10 @@ export class Palettes {
         '#include <begin_vertex>\n#ifdef PALETTE_INSTANCED\nvPaletteRow = paletteRow;\n#endif');
       shader.fragmentShader = FRAGMENT_HEAD
         + `bool paletteRowOk(int r) { return r >= 0 && r < ${rowCount}; }\n`
-        + shader.fragmentShader.replace('#include <color_fragment>', FRAGMENT_SWAP);
+        + shader.fragmentShader.replace('#include <color_fragment>', vertexKeys
+          ? `#include <color_fragment>\n${FRAGMENT_SWAP}` : `${FRAGMENT_SWAP}#include <color_fragment>`);
     };
-    m.customProgramCacheKey = () => `palette:${keyCount}:${rowCount}:${instanced}:${source.customProgramCacheKey()}`;
+    m.customProgramCacheKey = () => `palette:${keyCount}:${rowCount}:${instanced}:${vertexKeys}:${source.customProgramCacheKey()}`;
     this.#cache.set(key, { material: m, users: 1 });
     this.#byMaterial.set(m, key);
     return m;

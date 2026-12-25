@@ -1,0 +1,62 @@
+// Merged shapes (docs/design/E32-low-poly-shapes.md): each is one entity and one drawing.
+palette "form-teams" {
+    key "#b8bcc8"
+    row "blue" "#4a8cff"
+    row "red" "#ff5a4a"
+}
+
+shape-form "fir" {
+    size 1.6 3 1.6
+    part "cylinder" color="#6a4a2a" detail=5 {
+        size 0.25 0.8 0.25
+    }
+    part "cone" {
+        at 0 0.6 0
+        size 1.6 1.2 1.6
+    }
+    part "cone" {
+        at 0 1.2 0
+        turn 0 25 0
+        size 1.25 1.1 1.25
+    }
+    part "cone" {
+        at 0 1.9 0
+        turn 0 50 0
+        size 0.85 1.1 0.85
+    }
+}
+
+shape-form "crown" {
+    size 2 3 2
+    part "cylinder" color="#6a4a2a" detail=5 {
+        size 0.3 1.4 0.3
+    }
+    part "icosahedron" {
+        at -0.2 1 0.1
+        size 1.5 1.4 1.5
+    }
+    part "icosahedron" color="#7aa040" {
+        at 0.35 1.6 -0.2
+        turn 20 40 0
+        size 1.2 1.2 1.2
+    }
+}
+
+shape-form "soldier" {
+    size 0.6 1.8 0.6
+    part "cylinder" color="#3a3a44" detail=6 {
+        size 0.4 0.8 0.3
+    }
+    part "cylinder" color="#b8bcc8" detail=6 {
+        at 0 0.7 0
+        size 0.55 0.7 0.35
+    }
+    part "icosahedron" color="#d8a880" {
+        at 0 1.4 0
+        size 0.32 0.32 0.32
+    }
+    part "cone" color="#b8bcc8" detail=6 {
+        at 0 1.6 0
+        size 0.52 0.2 0.52
+    }
+}

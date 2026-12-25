@@ -1,0 +1,32 @@
+// Low-poly shapes and merged forms (docs/design/E32-low-poly-shapes.md): 60 trees and 24 soldiers in a handful of draw calls.
+level "forms" {
+    environment background="#9ab4c8" {
+        ambient "#b0b8c8" intensity=0.9
+        sun "#fff1dc" intensity=1.8 {
+            direction -0.5 -1 -0.6
+        }
+    }
+    spawn "forms-ground"
+    spawn "fir" count=40 columns=10 spacing=2 {
+        at 0 0 -9
+    }
+    spawn "crowned-tree" count=20 columns=10 spacing=2.2 {
+        at 0 0 -3.5
+    }
+    spawn "soldier" count=12 columns=6 spacing=0.8 {
+        at -2.4 0 0
+    }
+    spawn "soldier" count=12 columns=6 spacing=0.8 {
+        at 2.6 0 0
+        recolor row="red"
+    }
+    spawn "stone" {
+        at -2 0 2
+    }
+    spawn "low-ball" {
+        at 0 0 2
+    }
+    spawn "smooth-ball" {
+        at 2 0 2
+    }
+}

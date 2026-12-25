@@ -22,6 +22,11 @@ The maps, the sound generator and the sprite player are now part of the engine. 
 
 - **`display-engine/maps`**: terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and
   LDtk files. Settlement maps stay in image_tools, but an existing one can be turned into tiles.
+- **Low-poly greybox shapes** (issue 52). A `shape` takes `detail=` (how many sides a round kind has), `shading="flat"|"smooth"`, and the
+  new kind `icosahedron`. Shapes that use none of them look as they did.
+- **`shape-form` records** merge several shapes, each in its own colour, into one. A `shape` draws one with `form="<id>"`: a whole tree or
+  figure is then one entity, batched with `batch=#true` and recoloured by a palette like any shape. A game with a loader of its own for this can
+  drop it.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.
 - `artgen-generate` is the only artgen package the engine still installs.
 

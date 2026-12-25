@@ -262,6 +262,11 @@ differently in Node and Chromium, so a browser recording can replay to another h
 `setFromEuler`, `slerp`, `angleTo`...). Use `sameSin`, `sameCos`, `sameTan`, `sameAtan2`, `sameHypot`, `wrapAngle`,
 `setYaw`, `setAxisAngle`, `rotateAxisAngle` and `setEulerYXZ` from `display-engine/core`.
 
+**Low-poly shapes and forms** (E32, docs/design/E32-low-poly-shapes.md): `shape` takes `detail`, `shading` and the kind `icosahedron`. A
+`shape-form` record merges `part`s into one geometry with a colour per vertex, and `shape "<kind>" form="<id>"` draws it stretched to
+`size`; `kind` is then only what colliders go by. Use a form, not child entities, for anything made of several shapes that do not move
+apart. A palette reads a form's vertex colours because its material is marked `VERTEX_KEYS`. The sandbox's `forms` level shows all of it.
+
 ## Packaging and game repos
 
 From E17 (docs/design/E17-packaging.md). `npm run release:pack` writes `.release/display-engine-<v>.tgz` (compiled

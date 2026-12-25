@@ -135,6 +135,21 @@ Written `budget "<id>"`.
 | `tick-ms` | a number | 8 | config | property |
 | `frame-ms` | a number | 16.7 | config | property |
 
+### `shape-form`
+
+Written `shape-form "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `size` | 3 numbers | 1 1 1 | config | child node |
+| `parts` | a list of a child node | (empty) | config | one `part` child node per item |
+| `part › kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane", "icosahedron" | "box" | config | property, or argument 1 |
+| `part › at` | 3 numbers | 0 0 0 | config | child node |
+| `part › turn` | 3 angles in degrees | 0 0 0 | config | child node |
+| `part › size` | 3 numbers | 1 1 1 | config | child node |
+| `part › color` | a colour written "#rrggbb" or #null | #null | config | property |
+| `part › detail` | a whole number | 0 | config | property |
+
 ### `first-person-camera`
 
 Written `first-person-camera "<id>"`.
@@ -397,8 +412,11 @@ No fields.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane" | "box" | config | property, or argument 1 |
+| `kind` | one of "box", "sphere", "capsule", "cylinder", "cone", "plane", "icosahedron" | "box" | config | property, or argument 1 |
 | `size` | 3 numbers | 1 1 1 | config | child node |
+| `detail` | a whole number | 0 | config | property |
+| `shading` | one of "auto", "flat", "smooth" | "auto" | config | property |
+| `form` | the id of a shape-form | "" | config | property |
 | `color` | a colour written "#rrggbb" | "#a0a0a0" | config | property |
 | `cast-shadow` | #true or #false | #true | config | property |
 | `receive-shadow` | #true or #false | #true | config | property |

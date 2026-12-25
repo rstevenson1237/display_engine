@@ -317,6 +317,7 @@ export class PhysicsWorld {
     const r = Math.max(0.001, size.x / 2);
     const hy = Math.max(0.001, size.y / 2);
     switch (kind) {
+      case 'icosahedron':
       case 'sphere': return R.ColliderDesc.ball(r).setTranslation(o.x, hy + o.y, o.z);
       case 'capsule': return R.ColliderDesc.capsule(Math.max(0, hy - r), r).setTranslation(o.x, hy + o.y, o.z);
       case 'cylinder': return R.ColliderDesc.cylinder(hy, r).setTranslation(o.x, hy + o.y, o.z);

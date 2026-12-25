@@ -456,8 +456,8 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 ## 10. Build phases
 
 **E0 to E20 and E24 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
-feature becomes a new phase. E21 and E22 are taken by the picture review design, which is on hold. The next free number
-is E25.
+feature becomes a new phase. E21 and E22 are taken by the picture review design, which is on hold. E25 to E31 are
+planned, and E32 is built. The next free number is E33.
 
 Sizes follow the artgen plans: S is about one session, M is two or three, L is four or more. "Windows" are five-hour
 usage windows, as in the artgen tooling plan, and are guesses. Every phase ends with all checks green (section 11.2).
@@ -488,6 +488,7 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E20 | Listening page | S–M | Sonnet | 2–4 |
 | E23 | The third-person kit as a contract, and its trial | M | Opus | 2–3 |
 | E24 | Maps, sound and sprites moved in from `image_tools` | M | Opus | 2–4 |
+| E32 | Low-poly shapes and merged forms | S | Opus | 1 |
 
 The total for E0 to E17 is roughly 65 to 115 windows. E18 to E20 were added on 2026-12-22: E18 needed nothing new, and
 E19 and E20 needed the `soundgen` release (section 7.3). Planned order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
@@ -690,6 +691,12 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
   *Built 2026-12-25*: [the E24 design](design/E24-maps-and-sound.md).
 - **Accept:** the same seeds and records give the same maps, samples and keys to the bit as artgen 0.17.0, in Node and in Chromium. The
   engine installs no artgen package but `artgen-generate`.
+
+### E32. Make greybox shapes low-poly, and merge them (S)
+
+- **Builds:** a number of sides, a shading switch and an icosahedron for `shape`, and `shape-form` records that merge several shapes into one drawing
+  ([issue 52](https://github.com/rstevenson1237/display_engine/issues/52)). *Built 2026-12-25*: [the E32 design](design/E32-low-poly-shapes.md).
+- **Accept:** shapes that use none of it look the same. Trees and soldiers made of many parts draw in one batch for each form, in team colours.
 
 ## 11. How each phase is run
 
