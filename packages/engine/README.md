@@ -23,6 +23,7 @@ for CI and GitHub Pages.
 | `contracts/` | What a module must do, for parts that a game may write itself: `third-person/SKILL.md` |
 | `docs/reference/` | One page per entry point: what it exports, with signatures and doc comments |
 | `docs/content-reference.md` | Every KDL record and component the engine defines |
+| `docs/contracts.md` | What belongs in a contract, and how a game's report changes one |
 | `docs/feedback.md` | How a game repo reports engine problems |
 | `docs/artgen-updates.md` | How artgen reaches a game, and how to move to a new artgen release |
 | `content*/` | The engine's content layers (`ENGINE_CONTENT`, `AUDIO_CONTENT`, `KIT_*_CONTENT`) |

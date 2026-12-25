@@ -2,7 +2,7 @@
 
 - **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
 - **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20 and E24 are built. E23 is under way.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 and E24 are built.
 - **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
   differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
@@ -48,8 +48,7 @@ E24, which moves artgen's maps, sound and sprite player in, were added on 2026-1
 
 **Status.** You approved all thirteen decisions in [section 4](#4-decisions) on 2026-11-15. The additions in
 [section 9.1](#91-added-to-the-plan) were built with it. All phases were finished by 2026-12-23. The [changelog](../CHANGELOG.md) lists the
-releases. The next feature asked for is a page for reviewing pictures
-([issue 44](https://github.com/rstevenson1237/display_engine/issues/44)), which has no design yet.
+releases. Phases E25 to E31, added on 2026-12-25, finish the move to one engine with contracts ([contracts.md](contracts.md)).
 
 **Qualifications you should know.**
 
@@ -455,9 +454,9 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20 and E24 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
-feature becomes a new phase. E21 and E22 are taken by the picture review design, which is on hold. The next free number
-is E25.
+**E0 to E20, E23 and E24 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+feature becomes a new phase. E25 to E31 are planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
+The next free number is E32.
 
 Sizes follow the artgen plans: S is about one session, M is two or three, L is four or more. "Windows" are five-hour
 usage windows, as in the artgen tooling plan, and are guesses. Every phase ends with all checks green (section 11.2).
@@ -488,6 +487,17 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E20 | Listening page | S–M | Sonnet | 2–4 |
 | E23 | The third-person kit as a contract, and its trial | M | Opus | 2–3 |
 | E24 | Maps, sound and sprites moved in from `image_tools` | M | Opus | 2–4 |
+| E25 | One theme record | M | Opus | 2–3 |
+| E26 | One review page, for models, pictures and sound | M | Opus | 2–4 |
+| E27 | Contracts for making models, sprites, portraits and icons | M | Opus | 2–4 |
+| E28 | The first-person kit as a contract | M | Opus | 1–2 |
+| E29 | The strategy kit as a contract | M | Opus | 2–3 |
+| E30 | Contracts in game repositories | S–M | Opus | 1–2 |
+| E31 | Take the kits out of the engine's entry points, and release | S–M | Opus | 1–2 |
+
+**Order of E25 to E31.** E25, E26, E28, E29 and E30 do not depend on each other and can run side by side, each in its own session. E27 needs E25 and
+E26. E31 comes last. Robert decided on 2026-12-25 that no release is made before the plan is finished. The release then goes to `wargame` and `crpg`,
+whose reports refine the contracts as [contracts.md](contracts.md) says.
 
 The total for E0 to E17 is roughly 65 to 115 windows. E18 to E20 were added on 2026-12-22: E18 needed nothing new, and
 E19 and E20 needed the `soundgen` release (section 7.3). Planned order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
@@ -679,7 +689,7 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
 
 - **Builds:** the third-person kit described as a contract: rules, shared names, and checks that any version of the kit must pass. A fresh
   session then writes the kit from the contract alone, and the two are compared in the arena. [The E23 design](design/E23-contract-trial.md)
-  has the terms.
+  has the terms. *Built 2026-12-25, and the trial passed.*
 - **Accept:** the present kit passes every check, and a copy that breaks a rule fails that rule's check. The trial has its own four
   tests, the last of which is Robert playing both.
 
@@ -690,6 +700,56 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
   *Built 2026-12-25*: [the E24 design](design/E24-maps-and-sound.md).
 - **Accept:** the same seeds and records give the same maps, samples and keys to the bit as artgen 0.17.0, in Node and in Chromium. The
   engine installs no artgen package but `artgen-generate`.
+
+### E25. Keep a game's look and sound in one theme record (M)
+
+- **Builds:** one `theme` record in KDL for a game's colours, light, line, menus and sound, modelled on the CRPG's four looks. The menu theme and
+  the sound style read from it, and code that draws an asset gets it as plain data. Existing `theme` and `sound-style` records keep working.
+- **Accept:** in an example, changing one record changes the menus, a drawn asset and a sound. The same theme and asset record always give the same
+  result. The contrast rules for menus still hold. A theme that no asset uses changes no approval.
+
+### E26. Review every kind of asset on one page (M)
+
+- **Builds:** the listening page grown into one review page for models, pictures and sound. Art is shown at the size the game draws it, with its
+  silhouette, in the game's light and beside the version last approved. An asset's record gains a brief: what must read at a glance, its size and its
+  states. Takes over from the E21 design (pull request 50) and answers issue 44.
+- **Accept:** only a person approves, and an approval names an exact version. A changed asset shows as out of date, whatever its kind. Existing sound
+  approvals still hold. `content:check` warns about unapproved assets and does not fail for them.
+
+### E27. Write the contracts for making assets (M)
+
+- **Builds:** contracts for a model, a sprite, a portrait and an icon, models first. Each takes the theme and the asset's record as input. The checks cover
+  what a machine can judge: the same input gives the same output, size, triangles, states, sockets, colours from the theme, and everything
+  freed.
+- **Accept:** each contract is tried on one real asset by a session that sees only the contract, and Robert judges the result on the review page. Broken
+  assets fail the right check.
+
+### E28. Turn the first-person kit into a contract (M)
+
+- **Builds:** the `first-person` contract in the form of [the E23 design](design/E23-contract-trial.md) section 2, from `kit-fps`. The crypt and the depths
+  know their module only through it.
+- **Accept:** `kit-fps` passes every check, and a broken copy fails for each rule. Both games play to the same state hash as before. No fresh build is
+  needed: the first game that uses the contract is its trial.
+
+### E29. Turn the strategy kit into a contract (M)
+
+- **Builds:** the `strategy` contract, from `kit-rts`, in the same form. If the computer opponent, the economy and the combat can be written apart, each is a
+  contract of its own.
+- **Accept:** as for E28, with the skirmish example.
+
+### E30. Bring contracts to game repositories (S–M)
+
+- **Builds:** the commands that list the engine's contracts, add one to a game and say which of a game's modules follow which version; the
+  copy of the skill text in the game's `.claude/skills/`, kept in step by a check; an example module to copy for a game that would rather start from
+  code; and a feedback report for contracts. The starter for new games lists the contracts and installs the ones that a game picks.
+- **Accept:** a new game made from the packed release adds the third-person contract with one command, runs its checks in `npm test`, and files a report under
+  the right contract. A copy that was edited by hand is reported.
+
+### E31. Take the kits out of the engine's entry points, and release (S–M)
+
+- **Builds:** `kit-fps`, `kit-tps` and `kit-rts` stop being import paths. Their code stays as the example module of each contract, still tested against it.
+  Docs, skills and the changelog say so. The open issues are answered. Then the release, and an update in `wargame` and `crpg`.
+- **Accept:** a game made from the release passes its own checks. Both games pass theirs on it before their updates are proposed.
 
 ## 11. How each phase is run
 

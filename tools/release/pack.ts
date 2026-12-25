@@ -156,6 +156,7 @@ export function pack(out = path.join(repoRoot, '.release')): PackResult {
   }
   cpSync(path.join(repoRoot, 'docs/reference'), path.join(engineOut, 'docs/reference'), { recursive: true });
   cpSync(path.join(repoRoot, 'docs/content-reference.md'), path.join(engineOut, 'docs/content-reference.md'));
+  cpSync(path.join(repoRoot, 'docs/contracts.md'), path.join(engineOut, 'docs/contracts.md'));
   cpSync(path.join(repoRoot, 'docs/feedback.md'), path.join(engineOut, 'docs/feedback.md'));
   cpSync(path.join(repoRoot, 'docs/artgen-updates.md'), path.join(engineOut, 'docs/artgen-updates.md'));
   cpSync(path.join(engineSrc, 'README.md'), path.join(engineOut, 'README.md'));
