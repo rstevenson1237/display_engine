@@ -26,7 +26,7 @@ export function tpsControls(input: InputPlugin, options: TpsControlsOptions = {}
   const number = options.player ?? 0;
   const lift = options.lockHeight ?? 1;
   let engine: Engine | undefined;
-  let last = [0, 0];
+  let last: number[] | undefined = [0, 0];
   const dir = new Vector3();
   const side = new Vector3();
   const point = new Vector3();
@@ -55,7 +55,7 @@ export function tpsControls(input: InputPlugin, options: TpsControlsOptions = {}
           rightOf(e.cameras.yaw, side).multiplyScalar(m.x);
           dir.add(side);
           const x = Math.round(dir.x * 1000) / 1000, z = Math.round(dir.z * 1000) / 1000;
-          if (x !== last[0] || z !== last[1]) {
+          if (last === undefined || x !== last[0] || z !== last[1]) {
             e.sim.send(TpsMove, { x, z }, { player: number });
             last = [x, z];
           }
@@ -74,6 +74,8 @@ export function tpsControls(input: InputPlugin, options: TpsControlsOptions = {}
           point.y += lift;
           e.cameras.lockOn(point);
         },
+        // The saved body may be walking with no key held now, so the direction goes out again.
+        restored() { last = undefined; },
         dispose() { e.cameras.lockOn(null); },
       };
     },
