@@ -1157,15 +1157,15 @@ No fields.
 | `lock-range` | a number | 14 | config | property |
 | `relock` | #true or #false | #true | config | property |
 | `player` | a whole number | 0 | config | property |
+| `dodge-speed` | a number | 9 | config | property |
+| `dodge-time` | a number | 0.35 | config | property |
+| `dodge-guard` | a number | 0.3 | config | property |
+| `dodge-rest` | a number | 0.5 | config | property |
 | `dir-x` | a number | 0 | state | property |
 | `dir-z` | a number | 0 | state | property |
 | `facing` | an angle in degrees | 0 | state | property |
 | `placed` | #true or #false | #false | state | property |
 | `target` | an entity's name | (none) | state | property |
-| `dodge-speed` | a number | 9 | config | property |
-| `dodge-time` | a number | 0.35 | config | property |
-| `dodge-guard` | a number | 0.3 | config | property |
-| `dodge-rest` | a number | 0.5 | config | property |
 | `dodging` | a number | 0 | state | property |
 | `dodge-x` | a number | 0 | state | property |
 | `dodge-z` | a number | 0 | state | property |

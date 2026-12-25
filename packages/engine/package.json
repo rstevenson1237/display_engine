@@ -45,7 +45,10 @@
     "./kit-tps/sim": "./src/kit-tps/sim/index.ts",
     "./kit-tps": "./src/kit-tps/index.ts",
     "./kit-rts/sim": "./src/kit-rts/sim/index.ts",
-    "./kit-rts": "./src/kit-rts/index.ts"
+    "./kit-rts": "./src/kit-rts/index.ts",
+    "./contracts/third-person/sim": "./src/contracts/third-person/sim/index.ts",
+    "./contracts/third-person/checks": "./src/contracts/third-person/checks/index.ts",
+    "./contracts/third-person": "./src/contracts/third-person/index.ts"
   },
   "peerDependencies": {
     "three": "0.187.0"

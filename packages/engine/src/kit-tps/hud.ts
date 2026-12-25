@@ -4,22 +4,20 @@
 
 import { Vector3 } from 'three';
 import { Transform } from '../core/index.ts';
-import { type ClientPlugin, type Engine } from '../render/index.ts';
+import { type Engine } from '../render/index.ts';
 import { type UiPlugin } from '../ui/index.ts';
 import { alive, Health, WorldLabel } from '../kit-common/sim/index.ts';
+import { type TpsHud, type TpsHudOptions } from '../contracts/third-person/view.ts';
 import { TpsEnemy, TpsPlayer } from './sim/index.ts';
 import { findTpsPlayer } from './controls.ts';
 
-export interface TpsHud extends ClientPlugin {
-  /** Where the lock marker is, in CSS pixels from the canvas's top left, or null when it is hidden. */
-  readonly marker: { x: number; y: number } | null;
-}
+export type { TpsHud };
 
 /**
  * Values set: `health` (0 to 1), `hp` and `max-hp` (whole numbers), `enemies` (living enemies), `target` (the locked
  * target's label text, or empty) and `target-health` (0 to 1, or 0 with no target).
  */
-export function tpsHud(ui: UiPlugin, options: { player?: number; markerHeight?: number } = {}): TpsHud {
+export function tpsHud(ui: UiPlugin, options: TpsHudOptions = {}): TpsHud {
   let marker: { x: number; y: number } | null = null;
   const at = new Vector3();
   const screen = new Vector3();

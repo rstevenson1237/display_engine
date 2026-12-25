@@ -1,4 +1,5 @@
-// The arena (docs/design/E13-third-person-kit.md section 4): a small third-person game on kit-common and kit-tps.
+// The arena (docs/design/E13-third-person-kit.md section 4): a small third-person game on kit-common and a third-person
+// module, which it knows only through the contract (docs/design/E23-contract-trial.md).
 // People get the main menu; browser checks run it in manual mode through the test hook, which steps ticks and reports
 // state. `?bot=1` lets the kit's scripted player drive, through the same commands the controls send. Every frame the
 // page checks that the camera stands in free space with a clear line to its pivot, and counts the frames it does not.
@@ -21,11 +22,11 @@ import { artgenPlugin } from 'display-engine/artgen';
 import {
   Damaged, findWaves, Health, kitCommon, PlayerDied, WaveCleared, Waves, WavesDone, wavesOf, worldLabels,
 } from 'display-engine/kit-common';
-import {
-  findTpsPlayer, kitTps, Melee, Struck, Swing, TpsBot, TpsEnemy, TpsPlayer, tpsControls, tpsHud, type TpsBotSend,
-} from 'display-engine/kit-tps';
+import { Struck, Swing, ThirdPersonBot, type TpsBotSend } from 'display-engine/contracts/third-person';
 import { content } from './content.gen.ts';
 import { HEADLESS, replayHash, SEED } from './headless.ts';
+import { thirdPerson } from './third-person.ts';
+import { thirdPersonView } from './third-person-view.ts';
 
 interface TestHook {
   ready: boolean;
@@ -60,10 +61,10 @@ const saves = saveSlots({ game: HEADLESS.id });
 const panel = replayPanel({ game: HEADLESS.id });
 const ui = uiPlugin({ input, saves });
 const audio = audioPlugin({ ui });
-const controls = tpsControls(input);
+const controls = thirdPersonView.controls(input);
 const labels = worldLabels({ ui });
-const hud = tpsHud(ui);
-let bot = new TpsBot();
+const hud = thirdPersonView.hud(ui);
+let bot = new ThirdPersonBot(thirdPerson);
 
 /** Puts the camera behind the fighter whenever a level load makes a new one. Reads the world only. */
 let following: Entity = 0;
@@ -71,13 +72,13 @@ const follow: ClientPlugin = {
   name: 'arena-follow',
   client: (engine: Engine) => ({
     frameStart() {
-      const player = findTpsPlayer(engine.world);
+      const player = thirdPersonView.findPlayer(engine.world);
       if (player === following) return;
       following = player;
       if (player === 0) return;
       controls.start();
       // A level loaded afresh, as "Fight again" does: the scripted player starts over too.
-      bot = new TpsBot();
+      bot = new ThirdPersonBot(thirdPerson);
     },
   }),
 };
@@ -152,9 +153,8 @@ const cleared: number[] = [];
 
 function report(engine: Engine): void {
   const world = engine.world;
-  const player = findTpsPlayer(world);
-  const p = player === 0 ? undefined : world.get(player, TpsPlayer);
-  const enemies = world.query(TpsEnemy, Transform).entities().map((e) => ({
+  const player = thirdPersonView.findPlayer(world);
+  const enemies = world.query(thirdPerson.Enemy, Transform).entities().map((e) => ({
     entity: e,
     state: world.get(e, Brain)?.state ?? '',
     hp: world.get(e, Health)?.hp ?? 0,
@@ -173,9 +173,9 @@ function report(engine: Engine): void {
       entity: player,
       at: xyz(world.get(player, Transform)!.position),
       hp: world.get(player, Health)!.hp,
-      facing: r(p!.facing),
-      target: p!.target,
-      swing: r(world.get(player, Melee)!.swing),
+      facing: r(thirdPerson.facing(world, player)),
+      target: thirdPerson.target(world, player),
+      swing: r(thirdPerson.fighter(world, player)!.seconds),
     },
     camera: {
       yaw: r(engine.cameras.yaw), pitch: r(engine.cameras.pitch), active: engine.cameras.active,
@@ -212,7 +212,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, ai, kitCommon, kitTps, input, follow, botDriver, controls, hud, arenaHud,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, ai, kitCommon, thirdPerson.plugin, input, follow, botDriver, controls, hud, arenaHud,
       ui, labels, audio, artgenPlugin(), cameraWatch],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -220,7 +220,7 @@ async function start(): Promise<void> {
     warn: (m) => { hook.warnings!.push(m); console.warn(m); },
   });
 
-  const isPlayer = (e: Entity): boolean => e === findTpsPlayer(engine.world);
+  const isPlayer = (e: Entity): boolean => e === thirdPersonView.findPlayer(engine.world);
   engine.sim.on(Swing, (e) => { if (isPlayer(e.entity)) swings++; });
   engine.sim.on(Struck, (e) => { if (isPlayer(e.attacker)) landed++; });
   engine.sim.on(Damaged, (e) => { if (isPlayer(e.entity)) hurt++; });

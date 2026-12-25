@@ -15,11 +15,12 @@ import {
 import { contentOf, findByName, loadContent, loadLevel, type CompiledContent } from 'display-engine/content';
 import { Health } from 'display-engine/kit-common/sim';
 import { NavAgent } from 'display-engine/nav';
-import { TpsBot } from 'display-engine/kit-tps/sim';
+import { ThirdPersonBot } from 'display-engine/contracts/third-person/sim';
 import { RtsOrder, RtsUnit, sideOf } from 'display-engine/kit-rts/sim';
 import { HEADLESS as crypt, createGameSim as cryptSim } from '../../examples/crypt/src/headless.ts';
 import { HEADLESS as depths } from '../../examples/depths/src/headless.ts';
 import { HEADLESS as arena } from '../../examples/arena/src/headless.ts';
+import { thirdPerson as arenaThirdPerson } from '../../examples/arena/src/third-person.ts';
 import { HEADLESS as skirmish } from '../../examples/skirmish/src/headless.ts';
 import { HEADLESS as fpsSlice } from '../../examples/fps-slice/src/headless.ts';
 import { HEADLESS as tpsSlice } from '../../examples/tps-slice/src/headless.ts';
@@ -49,7 +50,7 @@ const send = (sim: Sim) => (type: Parameters<Sim['send']>[0], data: Record<strin
 const CASES: Case[] = [
   { game: crypt, mark: 400, end: 1000, driver: () => { const bot = new CryptBot(); return (sim) => bot.step(sim.world, send(sim)); } },
   { game: depths, mark: 400, end: 900, driver: () => { const bot = new DepthsBot(); return (sim) => bot.step(sim.world, send(sim)); } },
-  { game: arena, mark: 400, end: 1000, driver: () => { const bot = new TpsBot(); return (sim) => bot.step(sim.world, send(sim)); } },
+  { game: arena, mark: 400, end: 1000, driver: () => { const bot = new ThirdPersonBot(arenaThirdPerson); return (sim) => bot.step(sim.world, send(sim)); } },
   {
     game: skirmish, mark: 300, end: 900,
     driver: () => (sim) => {

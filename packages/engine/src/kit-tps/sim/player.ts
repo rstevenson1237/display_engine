@@ -4,39 +4,22 @@
 
 import { Vector3 } from 'three';
 import {
-  defineCommand, defineComponent, defineEvent, defineSystem, sameAtan2, sameCos, sameHypot, sameSin, setYaw, t, Transform, wrapAngle as wrap, type Entity, type World,
+  defineComponent, defineSystem, sameAtan2, sameCos, sameHypot, sameSin, setYaw, t, Transform, wrapAngle as wrap, type Entity, type World,
 } from '../../core/index.ts';
 import { CharacterBody } from '../../physics/index.ts';
 import { alive, Died, guard, Health, hostile, PlayerDied } from '../../kit-common/sim/index.ts';
+import { Dodged, TPS_PLAYER_FIELDS, TpsAttack, TpsDodge, TpsJump, TpsLock, TpsMove } from '../../contracts/third-person/sim/names.ts';
 import { headingOf, headingTo, Melee, meleeAttack } from './melee.ts';
 
-const deg = (d: number): number => (d * Math.PI) / 180;
-
-/** The player's body: its camera rig, speeds and how far it locks on. */
+/** The player's body: the contract's fields, and what this kit remembers. */
 export const TpsPlayer = defineComponent('TpsPlayer', {
-  /** The `third-person-camera` record that follows it. */
-  camera: t.ref('third-person-camera'),
-  speed: t.num(5),
-  /** How fast the body turns to face its way, in degrees a second. */
-  turnRate: t.angle(deg(720)),
-  /** The fraction of its speed it keeps while swinging. */
-  swingSpeed: t.num(0.3),
-  /** Metres within which a target can be locked; a target past 1.5 times this is let go. */
-  lockRange: t.num(14),
-  /** When the locked target dies, lock the next nearest. */
-  relock: t.bool(true),
-  player: t.int(0),
+  ...TPS_PLAYER_FIELDS,
   dirX: t.num(0).state(),
   dirZ: t.num(0).state(),
   /** The heading the body faces: 0 along +z. */
   facing: t.angle(0).state(),
   placed: t.bool(false).state(),
   target: t.entity(),
-  /** A dodge (kit review, 2026-12-10): metres a second, seconds it lasts, seconds of no damage, and the rest after. */
-  dodgeSpeed: t.num(9),
-  dodgeTime: t.num(0.35),
-  dodgeGuard: t.num(0.3),
-  dodgeRest: t.num(0.5),
   /** Seconds left in the dodge under way, and its direction. */
   dodging: t.num(0).state(),
   dodgeX: t.num(0).state(),
@@ -45,21 +28,7 @@ export const TpsPlayer = defineComponent('TpsPlayer', {
   rest: t.num(0).state(),
 });
 
-/** A walking direction on the ground in world space, length at most 1, sent when it changes. */
-export const TpsMove = defineCommand('tps-move', { x: t.num(0), z: t.num(0) });
-export const TpsJump = defineCommand('tps-jump', {});
-/** Swings at what the player faces, or at its locked target. */
-export const TpsAttack = defineCommand('tps-attack', {});
-/**
- * Locks the hostile nearest the camera's aim (yaw 0 looks along -z), or lets go of the one locked. With `step` +1 or
- * -1 while locked, moves the lock to the next target to the right or left of the one held, as the camera sees them.
- */
-export const TpsLock = defineCommand('tps-lock', { yaw: t.angle(0), step: t.int(0) });
-/** Dodges along a ground direction in world space; with none, steps back from the way it faces. */
-export const TpsDodge = defineCommand('tps-dodge', { x: t.num(0), z: t.num(0) });
-
-/** The player started a dodge: for sounds and animation. */
-export const Dodged = defineEvent('dodged', { entity: t.entity() });
+export { Dodged, TpsAttack, TpsDodge, TpsJump, TpsLock, TpsMove };
 
 const dead = (world: World, e: Entity): boolean => world.get(e, Health)?.dead === true;
 

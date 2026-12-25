@@ -31,7 +31,7 @@ display-engine/input: keyboard, mouse with pointer lock and gamepad, read as nam
 |---|---|
 | `ActionKind`<br>`ActionKind: Kind<{ context: Field<string>; keys: Field<string[]>; pad: Field<string[]>; }>` | A button: held, pressed or released. Any of its controls holds it. |
 | `Axis2Kind`<br>`Axis2Kind: Kind<{ context: Field<string>; keys: Field<string[]>; pad: Field<string[]>; mouse: Field<"none" \| "move">; scale: Field<number>; deadzone: Field<num…` | Two axes: four keys (up, down, left, right), pad sticks, and mouse movement. |
-| `AxisKind`<br>`AxisKind: Kind<{ context: Field<string>; keys: Field<string[]>; pad: Field<string[]>; mouse: Field<"none" \| "wheel" \| "x" \| "y">; scale: Field<number>; deadzon…` | One axis: two keys (negative, positive), pad stick halves or triggers, and the mouse wheel or one mouse axis. |
+| `AxisKind`<br>`AxisKind: Kind<{ context: Field<string>; keys: Field<string[]>; pad: Field<string[]>; mouse: Field<"none" \| "x" \| "wheel" \| "y">; scale: Field<number>; deadzon…` | One axis: two keys (negative, positive), pad stick halves or triggers, and the mouse wheel or one mouse axis. |
 | `INPUT_KINDS`<br>`INPUT_KINDS: (Kind<{ active: Field<boolean>; blocks: Field<boolean>; pointerLock: Field<boolean>; }> \| Kind<{ context: Field<string>; keys: Field<string[]>; pa…` |  |
 | `inputContent`<br>`inputContent: Plugin` | The input kinds alone, for `content.config.ts`. The browser plugin, `inputPlugin()`, brings the same kinds. |
 | `InputContextKind`<br>`InputContextKind: Kind<{ active: Field<boolean>; blocks: Field<boolean>; pointerLock: Field<boolean>; }>` | A context: a set of actions that is on or off together. `blocks` silences every context below it. |

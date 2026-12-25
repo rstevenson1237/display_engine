@@ -9,22 +9,13 @@ import {
 import { NavAgent, setGoal, stopAgent } from '../../nav/index.ts';
 import { Brain, defineMachine, Sight, type MachineContext } from '../../ai/index.ts';
 import { alive, Damaged, Health, hostile, Team } from '../../kit-common/sim/index.ts';
+import { TPS_ENEMY_FIELDS } from '../../contracts/third-person/sim/names.ts';
 import { attackOf, headingTo, Melee, meleeAttack } from './melee.ts';
 import { TpsPlayer } from './player.ts';
 
 /** An enemy's tuning and its memory of what it is after. */
 export const TpsEnemy = defineComponent('TpsEnemy', {
-  /** Metres within which it notices a player without seeing it. */
-  notice: t.num(20),
-  /** Seconds between new chase goals. */
-  repath: t.num(0.4),
-  /** Seconds it rests after a swing, plus up to `rest-jitter` from the seeded random numbers. */
-  rest: t.num(1.2),
-  restJitter: t.num(0.6),
-  /** The most of its team that swing at one target at once. */
-  crowd: t.int(2),
-  /** Metres from the target it waits at while it rests or the crowd is full. */
-  space: t.num(3),
+  ...TPS_ENEMY_FIELDS,
   target: t.entity(),
   provoked: t.bool(false).state(),
   /** Seconds of rest left. */

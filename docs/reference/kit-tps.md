@@ -21,7 +21,7 @@ display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-pe
 | `swingThreatens`<br>`swingThreatens(world: World, e: number): boolean` | True while the fighter's swing is inside its hit window or before it: the time a target can still step away. |
 | `switchTarget`<br>`switchTarget(world: World, player: number, yaw: number, step: number): number` | The next hostile to the right (`step` +1) or left (-1) of the locked one, as a camera at `yaw` sees them, wrapping round. The locked one when it is the only one; 0 when nothing is locked. |
 | `tpsControls`<br>`tpsControls(input: InputPlugin, options?: TpsControlsOptions): TpsControls` |  |
-| `tpsHud`<br>`tpsHud(ui: UiPlugin, options?: { player?: number; markerHeight?: number; }): TpsHud` | Values set: `health` (0 to 1), `hp` and `max-hp` (whole numbers), `enemies` (living enemies), `target` (the locked target's label text, or empty) and `target-health` (0 to 1, or 0 with no target). |
+| `tpsHud`<br>`tpsHud(ui: UiPlugin, options?: TpsHudOptions): TpsHud` | Values set: `health` (0 to 1), `hp` and `max-hp` (whole numbers), `enemies` (living enemies), `target` (the locked target's label text, or empty) and `target-health` (0 to 1, or 0 with no target). |
 
 ## Classes
 
@@ -36,7 +36,9 @@ display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-pe
 | `Dodged`<br>`Dodged: EventType<{ entity: Field<number>; }>` | The player started a dodge: for sounds and animation. |
 | `kitTps`<br>`kitTps: Plugin` |  |
 | `kitTpsContent`<br>`kitTpsContent: Plugin` |  |
-| `Melee`<br>`Melee: Component<{ attack: Field<string>; hurt: Field<number>; stagger: Field<boolean>; swing: Field<number>; length: Field<number>; aim: Field<number>; wait: …` | Fights hand to hand with one attack from the melee table. |
+| `kitTpsModule`<br>`kitTpsModule: ThirdPersonSim` | This kit as the third-person contract describes one (docs/design/E23-contract-trial.md). |
+| `kitTpsView`<br>`kitTpsView: ThirdPersonView` | This kit's view half as the third-person contract describes one (docs/design/E23-contract-trial.md). |
+| `Melee`<br>`Melee: Component<{ swing: Field<number>; length: Field<number>; aim: Field<number>; wait: Field<number>; stun: Field<number>; struck: Field<number[]>; attack: …` | Fights hand to hand with one attack from the melee table: the contract's fields, and the swing under way. |
 | `MeleeAttackKind`<br>`MeleeAttackKind: Kind<{ damage: Field<number>; reach: Field<number>; arc: Field<number>; height: Field<number>; hitFrom: Field<number>; hitTo: Field<number>; c…` | A row of the melee table. |
 | `meleeSystem`<br>`meleeSystem: System` | Counts down waits and staggers, advances swings and lands their hits, and keeps the walk and idle clips. |
 | `PlayerDied`<br>`PlayerDied: EventType<{ entity: Field<number>; }>` | A player's health reached 0. Raised by the kit that owns the player (kit-fps, kit-tps). |
@@ -47,7 +49,7 @@ display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-pe
 | `TpsAttack`<br>`TpsAttack: CommandType<{}>` | Swings at what the player faces, or at its locked target. |
 | `tpsDeathsSystem`<br>`tpsDeathsSystem: System` |  |
 | `TpsDodge`<br>`TpsDodge: CommandType<{ x: Field<number>; z: Field<number>; }>` | Dodges along a ground direction in world space; with none, steps back from the way it faces. |
-| `TpsEnemy`<br>`TpsEnemy: Component<{ notice: Field<number>; repath: Field<number>; rest: Field<number>; restJitter: Field<number>; crowd: Field<number>; space: Field<number>;…` | An enemy's tuning and its memory of what it is after. |
+| `TpsEnemy`<br>`TpsEnemy: Component<{ target: Field<number>; provoked: Field<boolean>; left: Field<number>; retarget: Field<number>; notice: Field<number>; repath: Field<numbe…` | An enemy's tuning and its memory of what it is after. |
 | `tpsEnemyAlarmSystem`<br>`tpsEnemyAlarmSystem: System` | Hurt enemies go after what hurt them. |
 | `tpsEnemyMachine`<br>`tpsEnemyMachine: System` |  |
 | `TpsJump`<br>`TpsJump: CommandType<{}>` |  |
@@ -55,16 +57,16 @@ display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-pe
 | `tpsLockSystem`<br>`tpsLockSystem: System` | Lets go of a dead or distant target; with `relock`, a dead one's place goes to the next nearest. |
 | `TpsMove`<br>`TpsMove: CommandType<{ x: Field<number>; z: Field<number>; }>` | A walking direction on the ground in world space, length at most 1, sent when it changes. |
 | `tpsMoveSystem`<br>`tpsMoveSystem: System` |  |
-| `TpsPlayer`<br>`TpsPlayer: Component<{ camera: Field<string>; speed: Field<number>; turnRate: Field<number>; swingSpeed: Field<number>; lockRange: Field<number>; relock: Field…` | The player's body: its camera rig, speeds and how far it locks on. |
+| `TpsPlayer`<br>`TpsPlayer: Component<{ dirX: Field<number>; dirZ: Field<number>; facing: Field<number>; placed: Field<boolean>; target: Field<number>; dodging: Field<number>; …` | The player's body: the contract's fields, and what this kit remembers. |
 
 ## Interfaces
 
 | Name | What it is |
 |---|---|
 | `TpsBotOptions` |  |
-| `TpsControls` |  |
+| `TpsControls` | Named `tps-controls`. |
 | `TpsControlsOptions` |  |
-| `TpsHud` |  |
+| `TpsHud` | Named `tps-hud`. A page lists it before the ui plugin. |
 
 ## Types
 

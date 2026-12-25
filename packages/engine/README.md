@@ -20,6 +20,7 @@ for CI and GitHub Pages.
 | Path | What it is |
 |---|---|
 | `dist/` | The engine, compiled, with type declarations. Import by entry point: `display-engine/core`, `display-engine/render`, `display-engine/kit-fps`… |
+| `contracts/` | What a module must do, for parts that a game may write itself: `third-person/SKILL.md` |
 | `docs/reference/` | One page per entry point: what it exports, with signatures and doc comments |
 | `docs/content-reference.md` | Every KDL record and component the engine defines |
 | `docs/feedback.md` | How a game repo reports engine problems |
