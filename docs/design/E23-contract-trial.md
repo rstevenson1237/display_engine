@@ -2,7 +2,7 @@
 
 - **Purpose:** Find out whether a kit can be kept as a contract that a session builds from, in place of code that games import.
 - **For:** The session that builds E23, the session that then writes a kit from the contract, and Robert, who decides what the result means.
-- **Version:** 1, 2026-12-25. Status: contract built (sections 6 to 8). The trial itself is still to run (section 5).
+- **Version:** 1, 2026-12-25. Status: built, and the trial passed, 2026-12-25 (sections 6 to 8).
 - **Read first:** [the plan](../PLAN.md) phase E23, and [the E13 design](E13-third-person-kit.md) for the kit that the contract describes. **The
   session that writes the trial kit reads neither.**
 
@@ -43,7 +43,7 @@ arena imports only the contract. Another module goes in by changing those two li
 
 ## 4. How we know the checks work
 
-- The present kit passes every check, through the arena.
+- The present kit passes every check (`kit-tps/contract.test.ts`), and so does the arena's module (`contract.test.ts`).
 - **Each check fails a kit that breaks its rule.** `teeth.test.ts` copies the kit, changes a line or a few for each rule, and expects that rule's
   check to fail in its own words. The whole-fight check, W1, has no broken copy, since most faults reach it.
 - A third test keeps the rule numbers in the text and in the checks the same.
@@ -65,7 +65,29 @@ rule that the new module got wrong while passing every check is a gap in the con
 
 ## 6. What was built
 
-The contract as in section 2, with 36 checked rules and six for the page. The kit now takes its names from the contract and offers itself as `kitTpsModule`
+### The result of the trial
+
+**It passed all four tests.** A fresh session wrote the arena's module on 2026-12-25 from the contract alone.
+
+| Test | Result |
+|---|---|
+| Passes every check | Yes, all 36, on the first run |
+| The arena plays through | Yes, in Node and in the browser |
+| Robert finds it at least as good | Yes. Playing both without being told which was which: "version b had a slight lead but both were pretty close". B was the new one |
+| About one session | Yes, about 15 minutes, half of it reading |
+
+In 20 fights each, the scripted player won every one with both. The new module lands 3.3 hits a fight on it, the old kit 0.9, so the new one is the harder. Each takes about
+0.2 ms a tick with everything else in the arena.
+
+Two things weaken the result. Two notes from project memory about the old kit reached the builder before it wrote code, and the package's
+`content-reference.md` still listed some of the old kit's fields. The new version also flashes the screen when the player is hurt and
+tips the dead over, so a player who knew both could tell them apart. The builder's notes are in [the E23 findings](../findings/E23.md).
+
+The arena now plays on the new module, in `examples/arena/src/third-person/`.
+
+### The contract
+
+As in section 2, with 36 checked rules and six for the page. The kit now takes its names from the contract and offers itself as `kitTpsModule`
 and `kitTpsView`. `TpsBot` is the contract's scripted player with the kit filled in. The arena knows its third-person module only through
 the contract. The arena played for 2,500 ticks by the scripted player ends in the same state hash as before the change.
 
@@ -74,11 +96,13 @@ kit that swapped them passed. The check now uses three.
 
 ## 7. Where it differs from the design
 
-Nothing yet. The design and the contract were written together.
+The builder's questions showed four places where the contract said nothing: early attacks, swinging during a dodge, which damage staggers, and how fast
+enemies turn. The text now answers them or says that the choice is the module's. No check changed, so the version stays 1.
 
 ## 8. What was not done
 
-- The trial (section 5).
+- Taking `kit-tps` out of the engine's entry points. That is phase E31.
 - The page rules, V1 to V6, have no check that a game can run. The arena's browser check covers walking, the lock, its marker and the HUD values.
 - The limit on time per tick is measured (0.07 ms for the present kit with 40 enemies), not checked.
-- Contracts for `kit-common` and `ai`, which the third-person contract still uses as code.
+- Contracts for the other kits. Each is a phase of its own.
+- Contracts for `kit-common` and `ai`. They stay code, because contracts fit together through them ([contracts.md](../contracts.md) section 1).

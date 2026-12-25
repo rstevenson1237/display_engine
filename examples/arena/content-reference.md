@@ -1191,13 +1191,35 @@ No fields.
 | `dodge-rest` | a number | 0.5 | config | property |
 | `dir-x` | a number | 0 | state | property |
 | `dir-z` | a number | 0 | state | property |
-| `facing` | an angle in degrees | 0 | state | property |
-| `placed` | #true or #false | #false | state | property |
 | `target` | an entity's name | (none) | state | property |
-| `dodging` | a number | 0 | state | property |
 | `dodge-x` | a number | 0 | state | property |
 | `dodge-z` | a number | 0 | state | property |
-| `rest` | a number | 0 | state | property |
+| `dodge-end` | a whole number | 0 | state | property |
+| `dodge-ready` | a whole number | 0 | state | property |
+| `queued` | #true or #false | #false | state | property |
+| `mourned` | #true or #false | #false | state | property |
+
+### `melee` (Melee)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `attack` | the id of a melee-attack | "" | config | property |
+| `hurt` | a number | 0.3 | config | property |
+| `stagger` | #true or #false | #true | config | property |
+| `swung` | text | "" | state | property |
+| `aim` | a number | 0 | state | property |
+| `swing-at` | a whole number | -1 | state | property |
+| `hit-from-tick` | a whole number | 0 | state | property |
+| `hit-to-tick` | a whole number | 0 | state | property |
+| `swing-end` | a whole number | 0 | state | property |
+| `ready` | a whole number | 0 | state | property |
+| `cut` | #true or #false | #false | state | property |
+| `hit` | a list of an entity's name | (empty) | state | child node |
+| `stagger-at` | a whole number | -1 | state | property |
+| `stagger-end` | a whole number | 0 | state | property |
+| `fell-at` | a whole number | -1 | state | property |
+| `fell-facing` | a number | 0 | state | property |
+| `fell-to` | a number | 0 | state | property |
 
 ### `tps-enemy` (TpsEnemy)
 
@@ -1210,23 +1232,15 @@ No fields.
 | `crowd` | a whole number | 2 | config | property |
 | `space` | a number | 3 | config | property |
 | `target` | an entity's name | (none) | state | property |
-| `provoked` | #true or #false | #false | state | property |
-| `left` | a number | 0 | state | property |
-| `retarget` | a number | 0 | state | property |
-
-### `melee` (Melee)
-
-| Name | Type | Default | Kind | Written as |
-|---|---|---|---|---|
-| `attack` | the id of a melee-attack | "" | config | property |
-| `hurt` | a number | 0.3 | config | property |
-| `stagger` | #true or #false | #true | config | property |
-| `swing` | a number | -1 | state | property |
-| `length` | a number | 0 | state | property |
-| `aim` | an angle in degrees | 0 | state | property |
-| `wait` | a number | 0 | state | property |
-| `stun` | a number | 0 | state | property |
-| `struck` | a list of an entity's name | (empty) | state | child node |
+| `hurt-by` | an entity's name | (none) | state | property |
+| `heading` | a number | 0 | state | property |
+| `repath-at` | a whole number | 0 | state | property |
+| `place-at` | a whole number | 0 | state | property |
+| `rest-end` | a whole number | 0 | state | property |
+| `rested-for` | a whole number | -1 | state | property |
+| `turn` | #true or #false | #false | state | property |
+| `turn-end` | a whole number | 0 | state | property |
+| `last-turn` | a whole number | 0 | state | property |
 
 ### `banner` (Banner)
 

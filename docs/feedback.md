@@ -19,7 +19,7 @@ download from the replay panel, and commit the bundle beside the report. In the 
 `npm run session -- replay <file>` plays it in Node to the same state hash.
 
 Send a report when the cause is in the engine: a bug, a feature the game had to work round, or a document that was
-wrong. A report stays in the game's `feedback/` folder until an engine release fixes it; then the game drops the
+wrong. For what to report about a contract, see [contracts.md](contracts.md) section 3. A report stays in the game's `feedback/` folder until an engine release fixes it; then the game drops the
 work-around and the file.
 
 ## In the engine repo
