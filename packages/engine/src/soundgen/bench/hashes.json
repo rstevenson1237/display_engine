@@ -1,0 +1,244 @@
+{
+ "generation": 1,
+ "sounds": {
+  "sword-hit": [
+   "3ab962ccca35549c",
+   "2aa97e8187cbf371",
+   "010964367b473bba",
+   "ed2b9e541231c226",
+   "ad4279ba0eec1ebf",
+   "e56e25452f70ebfb"
+  ],
+  "crate-hit": [
+   "b277f7b09913904b",
+   "1bf9e244a58af652",
+   "a76443fb925758a0",
+   "ea38027fb22f57a3",
+   "9924f6a8decd62e0",
+   "bf42f488250d6f90"
+  ],
+  "step-stone": [
+   "eb72060a4b35b145",
+   "1b3a091809046b80",
+   "a12b71c141c904aa",
+   "02d132ec37be3eee",
+   "f88a837793cc7a68",
+   "60635f265446530b"
+  ],
+  "step-gravel": [
+   "8bd11fdbf18c96ff",
+   "cca7d67a31a60057",
+   "c35414d240065a21",
+   "47c4e9c7108e0ae1",
+   "1a8206247118ac0b",
+   "b080127aaa19a3bb"
+  ],
+  "step-dirt": [
+   "e035c61b25e9f821",
+   "8a833d3a82019004",
+   "66104dd370091e46",
+   "64b5945c3c17ff4f",
+   "6e426ac17fd75642",
+   "02a02a8cf9bfdf80"
+  ],
+  "step-ice": [
+   "de6da4088ddcbb19",
+   "a8db9fdb507da434",
+   "d9a3d3bb47c9334c",
+   "68589212d321f6ff",
+   "f46d890978c515d5",
+   "c9302758905477ce"
+  ],
+  "door-creak": [
+   "82d31e6a6a14fcd3",
+   "5e4d2efec126dd22",
+   "ebe085150ecfb642",
+   "dae149bc7b66baaa",
+   "5a4f71d6256038e3",
+   "2fc0fd7fe6704a0c"
+  ],
+  "blade-draw": [
+   "9dd4ad1662b50ca4",
+   "075c5e1d469fc3c4",
+   "c5732137c855ac4b",
+   "297f48f3acf00689",
+   "e70b607831398f53",
+   "d6c832c0d5f4a2e7"
+  ],
+  "stone-door": [
+   "8f5360985493483d",
+   "f5b1ed4ecd7dc198",
+   "6093c37b7aa1276e",
+   "b4b4eab4ef90c435",
+   "f6736842337f32b9",
+   "1dcf12f85d40b3e0"
+  ],
+  "glass-break": [
+   "60a93377576f20e7",
+   "91611178a67abca1",
+   "d1f69a1f7752117d",
+   "8784f3525b11c449",
+   "d288cca916a0620c",
+   "0839e606fd59a069"
+  ],
+  "coins": [
+   "8787a886c9908921",
+   "8ce9d9e321752bf1",
+   "29b6b8ab77470dee",
+   "6093eaaaeafdceae",
+   "5b517a254d313c50",
+   "a2706cade0c25ebf"
+  ],
+  "bone-rattle": [
+   "1141d461fe3691c7",
+   "e5808affb160c741",
+   "fad981740ff7e771",
+   "4e65a0493e4e66ac",
+   "e269fbdca7383eb5",
+   "8470c865cd290e9e"
+  ],
+  "bone-crack": [
+   "1854db13fec02685",
+   "f1df6ec3abe8e4bf",
+   "189107a4534b8398",
+   "37c969fcd345f0f5",
+   "4fe2ca7b327affe8",
+   "09e4ca94e8205ff9"
+  ],
+  "punch": [
+   "eaaf0330023fdd65",
+   "fba617adb8dd2bfa",
+   "480e25485a63d898",
+   "a25bf592573283f1",
+   "423d6344d58ed0f7",
+   "b4efbb472b076ebb"
+  ],
+  "cloth-move": [
+   "89dec837a89bf735",
+   "03db43529a8b2f34",
+   "c1ec07b35f66a4fd",
+   "0d980336ea1f773b",
+   "a580d51919c13da6",
+   "824af04d0407d36d"
+  ],
+  "ice-crack": [
+   "e1c89bf4266638cf",
+   "f6ac08bca0efe868",
+   "63902bf0461b34ae",
+   "90c49d58ba68e6aa",
+   "281040b6f72aa893",
+   "85aea5bfd48022df"
+  ],
+  "bell-toll": [
+   "b5945eb0ea558668",
+   "dbc15ead930aeea1",
+   "c328b9afe300aac8",
+   "abca9a65177de061",
+   "24c2196a09691c2e",
+   "c2e07aefe2af14eb"
+  ],
+  "wood-knock": [
+   "82d8a3e774765bfb",
+   "a49693edf92cefbe",
+   "42b9247bbef6ff28",
+   "4788df327b56c366",
+   "8829b2a11c5f17d7",
+   "9fedbe2620dd71c8"
+  ],
+  "whoosh": [
+   "207ff9d9cdae90c5",
+   "55a045a2142b6eed",
+   "941b13d276b4aa63",
+   "2dfdaa0580a4a8f9",
+   "c34c03a84b4de3d5",
+   "93c748d339e7e21c"
+  ],
+  "wind-loop": [
+   "6e288798b29f1337"
+  ],
+  "rain-loop": [
+   "6ad0be924b98c4be"
+  ],
+  "coin-pickup": [
+   "3620964447618d7b",
+   "c5a077ae12ed51f0",
+   "957bef1fa2025ecf",
+   "3b9dd7833d95b745",
+   "07a9af54dcd270f4",
+   "4f0ff7ba7bf77509"
+  ],
+  "laser": [
+   "873795130d4a2718",
+   "790ed90bded84ff5",
+   "827379d5f62e41dd",
+   "7f138f0527f6f545",
+   "70887be9cfffab30",
+   "27e80403147ec1e0"
+  ],
+  "alarm": [
+   "d81097b95ff9bb97",
+   "87e9381c95656c27",
+   "868c67662d02037a",
+   "dbfbe2cc605abaff",
+   "5f867aed095f1622",
+   "8f4146edf918c08e"
+  ],
+  "hurt-blip": [
+   "87078b656ea9cc60",
+   "c8bfc6a27b4ea521",
+   "a9f9cf30d431c5c2",
+   "f899a3a680c36e7a",
+   "284a9f7efe1be802",
+   "40fded57bc0841a1"
+  ]
+ },
+ "tunes": {
+  "deep-hall": [
+   "d0ac239b7f444422",
+   "5d363b169351a26c",
+   "40c58d668b2f80eb"
+  ],
+  "last-stand": [
+   "897c4df58ca8eb3e",
+   "d0fb942bbdb5cede",
+   "a90fa7cd884d7334",
+   "0c081a99f8b78978",
+   "7cc1dfdf202cc6a4"
+  ],
+  "major": [
+   "715a7c1bde6c30d4",
+   "e14171666482e498",
+   "159a26122ebc687d"
+  ],
+  "dorian": [
+   "c71e0f1b4818dfba",
+   "dda5e91db593ecbc",
+   "211558393db3a8bd"
+  ],
+  "phrygian": [
+   "8a0d03151e386ae1",
+   "ca27d57106e79735"
+  ],
+  "lydian": [
+   "28b7b43b245867b1",
+   "6299c32a9fbfd2d9"
+  ],
+  "mixolydian": [
+   "8066fbe5c1df7801",
+   "83d4ae31c5c27499",
+   "d08ce1660ac3b09c"
+  ],
+  "harmonic-minor": [
+   "96679a2dad4951f8",
+   "ef32d92b06fb45c2"
+  ],
+  "minor-pentatonic": [
+   "6da2ef701ee3ed29",
+   "336cbe5ff022f5d7"
+  ],
+  "major-pentatonic": [
+   "657c888dc31bc886",
+   "09239793f4086c6d"
+  ]
+ }
+}

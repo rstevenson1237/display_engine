@@ -30,6 +30,10 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/kit-tps](kit-tps.md) | 42 | display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the simulation half, the controls a… |
 | [display-engine/kit-tps/sim](kit-tps-sim.md) | 36 | display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md section 2): the player's movem… |
 | [display-engine/listen](listen.md) | 9 | display-engine/listen: the page on which a person hears a game's generated sounds and tunes, sees what can be measured about them, and appr… |
+| [display-engine/maps](maps.md) | 19 | Terrain, dungeon and tile maps from a seed or a map file, the same in every JavaScript engine: `terrain`, `dungeon` and `tiles`, with drawi… |
+| [display-engine/maps/dungeon](maps-dungeon.md) | 281 | Dungeon maps: rooms, corridors and doors from a seed, a graph or a design, the map file's format, its checks and edits, symbols, and drawin… |
+| [display-engine/maps/terrain](maps-terrain.md) | 99 | Terrain maps: the generator, the map file's format, themes, symbols, hex and square grids, facts about a map, and drawing to SVG. |
+| [display-engine/maps/tiles](maps-tiles.md) | 44 | Tile maps: a terrain, dungeon or settlement map as a grid of tiles, its tileset, and Tiled and LDtk files. `settlementTiles` lays its map o… |
 | [display-engine/nav](nav.md) | 43 | display-engine/nav: grid pathfinding with A*, flow fields, moving obstacles and navigation meshes through Recast, and the agents that walk … |
 | [display-engine/nav/grid](nav-grid.md) | 6 | display-engine/nav/grid: the grid pathfinders alone, for game code that keeps its own grid: A* and line tests, and flow fields. Plain arith… |
 | [display-engine/physics](physics.md) | 36 | display-engine/physics: Rapier bodies and colliders kept in step with components, casts, events, layers, debug lines, state save, and the c… |
@@ -39,4 +43,8 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/render](render.md) | 59 | display-engine/render: the browser host, views, greybox shapes, lights, display profiles, quality, context recovery and debug lines (docs/d… |
 | [display-engine/save](save.md) | 6 | Save slots in browser storage (docs/design/E15-save-load-replay.md section 4.2). A client plugin: the sim never sees storage. Each slot is … |
 | [display-engine/scene](scene.md) | 32 | display-engine/scene: the data that drawing reads (docs/design/E3-render-and-art.md section 4). |
+| [display-engine/soundgen](soundgen.md) | 33 | The sound generator: plain descriptions of sounds and tunes to audio samples, the same in every JavaScript engine. The calls are plain func… |
+| [display-engine/sprites](sprites.md) | 63 | The sprite player: loads the packs `artgen export` writes, picks frames (state, facing, frame, with mirrored facings), resolves autotiles, … |
+| [display-engine/sprites/canvas2d](sprites-canvas2d.md) | 7 | The Canvas 2D adapter: plain records drawn by a `Canvas2DLayer` (sorted by z) or by `drawNode`. It is the reference the adapter contract te… |
+| [display-engine/sprites/three](sprites-three.md) | 21 | The three.js adapter: pixel textures with `NearestFilter`, sprites as camera-facing billboards (`THREE.Sprite`) sized in world units by `pi… |
 | [display-engine/ui](ui.md) | 33 | display-engine/ui: the 2D layer in HTML over the canvas, with screens, a HUD, a theme, settings and the flow from boot to pause, all read f… |

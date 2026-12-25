@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { directionHash, GENERATION, generateModel, VERSION } from 'artgen-generate';
-import { sourceHash } from 'artgen-workflow/ledger.js';
+import { hashString } from '../../../packages/engine/src/primitives/rng.ts';
 
 const tools = process.argv[2];
 if (tools === undefined) throw new Error('usage: node examples/depths/recipes/kit-bundle.ts <image_tools checkout>');
@@ -21,7 +21,8 @@ const brief = JSON.parse(readFileSync(path.join(bench, 'a4/crypt-kit/brief.json'
 delete brief['direction'];
 const direction = JSON.parse(readFileSync(path.join(bench, 'p6/direction.json'), 'utf8')) as object;
 
-const hash = sourceHash(src);
+// artgen's hash of a recipe's source: line endings do not count.
+const hash = hashString(src.replace(/\r\n/g, '\n'));
 const file = `modules/crypt-kit.${hash.slice(0, 8)}.js`;
 const out = path.join(import.meta.dirname, '../public/assets/recipes');
 mkdirSync(path.join(out, 'modules'), { recursive: true });

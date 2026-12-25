@@ -43,7 +43,8 @@ Each kit is proved by a small example game.
   current desktop browser.
 
 **The build.** Twenty-one phases, E0 to E20, each sized for Opus or Sonnet sessions and each ending on automated checks. The first
-eighteen were in the approved plan. E18 to E20, for sound, were added on 2026-12-22.
+eighteen were in the approved plan. E18 to E20, for sound, were added on 2026-12-22. E24, which moves artgen's maps, sound and sprite
+player in, was added on 2026-12-25.
 
 **Status.** You approved all thirteen decisions in [section 4](#4-decisions) on 2026-11-15. The additions in
 [section 9.1](#91-added-to-the-plan) were built with it. All phases were finished by 2026-12-23. The [changelog](../CHANGELOG.md) lists the
@@ -175,9 +176,9 @@ A layer may import only from the layers above it in this table. A script checks 
 
 | Layer | Modules | Responsibility | Needs a browser |
 |---|---|---|---|
-| Core | `core`, `content`, `scene` (the data that drawing reads) | Entities, components, systems, the fixed-tick loop, events, player commands, seeded random numbers, save and restore, and content: prefabs, levels and tables read from compiled KDL | No |
-| Simulation | `physics`, `nav`, `ai`, `procgen` (generators), and the `sim` halves of `audio` and `effects` | Bodies and collisions, pathfinding, steering, behaviour, and making levels and terrain from seeds | No |
-| Client | `render`, `assets`, `input`, `audio`, `ui`, `artgen`, `procgen` (workers and cache), `effects`, `save`, `listen`, `debug` | Drawing, loading, devices, sound, the 2D layer, the artgen bridge, asset generation, developer tools | Yes |
+| Core | `core`, `content`, `scene` (the data that drawing reads), `soundgen`, `primitives` (shared by `maps` and `soundgen`) | Entities, components, systems, the fixed-tick loop, events, player commands, seeded random numbers, save and restore, and content: prefabs, levels and tables read from compiled KDL | No |
+| Simulation | `physics`, `nav`, `ai`, `maps`, `procgen` (generators), and the `sim` halves of `audio` and `effects` | Bodies and collisions, pathfinding, steering, behaviour, and making levels and terrain from seeds | No |
+| Client | `render`, `assets`, `input`, `audio`, `ui`, `artgen`, `sprites`, `procgen` (workers and cache), `effects`, `save`, `listen`, `debug` | Drawing, loading, devices, sound, the 2D layer, the artgen bridge, asset generation, developer tools | Yes |
 | Kits | `kit-common`, `kit-fps`, `kit-tps`, `kit-rts` | Genre rules and controls. Each kit has a simulation half and a view half | View half only |
 | Games | `examples/*`, your games | Systems in TypeScript and content in KDL for one game | Yes |
 
@@ -223,6 +224,9 @@ Systems always visit entities in ascending id order, so two runs with the same i
 | `core` | The data model above, the frame loop, timers, a state machine helper, a spatial hash, logging |
 | `content` | Section 6 |
 | `procgen` | Section 7 |
+| `maps` | Terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and LDtk files (E24) |
+| `soundgen` | Sound effects and music from plain data (E24). `audio` plays them |
+| `sprites` | The player for artgen's sprite packs, with its three.js and Canvas 2D adapters, and its rigged and static models (E24) |
 | `render` | The renderer and scene. A view for each drawable entity. Greybox shapes (plain untextured boxes, capsules and planes) for prototyping. Lights, shadows, fog, sky. Two display profiles: `pixel` (low internal resolution, sharp upscale) and `smooth`. Camera rigs: first-person, third-person with a spring arm (a camera boom that shortens when a wall is in the way), strategy, top-down and isometric, and free. Camera shake. Debug lines. Recovery when the browser drops the graphics context |
 | `assets` | A typed manifest, loading with progress, groups that load and unload with a level, and a visible placeholder for any missing asset |
 | `artgen` | The bridge in section 7.2 |
@@ -305,8 +309,8 @@ Appendix B shows what the files look like.
 | Static and rigged models | artgen asset module | artgen | Build today. Load after A1 |
 | Variants of one model (size, colours, parts) | The same module with other parameters or seed | artgen | Load, after A1 and A3 |
 | Colour swaps and team colours | A palette row | The graphics card (section 8.2) | Every frame, at no extra cost |
-| Dungeons and settlements | Seed and settings in the level file | `artgen-mapgen` library | Build or load |
-| Outdoor terrain | Seed and settings, or an artgen terrain map | Engine noise generator, or `artgen-mapgen` | Build or load |
+| Dungeons | Seed and settings in the level file | The engine's `maps` | Build or load |
+| Outdoor terrain | Seed and settings, or an artgen terrain map | Engine noise generator, or the engine's `maps` | Build or load |
 | Scattered props and vegetation | Density rules in the level file | Engine | Load |
 | Sky, fog, lighting | Settings in the level file | Engine shaders | Every frame |
 | Sound effects | Parameters in `audio.kdl` | Engine sound generator | Load |
@@ -326,7 +330,7 @@ gives. Real art replaces it later under the same id.
 
 ### 7.2. How the engine uses artgen today
 
-The `artgen` module wraps `artgen-runtime` and its three.js adapter. Content names an asset. The bridge does the rest.
+The `artgen` module wraps the `sprites` module (artgen's runtime until E24) and its three.js adapter. Content names an asset. The bridge does the rest.
 
 | artgen output | Engine component | What the bridge handles |
 |---|---|---|
@@ -371,6 +375,9 @@ engine uses load-time variants only for parameters a recipe marks as safe.
 music in one release. Its packages are S1 (the library and sound effects), S2 (music) and S3 (checks and export).
 [The soundgen handoff](handoff/image_tools-soundgen-S1-S3.md) is the whole design. The engine's half is phases E18 to E20.
 S1 to S3 were released on 2026-12-23 as `soundgen` 0.1.0, in `artgen-v0.16.0`: [the audit](findings/artgen-v0.16.0.md).
+
+**Moved into the engine (2026-12-25).** The map generators, `soundgen` and the sprite player are now this repository's own code
+(phase E24). Only `artgen-generate`, which makes 3D models, is still installed from artgen.
 
 **The engine now uses** artgen 0.17.0, whose generated maps are the same in every browser and whose kit pieces meet exactly:
 [the audit](findings/artgen-v0.17.0.md). [Moving to a new artgen release](artgen-updates.md) has the steps.
@@ -478,6 +485,7 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E18 | Sound playback | M | Sonnet | 3–5 |
 | E19 | Generated sound and music | M | Opus designs, Sonnet builds | 3–5 |
 | E20 | Listening page | S–M | Sonnet | 2–4 |
+| E24 | Maps, sound and sprites moved in from `image_tools` | M | Opus | 2–4 |
 
 The total for E0 to E17 is roughly 65 to 115 windows. E18 to E20 were added on 2026-12-22: E18 needed nothing new, and
 E19 and E20 needed the `soundgen` release (section 7.3). Planned order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
@@ -665,6 +673,14 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
 - **Accept:** an approval holds the sound's key, and shows as out of date when the sound, the style or the generator
   changes. `npm run content:check` warns about unapproved sounds and does not fail for them.
 
+### E24. Move the maps, sound generator and sprite player in (M)
+
+- **Builds:** the terrain, dungeon and tile map generators with their symbols, `soundgen` and artgen's sprite player as modules of the
+  engine, moved from `image_tools` with their tests and published under MIT. Games import the maps from `display-engine/maps`.
+  *Built 2026-12-25*: [the E24 design](design/E24-maps-and-sound.md).
+- **Accept:** the same seeds and records give the same maps, samples and keys to the bit as artgen 0.17.0, in Node and in Chromium. The
+  engine installs no artgen package but `artgen-generate`.
+
 ## 11. How each phase is run
 
 ### 11.1. One phase per session, from a written design
@@ -707,7 +723,7 @@ mistakes instead of re-reading files.
 | "Any genre" abstractions turn out wrong | Rework in the kits | E6 tests three genres early. The second-kit rule in 11.3 |
 | KDL grows into a programming language | Content becomes hard to check and to read | The rule in 6.4: data only, with actions from a fixed list |
 | Generation makes first loads slow | Players wait | The cache, background workers, build-time generation for heavy assets, and artgen package A6 |
-| The artgen packages land late | No artgen variants at load time | Build-time generation works today. The engine's own generators and `artgen-mapgen` need no artgen change |
+| The artgen packages land late | No artgen variants at load time | Build-time generation works today. The engine's own generators and `maps` need no artgen change |
 | Variants at load time skip review | Poor assets reach players | artgen package A3, and safe-parameter marking until then |
 | Many skinned units are slow | The strategy game misses its frame rate | Levels of detail, sprite stand-ins, batching and palette colour in E16, a 1,000-entity gate in E3. Real hardware is measured with the benchmark page |
 | Character movement feels wrong | First- and third-person games feel poor | Opus builds it in E5 with step, slope and speed tests. Feel is tuned by you in the sandbox |

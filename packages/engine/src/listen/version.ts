@@ -2,7 +2,7 @@
 // (docs/design/E20-listening-page.md section 4). The page shows one for the sound as it is now, and one for the approved
 // version when that is another.
 
-import { type SoundSpec, type TuneSpec } from 'soundgen';
+import { type SoundSpec, type TuneSpec } from '../soundgen/index.ts';
 import { recipeRequest, type ListenType, type Recipe } from '../audio/approvals.ts';
 import { type SoundBank } from '../audio/bank.ts';
 import { type SoundRequest } from '../audio/render.ts';

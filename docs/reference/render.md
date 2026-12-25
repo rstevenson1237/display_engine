@@ -23,8 +23,8 @@ display-engine/render: the browser host, views, greybox shapes, lights, display 
 | `lightView`<br>`lightView(shadows: ShadowSwitch): ViewType` | The view for `Light`. |
 | `noise`<br>`noise(channel: number, x: number): number` | Smooth noise from -1 to 1, a different curve for each channel. |
 | `rightOf`<br>`rightOf(yaw: number, out?: Vector3): Vector3` |  |
-| `startRig`<br>`startRig(kind: "first-person" \| "third-person" \| "strategy" \| "top-down" \| "isometric" \| "free", settings: Readonly<DataOf<{ eyeHeight: Field<number>; pitchMin…` | The rig's starting state. Rigs that follow a target start behind it, facing its way. |
-| `stepRig`<br>`stepRig(kind: "first-person" \| "third-person" \| "strategy" \| "top-down" \| "isometric" \| "free", state: RigState, settings: Readonly<DataOf<{ eyeHeight: Field<n…` | Runs one frame of a rig and writes the camera pose to `out`. |
+| `startRig`<br>`startRig(kind: "isometric" \| "first-person" \| "third-person" \| "strategy" \| "top-down" \| "free", settings: Readonly<DataOf<{ eyeHeight: Field<number>; pitchMin…` | The rig's starting state. Rigs that follow a target start behind it, facing its way. |
+| `stepRig`<br>`stepRig(kind: "isometric" \| "first-person" \| "third-person" \| "strategy" \| "top-down" \| "free", state: RigState, settings: Readonly<DataOf<{ eyeHeight: Field<n…` | Runs one frame of a rig and writes the camera pose to `out`. |
 
 ## Classes
 

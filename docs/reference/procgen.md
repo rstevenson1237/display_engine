@@ -63,7 +63,7 @@ display-engine/procgen: generation at load time for the page (docs/design/E7-gen
 | `KitKind`<br>`KitKind: Kind<{ cell: Field<number>; height: Field<number>; wall: Field<number>; floor: Field<number>; doorWidth: Field<number>; doorHeight: Field<number>; dou…` |  |
 | `KitPiece`<br>`KitPiece: Component<{ kit: Field<string>; piece: Field<string>; }>` | Draws one kit piece at the entity, following its transform: a door, for one. |
 | `kitPieceView`<br>`kitPieceView: ViewType` | One kit piece at an entity: a dungeon's door, which rises with the entity (E12 design note 3.4). |
-| `MAPGEN_VERSION`<br>`MAPGEN_VERSION: "0.16.0"` | The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. |
+| `MAPGEN_VERSION`<br>`MAPGEN_VERSION: "0.16.0"` | The version of the map generators in `maps`. It is part of the generators' keys, so raise it when, and only when, a change there can change a generated map. It is the last artgen-mapgen release, whose maps `maps` still makes. |
 | `PIECE_KINDS`<br>`PIECE_KINDS: readonly ["floor", "ceiling", "wall", "post", "doorway", "door", "doorway-double", "door-double", "arch", "portcullis", "stairs-down", "stairs-up"]` | The piece kinds of a kit, from artgen's fixed list. |
 | `procgenContent`<br>`procgenContent: Plugin` | What content configs and Node tests list: the generators and their components. The page lists `procgenPlugin()`. |
 | `SCATTER_LIMIT`<br>`SCATTER_LIMIT: 4096` | The most points one scatter makes. A request for more gets this many and a warning when placed. |

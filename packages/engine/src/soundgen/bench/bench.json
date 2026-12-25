@@ -1,0 +1,87 @@
+{
+  "style": { "key": "D", "scale": "minor" },
+  "sounds": {
+    "sword-hit": { "variants": 6, "blocks": [
+      { "kind": "strike", "material": "metal", "pitch": 620, "damp": 0.75 },
+      { "kind": "strike", "material": "metal", "pitch": 1130, "damp": 0.5, "gain": 0.6, "delay": 0.004 },
+      { "kind": "strike", "material": "metal", "pitch": 890, "damp": 0.5, "gain": 0.25, "delay": 0.035 } ] },
+    "crate-hit": { "variants": 6, "blocks": [
+      { "kind": "strike", "material": "wood", "pitch": 140, "damp": 1.4 },
+      { "kind": "strike", "material": "wood", "pitch": 310, "gain": 0.6, "delay": 0.006 },
+      { "kind": "scatter", "material": "wood", "count": 5, "over": 0.15, "size": 0.35, "gain": 0.4, "delay": 0.03 } ] },
+    "step-stone": { "variants": 6, "level": -20, "blocks": [
+      { "kind": "strike", "material": "stone", "pitch": 170, "force": 0.8, "damp": 1.2 },
+      { "kind": "strike", "material": "stone", "pitch": 260, "force": 0.45, "delay": 0.06 },
+      { "kind": "scatter", "material": "stone", "count": 10, "over": 0.12, "size": 0.08, "gain": 0.2 } ] },
+    "step-gravel": { "variants": 6, "level": -20, "blocks": [
+      { "kind": "scatter", "material": "stone", "count": 90, "over": 0.28, "size": 0.09, "spread": 0.8 },
+      { "kind": "strike", "material": "stone", "pitch": 110, "gain": 0.4, "delay": 0.01 } ] },
+    "step-dirt": { "variants": 6, "level": -22, "blocks": [
+      { "kind": "strike", "material": "dirt", "force": 0.7 },
+      { "kind": "scatter", "material": "dirt", "count": 12, "over": 0.12, "size": 0.2, "gain": 0.3, "delay": 0.03 } ] },
+    "step-ice": { "variants": 6, "level": -20, "blocks": [
+      { "kind": "strike", "material": "ice", "size": 1.6, "damp": 0.4 },
+      { "kind": "scatter", "material": "ice", "count": 14, "over": 0.15, "size": 0.4, "gain": 0.25 } ] },
+    "door-creak": { "variants": 6, "level": -18, "blocks": [
+      { "kind": "scrape", "material": "wood", "length": 1.35, "size": 0.45, "rate": 38, "peak": 110 } ] },
+    "blade-draw": { "variants": 6, "level": -18, "blocks": [
+      { "kind": "scrape", "material": "metal", "length": 0.45, "size": 0.28, "rate": 180, "peak": 700, "force": 0.4 },
+      { "kind": "flow", "length": 0.5, "low": 3000, "high": 9000, "attack": 0.2, "decay": 0.25, "gain": 0.3 } ] },
+    "stone-door": { "variants": 6, "blocks": [
+      { "kind": "scrape", "material": "stone", "length": 1.6, "size": 2.2, "rate": 30, "peak": 70, "force": 0.8 },
+      { "kind": "flow", "length": 1.7, "low": 60, "high": 300, "attack": 0.2, "decay": 0.4, "gain": 0.5 } ] },
+    "glass-break": { "variants": 6, "blocks": [
+      { "kind": "strike", "material": "glass", "size": 0.8, "force": 1.5, "damp": 0.4 },
+      { "kind": "scatter", "material": "glass", "count": 40, "over": 0.55, "size": 0.35, "spread": 0.7, "delay": 0.02, "gain": 0.6 } ] },
+    "coins": { "variants": 6, "level": -18, "blocks": [
+      { "kind": "scatter", "material": "metal", "count": 9, "over": 0.4, "size": 0.18, "spread": 0.15, "fall": 0.3 } ] },
+    "bone-rattle": { "variants": 6, "level": -18, "blocks": [
+      { "kind": "scatter", "material": "bone", "count": 14, "over": 0.5, "size": 0.6, "spread": 0.4, "fall": 0.2 } ] },
+    "bone-crack": { "variants": 6, "level": -17, "blocks": [
+      { "kind": "strike", "material": "bone", "force": 1.6, "size": 0.8 },
+      { "kind": "scatter", "material": "bone", "count": 6, "over": 0.08, "size": 0.4, "gain": 0.6 } ] },
+    "punch": { "variants": 6, "level": -17, "blocks": [
+      { "kind": "strike", "material": "flesh", "force": 1.5 },
+      { "kind": "strike", "material": "cloth", "gain": 0.3 } ] },
+    "cloth-move": { "variants": 6, "level": -26, "blocks": [
+      { "kind": "scatter", "material": "cloth", "count": 8, "over": 0.35, "size": 0.7, "spread": 0.3, "force": 0.6 } ] },
+    "ice-crack": { "variants": 6, "blocks": [
+      { "kind": "strike", "material": "ice", "size": 2.5, "force": 1.4 },
+      { "kind": "scatter", "material": "ice", "count": 25, "over": 0.5, "size": 0.6, "spread": 0.8, "gain": 0.6 } ] },
+    "bell-toll": { "variants": 6, "level": -16, "blocks": [
+      { "kind": "strike", "material": "metal", "pitch": 330, "damp": 3, "force": 0.6 } ] },
+    "wood-knock": { "variants": 6, "blocks": [
+      { "kind": "strike", "material": "wood", "size": 0.7 },
+      { "kind": "strike", "material": "wood", "size": 0.7, "delay": 0.17, "gain": 0.8 } ] },
+    "whoosh": { "variants": 6, "level": -20, "blocks": [
+      { "kind": "flow", "length": 0.35, "low": 400, "high": 2400, "sway": 0.8, "sway-rate": 2, "attack": 0.12, "decay": 0.2 } ] },
+    "wind-loop": { "loop": 6, "level": -22, "blocks": [
+      { "kind": "flow", "length": 6, "low": 180, "high": 900, "sway": 0.8, "sway-rate": 0.17 },
+      { "kind": "flow", "length": 6, "low": 60, "high": 200, "sway": 0.4, "gain": 0.8 } ] },
+    "rain-loop": { "loop": 4, "level": -24, "blocks": [
+      { "kind": "flow", "length": 4, "low": 2500, "high": 9000, "sway": 0.1, "gain": 0.5 },
+      { "kind": "scatter", "material": "dirt", "count": 160, "over": 4, "size": 0.1, "spread": 0.6 } ] },
+    "coin-pickup": { "level": -18, "variants": 6, "blocks": [
+      { "kind": "tone", "wave": "square", "pitch": 988, "decay": 0.08, "attack": 0.002, "cutoff": 5000 },
+      { "kind": "tone", "wave": "square", "pitch": 1319, "decay": 0.3, "attack": 0.002, "cutoff": 5000, "delay": 0.08 } ] },
+    "laser": { "level": -18, "variants": 6, "blocks": [
+      { "kind": "tone", "wave": "saw", "pitch": 1400, "slide": -1100, "decay": 0.25, "attack": 0.002 } ] },
+    "alarm": { "level": -18, "variants": 6, "blocks": [
+      { "kind": "tone", "wave": "triangle", "pitch": 660, "vibrato": 0.0455, "vibrato-rate": 8, "attack": 0.02, "hold": 0.15, "decay": 0.05, "repeat": 3, "gap": 0.1 } ] },
+    "hurt-blip": { "level": -18, "variants": 6, "blocks": [
+      { "kind": "tone", "wave": "sine", "pitch": 520, "slide": -300, "decay": 0.18, "vary": 0.5 },
+      { "kind": "tone", "wave": "noise", "decay": 0.06, "cutoff": 2500, "gain": 0.4 } ] }
+  },
+  "tunes": {
+    "deep-hall": { "tempo": 84, "bars": 8, "chords": "i VI iv v", "layers": [
+      { "id": "pad", "from": "calm", "instrument": "pad", "octave": 3 },
+      { "id": "lute", "from": "explore", "instrument": "pluck", "pattern": "x.xx.x.x", "notes": "scale", "octave": 4, "pan": -0.3 },
+      { "id": "drums", "from": "fight", "instrument": "drum", "pattern": "x..xx..x" } ] },
+    "last-stand": { "tempo": 132, "bars": 8, "chords": "i i VI VII", "level": -16, "layers": [
+      { "id": "pad", "from": "calm", "instrument": "pad", "octave": 3, "gain": 0.6 },
+      { "id": "bass", "from": "calm", "instrument": "bass", "pattern": "x.xxx.xx", "notes": "root", "octave": 2 },
+      { "id": "lead", "from": "fight", "instrument": "lead", "pattern": "X..x..x.", "notes": "scale", "octave": 4, "pan": 0.2 },
+      { "id": "drums", "from": "fight", "instrument": "drum", "pattern": "X..xX..." },
+      { "id": "shaker", "from": "fight", "instrument": "shaker", "pattern": "xxXxxxXx", "gain": 0.6, "pan": 0.4 } ] }
+  }
+}

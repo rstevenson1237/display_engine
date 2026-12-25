@@ -27,6 +27,12 @@ export const ENGINE_AREAS: Record<string, Area> = {
   // The content compiler's Node and Vite entry points: they read files and watch folders, so the simulation rules
   // do not apply. Nothing in the sim imports them.
   'content/dev/': { layer: 'client', sim: false },
+  // Moved in from artgen (E24): the seeded random numbers, exact maths, grids and line tracing that `maps` and `soundgen` share.
+  'primitives/': { layer: 'core', sim: true },
+  // Sounds and tunes as samples (E24): plain functions with no imports, which the audio workers call.
+  'soundgen/': { layer: 'core', sim: true },
+  // Terrain, dungeon and tile maps (E24): `procgen/gen` builds levels from them, so the same seed must always give the same map.
+  'maps/': { layer: 'simulation', sim: true },
   'physics/': { layer: 'simulation', sim: true },
   'nav/': { layer: 'simulation', sim: true },
   'ai/': { layer: 'simulation', sim: true },
@@ -42,6 +48,8 @@ export const ENGINE_AREAS: Record<string, Area> = {
   'listen/': { layer: 'client', sim: false },
   'ui/': { layer: 'client', sim: false },
   'artgen/': { layer: 'client', sim: false },
+  // The sprite player and its adapters (E24).
+  'sprites/': { layer: 'client', sim: false },
   'debug/': { layer: 'client', sim: false },
   // Effects (E16): the records, component, action and event the sim names are game data; drawing them is client work.
   'effects/sim/': { layer: 'simulation', sim: true },
@@ -127,3 +135,16 @@ export const BANNED_METHODS: Record<string, string> = {
 
 /** Files that implement the same maths, and so may use the functions they replace for exact cases. */
 export const SAME_MATHS_FILES = new Set(['packages/engine/src/core/same-maths.ts']);
+
+/**
+ * Files moved in from artgen (E24) that break a simulation rule on purpose, the names each may use, and why that is safe. Rewriting them
+ * would change what they draw, and no generated level comes from them.
+ */
+export const SIM_EXCEPTIONS: Record<string, { names: readonly string[]; why: string }> = {
+  'packages/engine/src/primitives/noise.ts': { names: ['hypot'], why: 'cell noise for textures, which no map generator calls' },
+  'packages/engine/src/maps/dungeon/render.ts': { names: ['sin', 'cos', 'atan2', 'hypot'], why: 'draws a map to SVG' },
+  'packages/engine/src/maps/dungeon/edit.ts': { names: ['random'], why: 'an editing command asked for a new seed without naming one' },
+  'packages/engine/src/maps/dungeon/nested.ts': { names: ['Date'], why: 'the report says how long each step took' },
+  'packages/engine/src/maps/settlement/layout.ts': { names: ['sin', 'cos', 'atan2', 'hypot'], why: 'settlement maps are not generated here, only shown as tiles' },
+  'packages/engine/src/maps/settlement/fixtures.ts': { names: ['sin', 'cos'], why: 'draws furniture to SVG' },
+};

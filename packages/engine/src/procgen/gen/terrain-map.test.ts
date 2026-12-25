@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Vector3 } from 'three';
-import { parseMap, generateMap } from 'artgen-mapgen/map/index.js';
+import { parseMap, generateMap } from '../../maps/terrain/index.ts';
 import { createSim, Transform, type Plugin } from '../../core/index.ts';
 import { findByName, Generated, LevelAnchors, loadLevel, memoryFiles } from '../../content/index.ts';
 import { compileOrThrow } from '../../content/fixtures.ts';

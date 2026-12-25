@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20 and E24 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -269,14 +269,23 @@ and plays it. A new or changed doc comment on an export changes `docs/reference/
 Packing fails if npm leaves out a staged file or a shipped document links to a path that does not exist, and turns paths to
 files that are not shipped (`docs/design/…`) into GitHub addresses at the release's tag.
 
-artgen updates (docs/artgen-updates.md): nothing picks up a new artgen release. The libraries are pinned by URL in
-`packages/engine/package.json`; the scaffold's `--artgen` install is pinned by `ARTGEN_DIST` (create-game `cli.ts`) and
-the starter skill. Move all of them, `MAPGEN_VERSION`, NOTICES.md and the artgen findings together, then release a new engine version
-whose CHANGELOG names the artgen version, so games can move their tools and libraries in one step. `soundgen`'s URL, which the
-audio module calls, moves with the others. When artgen's `GENERATION` changes, every committed recipe bundle needs a new export: the
+artgen updates (docs/artgen-updates.md): nothing picks up a new artgen release. `artgen-generate`, the one artgen library left, is
+pinned by URL in `packages/engine/package.json`; the scaffold's `--artgen` install is pinned by `ARTGEN_DIST` (create-game `cli.ts`) and
+the starter skill. Move all of them, NOTICES.md and the artgen findings together, then release a new engine version
+whose CHANGELOG names the artgen version, so games can move their tools and the engine in one step. When artgen's `GENERATION` changes, every committed recipe bundle needs a new export: the
 sandbox's, the depths' and the test fixtures' (each folder's README says how). The engine is on artgen 0.17.0;
 docs/findings/artgen-v0.17.0.md says what that release holds. Its generated maps are the same in every browser, and its kit
 pieces fill their cell exactly, so the kit view draws them unscaled.
+
+## Maps, the sound generator and the sprite player
+
+From E24 (docs/design/E24-maps-and-sound.md). `maps` (terrain, dungeon, tiles), `soundgen` and `sprites` were artgen's libraries and are
+now engine code; change them here. The same seed or record must give the same result to the bit: `maps/digests.json`, `soundgen/keys.json`
+and `soundgen/bench/hashes.json` hold them to it in Node, and `npm run accept:maps` in Chromium. Never write those files again to make a
+test pass. A change meant to alter maps raises `MAPGEN_VERSION`; one meant to alter samples raises `GENERATION`; section 5 has the
+steps. `maps` keeps its own random numbers and exact maths in `primitives`: do not swap in `core`'s. A file there that needs a banned name is
+listed in `SIM_EXCEPTIONS` (`tools/boundaries/config.ts`) with its reason. Settlement maps are made in image_tools; `settlementTiles`
+must not be called in simulation code.
 
 ## Add a browser check
 

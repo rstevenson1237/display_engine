@@ -1,4 +1,6 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { SIM_EXCEPTIONS } from './config.ts';
 import { lintFile, placeOf, type Violation } from './lint.ts';
 
 const lint = (path: string, text: string): Violation[] => lintFile({ path, text });
@@ -111,6 +113,15 @@ describe('simulation rules', () => {
       .toEqual([]);
     expect(rules('packages/engine/src/core/same-maths.ts', 'export const r = () => Math.random();')).toEqual(['sim-global']);
     expect(rules('packages/engine/src/render/x.ts', 'export const s = (x: number) => Math.sin(x) ** 2;')).toEqual([]);
+  });
+
+  it('lets a file listed in SIM_EXCEPTIONS use the names listed for it, and no others', () => {
+    const drawing = 'packages/engine/src/maps/dungeon/render.ts';
+    expect(rules(drawing, 'export const a = (x: number) => Math.sin(x) + Math.hypot(x, 1);')).toEqual([]);
+    expect(rules(drawing, 'export const a = (x: number) => Math.exp(x);')).toEqual(['sim-maths']);
+    expect(rules(drawing, 'export const a = () => Date.now() + Math.random();')).toEqual(['sim-global', 'sim-global']);
+    expect(rules('packages/engine/src/maps/dungeon/generate.ts', 'export const a = (x: number) => Math.sin(x);')).toEqual(['sim-maths']);
+    for (const file of Object.keys(SIM_EXCEPTIONS)) expect(existsSync(new URL(`../../${file}`, import.meta.url)), file).toBe(true);
   });
 
   it('bans browser objects', () => {

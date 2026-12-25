@@ -1,0 +1,31 @@
+// Dungeon maps: rooms, corridors and doors from a seed, a graph or a design, the map file's format, its checks and edits, symbols, and
+// drawing to SVG.
+export * from './spec.ts';
+export { layoutDungeon, roomOutline, inPolygon, contentBox, fitDungeon, roomCrop, type PartitionStyle, type DungeonLayout, type RoomGeom, type CorridorGeom, type DoorGeom, type EndGeom, type ConnectionGeom } from './layout.ts';
+export { generateDungeon, singleRoom } from './generate.ts';
+export { SYMBOLS, SYMBOL_KINDS, symbolSvg, symbolScale, CURVED_ARROW_SWEEP } from './symbols.ts';
+export { wavyEdges, wallSide, EDGING } from './edging.ts';
+export { renderDungeonSvg, paletteOf, type DungeonPalette, dungeonFurniture, dungeonRenderSize, linked, wrapText, dungeonLayersFor, dungeonLabelLayout, LEGEND_NAMES, DUNGEON_LAYERS, type DungeonLayer, type RenderDungeonOptions, type UnplacedLabel } from './render.ts';
+export { dungeonFacts, RULES as FACTS_RULES, type DungeonFacts, type Boxed, type RoomFacts, type CorridorFacts, type ExitFacts, type OverlapFacts, type DoorFacts, type AdjacentFacts, type FloorFacts } from './facts.ts';
+export { layoutWalls, wallFacts, convexHull, offsetRing, WALL_DEFAULTS, type WallGeom, type WallFacts, type TowerGeom, type GateGeom } from './walls.ts';
+export { turnedGrids, type TurnedGridGeom } from './grids.ts';
+export { layoutHulls, hullSeams, shipRing, HULL_DEFAULTS, type HullGeom } from './hulls.ts';
+export { underlaySvg, underlayWindow } from './underlay.ts';
+export { syncDungeon, MARK_DISTANCE } from './sync.ts';
+export { lintDungeon, badgeBox, CHECK_IDS, type CheckId, type Finding, type Severity } from './lint.ts';
+export { floorGrid, ownersAt, ownerName, doorStand, corridorBoundaries, corridorPieces, inBand, inCorridor, adjacency, gridRows, type Owner, type FloorGrid, type DoorStand, type Boundary } from './floor.ts';
+export * as geom from './geom.ts';
+export { FURNITURE_PLACES, FURNITURE_SIDES, coversContent, placeFurniture, type FurniturePlace, type FurnitureSide, type FurnitureItem, type FurnitureLayout } from './furniture.ts';
+export { layoutExits, EXIT_FADE, type ExitGeom } from './exits.ts';
+export { splitBlock, applyBlock, removeBlock, blockOutline, blockRoomNear, clipToRect, hexPoints } from './blocks.ts';
+export { DUNGEON_OPS, editDungeon, linkEnds, cornerPoint, corridorEnd, doorPair, gridMode, type DungeonOp } from './edit.ts';
+export { roomLabelLayout, numberSize, nameSize, LABEL_SIDES, type RoomLabel, type LabelSide } from './roomlabels.ts';
+export { withMarks, fileMarks, markScale, EXIT_INSET, type Marks, type MarkScale } from './marks.ts';
+export { rockOf } from './render.ts';
+export { layoutGraph, validateGraph, GRAPH_SHAPES, ROOM_DRAW_KEYS, WAY_DRAW_KEYS, type Graph, type GraphRoom, type GraphWay, type GraphReport, type GraphSymbol, type RoomDraw, type WayDraw } from './graph.ts';
+export { Router, Footprint, plan as planRoutes, detours as routeDetours, LATTICE, type Route as RoutedWay } from './router.ts';
+export { layoutCandidates, nestedCandidates, scoreLayout, contactSheetSvg, SCORE_WEIGHTS, SCORE_COSTS, type Candidate, type Candidates } from './candidates.ts';
+export { expandDesign, validateLayout, bearingOf, extractLayout, type ExtractOptions, type DesignBlock, type Design, type DesignUse, type DesignBind, type DesignJoin, type ExpandReport, type Layout, type LayoutPart, type LayoutTie, type LayoutSocket, type LayoutConstraint, type LayoutParam, type LayoutSize, type LayoutPick, type Bearing } from './design.ts';
+export { LAYOUTS } from './layouts.ts';
+export { measureGrid, floorCells, cellRects, traceImage, type RGBAImage, type GridFit, type TraceOptions, type TraceReport, type Walls } from './trace.ts';
+export { layoutNested, type NestedReport, type NestedStep } from './nested.ts';

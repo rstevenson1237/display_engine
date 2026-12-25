@@ -2,7 +2,7 @@
 // approved, and notes. The listening page, `content:check` and `audio review` share these functions. They read no file
 // and no page, so the same answer has the same effect wherever it is given.
 
-import { type Check, type SoundSpec, type StyleSpec, type TuneSpec } from 'soundgen';
+import { type Check, type SoundSpec, type StyleSpec, type TuneSpec } from '../soundgen/index.ts';
 import { canonicalJson, loadData, type DataOf, type Kind, type SaveValue, type Schema } from '../core/index.ts';
 import { type CompiledContent } from '../content/index.ts';
 import { DEFAULT_STYLE, SoundKind, soundSpec, SoundStyleKind, TuneKind, tuneSpec } from './generated.ts';

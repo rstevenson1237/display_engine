@@ -5,8 +5,8 @@ import {
   type SkinnedMesh,
 } from 'three';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { billboardAngle, riggedModel, type RiggedModel } from 'artgen-runtime/three';
-import { type ArtSprite as RuntimeSprite } from 'artgen-runtime';
+import { billboardAngle, riggedModel, type RiggedModel } from '../sprites/adapters/three.ts';
+import { type ArtSprite as RuntimeSprite } from '../sprites/index.ts';
 import { placeholderMesh, type AssetStore, type Handle } from '../assets/index.ts';
 import { loadData, type Entity } from '../core/index.ts';
 import { type Partial } from '../content/index.ts';

@@ -2,7 +2,7 @@
 // as the audio plugin plays cues. Particles draw through `ParticleField`; sprite effects through artgen's effect player.
 
 import { Object3D, Quaternion, Vector3, type DataTexture } from 'three';
-import { type ArtSprite as RuntimeSprite, type EffectPlayer, type Pack } from 'artgen-runtime';
+import { type ArtSprite as RuntimeSprite, type EffectPlayer, type Pack } from '../sprites/index.ts';
 import { Transform, type Entity, type EventType, type World } from '../core/index.ts';
 import { type Handle } from '../assets/index.ts';
 import { type ClientPart, type ClientPlugin, type Engine } from '../render/index.ts';

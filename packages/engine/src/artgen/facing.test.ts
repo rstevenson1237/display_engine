@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Object3D, OrthographicCamera, PerspectiveCamera, Vector3 } from 'three';
-import { billboardAngle } from 'artgen-runtime/three';
+import { billboardAngle } from '../sprites/adapters/three.ts';
 import { facingAngle } from './views.ts';
 
 const at = (x: number, z: number): Object3D => { const o = new Object3D(); o.position.set(x, 0, z); return o; };

@@ -4,7 +4,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { FIELDS, renderSound } from 'soundgen';
+import { FIELDS, renderSound } from '../soundgen/index.ts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { compileOrThrow } from '../content/fixtures.ts';
 import { contentCommand, reviewCommand } from '../content/dev/commands.ts';

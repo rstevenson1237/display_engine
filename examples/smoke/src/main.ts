@@ -7,8 +7,8 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { loadPack } from 'artgen-runtime';
-import { billboardAngle, riggedModel, threeAdapter, threeLitAdapter, tileTexture } from 'artgen-runtime/three';
+import { loadPack } from 'display-engine/sprites';
+import { billboardAngle, riggedModel, threeAdapter, threeLitAdapter, tileTexture } from 'display-engine/sprites/three';
 import { ENGINE_VERSION } from 'display-engine/core';
 import { Assets, Models, Packs } from './art.ts';
 

@@ -10,7 +10,7 @@
 import ts from 'typescript';
 import path from 'node:path';
 import {
-  BANNED_GLOBALS, BANNED_MATH, BANNED_METHODS, ENGINE_AREAS, KITS, LAYERS, SAME_MATHS_FILES, THREE_MATHS, type Area, type Layer,
+  BANNED_GLOBALS, BANNED_MATH, BANNED_METHODS, ENGINE_AREAS, KITS, LAYERS, SAME_MATHS_FILES, SIM_EXCEPTIONS, THREE_MATHS, type Area, type Layer,
 } from './config.ts';
 
 export interface SourceFile {
@@ -103,6 +103,7 @@ export function lintFile(file: SourceFile): Violation[] {
 
   const simRules = place.sim && !isTestFile(file.path);
   const sameMathsFile = SAME_MATHS_FILES.has(file.path);
+  const excepted = new Set(SIM_EXCEPTIONS[file.path]?.names);
 
   // Imports and re-exports.
   const checkSpecifier = (node: ts.Node, specifier: string, clause?: ts.ImportClause): void => {
@@ -159,7 +160,7 @@ export function lintFile(file: SourceFile): Violation[] {
     }
 
     if (simRules) {
-      if (ts.isIdentifier(node) && isFreeReference(node) && !declared.has(node.text)) {
+      if (ts.isIdentifier(node) && isFreeReference(node) && !declared.has(node.text) && !excepted.has(node.text)) {
         const why = BANNED_GLOBALS[node.text];
         if (why !== undefined && Object.hasOwn(BANNED_GLOBALS, node.text)) {
           report(node, 'sim-global', `simulation code may not use ${node.text}: ${why}`);
@@ -167,7 +168,7 @@ export function lintFile(file: SourceFile): Violation[] {
       }
       if (ts.isPropertyAccessExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'Math'
         && !declared.has('Math') && Object.hasOwn(BANNED_MATH, node.name.text)
-        && !(sameMathsFile && node.name.text !== 'random')) {
+        && !(sameMathsFile && node.name.text !== 'random') && !excepted.has(node.name.text)) {
         report(node, node.name.text === 'random' ? 'sim-global' : 'sim-maths',
           `simulation code may not use Math.${node.name.text}: ${BANNED_MATH[node.name.text]}`);
       }
