@@ -42,7 +42,9 @@ export function roundMathsDifferently<T>(play: () => T): T {
   const kept = new Map<string, (...a: number[]) => number>(names.map((n) => [n, maths[n]!]));
   const random = Math.random, now = Date.now;
   try {
-    for (const n of names) maths[n] = (...a) => kept.get(n)!(...a) * (1 + 1e-12);
+    // The standard fixes atan2 where an argument is 0 or infinite, so every browser agrees there and `sameAtan2` uses it.
+    const fixed = (n: string, a: number[]): boolean => n === 'atan2' && a.some((x) => x === 0 || !Number.isFinite(x));
+    for (const n of names) maths[n] = (...a) => kept.get(n)!(...a) * (fixed(n, a) ? 1 : 1 + 1e-12);
     Math.random = () => 0.5;
     Date.now = () => 0;
     return play();
