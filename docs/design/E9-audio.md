@@ -207,3 +207,9 @@ In the browser (`tests/accept/audio.spec.ts`, sandbox with `?loop=manual&ui=1&le
   the sandbox has none to check them with, so only the generated-cue path is checked in the browser.
 - More than one `sound-on` per entity, and an `interface` volume setting in the sandbox (the bus exists).
 - Captions that show the direction of a spatial sound.
+
+## 11. Buses that always run, 2026-12-25
+
+Chromium stops working on a bus that nothing plays into. A volume change still on its ramp was then lost: muting effects just as the
+last one ended left the next one at full volume, in a third of tries timed to that moment. A silent source now plays into every bus.
+`accept:audio` mutes around the end of a sound sixteen times. This was also why its volume check sometimes failed.

@@ -161,6 +161,40 @@ test('the effects volume setting changes the output on its bus (volume)', async 
   expect(half / full).toBeLessThan(0.7);
 });
 
+test('muting just as the last sound ends still mutes the next one (mute)', async ({ page, example }) => {
+  await open(page, example.url);
+  await setting(page, 'volume-music', 0);
+  await enterRoom(page);
+  await audioTime(page, 1);
+  // The landing thud lasts 0.16 s. Muting it at moments around its end, the next chime must stay silent every time.
+  const heard = await page.evaluate(async () => {
+    const hook = (globalThis as unknown as { __engineTest: Hook }).__engineTest;
+    const ctx = (globalThis as unknown as { __audioContext: AudioContext }).__audioContext;
+    const until = async (time: number) => { while (ctx.currentTime < time) await new Promise((r) => setTimeout(r, 1)); };
+    const peaks: number[] = [];
+    for (let i = 0; i < 16; i++) {
+      hook.setting('volume-effects', 1);
+      await until(ctx.currentTime + 0.05);
+      const start = ctx.currentTime;
+      hook.play('land');
+      await until(start + 0.136 + (i % 8) * 0.004);
+      hook.setting('volume-effects', 0);
+      await until(start + 0.4);
+      hook.play('chime');
+      let peak = 0;
+      const end = ctx.currentTime + 0.15;
+      while (ctx.currentTime < end) {
+        peak = Math.max(peak, hook.meter('effects'));
+        await new Promise((r) => setTimeout(r, 5));
+      }
+      peaks.push(peak);
+      await until(ctx.currentTime + 0.7);
+    }
+    return peaks;
+  });
+  expect(heard.filter((peak) => peak > 0.0005)).toEqual([]);
+});
+
 test('captions follow the language, and stay hidden with captions turned off (captions)', async ({ page, example }) => {
   await open(page, example.url);
   await setting(page, 'language', 'fr');

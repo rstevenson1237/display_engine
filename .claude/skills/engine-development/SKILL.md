@@ -7,6 +7,9 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
+Phases E0 to E20 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+and a design note first.
+
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
    start at the build step. Phases with an Opus design step get `docs/design/E<n>-<name>.md` first.
 2. Build one sub-step at a time. Commit each time the checks pass.
@@ -18,7 +21,7 @@ description: How to build a phase of display-engine, add a module, example game 
 |---|---|
 | Types | `npm run check` |
 | Unit and simulation tests | `npm test` |
-| Content (from E2) | `npm run content:check` |
+| Content | `npm run content:check` |
 | Boundaries | `npm run lint:boundaries` |
 | Browser acceptance | `npm run accept:<name>`, or `npm run accept` for all |
 | Repeatability | part of `npm test`: same seed and commands give the same state hash |
@@ -115,7 +118,8 @@ replaces a starter cue by id, which is how it adds a `caption` text. The sim ask
 `sound-on "<event>" cue=` component, or the `play-sound`, `play-music` and `stop-music` rule actions. Volume settings
 are `effect="volume" bus=` (master, music, effects, interface); captions follow `effect="captions"`. Checks read
 `audio.level(bus)` (a meter) and `audio.stats()`; `tests/accept/audio.spec.ts` shows both, and how to remove
-`AudioContext` to check a page with no device.
+`AudioContext` to check a page with no device. A silent source plays into every bus all the time, because a browser stops working
+on a bus that nothing plays into, and a volume change made then was lost: a new bus needs it too.
 
 From E18 (docs/design/E18-sound-playback.md). `engine.loadLevel` waits while workers render every cue and echo the level's
 content names; the walk in `audio/names.ts` follows `t.ref` fields, so give a new field that holds a cue
@@ -258,7 +262,8 @@ with `packages/engine/tsconfig.build.json`) and `create-display-game-<v>.tgz`; a
 `.github/workflows/release.yml`, which needs a `## <version>` section in CHANGELOG.md. The engine version lives in
 `packages/engine/package.json`, `packages/create-game/package.json` and `core/version.ts` (a test keeps them equal).
 Content and art commands are `contentCommand`/`artCommand` in `content/dev/commands.ts`, shared by the repo scripts and
-the `display-engine` bin. The starter game is `packages/create-game/template/` (top-level `_x` becomes `.x`;
+the `display-engine` bin. To publish: with the version raised and its CHANGELOG section merged, and Robert's yes, run `release.yml` on
+`main` with `publish` on. The starter game is `packages/create-game/template/` (top-level `_x` becomes `.x`;
 placeholders `{{name}}`, `{{title}}`, `{{engine}}`, `{{version}}`); `npm run accept:scaffold` packs, scaffolds from npm
 and plays it. A new or changed doc comment on an export changes `docs/reference/`: run `npm run reference:build`.
 Packing fails if npm leaves out a staged file or a shipped document links to a path that does not exist, and turns paths to
@@ -285,6 +290,12 @@ pieces fill their cell exactly, so the kit view draws them unscaled.
    animation loop, fixed animation steps. Create or update the picture with
    `npx playwright test --trace off --update-snapshots=all tests/accept/<name>.spec.ts`, then look at it before committing.
    Pictures live in `tests/accept/__screenshots__/`.
+5. Run it in one process with the specs before it in the alphabet, as CI does, before trusting a pass. Three faults only showed there:
+   - Vite's `build()` sets `NODE_ENV=production` for the whole process, and a later `npm install` then leaves out development packages.
+     Put the old value back.
+   - Close a Vite server with its own `close()`. `httpServer.close()` waits for every connection a browser keeps open.
+   - Sound runs on the audio clock, not on real time. Wait with `audioTime` in `audio.spec.ts`, not `waitForTimeout`.
+6. A check that fails now and then has a cause. Find it before running it again: the volume check's was a bug in the engine.
 
 Drawing in this environment and in CI is WebGL 2 in software (SwiftShader). The launch flags are in
 `tools/harness/browser.ts`. Real graphics speed is measured only by the benchmark page (`examples/bench`, `npm run session -- bench`) on real
@@ -292,9 +303,8 @@ hardware; results go in `docs/metrics/`.
 
 ## The session tool
 
-`npm run session -- help`. Today: `examples`, `screenshot <example>` (saves `.session/<example>.png` and prints the hook's
-`info` as JSON), `content`, `replay <bundle.json>` (E15), `bench` (E16) and `checks`. Later phases add commands to
-`tools/session/args.ts` and `cli.ts`.
+`npm run session -- help`. Its commands are `examples`, `screenshot <example>` (saves `.session/<example>.png` and prints the hook's
+`info` as JSON), `content`, `replay <bundle.json>`, `bench` and `checks`. Add a command in `tools/session/args.ts` and `cli.ts`.
 
 ## Mistakes to avoid
 

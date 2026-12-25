@@ -87,6 +87,12 @@ has a `sim` entry for `src/sim/` and a view entry for the page, and a content la
 matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.config.ts`, the plugin list in
 `src/main.ts`, and the player prefab. The kit's reference page lists every component and function.
 
+## Paths on your own grid
+
+A level's agents find their way with `nav-grid` or `nav-mesh` (the `nav` reference page). A game that keeps its own grid, such as a
+tile or hex game, can import `NavGrid`, `FlowField` and `FlowCache` alone from `display-engine/nav/grid`. A cell's cost may be a
+fraction, and an open cell costs at least 1.
+
 ## Art
 
 Without art, things are greybox shapes and the player is a capsule. For art, install artgen (once, from the repo root):

@@ -10,7 +10,7 @@ A game made with `create-display-game` has the command `npm run feedback -- "<sh
 match the engine's issue form, and prints a link like:
 
 ```text
-https://github.com/rstevenson1237/display_engine/issues/new?template=game-feedback.yml&title=…&version=0.1.0&game=…
+https://github.com/rstevenson1237/display_engine/issues/new?template=game-feedback.yml&title=…&version=<version>&game=…
 ```
 
 The game's session fills in the report (what happened, what was expected, how to see it, where the cause is, the

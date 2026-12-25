@@ -1,8 +1,10 @@
 # Display Engine: design and build plan
 
-- **Purpose:** Build a reusable three.js game engine phase by phase from this approved design.
-- **For:** The Claude Opus and Sonnet sessions that will build each phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15. Status: approved on 2026-11-15. No engine code exists yet.
+- **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
+- **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: every phase, E0 to E20, is built.
+- **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
+  differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
 
 ## Contents
@@ -40,22 +42,22 @@ Each kit is proved by a small example game.
 - **Drawing runs on the graphics card.** The engine draws through WebGL 2, which is hardware accelerated in every
   current desktop browser.
 
-**The build.** Eighteen phases, E0 to E17, each sized for Opus or Sonnet sessions and each ending on automated checks.
-The engine is useful if you stop early: after E6 you can build a small game by hand, and after E11 a full first-person
-game.
+**The build.** Twenty-one phases, E0 to E20, each sized for Opus or Sonnet sessions and each ending on automated checks. The first
+eighteen were in the approved plan. E18 to E20, for sound, were added on 2026-12-22.
 
 **Status.** You approved all thirteen decisions in [section 4](#4-decisions) on 2026-11-15. The additions in
-[section 9.1](#91-added-to-the-plan) stay in the plan unless you remove them. The next step is phase E0.
+[section 9.1](#91-added-to-the-plan) were built with it. All phases were finished by 2026-12-23. The [changelog](../CHANGELOG.md) lists the
+releases. The next feature asked for is a page for reviewing pictures
+([issue 44](https://github.com/rstevenson1237/display_engine/issues/44)), which has no design yet.
 
 **Qualifications you should know.**
 
-- The session estimates in section 10 are planning guesses. Nothing has been measured yet.
+- The session estimates in section 10 were planning guesses, made before the build.
 - Graphics speed on real hardware is not checked. The build environment draws in software, although players' browsers
-  will use the graphics card. Phase E16 adds a benchmark page for you to run.
-- Generating artgen assets while the game loads needs changes in `image_tools` (section 7.3). Until then the engine
-  generates them at build time, which works today.
+  will use the graphics card. The [benchmark page](metrics/README.md) is ready for you to run.
+- Generating artgen assets while the game loads needed changes in `image_tools` (section 7.3). They are released, and the engine
+  does it.
 - Version 1 leaves out multiplayer, phones and tablets, virtual reality, and a visual level editor.
-- artgen can rig only humanoid models today. Vehicles and animals in 3D need static meshes, or work in artgen first.
 
 ## 2. The target
 
@@ -173,9 +175,9 @@ A layer may import only from the layers above it in this table. A script checks 
 
 | Layer | Modules | Responsibility | Needs a browser |
 |---|---|---|---|
-| Core | `core`, `content` | Entities, components, systems, the fixed-tick loop, events, player commands, seeded random numbers, save and restore, and content: prefabs, levels and tables read from compiled KDL | No |
-| Simulation | `physics`, `nav`, `ai`, `procgen` (generators) | Bodies and collisions, pathfinding, steering, behaviour, and making levels and terrain from seeds | No |
-| Client | `render`, `assets`, `input`, `audio`, `ui`, `artgen`, `procgen` (workers and cache), `debug` | Drawing, loading, devices, sound, the 2D layer, the artgen bridge, asset generation, developer tools | Yes |
+| Core | `core`, `content`, `scene` (the data that drawing reads) | Entities, components, systems, the fixed-tick loop, events, player commands, seeded random numbers, save and restore, and content: prefabs, levels and tables read from compiled KDL | No |
+| Simulation | `physics`, `nav`, `ai`, `procgen` (generators), and the `sim` halves of `audio` and `effects` | Bodies and collisions, pathfinding, steering, behaviour, and making levels and terrain from seeds | No |
+| Client | `render`, `assets`, `input`, `audio`, `ui`, `artgen`, `procgen` (workers and cache), `effects`, `save`, `listen`, `debug` | Drawing, loading, devices, sound, the 2D layer, the artgen bridge, asset generation, developer tools | Yes |
 | Kits | `kit-common`, `kit-fps`, `kit-tps`, `kit-rts` | Genre rules and controls. Each kit has a simulation half and a view half | View half only |
 | Games | `examples/*`, your games | Systems in TypeScript and content in KDL for one game | Yes |
 
@@ -349,7 +351,8 @@ without a browser.
 
 ### 7.3. What artgen needs to gain
 
-These are work packages for `image_tools`. The engine does not wait for any of them.
+These are work packages for `image_tools`. All six were released on 2026-12-09, in `artgen-v0.15.0`:
+[the audit](findings/artgen-v0.15.0.md) says what each delivered. The table is the plan as it was asked for.
 
 | Package | What artgen gains | What it unlocks in the engine | Until then |
 |---|---|---|---|
@@ -360,9 +363,6 @@ These are work packages for `image_tools`. The engine does not wait for any of t
 | A5. Game data in the output | A collision shape, stride length per walk cycle, the contact time of an attack, and levels of detail for static meshes | Better colliders, walk speed and hit timing with no hand tuning | Bounds, hand-tuned speeds, a fraction of clip length |
 | A6. Speed | Fewer triangles on flat faces, faster character meshing, results as transferable arrays | Shorter first loads | Caching, and build-time generation for heavy assets |
 
-A1 and A2 matter most. `artgen-core` is already written with no Node or browser-page imports, so A1 is mainly
-packaging and a stable interface.
-
 **A condition on A3.** artgen's strength is that a person approves each asset. Variants made while the game loads are
 never seen by a reviewer. A3 keeps that promise by approving a range and checking samples from it. Without A3, the
 engine uses load-time variants only for parameters a recipe marks as safe.
@@ -371,6 +371,9 @@ engine uses load-time variants only for parameters a recipe marks as safe.
 music in one release. Its packages are S1 (the library and sound effects), S2 (music) and S3 (checks and export).
 [The soundgen handoff](handoff/image_tools-soundgen-S1-S3.md) is the whole design. The engine's half is phases E18 to E20.
 S1 to S3 were released on 2026-12-23 as `soundgen` 0.1.0, in `artgen-v0.16.0`: [the audit](findings/artgen-v0.16.0.md).
+
+**The engine now uses** artgen 0.17.0, whose generated maps are the same in every browser and whose kit pieces meet exactly:
+[the audit](findings/artgen-v0.17.0.md). [Moving to a new artgen release](artgen-updates.md) has the steps.
 
 ## 8. What runs on the graphics card
 
@@ -445,6 +448,9 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
+**All of these are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+feature becomes the next phase, E21.
+
 Sizes follow the artgen plans: S is about one session, M is two or three, L is four or more. "Windows" are five-hour
 usage windows, as in the artgen tooling plan, and are guesses. Every phase ends with all checks green (section 11.2).
 The tick budget is 4 ms of simulation work per tick, measured in Node, unless a phase says otherwise.
@@ -473,10 +479,8 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E19 | Generated sound and music | M | Opus designs, Sonnet builds | 3–5 |
 | E20 | Listening page | S–M | Sonnet | 2–4 |
 
-The total for E0 to E17 is roughly 65 to 115 windows. E18 to E20 were added on 2026-12-22: E18 needs nothing new, and
-E19 and E20 need the `soundgen` release (section 7.3). Order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
-After E11, phases E12 to E17 can be reordered to suit the first real game. For example, pull E17 forward to start a
-game repo early.
+The total for E0 to E17 is roughly 65 to 115 windows. E18 to E20 were added on 2026-12-22: E18 needed nothing new, and
+E19 and E20 needed the `soundgen` release (section 7.3). Planned order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
 
 **Design notes already written.** [The data contract](design/E1-E2-data-contract.md) is the design for E1 and E2, so
 those phases start at the build step. [The E3 design](design/E3-render-and-art.md) specifies the render, assets and artgen modules. [The E4 design](design/E4-input-and-cameras.md) specifies the input module and the camera rigs. [The E5 design](design/E5-physics-and-character.md) specifies the physics module and the character body. [The E6 design](design/E6-greybox-slices.md) specifies the three greybox slices, and [the E6 findings](findings/E6.md) say what they showed. [The E7 design](design/E7-generation.md) specifies generation at load time. [The artgen generation design](design/A1-A3-artgen-generation.md) specifies
@@ -485,9 +489,8 @@ A6 and what E7, E12 and E14 use from them. [The image_tools handoff](handoff/ima
 artgen designs and the engine-facing contract into one document for the `image_tools` project.
 [The soundgen handoff](handoff/image_tools-soundgen-S1-S3.md) does the same for sound packages S1 to S3.
 
-**Work outside this table.** The artgen packages A1 to A6 are built in `image_tools` and sized there. Art for the
-example games is made with artgen: one art direction for this repo, then a batch of recipes per example. It can start
-any time after E3. Until then the examples use greybox shapes and the billboard-crawler's assets as fixtures.
+**Work outside this table.** The artgen packages A1 to A6 were built in `image_tools` and sized there. The example games still use
+greybox shapes and art copied from the `image_tools` examples. Art of their own has not been made.
 
 ### E0. Scaffold the repo and its guard rails (S)
 
@@ -708,9 +711,9 @@ mistakes instead of re-reading files.
 | Variants at load time skip review | Poor assets reach players | artgen package A3, and safe-parameter marking until then |
 | Many skinned units are slow | The strategy game misses its frame rate | Levels of detail, sprite stand-ins, batching and palette colour in E16, a 1,000-entity gate in E3. Real hardware is measured with the benchmark page |
 | Character movement feels wrong | First- and third-person games feel poor | Opus builds it in E5 with step, slope and speed tests. Feel is tuned by you in the sandbox |
-| artgen rigs only humanoids | Strategy units and animals lack animation | Static meshes with moving parts, or artgen package A4 |
+| artgen rigs only humanoids | Strategy units and animals lack animation | Solved by artgen package A4, released in 0.15.0 |
 | Generated sound or music is not good enough | Games sound cheap | Robert listens before the `soundgen` release. Music files stay supported |
-| Trigonometry differs between browsers | Replays and generated assets differ across browsers | Only matters for multiplayer and shared caches, which are out of scope. Checks run on one browser |
+| Trigonometry differs between browsers | Replays and generated assets differ across browsers | Simulation code uses only exact maths (`same*` in `core`), and so do artgen's map generators from 0.17.0. Checks run on Chromium only |
 | Libraries move on | Builds break | E0 pins exact versions. Updates are their own small tasks |
 
 ## 13. How the plan changed across drafts

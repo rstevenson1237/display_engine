@@ -1,5 +1,7 @@
 # E17. Package the engine for game repos
 
+Status: built 2026-12-17 (sections 8 to 10).
+
 The last engine phase (docs/PLAN.md section 10, E17). Until now the engine was only usable from inside this repo: its
 package points at TypeScript sources, its tools scan `examples/`, and nothing was released. This phase makes it
 something a new game repo installs and builds on.
