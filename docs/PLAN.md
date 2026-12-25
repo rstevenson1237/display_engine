@@ -720,7 +720,8 @@ mistakes instead of re-reading files.
 - Game state changes only in fixed ticks (section 5.2).
 - Game logic is written as systems. There is no second way.
 - Tuning numbers, asset names and player-facing text live in KDL, never in TypeScript.
-- No binary asset is committed without a recipe that regenerates it. Music files are the one exception.
+- No binary asset is committed without a recipe that regenerates it. The exceptions are music files, and the approved copies in
+  `approved-art/`, which the review page writes and the game never loads.
 - A feature moves from a kit into a shared module only when a second kit needs it.
 - Every drawable and every loaded asset is released when its entity or level goes. Tests check for leaks.
 - A missing asset shows a placeholder and a warning. It never stops the game.

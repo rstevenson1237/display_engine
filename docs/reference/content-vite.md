@@ -4,13 +4,13 @@
 
 `import { … } from 'display-engine/content/vite';` Source: `packages/engine/src/content/dev/vite.ts`.
 
-The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In development it watches the content folders, recompiles on a change, and sends the compiled content to the page as the custom event `display-engine:content`, which the page applies between ticks with `reloadContent`. A change to game.kdl reloads the page instead. The listening page (E20) comes with it: listen.ts.
+The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In development it watches the content folders, recompiles on a change, and sends the compiled content to the page as the custom event `display-engine:content`, which the page applies between ticks with `reloadContent`. A change to game.kdl reloads the page instead. The review page (E26) comes with it: review.ts.
 
 ## Functions
 
 | Name | What it is |
 |---|---|
-| `contentPlugin`<br>`contentPlugin(config: ContentConfig): Plugin<any>[]` | Compiles a game's content for Vite, and serves the listening page (docs/design/E20-listening-page.md) at `/listen/` in development. List it in `plugins` in `vite.config.ts`. |
+| `contentPlugin`<br>`contentPlugin(config: ContentConfig): Plugin<any>[]` | Compiles a game's content for Vite, and serves the review page (docs/design/E26-review-page.md) at `/review/` in development. List it in `plugins` in `vite.config.ts`. |
 
 ## Values
 

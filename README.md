@@ -39,7 +39,7 @@ npx playwright install chromium   # once, for the browser checks
 | `npm run art:sync` | Writes each example's generated art layer from its art export, then its content |
 | `npm run accept:smoke` | Draws the smoke scene in headless Chromium and compares it to the stored picture |
 | `npm run accept` | Every browser check |
-| `npm run audio:review -- <file>` | Saves the answers copied from an example's listening page, such as `/display_engine/arena/listen/` |
+| `npm run review -- <file>` | Saves the answers copied from an example's review page, such as `/display_engine/arena/review/` |
 | `npm run release:pack` | Builds the engine and scaffold release files into `.release/` |
 | `npm run reference:build` | Writes the reference pages in `docs/reference/` |
 | `npm run pages:build` | Builds every example under `/display_engine/<example>/` with a landing page, into `_site/` |

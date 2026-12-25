@@ -18,7 +18,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | `npm run content:check` | Checks every KDL file and that the generated files are current |
 | `npm run content:build` | Writes the generated content files |
 | `npm run art:sync` | Runs artgen's export (when installed) and writes the generated art layer |
-| `npm run audio:review -- <file>` | Saves the answers copied from a published listening page (`npm run dev` has the page at `/listen/`) |
+| `npm run review -- <file>` | Saves the answers copied from a published review page (`npm run dev` has the page at `/review/`) |
 | `npm run feedback -- "<title>"` | Writes a report for the engine and prints the issue link |
 
 Add `?debug=1` to the address for the frame budget and the replay panel.

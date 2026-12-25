@@ -3,7 +3,7 @@
 - **Purpose:** Build phase E26: the listening page grown into one page where a person looks at or listens to every asset of a game, compares
   it with the version last approved, and approves it.
 - **For:** The session that builds E26, the sessions that write the asset contracts (E27), and Robert, who gives the approvals.
-- **Version:** 1, 2026-12-25. Status: designed.
+- **Version:** 1, 2026-12-25. Status: built 2026-12-25 (sections 9 to 11).
 - **Read first:** [the E20 design](E20-listening-page.md), whose answers and rules this phase extends to art. It replaces the E21 design in
   pull request 50 and answers the first half of [issue 44](https://github.com/rstevenson1237/display_engine/issues/44).
 
@@ -100,7 +100,7 @@ works and means the same.
 - **The list:** every asset by type, with its state. A group of pictures, and the sprites, also have a **sheet** that shows all of them at once,
   with one button that approves those that are left.
 - **A model:** as it is now beside the approved one, both turned and played together. Large, at the size the game draws it, and as a silhouette. The light is
-  that of a chosen level's `environment`, or a plain one. A game with a pixel display profile gets its small picture drawn in those pixels.
+  that of a chosen level, or a plain one. A game with a pixel display profile gets its small picture drawn in those pixels.
 - **A sprite or picture:** each view large beside the approved one, at its own size, as a silhouette, and with the pixels that differ marked and counted.
   The background is light, dark, chequered or a level's.
 - **A sound or tune:** as in E20.
@@ -138,5 +138,36 @@ note picture people/maud picture-90de… 2026-12-25 the rope is too thin
 
 - **Screenshots from saved moments of play,** the second half of issue 44 (E22 in pull request 50). It is a command of its own and shares nothing with this
   page but the wish to compare.
-- **Lamps.** A level's light on the page is its `environment`: the sun and the ambient light. Sprites that lamps light are shown as they are painted.
+- **Lamps on sprites.** A sprite that lamps light in the game is shown as it is painted.
 - **Marking a region of a picture.** A note is one line of text.
+
+## 9. What was built
+
+| Part | Where |
+|---|---|
+| Answers, states, both files' text, the check's warnings | `packages/engine/src/review/approvals.ts` |
+| Keys, what changed and what is kept, for art | `review/art.ts` |
+| Briefs and what an asset lacks | `review/brief.ts`, `BriefKind` in `scene/kinds.ts` |
+| The page and its parts | `review/page.ts`, `model-part.ts` with `stage.ts`, `picture-part.ts` with `pixels.ts`, `sound-part.ts` |
+| Reading a game's art, and PNG files | `content/dev/art.ts`, `content/dev/png.ts` |
+| Serving, building, saving, the approved copies | `content/dev/review.ts` |
+| `review`, `pictures` and `definePictures` | `content/dev/node.ts` |
+| `npm run review`, `display-engine review` | `content/dev/commands.ts`, `cli.ts`, `bin.ts` |
+| Examples | The sandbox's painter `src/pictures.ts` and its briefs, and the arena's brief |
+| Node tests | `review/approvals.test.ts` (E20's), `review/art.test.ts`, `content/dev/png.test.ts` |
+| Browser checks (`npm run accept:review`), and one on a scaffolded game | `tests/accept/review.spec.ts`, `scaffold.spec.ts` |
+
+## 10. Where it differs from the design
+
+- **One lamp.** A level that has only lamps showed its models in the dark. The page now adds the level's first lamp, two metres from the model.
+- **Variants before their approval.** artgen refuses to make variants of a recipe that changed until they are approved in artgen. The page makes them all the same,
+  because a reviewer has to see them first. The game still refuses them.
+- **Two approvals for variants.** So a recipe's variants still need artgen's approval as well as the one here. Only artgen can lift that.
+- **`reads` is a property,** written `reads="…"`, as every single value in KDL is here.
+
+## 11. What was not done
+
+- Nobody has approved the examples' art yet, so `content:check` warns about it. That is for Robert, on the page.
+- The nearest level of detail is the one shown. The game draws the farther ones at a distance.
+- A picture's size in the game is its brief's `pixels`. The page does not work it out from the game's camera.
+- Screenshots from saved moments of play, the second half of issue 44, still need a phase.

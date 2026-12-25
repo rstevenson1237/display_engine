@@ -17,9 +17,18 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   `package.json` does not list stops working.
 - Saves, replays, seeds, cached levels and sound approvals stay valid.
 - Copy the new `NOTICES.md`: it adds fflate and drops the three packages.
+- The listening page is now the review page, at `/review/`. Rename the script `"audio:review": "display-engine audio review"` to
+  `"review": "display-engine review"`, and `listen: true` in `content.config.ts` to `review: true`. The old names and links still work, and sound approvals still hold.
+- `content check` now warns about models and sprites that nobody approved. It still passes.
+- `display-engine/listen` is now `display-engine/review`. The functions about approvals moved there from `display-engine/audio`.
+- Commit `art-approvals.json` and `approved-art/` once somebody approves art, and copy the new line about them into the game's `CLAUDE.md`.
 
 ### What is new and changed
 
+- **Review page** (E26, the first half of issue 44): one page to compare and approve models, sprites, sounds, tunes, and pictures that a game paints in code. Art is
+  shown at the size the game draws it, as a silhouette, in a level's light, and beside the version last approved. `pictures` in
+  `content.config.ts` names the module that paints, made with `definePictures`. `display-engine review <file>` saves answers from a published page.
+- **`brief` records** say what an asset must do: what must read at a glance, its height, its size on the screen and its states.
 - **`display-engine/maps`**: terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and
   LDtk files. Settlement maps stay in image_tools, but an existing one can be turned into tiles.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.

@@ -28,7 +28,7 @@ for CI and GitHub Pages.
 | `content*/` | The engine's content layers (`ENGINE_CONTENT`, `AUDIO_CONTENT`, `KIT_*_CONTENT`) |
 | `CHANGELOG.md` | What each release changed |
 
-The `display-engine` command runs from a game's root: `content check|build`, `art check|sync`, `audio review <file>`, `feedback "<title>"`,
+The `display-engine` command runs from a game's root: `content check|build`, `art check|sync`, `review <file>`, `feedback "<title>"`,
 `version`.
 
 Needs Node 22.18 or later. npm 10 cannot install the tree; use `npx npm@11 install` (then `npm ci` works).
