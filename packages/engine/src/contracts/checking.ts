@@ -40,9 +40,11 @@ export function roundMathsDifferently<T>(play: () => T): T {
   const names = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'exp', 'log', 'pow', 'hypot', 'cbrt'] as const;
   const maths = Math as unknown as Record<string, (...a: number[]) => number>;
   const kept = new Map<string, (...a: number[]) => number>(names.map((n) => [n, maths[n]!]));
+  // The standard fixes what atan2 gives here, so `sameAtan2` may ask it and every browser agrees.
+  const fixed = (n: string, a: number[]): boolean => n === 'atan2' && a.some((x) => x === 0 || !Number.isFinite(x));
   const random = Math.random, now = Date.now;
   try {
-    for (const n of names) maths[n] = (...a) => kept.get(n)!(...a) * (1 + 1e-12);
+    for (const n of names) maths[n] = (...a) => kept.get(n)!(...a) * (fixed(n, a) ? 1 : 1 + 1e-12);
     Math.random = () => 0.5;
     Date.now = () => 0;
     return play();
