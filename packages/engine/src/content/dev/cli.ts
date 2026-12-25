@@ -4,7 +4,7 @@
 //           `file:line:column CODE message`, and fail when the generated files or docs/content-reference.md are stale
 //   build   compile and write content.gen.json, content.gen.ts, each game's content-reference.md, and
 //           docs/content-reference.md
-//   review <file>   save the answers copied from a listening page (`npm run audio:review -- <file>`, or - for standard input)
+//   review <file>   save the answers copied from a review page (`npm run review -- <file>`, or - for standard input)
 //
 // Exits with 1 when there is any error. A game repo runs the same through `display-engine content` (bin.ts).
 

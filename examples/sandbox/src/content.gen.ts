@@ -38,6 +38,13 @@ export const Axis2s = {
 } as const;
 export type Axis2Id = keyof typeof Axis2s;
 
+export const Briefs = {
+  "ghoul": "ghoul",
+  "key": "key",
+  "warden": "warden",
+} as const;
+export type BriefId = keyof typeof Briefs;
+
 export const Budgets = {
   "default": "default",
 } as const;
@@ -110,6 +117,18 @@ export const Huds = {
   "play": "play",
 } as const;
 export type HudId = keyof typeof Huds;
+
+export const Icons = {
+  "heart": "heart",
+  "key": "key",
+} as const;
+export type IconId = keyof typeof Icons;
+
+export const IconStyles = {
+  "day": "day",
+  "night": "night",
+} as const;
+export type IconStyleId = keyof typeof IconStyles;
 
 export const InputContexts = {
   "menu": "menu",

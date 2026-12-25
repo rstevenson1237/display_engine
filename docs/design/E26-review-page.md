@@ -40,8 +40,7 @@ Eight decisions shape the page:
 ## 3. The brief
 
 ```kdl
-brief "warden" of="model" height=1.7 pixels=180 level="ring" {
-    reads "A heavy guard with a long blade: the blade's side is clear from ten metres"
+brief "warden" of="model" height=1.7 pixels=180 level="ring" reads="A heavy guard with a long blade: the blade's side is clear from ten metres" {
     states "idle" "walk" "attack" "hurt"
 }
 ```
@@ -75,7 +74,7 @@ Saving a review writes the files that an approval names and deletes those that n
 
 **This is an exception to a project rule.** The rule says that no binary asset is committed without a recipe. These files are a record of what a person
 approved: the game never loads them. The E21 design measured `crpg`, the game that asked: 560 views are 0.9 MB, so a full repaint adds that
-much to its history. Robert was asked about this on 2026-12-25 and the phase is built on the recommended answer, to keep them.
+much to its history. Robert chose on 2026-12-25 to keep the copies in each game's repository.
 
 ## 5. Handing over painted pictures
 
