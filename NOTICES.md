@@ -8,10 +8,8 @@ travel with the game. This list grows as phases add libraries; the phase that ad
 | Library | Version | Licence | Used by | Copyright |
 |---|---|---|---|---|
 | [three.js](https://github.com/mrdoob/three.js) | 0.187.0 | MIT | Every module that draws, and the maths classes in the core | © 2010-2026 three.js authors |
-| [artgen-runtime](https://github.com/rstevenson1237/image_tools) | 1.6.0 | MIT | Loading artgen packs and models (the `artgen` module from E3; the smoke example now) | © rstevenson1237 |
-| [artgen-mapgen](https://github.com/rstevenson1237/image_tools) | 0.16.0 | MIT | Dungeon layouts (the `dungeon` generator from E7), with its dependencies artgen-primitives and artgen-workflow 0.17.0 | © rstevenson1237 |
 | [artgen-generate](https://github.com/rstevenson1237/image_tools) | 0.17.0 | MIT | Generating artgen recipes at load time (E7's artgen part: `bake="load"` models) | © rstevenson1237 |
-| [soundgen](https://github.com/rstevenson1237/image_tools) | 0.1.0 | MIT | Making sounds and tunes (the `audio` module from E19) | © rstevenson1237 |
+| [fflate](https://github.com/101arrowz/fflate) | 0.8.3 | MIT | Writing PNG files for tile map exports (the `maps` module from E24) | © 2026 Arjun Barrett |
 | [@dimforge/rapier3d-deterministic-compat](https://github.com/dimforge/rapier.js) | 0.21.0 | Apache-2.0 | Bodies, collisions and character movement (the `physics` module from E5) | © 2020 Dimforge EURL |
 | [recast-navigation](https://github.com/isaac-mason/recast-navigation-js) | 0.44.0 | MIT, and zlib for the Recast and Detour code it compiles | Navigation meshes (the `nav` module from E10), with @recast-navigation/core, generators and wasm | © 2025 Isaac Mason; Recast and Detour © 2009 Mikko Mononen |
 
@@ -49,10 +47,37 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### artgen-runtime, artgen-mapgen, artgen-generate, soundgen
+### artgen-generate
 
-Each of these packages declares the MIT licence in its package file. Their release ships no separate licence text; the MIT text
-in this repository's `LICENSE` applies, with the copyright of the image_tools author.
+The package declares the MIT licence in its package file. Its release ships no separate licence text; the MIT text in this
+repository's `LICENSE` applies, with the copyright of the image_tools author. The code moved in from artgen (`maps`, `soundgen`,
+`sprites` and `primitives`, E24) is part of the engine and under its licence.
+
+### fflate
+
+```text
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ### Rapier (@dimforge/rapier3d-deterministic-compat)
 

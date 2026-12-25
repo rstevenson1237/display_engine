@@ -3,6 +3,28 @@
 One section per release, newest first. The release workflow publishes the section for the tagged version as the
 release notes, so write it for someone updating a game: what is new, what changed, and what a game must do.
 
+## Unreleased
+
+The maps, the sound generator and the sprite player are now part of the engine. They make exactly what they made before.
+
+### When you update a game
+
+- A game that installs `artgen-mapgen`, `artgen-runtime` or `soundgen` itself can remove it and import from the engine:
+  `artgen-mapgen/map/index.js` becomes `display-engine/maps/terrain`, `artgen-mapgen/dungeon/index.js` becomes
+  `display-engine/maps/dungeon`, `artgen-mapgen/tilemap/index.js` becomes `display-engine/maps/tiles`, `artgen-runtime` becomes
+  `display-engine/sprites`, `artgen-runtime/three` becomes `display-engine/sprites/three`, and `soundgen` becomes
+  `display-engine/soundgen`. The engine no longer brings the old packages with it, so an import of one that the game's own
+  `package.json` does not list stops working.
+- Saves, replays, seeds, cached levels and sound approvals stay valid.
+- Copy the new `NOTICES.md`: it adds fflate and drops the three packages.
+
+### What is new and changed
+
+- **`display-engine/maps`**: terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and
+  LDtk files. Settlement maps stay in image_tools, but an existing one can be turned into tiles.
+- **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.
+- `artgen-generate` is the only artgen package the engine still installs.
+
 ## 0.3.0
 
 artgen 0.17.0, levels that generate the same in every browser, merges without conflicts in generated content, and the content folders

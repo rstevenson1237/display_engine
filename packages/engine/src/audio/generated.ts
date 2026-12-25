@@ -4,7 +4,7 @@
 
 import {
   FIELDS, soundKey, tuneKey, type Block, type Fields, type SoundSpec, type StyleSpec, type TuneSpec,
-} from 'soundgen';
+} from '../soundgen/index.ts';
 import { defineKind, t, type DataOf, type Field, type Kind, type Schema } from '../core/index.ts';
 
 /** The kinds of block a sound is made of, in the order the engine passes them. */

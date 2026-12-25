@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { floorGrid, generateDungeon, layoutDungeon, newDungeon } from 'artgen-mapgen/dungeon/index.js';
+import { floorGrid, generateDungeon, layoutDungeon, newDungeon } from '../../maps/dungeon/index.ts';
 import { createSim, fnv64, loadData, Origin, Transform, type Plugin } from '../../core/index.ts';
 import {
   Generated, GenerateStats, LevelAnchors, levelRequests, loadLevel, type Content,

@@ -134,8 +134,8 @@ its tests and its release of textures yourself. The engine repo's sandbox exampl
 
 ## artgen's sound skill
 
-artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their `soundgen` library,
-which the engine plays from KDL as above. Use that skill to design sounds and to make WAV files to listen to. Then write its
+artgen's tools (0.16.0 and later) bring a `sound-and-music` skill for their sound generator,
+of which the engine has the same (`display-engine/soundgen`) and plays it from KDL as above. Use that skill to design sounds and to make WAV files to listen to. Then write its
 JSON as KDL: each block is a child node named by its `kind`, and every other field keeps its name. A block's details depend on
 its place among the blocks, and the engine puts them in the order `strike`, `scatter`, `scrape`, `flow`, `tone`: keep that
 order in the JSON too, and the ids and style the same, so the game plays what the person heard. Skip the skill's "In the game"
@@ -143,12 +143,12 @@ section: the engine does all of it, and code that calls `soundgen` itself would 
 
 ## Update artgen
 
-artgen comes in two parts, and neither updates by itself. Its libraries (`artgen-runtime`, `artgen-mapgen`,
-`artgen-generate`) are dependencies of display-engine, pinned to an artgen release; its tools (`tools/artgen/`, `art/`,
+artgen comes in two parts, and neither updates by itself. The library that makes its 3D models (`artgen-generate`) is a
+dependency of display-engine, pinned to an artgen release; its tools (`tools/artgen/`, `art/`,
 its skills) are the committed install, if the game has one. Move both together, to the artgen version the engine's
-CHANGELOG names, or the tools may write an export the libraries can't read:
+CHANGELOG names, or the tools may write an export the engine can't read:
 
-1. Change the display-engine release URL in `package.json` and run `npx npm@11 install` (the new libraries come with it).
+1. Change the display-engine release URL in `package.json` and run `npx npm@11 install` (the new library comes with it).
 2. With artgen's tools installed: `npx -y github:rstevenson1237/image_tools#artgen-dist-v<new> update` (it keeps files
    the game edited; `--dry-run` shows the plan).
 3. If the game has recipes that load in the page (`bake="load"`), run `artgen export --recipes`: a new artgen generation needs its

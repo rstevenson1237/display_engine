@@ -1,11 +1,11 @@
 // The terrain-map builder (docs/design/E12-levels-from-maps.md section 4): an artgen terrain map (`map.json`) run
-// through artgen-mapgen into E7 terrain, so physics, `heightAt` and navigation treat it as any terrain, plus the map's
+// through `maps/terrain` into E7 terrain, so physics, `heightAt` and navigation treat it as any terrain, plus the map's
 // tile grid, which the view draws as the ground's picture and navigation reads for ground that blocks (deep water,
 // rock).
 
 import { Vector3 } from 'three';
-import { generateMap, parseMap, type MapField } from 'artgen-mapgen/map/index.js';
-import { mapTiles } from 'artgen-mapgen/tilemap/index.js';
+import { generateMap, parseMap, type MapField } from '../../maps/terrain/index.ts';
+import { mapTiles } from '../../maps/tiles/index.ts';
 import { defineComponent, defineGenerator, Origin, t, Transform, type World } from '../../core/index.ts';
 import { Generated, LevelAnchors } from '../../content/index.ts';
 import { Grounds, sampleTerrain, Terrain, type TerrainResult } from './terrain.ts';

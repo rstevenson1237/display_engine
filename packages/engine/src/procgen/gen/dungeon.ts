@@ -1,4 +1,4 @@
-// The dungeon generator (E7 design note 2.1): rooms, corridors and doors from artgen-mapgen, as a grid of cells, made
+// The dungeon generator (E7 design note 2.1): rooms, corridors and doors from `maps/dungeon`, as a grid of cells, made
 // from a seed or read from an artgen dungeon file. Its entity carries the key; anchors stand at the rooms, doors and
 // exits. With a kit (E12 design note 3) the level is built from kit pieces: the plan in plan.ts gives physics and
 // navigation their boxes and the view its pieces, and each door becomes an entity named `door-<n>`.
@@ -6,7 +6,7 @@
 import { Quaternion, Vector3 } from 'three';
 import {
   fitDungeon, floorGrid, generateDungeon, layoutDungeon, newDungeon, parseDungeon, type DungeonSpec,
-} from 'artgen-mapgen/dungeon/index.js';
+} from '../../maps/dungeon/index.ts';
 import {
   defineComponent, defineGenerator, Name, Origin, sameAtan2, sameCos, sameSin, setYaw, t, Transform, type World,
 } from '../../core/index.ts';
@@ -14,10 +14,13 @@ import { contentOf, instantiatePrefab, LevelAnchors, type ComponentsRecord } fro
 import { KitKind, piecesOf } from './kit.ts';
 import { planDungeon, snapDoor } from './plan.ts';
 
-/** The artgen-mapgen release the dungeon generator runs. It is part of the generator's key. */
+/**
+ * The version of the map generators in `maps`. It is part of the generators' keys, so raise it when, and only when, a change there
+ * can change a generated map. It is the last artgen-mapgen release, whose maps `maps` still makes.
+ */
 export const MAPGEN_VERSION = '0.16.0';
 
-/** A generator version from an artgen-mapgen release: `10000 + minor * 100 + patch` (0.16.0 is 11600). */
+/** A generator version from a version of the map generators: `10000 + minor * 100 + patch` (0.16.0 is 11600). */
 function mapgenVersion(release: string): number {
   const [, minor, patch] = release.split('.').map(Number);
   return 10000 + minor! * 100 + patch!;
@@ -91,7 +94,7 @@ export const DungeonGen = defineGenerator('dungeon', {
   /** Map symbols of a kind that become entities of a prefab. */
   symbols: t.list(t.struct({ kind: t.str(), prefab: t.ref('prefab') }, { args: ['kind'] }), { each: 'symbol' }),
 }, {
-  // The artgen-mapgen release is in the version, patch included, so any new release regenerates every dungeon.
+  // The map generators' version is in this one, patch included, so raising it regenerates every dungeon.
   // 0.14.0 was 1014 under the old minor-only rule; this rule starts above it.
   version: RESULT_FORMAT * 100000 + mapgenVersion(MAPGEN_VERSION),
   generate(s, seed): DungeonResult {

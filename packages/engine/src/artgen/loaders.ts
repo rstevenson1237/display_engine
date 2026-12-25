@@ -3,8 +3,8 @@
 
 import { type AnimationClip, type DataTexture, type Object3D, type Sprite } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { loadPack, type Pack } from 'artgen-runtime';
-import { threeAdapter, threeLitAdapter, tileTexture } from 'artgen-runtime/three';
+import { loadPack, type Pack } from '../sprites/index.ts';
+import { threeAdapter, threeLitAdapter, tileTexture } from '../sprites/adapters/three.ts';
 import { type Loader } from '../assets/index.ts';
 import { ModelKind, PackKind } from '../scene/index.ts';
 import { type AssetEnv } from '../render/index.ts';

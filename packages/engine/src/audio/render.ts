@@ -4,7 +4,7 @@
 import {
   checkSound, checkTune, renderSound as makeSound, renderTune, soundKey as librarySoundKey, tuneKey, type Check, type SoundSpec,
   type StyleSpec, type TuneSpec,
-} from 'soundgen';
+} from '../soundgen/index.ts';
 import { canonicalJson, fnv64, type DataOf } from '../core/index.ts';
 import { soundSpec, tuneSpec, type SoundRecord, type TuneRecord } from './generated.ts';
 import { type EchoKind } from './kinds.ts';

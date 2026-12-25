@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as generate from 'artgen-generate';
 import * as modelsOnly from 'artgen-generate/models';
-import { articulatedModel, modelSocket, riggedModel, staticModel } from 'artgen-runtime/three';
+import { articulatedModel, modelSocket, riggedModel, staticModel } from '../sprites/adapters/three.ts';
 import type { AssetModule, FinishModule, LoadedRecipe, RecipeEntry, Direction } from 'artgen-generate';
 
 const dir = new URL('./fixtures/recipes/', import.meta.url);

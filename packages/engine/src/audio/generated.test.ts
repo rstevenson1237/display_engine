@@ -2,7 +2,7 @@
 // refused when content is built, records rendered through the library, variants, and the layers an intensity opens. The
 // page itself is covered by tests/accept/generated-sound.spec.ts.
 
-import { checkSound, FIELDS, renderSound as libraryRender, renderTune, soundKey as librarySoundKey, tuneKey, type Fields } from 'soundgen';
+import { checkSound, FIELDS, renderSound as libraryRender, renderTune, soundKey as librarySoundKey, tuneKey, type Fields } from '../soundgen/index.ts';
 import { describe, expect, it } from 'vitest';
 import { createSim, registerPlugins, type Plugin, type Schema } from '../core/index.ts';
 import { compileContent, loadLevel } from '../content/index.ts';
