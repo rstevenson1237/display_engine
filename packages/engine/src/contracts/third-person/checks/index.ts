@@ -15,23 +15,18 @@ import {
   Dodged, MELEE_FIELDS, MeleeAttackKind, Staggered, Struck, Swing, TPS_ENEMY_FIELDS, TPS_PLAYER_FIELDS, TpsAttack, TpsDodge, TpsJump,
   TpsLock, TpsMove, type ThirdPersonSim,
 } from '../sim/names.ts';
-import { must, near, nearAngle, RATE, stage, type Stage } from './stage.ts';
+import { must, near, nearAngle, RATE, roundMathsDifferently, type ContractCheck } from '../../checking.ts';
+import { stage, type Stage } from './stage.ts';
 
-export interface ContractCheck {
-  /** The rule in SKILL.md it tests, such as `S2`. */
-  rule: string;
-  name: string;
-  /** Throws, or rejects, with what the module got wrong. */
-  run(module: ThirdPersonSim): Promise<void>;
-}
+export { type ContractCheck };
 
-const checks: ContractCheck[] = [];
+const checks: ContractCheck<ThirdPersonSim>[] = [];
 const check = (rule: string, name: string, run: (module: ThirdPersonSim) => Promise<void>): void => {
   checks.push({ rule, name, run });
 };
 
 /** Every check of the contract, in the order of its rules. */
-export const thirdPersonChecks: readonly ContractCheck[] = checks;
+export const thirdPersonChecks: readonly ContractCheck<ThirdPersonSim>[] = checks;
 
 const seconds = (s: number): number => Math.round(s * RATE);
 const forward = new Vector3();
@@ -615,22 +610,7 @@ check('R2', 'a game saved in the middle of a fight goes on the same', async (m) 
 check('R3', 'nothing depends on the browser\'s own maths, clock or random numbers', async (m) => {
   const plain = fight(await stage(m, 'fight'), bot(m), 700);
   const s = await stage(m, 'fight');
-  // Browsers and Node round these differently in the last digit. Do the same here, and the fight must not notice.
-  const names = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'exp', 'log', 'pow', 'hypot', 'cbrt'] as const;
-  const maths = Math as unknown as Record<string, (...a: number[]) => number>;
-  const kept = new Map<string, (...a: number[]) => number>(names.map((n) => [n, maths[n]!]));
-  const random = Math.random, now = Date.now;
-  let other: string;
-  try {
-    for (const n of names) maths[n] = (...a) => kept.get(n)!(...a) * (1 + 1e-12);
-    Math.random = () => 0.5;
-    Date.now = () => 0;
-    other = fight(s, bot(m), 700);
-  } finally {
-    for (const n of names) maths[n] = kept.get(n)!;
-    Math.random = random;
-    Date.now = now;
-  }
+  const other = roundMathsDifferently(() => fight(s, bot(m), 700));
   must(other === plain, 'the fight changed when Math.sin and its like rounded differently: use sameSin and the others in display-engine/core');
 });
 

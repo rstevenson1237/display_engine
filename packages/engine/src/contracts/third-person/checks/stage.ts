@@ -1,7 +1,7 @@
 // The small world the contract's checks run in: its content, and a sim with a module's plugin in it.
 
 import { type Vector3 } from 'three';
-import { createSim, Transform, wrapAngle, type Entity, type EventType, type Schema, type Sim } from '../../../core/index.ts';
+import { createSim, Transform, type Entity, type EventType, type Schema, type Sim } from '../../../core/index.ts';
 import { compileContent, findByName, loadContent, loadLevel } from '../../../content/index.ts';
 import { formatError } from '../../../content/errors.ts';
 import { scenePlugin } from '../../../scene/index.ts';
@@ -9,6 +9,7 @@ import { physicsPlugin } from '../../../physics/index.ts';
 import { navPlugin } from '../../../nav/index.ts';
 import { aiPlugin } from '../../../ai/index.ts';
 import { Health, kitCommon } from '../../../kit-common/sim/index.ts';
+import { RATE } from '../../checking.ts';
 import { MeleeAttackKind, type FighterState, type ThirdPersonSim } from '../sim/names.ts';
 
 const CONTENT = `
@@ -182,9 +183,6 @@ level "fight" {
 }
 `;
 
-/** Ticks a second in the checks. */
-export const RATE = 60;
-
 /** One world with a module in it, and short ways to look at it. */
 export class Stage {
   readonly sim: Sim;
@@ -246,20 +244,3 @@ export async function stage(module: ThirdPersonSim, level: string, settle = 2): 
   sim.tick(settle);
   return new Stage(sim, module);
 }
-
-/** Fails the check with the rule in words. */
-export function must(holds: boolean, rule: string): asserts holds {
-  if (!holds) throw new Error(rule);
-}
-
-/** Fails the check unless `value` is within `slack` of `wanted`. */
-export function near(value: number, wanted: number, slack: number, what: string): void {
-  must(Math.abs(value - wanted) <= slack, `${what}: expected ${round(wanted)} (within ${slack}), got ${round(value)}`);
-}
-
-/** The same for angles, which wrap round. */
-export function nearAngle(value: number, wanted: number, slack: number, what: string): void {
-  must(Math.abs(wrapAngle(value - wanted)) <= slack, `${what}: expected a heading of ${round(wanted)} (within ${slack}), got ${round(value)}`);
-}
-
-const round = (n: number): number => Math.round(n * 1000) / 1000;
