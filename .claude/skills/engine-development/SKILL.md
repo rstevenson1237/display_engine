@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20 and E24 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23, E24 and E26 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed

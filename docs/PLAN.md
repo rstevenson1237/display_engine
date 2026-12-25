@@ -2,7 +2,7 @@
 
 - **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
 - **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 and E24 are built.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23, E24 and E26 are built.
 - **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
   differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
@@ -454,7 +454,7 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20, E23 and E24 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+**E0 to E20, E23, E24 and E26 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
 feature becomes a new phase. E25 to E31 are planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
 The next free number is E32.
 
@@ -713,6 +713,8 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
 - **Builds:** the listening page grown into one review page for models, pictures and sound. Art is shown at the size the game draws it, with its
   silhouette, in the game's light and beside the version last approved. An asset's record gains a brief: what must read at a glance, its size and its
   states. Takes over from the E21 design (pull request 50) and answers issue 44.
+  *Built 2026-12-25*: [the E26 design](design/E26-review-page.md). The second half of issue 44, screenshots from saved moments of
+  play, is not part of it and has no phase yet.
 - **Accept:** only a person approves, and an approval names an exact version. A changed asset shows as out of date, whatever its kind. Existing sound
   approvals still hold. `content:check` warns about unapproved assets and does not fail for them.
 
