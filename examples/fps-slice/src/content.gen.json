@@ -102,6 +102,7 @@
         "language": "en",
         "profile": "smooth",
         "startLevel": "range",
+        "theme": "",
         "tickRate": 30,
         "title": "First-person slice"
       }

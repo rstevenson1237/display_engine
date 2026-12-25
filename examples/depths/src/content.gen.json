@@ -981,6 +981,7 @@
         "language": "en",
         "profile": "smooth",
         "startLevel": "file",
+        "theme": "",
         "tickRate": 60,
         "title": "Depths"
       }
@@ -3450,12 +3451,24 @@
         "accent": 14263361,
         "accentText": 1511946,
         "background": 657672,
+        "colors": [],
         "focus": 9425151,
         "font": "Georgia, serif",
+        "light": null,
+        "line": 1709088,
         "muted": 12103067,
         "panel": 1775636,
         "radius": 4,
+        "shade": {
+          "contrast": 1,
+          "highlight": 16774352,
+          "highlightPull": 0.25,
+          "saturation": 1,
+          "shadow": 1710656,
+          "shadowPull": 0.35
+        },
         "size": 16,
+        "sound": null,
         "text": 15525596
       }
     },

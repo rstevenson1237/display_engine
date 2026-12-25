@@ -2,12 +2,11 @@
 // tune, and gives answers as lines to copy. The development server's page, on a copy of the arena, writes the approvals
 // file, follows an edit of the KDL, and plays the approved version beside the changed one.
 
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { type Page } from '@playwright/test';
 import { build, createServer, preview } from 'vite';
-import { repoRoot } from '../../tools/harness/serve.ts';
-import { expect, test as base } from './fixtures.ts';
+import { copyExample, expect, test as base } from './fixtures.ts';
 
 interface State { ready: string | null; playing: boolean; level: number; warnings: string[] }
 
@@ -26,19 +25,8 @@ const colours = (page: Page, section: string): Promise<number> =>
     return new Set(new Uint32Array(data.buffer)).size;
   });
 
-/**
- * Copies the arena without its approvals, so that checks neither change the arena's files nor depend on what is approved. The
- * copy lies in the repository to find the same packages.
- */
-function copyArena(name: string): string {
-  const dir = path.join(repoRoot, '.session', name);
-  rmSync(dir, { recursive: true, force: true });
-  cpSync(path.join(repoRoot, 'examples/arena'), dir, {
-    recursive: true, filter: (from) => !/[\\/](node_modules|dist)$/.test(from) && !from.endsWith('audio-approvals.json'),
-  });
-  writeFileSync(path.join(dir, 'tsconfig.json'), '{}');
-  return dir;
-}
+// Without its approvals, so that no check depends on what is approved.
+const copyArena = (name: string): string => copyExample('arena', name, ['audio-approvals.json']);
 
 const SERVER = { port: 0, host: '127.0.0.1', open: false };
 

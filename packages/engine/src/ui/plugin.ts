@@ -9,10 +9,11 @@ import { ActionKind, AxisKind, Axis2Kind } from '../input/index.ts';
 import { type SaveSlots } from '../save/index.ts';
 import { el, makeOverlay, type Layer } from './dom.ts';
 import { Flow, type FlowState } from './flow.ts';
-import { FlowKind, HudKind, ScreenKind, SettingKind, ThemeKind, UI_KINDS } from './kinds.ts';
+import { FlowKind, HudKind, ScreenKind, SettingKind, UI_KINDS } from './kinds.ts';
 import { Settings, settingsKey, type SettingRecord, type SettingValue } from './settings.ts';
 import { controlLabel } from './text.ts';
-import { themeVariables, type Theme } from './theme.ts';
+import { themeVariables } from './theme.ts';
+import { themeOf } from '../theme/index.ts';
 
 type Item = DataOf<typeof ScreenKind.schema>['items'][number];
 type FlowRecord = DataOf<typeof FlowKind.schema>;
@@ -114,8 +115,6 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
     settings = new Settings(records, storage, settingsKey(content.game.title), warn);
     const flowRecord: FlowRecord = content.has(FlowKind, 'default') ? content.get(FlowKind, 'default')
       : createData(FlowKind.schema);
-    const theme: Theme = content.has(ThemeKind, 'default') ? content.get(ThemeKind, 'default')
-      : createData(ThemeKind.schema);
     flow = new Flow({ menu: flowRecord.menu, pause: flowRecord.pause, loading: flowRecord.loading });
     const overlay = makeOverlay(e.canvas);
     root = overlay.root;
@@ -130,8 +129,11 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
     const activate = new WeakMap<Element, () => void>();
     const stepping = new WeakMap<Element, string>();
 
+    /** The content's `reloads` when the theme was last applied, so that saving the record in development shows at once. */
+    let themed = -1;
     const applyTheme = (): void => {
-      for (const [k, v] of Object.entries(themeVariables(theme, scale))) overlay.root.style.setProperty(k, v);
+      themed = content.reloads;
+      for (const [k, v] of Object.entries(themeVariables(themeOf(content), scale))) overlay.root.style.setProperty(k, v);
     };
 
     // -- Settings and their effects ---------------------------------------------------------------------------
@@ -460,6 +462,7 @@ export function uiPlugin(options: UiOptions = {}): UiPlugin {
         }
       },
       frameEnd(dt) {
+        if (themed !== content.reloads) applyTheme();
         if (captionList.length > 0) {
           const before = captionList.length;
           for (const c of captionList) c.left -= dt;

@@ -12,6 +12,8 @@ import { scenePlugin } from '../../scene/index.ts';
 import { inputContent } from '../../input/kinds.ts';
 import { physicsContent } from '../../physics/kinds.ts';
 import { uiContent } from '../../ui/kinds.ts';
+import { themeProblems } from '../../ui/theme.ts';
+import { ThemeKind, type Theme } from '../../theme/index.ts';
 import { approvalWarnings, listenItems, parseAnswers } from '../../audio/approvals.ts';
 import { audioContent } from '../../audio/kinds.ts';
 import { APPROVALS_FILE, readApprovals, saveReview } from './listen.ts';
@@ -55,6 +57,9 @@ export async function contentCommand(command: 'check' | 'build', games: Games): 
     }
     for (const [file, text] of outputsOf(dir, config, result)) files.set(file, text);
     log(`${path.relative(root, dir) || '.'}: content compiles (hash ${result.content.hash})`);
+    for (const [id, theme] of Object.entries(result.content.kinds[ThemeKind.name] ?? {})) {
+      for (const w of themeProblems(theme as Theme, `theme "${id}"`)) log(`${path.relative(root, dir) || '.'}: contrast warning: ${w}`);
+    }
     // Whether a sound is good is a person's to say, so an unapproved one is a warning (E20). A broken file is an error.
     try {
       for (const w of approvalWarnings(listenItems(result.content), readApprovals(dir))) log(`${path.relative(root, dir) || '.'}: sound warning: ${w}`);

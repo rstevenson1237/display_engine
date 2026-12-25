@@ -53,7 +53,7 @@ export interface ListenData {
   approvals: Approvals;
 }
 
-const LISTEN_KINDS = [...LISTEN_TYPES, 'sound-style', 'cue', 'music', 'intensity', 'audio-settings'];
+const LISTEN_KINDS = [...LISTEN_TYPES, 'sound-style', 'theme', 'game', 'cue', 'music', 'intensity', 'audio-settings'];
 
 export function listenData(gameDir: string, title: string, content: CompiledContent): ListenData {
   const kinds = Object.fromEntries(LISTEN_KINDS.flatMap((k) => (content.kinds[k] === undefined ? [] : [[k, content.kinds[k]]])));

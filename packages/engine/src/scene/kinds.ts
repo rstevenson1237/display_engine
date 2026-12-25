@@ -1,6 +1,7 @@
 // Content kinds and the level block that drawing reads (docs/design/E3-render-and-art.md sections 4.2 to 4.4).
 
 import { defineKind, defineLevelBlock, t } from '../core/index.ts';
+import { LIGHT_FIELDS } from '../theme/index.ts';
 
 /** A model: written by `art:sync` from artgen's export, or by hand as a stand-in with no file yet. */
 export const ModelKind = defineKind('model', {
@@ -85,27 +86,8 @@ export const RenderSettingsKind = defineKind('render-settings', {
   snapDistance: t.num(2),
 });
 
-/** A level's look: background, fog, ambient light, a sky with a sun disc and stars, and a sun. Every part is optional. */
-export const Environment = defineLevelBlock('environment', {
-  background: t.maybe(t.color('#000000')),
-  fog: t.maybe(t.struct({ color: t.color('#000000'), near: t.num(1), far: t.num(100) }, { args: ['color'] })),
-  ambient: t.maybe(t.struct({ color: t.color('#ffffff'), intensity: t.num(0.2) }, { args: ['color'] })),
-  sky: t.maybe(t.struct({
-    top: t.color('#203050'),
-    bottom: t.color('#000000'),
-    /** A third colour at the horizon. Without it the sky blends from top to bottom (E7 design note 2.2). */
-    horizon: t.maybe(t.color('#808080')),
-    /** The sun's disc across, in degrees, along the `sun` direction. 0 draws none. */
-    sunSize: t.angle(0),
-    /** The share of the sky's star cells lit, 0 to 1. */
-    stars: t.num(0),
-    /** Where the stars are. */
-    seed: t.int(0),
-  })),
-  sun: t.maybe(t.struct({
-    color: t.color('#ffffff'), intensity: t.num(1), direction: t.vec3(-0.4, -1, -0.3),
-  }, { args: ['color'] })),
-});
+/** A level's light. The parts it leaves out come from the game's theme, unless `theme` is off (E25 design note 2). */
+export const Environment = defineLevelBlock('environment', { ...LIGHT_FIELDS, theme: t.bool(true) });
 
 export const SCENE_KINDS = [
   ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind, PaletteKind, BudgetKind,

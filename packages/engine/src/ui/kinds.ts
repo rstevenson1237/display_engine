@@ -1,22 +1,7 @@
-// The ui module's content kinds (docs/design/E8-ui-and-flow.md section 2.1): the theme, settings, screens, the HUD and
-// the flow from boot to pause. Every string they show is a text id, so a screen reads in any language.
+// The ui module's content kinds (docs/design/E8-ui-and-flow.md section 2.1): settings, screens, the HUD and the flow from boot to
+// pause. The theme they are drawn in is the content module's (E25). Every string they show is a text id, so a screen reads in any language.
 
 import { defineKind, t, type Plugin } from '../core/index.ts';
-
-/** Colours, font and size of the 2D layer. The flow uses the record `default`. */
-export const ThemeKind = defineKind('theme', {
-  background: t.color('#0b0d14'),
-  panel: t.color('#161a26'),
-  text: t.color('#e8ecf4'),
-  muted: t.color('#aab3c5'),
-  accent: t.color('#f0b84a'),
-  accentText: t.color('#14110a'),
-  focus: t.color('#7fd1ff'),
-  font: t.str('system-ui, sans-serif'),
-  /** CSS pixels at interface scale 1. */
-  size: t.num(16),
-  radius: t.num(6),
-});
 
 export const SETTING_EFFECTS = [
   'none', 'quality', 'language', 'interface-scale', 'reduced-motion', 'hold-toggle', 'volume', 'captions',
@@ -101,7 +86,7 @@ export const FlowKind = defineKind('flow', {
   soundBack: t.str(''),
 });
 
-export const UI_KINDS = [ThemeKind, SettingKind, ScreenKind, HudKind, FlowKind];
+export const UI_KINDS = [SettingKind, ScreenKind, HudKind, FlowKind];
 
 /** The ui kinds alone, for `content.config.ts`. The browser plugin, `uiPlugin()`, brings the same kinds. */
 export const uiContent: Plugin = { name: 'ui', kinds: UI_KINDS };

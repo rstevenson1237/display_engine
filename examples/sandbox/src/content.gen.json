@@ -740,6 +740,7 @@
         "language": "en",
         "profile": "pixel",
         "startLevel": "sandbox",
+        "theme": "",
         "tickRate": 30,
         "title": "Sandbox"
       }
@@ -4314,12 +4315,24 @@
         "accent": 15775818,
         "accentText": 1315082,
         "background": 724244,
+        "colors": [],
         "focus": 8376831,
         "font": "system-ui, sans-serif",
+        "light": null,
+        "line": 1709088,
         "muted": 11187141,
         "panel": 1448486,
         "radius": 6,
+        "shade": {
+          "contrast": 1,
+          "highlight": 16774352,
+          "highlightPull": 0.25,
+          "saturation": 1,
+          "shadow": 1710656,
+          "shadowPull": 0.35
+        },
         "size": 16,
+        "sound": null,
         "text": 15265012
       }
     },

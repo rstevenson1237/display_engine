@@ -177,6 +177,17 @@
         "scale": 1
       }
     },
+    "banner": {
+      "pit": {
+        "cloth": "blood",
+        "detail": 24,
+        "emblem": "sun",
+        "folds": 3,
+        "height": 2.4,
+        "trim": "accent",
+        "width": 1.2
+      }
+    },
     "budget": {
       "default": {
         "calls": 80,
@@ -737,6 +748,7 @@
         "language": "en",
         "profile": "smooth",
         "startLevel": "pit",
+        "theme": "",
         "tickRate": 60,
         "title": "Arena"
       }
@@ -799,29 +811,7 @@
     "level": {
       "pit": {
         "anchors": [],
-        "blocks": {
-          "environment": {
-            "ambient": {
-              "color": 9076888,
-              "intensity": 1.1
-            },
-            "background": 789006,
-            "fog": {
-              "color": 789006,
-              "far": 40,
-              "near": 18
-            },
-            "sun": {
-              "color": 16769728,
-              "direction": [
-                -0.4,
-                -1,
-                -0.3
-              ],
-              "intensity": 0.9
-            }
-          }
-        },
+        "blocks": {},
         "generate": [],
         "rules": [
           {
@@ -1378,6 +1368,190 @@
           {
             "anchor": null,
             "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -2.4,
+                  1.3,
+                  -12.56
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "banner",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  2.4,
+                  1.3,
+                  -12.56
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "banner",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  12.56,
+                  1.3,
+                  -2.4
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865476,
+                  0,
+                  -0.7071067811865475
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "banner",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  12.56,
+                  1.3,
+                  2.4
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865476,
+                  0,
+                  -0.7071067811865475
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "banner",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  2.4,
+                  1.3,
+                  12.56
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "banner",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -2.4,
+                  1.3,
+                  12.56
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "banner",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -12.56,
+                  1.3,
+                  2.4
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "banner",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -12.56,
+                  1.3,
+                  -2.4
+                ],
+                "rotation": [
+                  0,
+                  0.7071067811865475,
+                  0,
+                  0.7071067811865476
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "banner",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
             "components": {},
             "count": 1,
             "name": "waves",
@@ -1527,6 +1701,14 @@
       }
     },
     "prefab": {
+      "banner": {
+        "children": [],
+        "components": {
+          "Banner": {
+            "banner": "pit"
+          }
+        }
+      },
       "brazier": {
         "children": [],
         "components": {
@@ -2545,27 +2727,55 @@
         "variants": 6
       }
     },
-    "sound-style": {
-      "default": {
-        "brightness": 0.5,
-        "echo": 0.3,
-        "key": "D",
-        "ring": 1,
-        "roughness": 0.3,
-        "scale": "minor"
-      }
-    },
     "theme": {
       "default": {
         "accent": 14721088,
         "accentText": 1708552,
         "background": 789006,
+        "colors": [
+          {
+            "name": "blood",
+            "value": 9187112
+          }
+        ],
         "focus": 9425151,
         "font": "Georgia, serif",
+        "light": {
+          "ambient": {
+            "color": 9076888,
+            "intensity": 1.1
+          },
+          "background": 789006,
+          "fog": {
+            "color": 789006,
+            "far": 40,
+            "near": 18
+          },
+          "sun": {
+            "color": 16769728,
+            "direction": [
+              -0.4,
+              -1,
+              -0.3
+            ],
+            "intensity": 0.9
+          }
+        },
+        "line": 1314830,
         "muted": 12432038,
         "panel": 1906720,
         "radius": 4,
+        "shade": {
+          "highlight": 16771256,
+          "highlightPull": 0.25,
+          "shadow": 1840176,
+          "shadowPull": 0.35
+        },
         "size": 16,
+        "sound": {
+          "key": "D",
+          "scale": "minor"
+        },
         "text": 15722720
       }
     },

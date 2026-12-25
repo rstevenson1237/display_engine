@@ -7,10 +7,11 @@ import { formatError } from '../content/errors.ts';
 import { scenePlugin } from '../scene/index.ts';
 import { inputContent } from '../input/index.ts';
 import { Flow } from './flow.ts';
-import { FlowKind, ScreenKind, SettingKind, ThemeKind, uiContent } from './kinds.ts';
+import { FlowKind, ScreenKind, SettingKind, uiContent } from './kinds.ts';
 import { Settings, type SettingRecord } from './settings.ts';
 import { controlLabel } from './text.ts';
 import { contrast, themeProblems } from './theme.ts';
+import { ThemeKind } from '../theme/index.ts';
 
 const UI = `
 game title="T" language="en"
