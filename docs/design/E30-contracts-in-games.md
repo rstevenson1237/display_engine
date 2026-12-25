@@ -89,6 +89,9 @@ version, the rule and the game are filled in. A contract or rule that does not e
 - `example.source` is a folder in this repository. **Packing copies it** to `contracts/<name>/example/` as TypeScript, without its tests, and turns
   imports that leave the folder into `display-engine/…` ones. So the example is always code that this repository tests, whether it
   is a kit in `packages/engine/src/` or a module of an example game.
+- **A contract may build on another**, as a computer opponent does on a strategy module. `"needs": ["strategy"]` names it, and a game takes that one
+  first. With `"call": true` in `example.module`, the example exports a function, and the game's file calls it with the modules that `needs` names:
+  `export const opponent = rtsOpponent(strategy);`.
 - The third-person example is the arena's module, not `kit-tps`: it was written from the contract, and Robert slightly preferred it.
 
 ## 6. The starter
@@ -112,7 +115,7 @@ checks. The same check adds every other contract that has an example, so later c
 
 ## 9. Where it differs from the design
 
-Nothing of note.
+`needs` and `call` in section 5 were added while E29 was being written, for its opponent contract.
 
 ## 10. What was not done
 

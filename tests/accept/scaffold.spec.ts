@@ -151,7 +151,9 @@ test('npm run dev serves the listening page, which says that the starter game ha
 // E30 (docs/design/E30-contracts-in-games.md section 7). Last, because it adds files to the game.
 test('the game takes each contract with one command, runs its checks, and reports a copy edited by hand', () => {
   test.setTimeout(600_000);
-  const contracts = [...engineContracts().values()].filter((c) => c.manifest.example !== undefined);
+  const contracts = [...engineContracts().values()].filter((c) => c.manifest.example !== undefined)
+    // One that builds on another comes after it.
+    .sort((a, b) => (a.manifest.needs?.length ?? 0) - (b.manifest.needs?.length ?? 0));
   expect(contracts.map((c) => c.name)).toContain('third-person');
   for (const c of contracts) {
     expect(run(game, 'npm', ['run', 'contract', '--', 'add', c.name, '--example'])).toContain(`npm test now runs the contract's checks on src/${c.name}.ts`);

@@ -42,7 +42,8 @@ describe('the engine\'s contracts', () => {
       expect(c.version, c.name).toBeGreaterThan(0);
       expect(c.skill).toBe(`${c.name}-contract`);
       expect(c.rules.length).toBeGreaterThan(0);
-      const { checks, module, view } = c.manifest;
+      const { checks, module, view, needs } = c.manifest;
+      for (const need of needs ?? []) expect(folders).toContain(need);
       const loaded = (await import(`../../contracts/${c.name}/checks/index.ts`)) as Record<string, { rule: string }[]>;
       expect(loaded[checks]?.length, `${c.name}: ${checks}`).toBeGreaterThan(0);
       for (const check of loaded[checks]!) expect(c.rules).toContain(check.rule);
@@ -55,26 +56,26 @@ describe('the engine\'s contracts', () => {
 
 describe('display-engine contract add', () => {
   it('writes the text, the entry and a test, and leaves the module to the game', () => {
-    expect(addContract(game, third)).toEqual([SKILL, 'src/third-person.contract.test.ts', 'contracts.json']);
+    expect(addContract(game, third, contracts)).toEqual([SKILL, 'src/third-person.contract.test.ts', 'contracts.json']);
     expect(read(SKILL)).toBe(third.text);
     expect(readTaken(game)['third-person']).toMatchObject({ version: third.version, module: 'src/third-person.ts', exceptions: {} });
     expect(contractProblems(game, contracts)).toEqual([]);
     expect(listLines(game, contracts).join('\n')).toContain('src/third-person.ts, which is not written yet');
-    expect(() => addContract(game, third)).toThrow(/already follows third-person/);
+    expect(() => addContract(game, third, contracts)).toThrow(/already follows third-person/);
   });
 
   it('puts the module and its test where the game says, and never overwrites', () => {
     put('game/fight.ts', '// mine\n');
-    addContract(game, third, { module: 'game/fight.ts' });
+    addContract(game, third, contracts, { module: 'game/fight.ts' });
     expect(read('game/fight.ts')).toBe('// mine\n');
     expect(read('game/fight.contract.test.ts')).toContain("from '../contracts.json'");
     expect(read('game/fight.contract.test.ts')).toContain("import { thirdPerson } from './fight.ts'");
-    for (const module of ['../fight.ts', 'src/fight.js']) expect(() => addContract(path.join(game, 'other'), third, { module })).toThrow(/--module/);
+    for (const module of ['../fight.ts', 'src/fight.js']) expect(() => addContract(path.join(game, 'other'), third, contracts, { module })).toThrow(/--module/);
   });
 
   it('refuses before writing anything when a file is in the way', () => {
     put(SKILL, 'something else');
-    expect(() => addContract(game, third)).toThrow(/already there/);
+    expect(() => addContract(game, third, contracts)).toThrow(/already there/);
     expect(existsSync(path.join(game, 'contracts.json'))).toBe(false);
     expect(existsSync(path.join(game, 'src'))).toBe(false);
   });
@@ -88,14 +89,34 @@ describe('display-engine contract add', () => {
     } } };
     const root = path.join(game, 'g');
     mkdirSync(root);
-    addContract(root, c, { example: true });
+    addContract(root, c, contracts, { example: true });
     expect(readFileSync(path.join(root, 'src/third-person.ts'), 'utf8')).toContain("export { kitModule as thirdPerson } from './third-person/sim/index.ts';");
     expect(readFileSync(path.join(root, 'src/third-person-view.ts'), 'utf8')).toContain("export { thirdPersonView } from './third-person/index.ts';");
     expect(existsSync(path.join(root, 'src/third-person/sim/index.ts'))).toBe(true);
     const other = path.join(game, 'h');
     cpSync(path.join(root, 'src'), path.join(other, 'src'), { recursive: true });
-    expect(() => addContract(other, c, { example: true })).toThrow(/already there/);
-    expect(() => addContract(path.join(game, 'i'), { ...c, example: undefined }, { example: true })).toThrow(/holds no example/);
+    expect(() => addContract(other, c, contracts, { example: true })).toThrow(/already there/);
+    expect(() => addContract(path.join(game, 'i'), { ...c, example: undefined }, contracts, { example: true })).toThrow(/holds no example/);
+  });
+
+  it('takes a contract that builds on another only after it, and makes its example from the game\'s module', () => {
+    put('example/index.ts', 'export const make = (s: unknown): unknown => s;\n');
+    const foe: Contract = { ...third, name: 'foe', skill: 'foe-contract', example: path.join(game, 'example'), manifest: {
+      checks: 'foeChecks', module: { type: 'Foe', export: 'foe' }, needs: ['third-person'],
+      example: { source: 'x', module: { file: 'index.ts', export: 'make', call: true } },
+    } };
+    const both = new Map([...contracts, ['foe', foe]]);
+    const root = path.join(game, 'g');
+    expect(() => addContract(root, foe, both, { example: true })).toThrow(/builds on third-person/);
+    expect(existsSync(root)).toBe(false);
+    addContract(root, third, both, { module: 'game/fight.ts' });
+    addContract(root, foe, both, { example: true });
+    expect(readFileSync(path.join(root, 'src/foe.ts'), 'utf8')).toContain(
+      "import { thirdPerson } from '../game/fight.ts';\nimport { make } from './foe/index.ts';\n\nexport const foe = make(thirdPerson);\n");
+    expect(contractProblems(root, both)).toEqual([]);
+    const { foe: alone } = readTaken(root);
+    writeFileSync(path.join(root, 'contracts.json'), JSON.stringify({ foe: alone }));
+    expect(contractProblems(root, both)).toEqual([expect.stringContaining('foe builds on third-person')]);
   });
 
   it('runs a rule with an exception as one that must fail', () => {
@@ -104,7 +125,7 @@ describe('display-engine contract add', () => {
 });
 
 describe('display-engine contract check and sync', () => {
-  beforeEach(() => { addContract(game, third); });
+  beforeEach(() => { addContract(game, third, contracts); });
   const state = (now = contracts): string => copyState(game, now.get('third-person')!, readTaken(game)['third-person']!);
 
   it('reports a copy edited by hand, and drops the edit only by force', () => {
