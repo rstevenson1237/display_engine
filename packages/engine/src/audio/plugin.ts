@@ -557,6 +557,12 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
         }
         const effects = ctx.createGain();
         effects.connect(buses.effects);
+        // Silence that always plays into every bus. A browser stops working on a bus that nothing plays into: a volume change
+        // still on its ramp was then lost, and the next sound played at the old volume. The meters stopped with it.
+        const silence = ctx.createConstantSource();
+        silence.offset.value = 0;
+        for (const bus of BUSES) silence.connect(buses[bus]);
+        silence.start();
         graph = { ctx, buses, meters, sides: {}, effects, echo: new EchoUnits(ctx, effects, buses.effects) };
         for (const bus of BUSES) buses[bus].gain.value = volumes[bus];
         bank = new SoundBank<AudioBuffer>({

@@ -2,7 +2,7 @@
 
 - **Purpose:** Build, in `image_tools`, the library and exports that let a game generate artgen assets while it loads, and build the engine side that calls them, from one shared specification.
 - **For:** The sessions that build A1, A2 and A3 in `image_tools`, and the session that builds phase E7 in this repo.
-- **Version:** 1, 2026-11-15. Status: design, not built. Written against `image_tools` at commit `c659e8f` (release `artgen-v0.14.0`).
+- **Version:** 1, 2026-11-15. Status: built in `image_tools` and released 2026-12-09 in `artgen-v0.15.0` ([the audit](../findings/artgen-v0.15.0.md)). The engine's part is in [the E7 note](E7-generation.md), sections 9 to 12. Written against `image_tools` at commit `c659e8f` (release `artgen-v0.14.0`).
 - **Instead of this:** For how a game uses artgen's build-time output today, read section 7.2 of [the engine plan](../PLAN.md). For the engine's data rules, read [the data contract](E1-E2-data-contract.md).
 
 ## Contents

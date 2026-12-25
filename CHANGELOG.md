@@ -46,6 +46,9 @@ then follow the list below and run `npm run check`.
 
 ### What is fixed
 
+- **Muting always takes effect**: a volume changed just as the last sound on its bus ended was lost, so the next sound played at the
+  old volume.
+- **`NOTICES.md` names Rapier**, with its Apache licence. Games with physics ship it, so copy the new file into yours.
 - **The package holds the starter sounds and the kits' content** (#40): `content-audio`, `content-kit-common`, `content-kit-fps`,
   `content-kit-tps` and `content-kit-rts`. `content check` now warns when a listed layer's folder does not exist, and
   packing fails if a file is left out.

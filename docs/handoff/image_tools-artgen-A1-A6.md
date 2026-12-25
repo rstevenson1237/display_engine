@@ -4,6 +4,7 @@
   other document, and fix what the game engine relies on from them.
 - **For:** The sessions that build A1 to A6 in `image_tools`, in a project that has no access to the engine's repo.
 - **Version:** 2, 2026-12-01. Written against `image_tools` at commit `c659e8f` (release `artgen-v0.14.0`).
+- **Status:** Built, and released 2026-12-09 in `artgen-v0.15.0`: [the audit](../findings/artgen-v0.15.0.md) says where it differs.
 - **Sources:** This document joins four documents from the engine repo, `rstevenson1237/display_engine`: the plan
   (`docs/PLAN.md`, sections 4.2 and 7), the A1–A3 design (`docs/design/A1-A3-artgen-generation.md`), the A4–A6 design
   (`docs/design/A4-A6-artgen-3d-breadth.md`), and one field of the data contract. Parts B and C are those two designs

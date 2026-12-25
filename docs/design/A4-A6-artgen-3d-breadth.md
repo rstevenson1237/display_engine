@@ -4,7 +4,8 @@
   model (A5), and faster generation (A6). Fix what the engine may rely on from each.
 - **For:** The sessions that build A4, A5 and A6 in `image_tools`, and the sessions that build phases E7, E12 and E14
   in this repo.
-- **Version:** 2, 2026-12-01. Status: design, not built. Robert accepted the four decisions in section 8.2 and chose one
+- **Version:** 2, 2026-12-01. Status: built in `image_tools` and released 2026-12-09 in `artgen-v0.15.0`
+  ([the audit](../findings/artgen-v0.15.0.md)). Robert accepted the four decisions in section 8.2 and chose one
   release for A1 to A6. Written against `image_tools` at commit `c659e8f` (release
   `artgen-v0.14.0`), the same commit as the A1–A3 note.
 - **Instead of this:** For the generation library, the recipe bundle, keys and reviewed variants, read
