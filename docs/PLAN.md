@@ -2,7 +2,7 @@
 
 - **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
 - **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: every phase, E0 to E20, is built.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: phases E0 to E20 are built; E21 and E22 are designed and wait for approval.
 - **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
   differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
@@ -47,8 +47,9 @@ eighteen were in the approved plan. E18 to E20, for sound, were added on 2026-12
 
 **Status.** You approved all thirteen decisions in [section 4](#4-decisions) on 2026-11-15. The additions in
 [section 9.1](#91-added-to-the-plan) were built with it. All phases were finished by 2026-12-23. The [changelog](../CHANGELOG.md) lists the
-releases. The next feature asked for is a page for reviewing pictures
-([issue 44](https://github.com/rstevenson1237/display_engine/issues/44)), which has no design yet.
+releases. The next feature asked for is a way to review pictures
+([issue 44](https://github.com/rstevenson1237/display_engine/issues/44)). [Its design](design/E21-E22-picture-review.md) proposes two phases, E21 and E22, which
+wait for your approval.
 
 **Qualifications you should know.**
 
@@ -478,6 +479,8 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E18 | Sound playback | M | Sonnet | 3–5 |
 | E19 | Generated sound and music | M | Opus designs, Sonnet builds | 3–5 |
 | E20 | Listening page | S–M | Sonnet | 2–4 |
+| E21 | Picture page (proposed) | M | Opus designs, Sonnet builds | 3–5 |
+| E22 | Screenshots from play (proposed) | S–M | Opus designs, Sonnet builds | 2–4 |
 
 The total for E0 to E17 is roughly 65 to 115 windows. E18 to E20 were added on 2026-12-22: E18 needed nothing new, and
 E19 and E20 needed the `soundgen` release (section 7.3). Planned order: E0 → E1 → E2 → E3 → E4 and E5 → E6 → E7 to E10 in any order → E11.
@@ -664,6 +667,20 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
   *Built 2026-12-23*: [the E20 design](design/E20-listening-page.md).
 - **Accept:** an approval holds the sound's key, and shows as out of date when the sound, the style or the generator
   changes. `npm run content:check` warns about unapproved sounds and does not fail for them.
+
+### E21. Add a picture page (M, proposed)
+
+- **Builds:** a page that shows the pictures a game paints in code beside the versions last approved, and records an approval or a
+  note, through the mechanic the listening page uses. artgen's sprites are shown with the approval artgen gave them.
+  *Designed 2026-12-25*: [the E21 and E22 design](design/E21-E22-picture-review.md). Not approved yet.
+- **Accept:** one changed pixel ends an approval, and the page shows both versions and names the style that changed. Existing sound
+  approvals still hold. `npm run content:check` warns about unapproved pictures and does not fail for them.
+
+### E22. Take screenshots from moments of play (S–M, proposed)
+
+- **Needs:** E21, whose page shows the screenshots before and after a change. The design is in the same note.
+- **Builds:** `display-engine shots`, which plays a game in Node, restores the moments it kept in the page, and pictures each.
+- **Accept:** in the arena and in a scaffolded game, every kept moment is pictured, and two runs on one computer give the same files.
 
 ## 11. How each phase is run
 
