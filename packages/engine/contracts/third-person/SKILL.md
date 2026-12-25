@@ -86,7 +86,10 @@ A swing belongs to any entity with `melee`: the player, an enemy, or a training 
   `swing` when it starts and `struck` for each hit. Damage goes through kit-common's `damage`.
 - **S3** It hits the living hostiles inside `reach` (measured to the edge of the target's body), inside `arc` (centred on the swing's
   heading) and within `height` up or down.
-- **S4** No swing starts during another, during a stagger, or for `cooldown` after one ends. `attack` then returns false.
+- **S4** No swing starts during another, during a stagger, or for `cooldown` after one ends. `attack` then returns false. Whether
+  a swing may start during a dodge is yours to choose. So is keeping an early press: a module may remember one `tps-attack` from the end of the
+  hit window on, and start that swing as soon as it may. The version that kept it was
+  slightly preferred in the first trial, which had other differences too.
 - **S5** A swinging player walks at `swing-speed` times its speed, and holds the heading it swung with.
 - **S6** Only where the target stands during the window counts, so stepping away in time avoids the hit. `fighter().threatens`
   is true from the swing's start to the window's end.
@@ -94,7 +97,7 @@ A swing belongs to any entity with `melee`: the player, an enemy, or a training 
 
 ### Staggers
 
-- **G1** A hit ends the target's swing and raises `staggered`. The target then stands still, and cannot swing, for the length of its model's
+- **G1** A melee hit, and no other damage, ends the target's swing and raises `staggered`. The target then stands still, and cannot swing, for the length of its model's
   `hurt` clip, or for `hurt` seconds without one.
 - **G2** `stagger=#false` turns that off for an entity: its swing goes on, and it still takes the damage.
 - **G3** A blow that does no damage, as to a dodger, raises neither `struck` nor `staggered`.
@@ -112,7 +115,7 @@ A swing belongs to any entity with `melee`: the player, an enemy, or a training 
 
 ### Enemies
 
-- **E1** An entity with `brain "tps-enemy"` stands until a hostile player comes within `notice` or into its `sight`, then closes in and
+- **E1** How fast an enemy turns is yours to choose. An entity with `brain "tps-enemy"` stands until a hostile player comes within `notice` or into its `sight`, then closes in and
   swings. It sets a new path every `repath` seconds at most.
 - **E2** An enemy that is hurt goes after what hurt it, however far away that is.
 - **E3** No more than `crowd` of one team swing at the same target at once. The rest wait about `space` from it, facing it, and each gets a
@@ -147,6 +150,8 @@ No check in Node covers these. Test them in a browser, starting from the main me
 - **V5** `hud` shows one element with the class `de-lock-marker` in the ui's `de-layer-world` over the held target, in the `play` state only,
   and reports its place as `marker`.
 - **V6** Leaving the page part removes the marker and lets the camera go.
+- **V7** After a save is loaded, `controls` sends the direction of the keys held now, even when it is none. Otherwise a save made while walking
+  leaves the player walking with no key held.
 
 ## 4. How it fits with the rest
 
@@ -167,6 +172,7 @@ No check in Node covers these. Test them in a browser, starting from the main me
 ## 6. Limits
 
 - 40 enemies around one player take under 0.5 ms a tick for this module's own systems in Node. No check measures this, so measure it.
+- `fighter()` calls a dead fighter `free`, with `threatens` false.
 - One player to a world is what games use today. Several with different player numbers must work.
 
 ## 7. Facts that have cost time

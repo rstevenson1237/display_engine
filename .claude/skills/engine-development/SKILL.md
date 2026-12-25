@@ -202,7 +202,8 @@ and `shaft-up`/`shaft-down` exits (anchors and `symbol` prefabs, as stairs are).
 From E23 (docs/design/E23-contract-trial.md). A contract says what a module must do, so that a session can write it afresh: rules in
 `packages/engine/contracts/<name>/SKILL.md`, shared names in `src/contracts/<name>/`, and one check for each numbered rule in its `checks/`. To change
 a rule, change the text, its check and the broken copy in `teeth.test.ts` together, and raise the version if a module that passed may now
-fail. State what, never how. `third-person` is the first; the arena plugs a module in through `src/third-person.ts`.
+fail. State what, never how. `third-person` is the first; the arena plugs in a module of its own,
+written from the contract, through `src/third-person.ts`.
 
 ## Third-person games
 
