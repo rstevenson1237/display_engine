@@ -292,9 +292,11 @@ check('F4', 'the dead neither fire, obey nor train', async (m) => {
   const trained = e.heard(Trained);
   must(m.train(e.world, e.named('hall'), 'worker'), 'train() must take a type the producer offers');
   const hall = e.named('hall');
+  e.sim.tick(50);
   e.kill('hall');
   must(!m.train(e.world, hall, 'worker'), 'a dead building must take no training');
-  e.sim.tick(90);
+  // The unit was due in 10 ticks, and the ruin stays for a second.
+  e.sim.tick(25);
   must(trained.length === 0, 'a dead building must not finish what it was training');
 });
 

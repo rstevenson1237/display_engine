@@ -51,6 +51,9 @@ const LEVELS = RECORDS + [
   level('base', side('blue'), side('red', 'normal'), put('hall', 'hall', 20, 20, 'red'), put('field', 'n1', 28, 14),
     put('worker', 'w0', 15, 20, 'red'), put('worker', 'w1', 15, 22, 'red'),
     put('hall', 'house', -20, -20, 'blue'), put('field', 'n2', -28, -14), put('worker', 'b0', -15, -20, 'blue')),
+  // The same start with no money, so that gathering is all there is to do.
+  level('poor', side('blue'), side('red', 'normal', 0), put('hall', 'hall', 20, 20, 'red'), put('field', 'n1', 28, 14),
+    put('worker', 'w0', 15, 20, 'red'), put('worker', 'w1', 15, 22, 'red'), put('post', 'foe', -30, -30, 'blue')),
   // The same start with money to spare.
   level('rich', side('blue'), side('red', 'normal', 5000), put('hall', 'hall', 20, 20, 'red'), put('field', 'n1', 28, 14),
     put('worker', 'w0', 15, 20, 'red'), put('worker', 'w1', 15, 22, 'red'), put('post', 'foe', -30, -30, 'blue')),
@@ -147,12 +150,12 @@ check('P4', 'pays for everything it makes', async (o) => {
 // ---- Its economy
 
 check('E1', 'sends idle gatherers to work', async (o) => {
-  const s = await world(o, 'base');
+  const s = await world(o, 'poor');
   s.sim.tick(2 * TICKS);
   for (const n of ['w0', 'w1']) must(s.unit(n).order === 'gather', `worker ${n} must gather within 2 seconds`);
   s.module.order(s.world, 'red', [s.named('w0')], { order: 'stop' });
   s.sim.tick(2 * TICKS);
-  must(s.unit('w0').order !== '', 'a worker that falls idle must be sent to work again');
+  must(s.unit('w0').order === 'gather', 'a worker that falls idle must be sent to work again');
 });
 
 check('E2', 'trains workers until it has enough', async (o) => {
