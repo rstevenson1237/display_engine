@@ -12,7 +12,7 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/artgen](artgen.md) | 22 | display-engine/artgen: the bridge to artgen's exported packs and models (docs/design/E3-render-and-art.md 8), and models generated from art… |
 | [display-engine/artgen/node](artgen-node.md) | 6 | art:sync in Node (docs/design/E3-render-and-art.md section 8.2): run artgen's export when the game has artgen's committed install, read the… |
 | [display-engine/assets](assets.md) | 10 | display-engine/assets: loading, holder counts, level groups and placeholders (docs/design/E3-render-and-art.md 7). |
-| [display-engine/audio](audio.md) | 96 | display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D p… |
+| [display-engine/audio](audio.md) | 97 | display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D p… |
 | [display-engine/content](content.md) | 74 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
 | [display-engine/content/node](content-node.md) | 15 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
 | [display-engine/content/vite](content-vite.md) | 3 | The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In developme… |
@@ -50,4 +50,5 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/sprites](sprites.md) | 63 | The sprite player: loads the packs `artgen export` writes, picks frames (state, facing, frame, with mirrored facings), resolves autotiles, … |
 | [display-engine/sprites/canvas2d](sprites-canvas2d.md) | 7 | The Canvas 2D adapter: plain records drawn by a `Canvas2DLayer` (sorted by z) or by `drawNode`. It is the reference the adapter contract te… |
 | [display-engine/sprites/three](sprites-three.md) | 21 | The three.js adapter: pixel textures with `NearestFilter`, sprites as camera-facing billboards (`THREE.Sprite`) sized in world units by `pi… |
-| [display-engine/ui](ui.md) | 33 | display-engine/ui: the 2D layer in HTML over the canvas, with screens, a HUD, a theme, settings and the flow from boot to pause, all read f… |
+| [display-engine/theme](theme.md) | 15 | display-engine/theme: one record for a game's colours, shading, light, menus and sound, and what an asset gets of it as plain data (docs/de… |
+| [display-engine/ui](ui.md) | 34 | display-engine/ui: the 2D layer in HTML over the canvas, with screens, a HUD, a theme, settings and the flow from boot to pause, all read f… |

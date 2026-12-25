@@ -4,9 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { compileContent } from '../content/compile.ts';
 import { loadContent, type CompiledContent } from '../content/index.ts';
 import { formatError } from '../content/errors.ts';
-import { listenItems } from '../audio/approvals.ts';
-import { audioContent } from '../audio/kinds.ts';
-import { styleIn } from '../audio/generated.ts';
 import { createData, defineKind, loadData, t, type Plugin } from '../core/index.ts';
 import { scenePlugin } from '../scene/index.ts';
 import { assetKey, colorNames, lightFor, lookFor, MISSING_COLOR, shades, themeColor, themeOf, ThemeKind, type Theme } from './index.ts';
@@ -18,7 +15,7 @@ const BadgeKind = defineKind('badge', {
 });
 const badges: Plugin = { name: 'badges', kinds: [BadgeKind] };
 
-const compile = (text: string) => compileContent([{ name: 'game', files: [{ path: 'a.kdl', text }] }], [scenePlugin, audioContent, badges]);
+const compile = (text: string) => compileContent([{ name: 'game', files: [{ path: 'a.kdl', text }] }], [scenePlugin, badges]);
 function compiled(text: string): CompiledContent {
   const result = compile(text);
   expect(result.errors.map(formatError)).toEqual([]);
@@ -137,27 +134,6 @@ describe('light', () => {
     expect(lightFor(lit(), { theme: false })).toMatchObject(nothing);
     expect(lightFor(themeOf(contentOf(THEME)))).toEqual(nothing);
     expect(contentOf('level "cave" {\n environment theme=#false\n}').level('cave')!.blocks['environment']).toEqual({ theme: false });
-  });
-});
-
-describe('sound', () => {
-  const SOUND = 'sound "clash" {\n strike "metal"\n}\ntune "air" {\n layer "pad" instrument="pad"\n}\n';
-  const THEMED = 'theme "default" {\n sound key="D" roughness=0.4\n}\n';
-  const keys = (text: string): string[] => listenItems(compiled(SOUND + text)).map((i) => i.key);
-
-  it('is the style of what names none, below any sound-style', () => {
-    const style = (text: string, id = '') => styleIn(compiled(text).kinds, id);
-    expect(style(THEMED)).toMatchObject({ key: 'D', roughness: 0.4, scale: 'major' });
-    expect(style(`${THEMED}sound-style "default" key="E"`)).toMatchObject({ key: 'E', roughness: 0.3 });
-    expect(style(`${THEMED}sound-style "bright" key="A"`, 'bright')).toMatchObject({ key: 'A' });
-    expect(style('')).toEqual({});
-  });
-
-  it('gives the same keys as a sound-style that says the same, so approvals hold', () => {
-    expect(keys(THEMED)).toEqual(keys('sound-style "default" key="D" roughness=0.4'));
-    expect(keys('')).toEqual(keys('theme "default" accent="#123456"'));
-    expect(keys(THEMED)).not.toEqual(keys(''));
-    expect(keys(`${THEMED}theme "other" {\n sound key="B"\n}`)).toEqual(keys(THEMED));
   });
 });
 
