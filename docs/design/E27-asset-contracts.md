@@ -3,7 +3,7 @@
 - **Purpose:** Let a session write the code that makes a game's assets from a contract alone, and let a machine check everything about the
   result that a machine can judge.
 - **For:** The session that builds E27, and later sessions that change an asset contract.
-- **Version:** 1, 2026-12-26. Status: built and tried. Robert has not judged the trial's art yet.
+- **Version:** 1, 2026-12-26. Status: built and tried. Robert approved the trial's art on 2026-12-26.
 - **Read first:** [the rules for contracts](../contracts.md), [the E25 design](E25-theme-record.md) section 3 for records and looks, and
   [the E26 design](E26-review-page.md) sections 2 to 5 for briefs and review.
 
@@ -140,7 +140,7 @@ passed. They are in `examples/arena/src/makers/`, and its notes are beside them.
 ## 10. What was not done
 
 - **No check compares an attack's poses with `hit-from` and `hit-to`.** A model does not know which attacks will use it.
-- **The new art is not in the arena's fights.** It is on the review page, and waits for Robert's judgement.
+- **The new art is not in the arena's fights.** It is on the review page, approved, and a level can use it as it is.
 - **`content:check` does not hold assets to `triangles`, `sockets` and `facings`.** Only the contracts' checks do. artgen's models have budgets of their own.
 - **The arena's banner** (E25) stays as it is. It is drawn while the game runs, which the makers leave to the game.
 - `wargame` and `crpg` get the contracts with the release, in E31.
