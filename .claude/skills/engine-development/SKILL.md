@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20, E23, E24 and E26 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23, E24, E26, E28 and E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -178,7 +178,7 @@ and pages list `kitCommon` then `kitFps` (after physics, nav and ai). Weapons ar
 `fireWeapon(world, shooter, from, dir)` and hurts with `damage(world, target, amount, source)`. `fps-player
 camera="eyes"` takes its eye height from that rig. Enemies are `brain "fps-enemy"` plus `fps-enemy`, `sight`, `hearing`
 and a nav agent. The page lists `fpsControls(input)`, `fpsHud(ui)` before the ui, `worldLabels({ ui })` after it,
-`weaponSounds(audio)` and `weaponView()`; something must call `controls.start()` once the level has its player.
+`weaponSounds(audio)` and `weaponView()` (in the examples these come from the module, as `firstPersonView.controls(input)` and so on); something must call `controls.start()` once the level has its player.
 `examples/crypt` is the whole game; its scripted player (`src/bot.ts`) and `headless.ts` show how a check plays and
 replays a game. A player with `arsenal` carries more weapons (`switchWeapon`, `giveWeapon`; keys `weapon-1`.., `weapon-next`).
 
@@ -199,7 +199,7 @@ map's tile grid. A `t.file()` path is read at build time from the content layers
 publish anchors (`entrance`, `far`, `room-N`, `door-N`); hand ones are `anchor "<name>" { at … }`. Move between levels
 with the rule action `load-level "<id>" at="<anchor>"`; entities with `persist` go along. Content configs list
 `KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…; a `door` with `swing=` turns on
-its `hinge` away from its opener, and kit doors do; `double` map doors use the kit's double pieces). `FpsBot` (`kit-fps/sim`) walks a
+its `hinge` away from its opener, and kit doors do; `double` map doors use the kit's double pieces). `FirstPersonBot` (`contracts/first-person/sim`) walks a
 level to an anchor for checks. `examples/depths` shows all of it. From artgen 0.16.0 a dungeon file may also hold open-air
 rooms (`fill: "open"`: plain floor here, and `ceiling=#true` roofs them), `flooded` rooms and ship `hulls` (both ignored),
 and `shaft-up`/`shaft-down` exits (anchors and `symbol` prefabs, as stairs are). No test covers these.
@@ -211,6 +211,17 @@ From E23 (docs/design/E23-contract-trial.md). A contract says what a module must
 a rule, change the text, its check and the broken copy in `teeth.test.ts` together, and raise the version if a module that passed may now
 fail. State what, never how. `third-person` is the first; the arena plugs in a module of its own,
 written from the contract, through `src/third-person.ts`.
+
+From E28 (docs/design/E28-first-person-contract.md). `first-person` is the second: the crypt and the depths play on `kit-fps` through their
+`src/first-person.ts` and import nothing else from it. The checks of all contracts share `src/contracts/checking.ts`, and their `teeth.test.ts` files
+share `brokenKit` in `broken.testkit.ts`. When a broken copy no longer finds its text, the kit's line changed: update the copy, and see that it still
+fails in the check's own words.
+
+From E30 (docs/design/E30-contracts-in-games.md). A game takes a contract with `display-engine contract add <name>` (`content/dev/contracts.ts`).
+The command reads the front matter, the version line and the `- **S2**` rules of `SKILL.md`, so keep their form. `contract.json` beside it names
+the exports and the example module. `example.source` is any module in this repo that passes the checks: packing copies it to
+`contracts/<name>/example/` without its tests, and rewrites imports that leave its folder. `accept:scaffold` adds every contract's example to a new
+game and runs its checks there, so a new contract is covered without a check of its own.
 
 ## Third-person games
 

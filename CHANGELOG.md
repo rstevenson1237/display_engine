@@ -16,6 +16,9 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   `display-engine/soundgen`. The engine no longer brings the old packages with it, so an import of one that the game's own
   `package.json` does not list stops working.
 - Saves, replays, seeds, cached levels and sound approvals stay valid.
+- **To use contracts in a game made before this release,** add `"contract": "display-engine contract"` to its scripts and
+  `&& display-engine contract check` to `content:check`. `npm run contract -- list` then shows what there is. `tsconfig.json` needs
+  `resolveJsonModule`, which the starter has always set.
 - Copy the new `NOTICES.md`: it adds fflate and drops the three packages.
 - The listening page is now the review page, at `/review/`. Rename the script `"audio:review": "display-engine audio review"` to
   `"review": "display-engine review"`, and `listen: true` in `content.config.ts` to `review: true`. The old names and links still work, and sound approvals still hold.
@@ -29,9 +32,18 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   shown at the size the game draws it, as a silhouette, in a level's light, and beside the version last approved. `pictures` in
   `content.config.ts` names the module that paints, made with `definePictures`. `display-engine review <file>` saves answers from a published page.
 - **`brief` records** say what an asset must do: what must read at a glance, its height, its size on the screen and its states.
+- **Contracts in games.** A contract says what a large part of a game must do, and has checks for it. `display-engine contract add
+  third-person` copies the text to `.claude/skills/` and runs the checks in the game's `npm test`. `--example` also copies a module to start
+  from. `contract sync` follows an engine update, and `contract check` reports a copy that was edited by hand.
+- **`display-engine feedback "<title>" --contract <name> --rule <rule>`** writes a report on a contract and opens an issue form of its own.
+- **`create-display-game`** takes `--contract <name>`, more than once if needed, and `--example`.
 - **`display-engine/maps`**: terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and
   LDtk files. Settlement maps stay in image_tools, but an existing one can be turned into tiles.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.
+- **The first-person contract**, version 1, in `contracts/first-person/SKILL.md`: what a first-person module must do, for a game that writes its
+  own. Its names are in `display-engine/contracts/first-person` and its checks in `display-engine/contracts/first-person/checks`.
+- A first-person enemy with a long-range weapon no longer stops behind a wall near its target. It comes until it sees it.
+- A first-person game saved while walking and loaded with no key held no longer walks on by itself.
 - `artgen-generate` is the only artgen package the engine still installs.
 
 ## 0.3.0

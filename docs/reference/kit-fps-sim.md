@@ -26,7 +26,7 @@ display-engine/kit-fps/sim: the simulation half of the first-person kit (docs/de
 |---|---|
 | `fpsActionsSystem`<br>`fpsActionsSystem: System` |  |
 | `fpsDeathsSystem`<br>`fpsDeathsSystem: System` |  |
-| `FpsEnemy`<br>`FpsEnemy: Component<{ attackRange: Field<number>; giveUp: Field<number>; repath: Field<number>; aimError: Field<number>; alert: Field<number>; target: Field<nu…` | An enemy's tuning and its memory of what it is after. |
+| `FpsEnemy`<br>`FpsEnemy: Component<{ target: Field<number>; provoked: Field<boolean>; unseen: Field<number>; retarget: Field<number>; heardTick: Field<number>; attackRange: F…` | An enemy's tuning and its memory of what it is after. |
 | `fpsEnemyAlarmSystem`<br>`fpsEnemyAlarmSystem: System` | Hurt enemies go after what hurt them, even when they cannot see it. |
 | `fpsEnemyMachine`<br>`fpsEnemyMachine: System` |  |
 | `FpsFire`<br>`FpsFire: CommandType<{ yaw: Field<number>; pitch: Field<number>; }>` | Fires along the rig's aim: yaw 0 looks along -z, pitch above 0 looks up (E4 rig convention). |
@@ -34,13 +34,14 @@ display-engine/kit-fps/sim: the simulation half of the first-person kit (docs/de
 | `FpsMove`<br>`FpsMove: CommandType<{ x: Field<number>; z: Field<number>; }>` | A walking direction on the ground in world space, length at most 1, sent when it changes. |
 | `fpsMoveSystem`<br>`fpsMoveSystem: System` |  |
 | `fpsNoiseSystem`<br>`fpsNoiseSystem: System` | Every shot of a weapon with a `loudness` makes a noise at the shooter, which hearing picks up (E10). |
-| `FpsPlayer`<br>`FpsPlayer: Component<{ camera: Field<string>; speed: Field<number>; reach: Field<number>; player: Field<number>; dirX: Field<number>; dirZ: Field<number>; }>` | The player's body: its camera rig, walking speed and how far `use` reaches. |
+| `FpsPlayer`<br>`FpsPlayer: Component<{ dirX: Field<number>; dirZ: Field<number>; camera: Field<string>; speed: Field<number>; reach: Field<number>; player: Field<number>; }>` | The player's body: its camera rig, walking speed and how far `use` reaches. |
 | `FpsSwitch`<br>`FpsSwitch: CommandType<{ slot: Field<number>; step: Field<number>; }>` | Takes another carried weapon in hand: `slot` 1 for the first carried, or `step` +1 / -1 for the next or last. |
 | `FpsUse`<br>`FpsUse: CommandType<{ yaw: Field<number>; pitch: Field<number>; }>` | Uses what the aim falls on within reach, such as a door. |
 | `kitFps`<br>`kitFps: Plugin` |  |
 | `kitFpsContent`<br>`kitFpsContent: Plugin` |  |
+| `kitFpsModule`<br>`kitFpsModule: FirstPersonSim` | This kit as the first-person contract describes one (docs/design/E28-first-person-contract.md). |
 | `PlayerDied`<br>`PlayerDied: EventType<{ entity: Field<number>; }>` | A player's health reached 0. Raised by the kit that owns the player (kit-fps, kit-tps). |
-| `WeaponViewKind`<br>`WeaponViewKind: Kind<{ offset: Field<Vector3>; kick: Field<number>; bob: Field<number>; parts: Field<DataOf<{ shape: Field<"box" \| "sphere" \| "cylinder" \| "cap…` | The look of a held weapon, by weapon id. |
+| `WeaponViewKind`<br>`WeaponViewKind: Kind<{ offset: Field<Vector3>; kick: Field<number>; bob: Field<number>; parts: Field<DataOf<{ shape: Field<"box" \| "sphere" \| "cylinder" \| "cap…` | The look of a held weapon, by weapon id. The simulation never reads it; it is here so content configs can check it. |
 
 ## Interfaces
 

@@ -2,11 +2,14 @@
 // record; this part fills the values it names, once a frame after drawing, and flashes the HUD layer when the player
 // is hurt. List it before the ui plugin, so the HUD shows the frame just drawn. It reads the world and never writes it.
 
-import { type ClientPlugin, type Engine } from '../render/index.ts';
+import { type Engine } from '../render/index.ts';
 import { type UiPlugin } from '../ui/index.ts';
 import { alive, ammoOf, Armed, carriedWeapons, Collector, Damaged, Health, WeaponKind } from '../kit-common/sim/index.ts';
+import { type FpsHud, type FpsHudOptions } from '../contracts/first-person/view.ts';
 import { FpsEnemy } from './sim/index.ts';
 import { findPlayer } from './controls.ts';
+
+export type { FpsHud };
 
 /**
  * Values set: `health` (0 to 1), `hp` and `max-hp` (whole numbers), `ammo` (a number, or ∞ for no limit), `enemies`
@@ -14,7 +17,7 @@ import { findPlayer } from './controls.ts';
  * for each item the player holds, `weapon` (the weapon in hand: its `text`, or its id) and `weapons` (how many it
  * carries).
  */
-export function fpsHud(ui: UiPlugin, options: { player?: number } = {}): ClientPlugin & { readonly flash: number } {
+export function fpsHud(ui: UiPlugin, options: FpsHudOptions = {}): FpsHud {
   let flash = 0;
   return {
     name: 'fps-hud',

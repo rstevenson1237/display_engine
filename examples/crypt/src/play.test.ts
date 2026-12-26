@@ -5,9 +5,9 @@
 import { describe, expect, it } from 'vitest';
 import { type Sim } from 'display-engine/core';
 import { findByName } from 'display-engine/content';
-import { Died, DoorOpened, Health, PickedUp } from 'display-engine/kit-common/sim';
-import { FpsEnemy, PlayerDied } from 'display-engine/kit-fps/sim';
+import { Died, DoorOpened, Health, PickedUp, PlayerDied } from 'display-engine/kit-common/sim';
 import { Escaped } from './sim/game.ts';
+import { firstPerson } from './first-person.ts';
 import { CryptBot, type Send } from './bot.ts';
 import { headlessCrypt, replayHash } from './headless.ts';
 
@@ -52,7 +52,7 @@ describe('the crypt', () => {
     // Every keeper fell before the key was taken.
     expect(run.log.indexOf('took crypt-key')).toBe(3);
     expect(sim.world.get(findByName(sim.world, 'player'), Health)!.hp).toBeGreaterThan(0);
-    expect(sim.world.query(FpsEnemy).entities()).toHaveLength(0);
+    expect(sim.world.query(firstPerson.Enemy).entities()).toHaveLength(0);
   }, 60_000);
 
   it('repeats exactly, and a fresh sim replaying the recording reaches the same state', async () => {

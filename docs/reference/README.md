@@ -16,6 +16,9 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/content](content.md) | 74 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
 | [display-engine/content/node](content-node.md) | 19 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
 | [display-engine/content/vite](content-vite.md) | 3 | The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In developme… |
+| [display-engine/contracts/first-person](contracts-first-person.md) | 21 | display-engine/contracts/first-person: the first-person contract for pages: the simulation half's names, and the shape of the controls, the… |
+| [display-engine/contracts/first-person/checks](contracts-first-person-checks.md) | 2 | display-engine/contracts/first-person/checks: the first-person contract's tests (docs/design/E28-first-person-contract.md). They see a modu… |
+| [display-engine/contracts/first-person/sim](contracts-first-person-sim.md) | 14 | display-engine/contracts/first-person/sim: what the simulation code of any first-person module shares: the names, the shape of a module, an… |
 | [display-engine/contracts/third-person](contracts-third-person.md) | 25 | display-engine/contracts/third-person: the third-person contract for pages: the simulation half's names, and the shape of the controls and … |
 | [display-engine/contracts/third-person/checks](contracts-third-person-checks.md) | 2 | display-engine/contracts/third-person/checks: the third-person contract's tests (docs/design/E23-contract-trial.md). They see a module only… |
 | [display-engine/contracts/third-person/sim](contracts-third-person-sim.md) | 20 | display-engine/contracts/third-person/sim: what the simulation code of any third-person module shares: the names, the shape of a module, an… |
@@ -26,8 +29,8 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/input](input.md) | 38 | display-engine/input: keyboard, mouse with pointer lock and gamepad, read as named actions and axes from input.kdl, with contexts and saved… |
 | [display-engine/kit-common](kit-common.md) | 65 | display-engine/kit-common: the shared kit for pages (docs/design/E11-first-person-kit.md section 2): the simulation half, and labels over c… |
 | [display-engine/kit-common/sim](kit-common-sim.md) | 60 | display-engine/kit-common/sim: the simulation half of the shared kit (docs/design/E11-first-person-kit.md section 2): health and damage, te… |
-| [display-engine/kit-fps](kit-fps.md) | 31 | display-engine/kit-fps: the first-person kit for pages (docs/design/E11-first-person-kit.md section 3): the simulation half, the controls, … |
-| [display-engine/kit-fps/sim](kit-fps-sim.md) | 24 | display-engine/kit-fps/sim: the simulation half of the first-person kit (docs/design/E11-first-person-kit.md section 3.1): the player's mov… |
+| [display-engine/kit-fps](kit-fps.md) | 34 | display-engine/kit-fps: the first-person kit for pages (docs/design/E11-first-person-kit.md section 3): the simulation half, the controls, … |
+| [display-engine/kit-fps/sim](kit-fps-sim.md) | 25 | display-engine/kit-fps/sim: the simulation half of the first-person kit (docs/design/E11-first-person-kit.md section 3.1): the player's mov… |
 | [display-engine/kit-rts](kit-rts.md) | 114 | display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit.md section 3): the simulation half, the controls, the over… |
 | [display-engine/kit-rts/sim](kit-rts-sim.md) | 95 | display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design/E14-strategy-kit.md section 2): sides and stock, order que… |
 | [display-engine/kit-tps](kit-tps.md) | 44 | display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the simulation half, the controls a… |

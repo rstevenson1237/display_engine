@@ -7,20 +7,18 @@ import {
   AmbientLight, DirectionalLight, Group, Mesh, MeshStandardMaterial, PerspectiveCamera, Scene, type BufferGeometry,
 } from 'three';
 import { type Entity } from '../core/index.ts';
-import { buildGeometry, type ClientPlugin, type Engine } from '../render/index.ts';
+import { buildGeometry, type Engine } from '../render/index.ts';
 import { CharacterBody } from '../physics/index.ts';
 import { Armed, Health, Shot } from '../kit-common/sim/index.ts';
+import { type WeaponView, type WeaponViewOptions } from '../contracts/first-person/view.ts';
 import { WeaponViewKind } from './sim/index.ts';
 import { findPlayer } from './controls.ts';
 
 const deg = Math.PI / 180;
 
-export interface WeaponView extends ClientPlugin {
-  /** What the view drew last frame, for checks: the weapon id ('' for none) and how far it is kicked back. */
-  readonly state: { weapon: string; kick: number; drawn: boolean; meshes: number };
-}
+export type { WeaponView };
 
-export function weaponView(options: { player?: number } = {}): WeaponView {
+export function weaponView(options: WeaponViewOptions = {}): WeaponView {
   const state = { weapon: '', kick: 0, drawn: false, meshes: 0 };
   return {
     name: 'weapon-view',
