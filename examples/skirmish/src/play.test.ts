@@ -6,11 +6,10 @@
 import { describe, expect, it } from 'vitest';
 import { type Sim } from 'display-engine/core';
 import { findByName } from 'display-engine/content';
-import { alive, Died } from 'display-engine/kit-common/sim';
-import {
-  Built, canPlace, forces, MatchOver, Producer, RtsBuild, RtsOrder, RtsSide, RtsTrain, RtsUnit, sideOf, Trained,
-} from 'display-engine/kit-rts/sim';
+import { alive, Died, Team } from 'display-engine/kit-common/sim';
+import { Built, MatchOver, RtsBuild, RtsOrder, RtsTrain, Trained } from 'display-engine/contracts/strategy/sim';
 import { headlessSkirmish, replayHash } from './headless.ts';
+import { strategy } from './strategy.ts';
 
 const TICKS_PER_MINUTE = 30 * 60;
 
@@ -33,16 +32,15 @@ function play(sim: Sim, limit: number, each?: (sim: Sim) => void): Run {
 }
 
 const both = (sim: Sim): Sim => {
-  for (const e of sim.world.query(RtsSide)) sim.world.get(e, RtsSide)!.ai = 'normal';
+  for (const e of sim.world.query(strategy.Side)) sim.world.get(e, strategy.Side)!['ai'] = 'normal';
   return sim;
 };
 
 describe('the battle: fifty a side', () => {
   it('runs to the same winner every time, within the tick budget', async () => {
     const a = await headlessSkirmish('battle');
-    const counts = forces(a.world);
-    expect(counts.get('blue')!.units).toBe(50);
-    expect(counts.get('red')!.units).toBe(50);
+    expect(strategy.limit(a.world, 'blue').used).toBe(50);
+    expect(strategy.limit(a.world, 'red').used).toBe(50);
     const ra = play(a, 10 * TICKS_PER_MINUTE);
     const b = await headlessSkirmish('battle');
     const rb = play(b, 10 * TICKS_PER_MINUTE);
@@ -95,17 +93,17 @@ describe('the skirmish: two computer opponents', () => {
 function drillPlayer(sim: Sim): void {
   const w = sim.world;
   const tick = w.tick;
-  const own = (pred: (e: number) => boolean) => w.query(RtsUnit).entities().filter((e) => sideOf(w, e) === 'blue' && pred(e));
-  const soldiers = () => own((e) => w.get(e, RtsUnit)!.type === 'soldier');
+  const own = (pred: (e: number) => boolean) => w.query(strategy.Unit).entities().filter((e) => w.get(e, Team)?.name === 'blue' && pred(e));
+  const soldiers = () => own((e) => w.get(e, strategy.Unit)!['type'] === 'soldier');
   if (tick === 5) {
-    const worker = own((e) => w.get(e, RtsUnit)!.type === 'worker')[0]!;
-    const spot = canPlace(w, 'barracks', -12, -30);
+    const worker = own((e) => w.get(e, strategy.Unit)!['type'] === 'worker')[0]!;
+    const spot = strategy.canPlace(w, 'barracks', -12, -30);
     if (!spot.ok) throw new Error(`the drill's barracks spot is not free: ${spot.reason}`);
     sim.send(RtsBuild, { units: [worker], type: 'barracks', x: spot.x, z: spot.z });
     sim.send(RtsOrder, { units: soldiers(), order: 'move', x: -4, z: -8 });
   }
-  const barracks = w.query(Producer).entities().find((e) => sideOf(w, e) === 'blue' && w.get(e, Producer)!.types.includes('soldier'));
-  if (barracks !== undefined && tick % 30 === 0 && w.get(barracks, Producer)!.queue.length === 0) {
+  const barracks = w.query(strategy.Producer).entities().find((e) => w.get(e, Team)?.name === 'blue' && (w.get(e, strategy.Producer)!['types'] as string[]).includes('soldier'));
+  if (barracks !== undefined && tick % 30 === 0 && strategy.building(w, barracks)!.queue.length === 0) {
     sim.send(RtsTrain, { building: barracks, type: 'soldier' });
   }
   if (tick === 30 * 50) sim.send(RtsOrder, { units: soldiers(), order: 'attack-move', x: 20, z: 18 });

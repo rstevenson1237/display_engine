@@ -1,0 +1,10 @@
+{
+  "checks": "strategyChecks",
+  "module": { "type": "StrategySim", "export": "strategy" },
+  "view": { "type": "StrategyView", "export": "strategyView" },
+  "example": {
+    "source": "packages/engine/src/kit-rts",
+    "module": { "file": "sim/index.ts", "export": "kitRtsModule" },
+    "view": { "file": "index.ts", "export": "kitRtsView" }
+  }
+}

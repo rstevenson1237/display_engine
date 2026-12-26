@@ -15,21 +15,7 @@ import { RtsBuilding, RtsFired, RtsSide, RtsUnit, RtsViewKind } from './sim/comp
 import { footprintOf } from './sim/economy.ts';
 import { halfSize, sideEntity, sideOf } from './sim/common.ts';
 import { drawnAt } from './ground.ts';
-import { type RtsControls } from './controls.ts';
-
-export interface OverlayStats {
-  discs: number;
-  bars: number;
-  tracers: number;
-  /** Draw calls the overlay made last frame: one per mesh with anything in it. */
-  calls: number;
-  /** Draw calls the bars alone made. */
-  barCalls: number;
-}
-
-export interface RtsOverlay extends ClientPlugin {
-  stats(): OverlayStats;
-}
+import { type OverlayStats, type RtsControls, type RtsOverlay } from '../contracts/strategy/view.ts';
 
 const BAR_VERTEX = /* glsl */ `
 attribute float fill;

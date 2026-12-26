@@ -11,7 +11,7 @@ import { type ClientPlugin, type Engine } from '../render/index.ts';
 import { RtsBuilding, RtsFog, RtsUnit, RtsViewKind } from './sim/components.ts';
 import { groundAt } from './sim/common.ts';
 import { bitAt } from './sim/fog.ts';
-import { type RtsControls } from './controls.ts';
+import { type FogView, type RtsControls } from '../contracts/strategy/view.ts';
 
 const VERTEX = /* glsl */ `
 varying vec2 vUv;
@@ -32,11 +32,6 @@ void main() {
   a = mix(a, 0.0, smoothstep(0.55, 0.95, v));
   gl_FragColor = vec4(color, a);
 }`;
-
-export interface FogView extends ClientPlugin {
-  /** For checks: how many times the fog texture was rewritten, and the share of cells visible and explored. */
-  stats(): { updates: number; visible: number; explored: number; hidden: number };
-}
 
 export function fogView(controls: RtsControls): FogView {
   let updates = 0, visibleShare = 0, exploredShare = 0, hidden = 0;

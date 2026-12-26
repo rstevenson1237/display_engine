@@ -1351,10 +1351,6 @@ No fields.
 | `stock › resource` | the id of a rts-resource | "" | config | property, or argument 1 |
 | `stock › amount` | a number | 0 | config | property, or argument 2 |
 | `defeated` | #true or #false | #false | state | property |
-| `think` | a number | 0 | state | property |
-| `attacking` | #true or #false | #false | state | property |
-| `target` | 3 numbers | 0 0 0 | state | child node |
-| `next` | a whole number | 0 | state | property |
 
 ### `rts-map` (RtsMap)
 
@@ -1452,6 +1448,14 @@ No fields.
 | `progress` | a number | 0 | state | property |
 | `rally` | 3 numbers | 0 0 0 | state | child node |
 | `rallied` | #true or #false | #false | state | property |
+
+### `rts-opponent` (RtsOpponent)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `wait` | a number | 0 | state | property |
+| `attacking` | #true or #false | #false | state | property |
+| `next` | a whole number | 0 | state | property |
 
 ## Level blocks
 

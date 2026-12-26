@@ -21,6 +21,10 @@ record can now hold a game's colours, light, menus and sound.
   do after any content change. A replay recorded before the update does not match the new content.
 - `theme` is now a kind that every game has. A game that defines a kind of its own with that name must rename it.
 - `content:check` now warns about menu colours with too little contrast, in every theme. It does not fail for them.
+- A strategy game with a computer side must now list the opponent itself. After `kitRts`, add `rtsOpponent(kitRtsModule).plugin`, with
+  `rtsOpponent` from `display-engine/kit-rts-opponent/sim` and `kitRtsModule` from `display-engine/kit-rts/sim`. In `content.config.ts` add its
+  `.content` after `kitRtsContent`. Without it, a side with `ai` does nothing. An old save of such a match still loads, but an attack under way starts
+  afresh, and an old replay no longer ends the same.
 - **To use contracts in a game made before this release,** add `"contract": "display-engine contract"` to its scripts and
   `&& display-engine contract check` to `content:check`. `npm run contract -- list` then shows what there is. `tsconfig.json` needs
   `resolveJsonModule`, which the starter has always set.
@@ -50,6 +54,10 @@ record can now hold a game's colours, light, menus and sound.
   `game theme="<id>"` picks one of several. A level's `environment` and a `sound-style` still win over it. Code that draws an asset gets
   the colours its record names, their shades and a key that changes only when something it uses does. Saving the theme in development
   changes the open menus at once.
+- **Two contracts for strategy games**, version 1: `contracts/strategy` (sides, orders, fighting, gathering, building, training, sight and
+  winning) and `contracts/strategy-opponent` (a computer player for any module that follows the first). Their names, scripted player and checks are in
+  `display-engine/contracts/strategy` and `display-engine/contracts/strategy-opponent`.
+- The strategy kit's computer opponent now defends its buildings. Before, it did so only once the enemy had no buildings left.
 - **The first-person contract**, version 1, in `contracts/first-person/SKILL.md`: what a first-person module must do, for a game that writes its
   own. Its names are in `display-engine/contracts/first-person` and its checks in `display-engine/contracts/first-person/checks`.
 - **Contracts for making assets:** `model`, `sprite`, `portrait` and `icon`, all version 1. Each says what the code that makes such an asset must do,

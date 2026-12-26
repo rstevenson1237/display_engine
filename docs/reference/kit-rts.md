@@ -11,7 +11,6 @@ display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit
 | Name | What it is |
 |---|---|
 | `addStock`<br>`addStock(world: World, team: string, resource: string, amount: number): void` | Adds to a side's stock. |
-| `aiThink`<br>`aiThink(world: World, sideEntity: number): void` | One decision round for a computer side. |
 | `bitAt`<br>`bitAt(list: readonly number[], i: number): boolean` | True when bit `i` of a packed list is set. |
 | `canAfford`<br>`canAfford(world: World, team: string, type: string): boolean` | True when the side can pay for the type. |
 | `cancelTraining`<br>`cancelTraining(world: World, building: number): boolean` | Drops the last queued type and gives its cost back. |
@@ -70,50 +69,51 @@ display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit
 | Name | What it is |
 |---|---|
 | `Builder`<br>`Builder: Component<{ types: Field<string[]>; rate: Field<number>; }>` | Builds sites of the types it lists. |
-| `Built`<br>`Built: EventType<{ entity: Field<number>; type: Field<string>; side: Field<string>; }>` |  |
+| `Built`<br>`Built: EventType<{ entity: Field<number>; type: Field<string>; side: Field<string>; }>` | A site was finished. |
 | `combatSystem`<br>`combatSystem: System` |  |
 | `Deposited`<br>`Deposited: EventType<{ side: Field<string>; resource: Field<string>; amount: Field<number>; }>` |  |
 | `DropOff`<br>`DropOff: Component<{ resources: Field<string[]>; }>` | Where gatherers bring resources: `resources` lists which (empty: all). |
-| `Gatherer`<br>`Gatherer: Component<{ rate: Field<number>; carry: Field<number>; reach: Field<number>; resource: Field<string>; held: Field<number>; node: Field<number>; phase…` | Gathers resources from nodes and carries them to a drop-off. |
+| `Gatherer`<br>`Gatherer: Component<{ resource: Field<string>; held: Field<number>; node: Field<number>; phase: Field<"gather" \| "to-node" \| "to-drop">; rate: Field<number>; c…` | Gathers resources from nodes and carries them to a drop-off. |
 | `kitRts`<br>`kitRts: Plugin` | The kit with its systems, for sims and pages. |
 | `kitRtsContent`<br>`kitRtsContent: Plugin` | The records, components, commands and events: what content checking needs. |
-| `MatchOver`<br>`MatchOver: EventType<{ winner: Field<string>; }>` |  |
-| `Producer`<br>`Producer: Component<{ types: Field<string[]>; queueLimit: Field<number>; queue: Field<string[]>; progress: Field<number>; rally: Field<Vector3>; rallied: Field…` | Trains the types it lists, one at a time, in order. |
-| `Refused`<br>`Refused: EventType<{ side: Field<string>; reason: Field<"type" \| "queue" \| "cost" \| "limit" \| "place">; }>` |  |
+| `kitRtsModule`<br>`kitRtsModule: StrategySim` | This kit as the strategy contract describes one (docs/design/E29-strategy-contract.md). |
+| `kitRtsView`<br>`kitRtsView: StrategyView` | This kit's view half as the strategy contract describes one (docs/design/E29-strategy-contract.md). |
+| `MatchOver`<br>`MatchOver: EventType<{ winner: Field<string>; }>` | One side is left. `winner` is empty when none is. |
+| `Producer`<br>`Producer: Component<{ queue: Field<string[]>; progress: Field<number>; rally: Field<Vector3>; rallied: Field<boolean>; types: Field<string[]>; queueLimit: Fiel…` | Trains the types it lists, one at a time, in order. |
+| `Refused`<br>`Refused: EventType<{ side: Field<string>; reason: Field<"type" \| "cost" \| "limit" \| "queue" \| "place">; }>` | Something a side asked for that could not be done, and why. |
 | `ResourceNode`<br>`ResourceNode: Component<{ resource: Field<string>; amount: Field<number>; radius: Field<number>; }>` | A field of a resource. |
-| `RTS_COMMANDS`<br>`RTS_COMMANDS: (CommandType<{ units: Field<number[]>; order: Field<"attack" \| "hold" \| "move" \| "build" \| "attack-move" \| "stop" \| "gather" \| "rally">; x: Field…` |  |
-| `RTS_COMPONENTS`<br>`RTS_COMPONENTS: (Component<{ team: Field<string>; player: Field<number>; color: Field<number>; ai: Field<string>; limit: Field<number>; lose: Field<"buildings"…` |  |
+| `RTS_COMMANDS`<br>`RTS_COMMANDS: (CommandType<{ units: Field<number[]>; order: Field<"attack" \| "hold" \| "build" \| "attack-move" \| "stop" \| "move" \| "gather" \| "rally">; x: Field…` |  |
+| `RTS_COMPONENTS`<br>`RTS_COMPONENTS: (Component<{ defeated: Field<boolean>; team: Field<string>; player: Field<number>; color: Field<number>; ai: Field<string>; limit: Field<number…` |  |
 | `RTS_EVENTS`<br>`RTS_EVENTS: (EventType<{ attacker: Field<number>; target: Field<number>; }> \| EventType<{ side: Field<string>; }> \| EventType<{ winner: Field<string>; }>)[]` |  |
-| `RTS_KINDS`<br>`RTS_KINDS: (Kind<{ fogEvery: Field<number>; repath: Field<number>; acquire: Field<number>; spacing: Field<number>; placement: Field<number>; slope: Field<numbe…` |  |
-| `RtsAiKind`<br>`RtsAiKind: Kind<{ think: Field<number>; workers: Field<number>; attackAt: Field<number>; regroup: Field<number>; defend: Field<number>; builds: Field<DataOf<{ …` | How a computer side plays (section 2.8). |
-| `rtsAiSystem`<br>`rtsAiSystem: System` |  |
-| `RtsArmed`<br>`RtsArmed: Component<{ weapon: Field<string>; wait: Field<number>; shots: Field<number>; target: Field<number>; }>` | Carries an `rts-weapon`. |
-| `RtsBuild`<br>`RtsBuild: CommandType<{ units: Field<number[]>; type: Field<string>; x: Field<number>; z: Field<number>; queue: Field<boolean>; }>` |  |
-| `RtsBuilding`<br>`RtsBuilding: Component<{ type: Field<string>; size: Field<Vector2>; sight: Field<number>; height: Field<number>; progress: Field<number>; done: Field<boolean>;…` | A building: a footprint that blocks the nav grid, built from a site. |
+| `RTS_KINDS`<br>`RTS_KINDS: (Kind<{ text: Field<string>; color: Field<number>; }> \| Kind<{ damage: Field<number>; range: Field<number>; cooldown: Field<number>; building: Field…` |  |
+| `RtsAiKind`<br>`RtsAiKind: Kind<{ think: Field<number>; workers: Field<number>; attackAt: Field<number>; regroup: Field<number>; defend: Field<number>; builds: Field<DataOf<{ …` | How a computer side plays, for a module that follows the `strategy-opponent` contract. It is here because the `ai` of an `rts-side` names one. |
+| `RtsArmed`<br>`RtsArmed: Component<{ wait: Field<number>; shots: Field<number>; target: Field<number>; weapon: Field<string>; }>` | Carries an `rts-weapon`. |
+| `RtsBuild`<br>`RtsBuild: CommandType<{ units: Field<number[]>; type: Field<string>; x: Field<number>; z: Field<number>; queue: Field<boolean>; }>` | Places a building of `type` at (x, z) and sends the builders among `units` to it. |
+| `RtsBuilding`<br>`RtsBuilding: Component<{ progress: Field<number>; done: Field<boolean>; placed: Field<boolean>; type: Field<string>; size: Field<Vector2>; sight: Field<number>…` | A building: a footprint that blocks the nav grid, built from a site. |
 | `rtsBuildSystem`<br>`rtsBuildSystem: System` | Builders next to their site add progress and health; a finished site raises `built`. |
-| `RtsCancel`<br>`RtsCancel: CommandType<{ building: Field<number>; }>` |  |
+| `RtsCancel`<br>`RtsCancel: CommandType<{ building: Field<number>; }>` | Takes the last one off a producer's queue. |
 | `rtsCommandsSystem`<br>`rtsCommandsSystem: System` | Applies the players' commands, each for the side its player controls. |
-| `RtsControlsKind`<br>`RtsControlsKind: Kind<{ select: Field<string>; order: Field<string>; add: Field<string>; queue: Field<string>; groupSet: Field<string>; groups: Field<string[]>…` | The actions the page's controls read (section 3). The record `default` is read. |
-| `RtsFired`<br>`RtsFired: EventType<{ attacker: Field<number>; target: Field<number>; }>` |  |
+| `RtsControlsKind`<br>`RtsControlsKind: Kind<{ select: Field<string>; order: Field<string>; add: Field<string>; queue: Field<string>; groupSet: Field<string>; groups: Field<string[]>…` | The actions the page's controls read. The record `default` is read. |
+| `RtsFired`<br>`RtsFired: EventType<{ attacker: Field<number>; target: Field<number>; }>` | A shot, which always hits. |
 | `RtsFog`<br>`RtsFog: Resource<DataOf<{ cols: Field<number>; rows: Field<number>; cell: Field<number>; x0: Field<number>; z0: Field<number>; wait: Field<number>; sides: Fiel…` | Each side's fog: visible and explored cells as bit lists, 30 bits to an int, rows along x. Saved with the game. |
 | `rtsFogSystem`<br>`rtsFogSystem: System` | Every `fog-every` seconds, the fog of every side. A newly loaded level starts its fog afresh. |
 | `rtsGatherSystem`<br>`rtsGatherSystem: System` | Gatherers fill at nodes, carry to the nearest drop-off of their side and deposit. |
 | `RtsMap`<br>`RtsMap: Component<{ size: Field<Vector2>; fogCell: Field<number>; }>` | The area units, placement, fog and the minimap cover, centred on the entity. |
 | `RtsMatch`<br>`RtsMatch: Resource<DataOf<{ over: Field<boolean>; winner: Field<string>; }>>` | The match: over once one side is left. |
-| `RtsOrder`<br>`RtsOrder: CommandType<{ units: Field<number[]>; order: Field<"attack" \| "hold" \| "move" \| "build" \| "attack-move" \| "stop" \| "gather" \| "rally">; x: Field<numb…` |  |
-| `RtsOrdered`<br>`RtsOrdered: EventType<{ side: Field<string>; units: Field<number>; order: Field<string>; }>` |  |
+| `RtsOrder`<br>`RtsOrder: CommandType<{ units: Field<number[]>; order: Field<"attack" \| "hold" \| "build" \| "attack-move" \| "stop" \| "move" \| "gather" \| "rally">; x: Field<numb…` | An order for units of the sender's side. `gather` names a node, `attack` an enemy and `build` an unfinished site in `target`; the others go to (x, z). `queue` puts it after the orders a unit has. `rally` is for producers: where new units walk to. |
+| `RtsOrdered`<br>`RtsOrdered: EventType<{ side: Field<string>; units: Field<number>; order: Field<string>; }>` | Units of a side took an order: how many. |
 | `rtsOrdersSystem`<br>`rtsOrdersSystem: System` | Runs the head of each unit's queue: moves start their walk and end on arrival; dead units forget their orders. |
 | `rtsProduceSystem`<br>`rtsProduceSystem: System` | Producers advance their head type; a finished unit appears at the building's edge and walks to the rally point. |
 | `RtsResourceKind`<br>`RtsResourceKind: Kind<{ text: Field<string>; color: Field<number>; }>` | Something a side gathers and spends. |
 | `RtsScratch`<br>`RtsScratch: Resource<CombatScratch>` | Holds the sim's combat scratch. Made by a function, so it is not saved. |
-| `RtsSettingsKind`<br>`RtsSettingsKind: Kind<{ fogEvery: Field<number>; repath: Field<number>; acquire: Field<number>; spacing: Field<number>; placement: Field<number>; slope: Field<…` | The kit's own numbers. The record `default` is read. |
+| `RtsSettingsKind`<br>`RtsSettingsKind: Kind<{ fogEvery: Field<number>; repath: Field<number>; acquire: Field<number>; spacing: Field<number>; placement: Field<number>; slope: Field<…` | The module's own numbers. The record `default` is read. |
 | `rtsSettleSystem`<br>`rtsSettleSystem: System` | New units stand on the ground; new buildings stand on the ground and block their footprint. |
-| `RtsSide`<br>`RtsSide: Component<{ team: Field<string>; player: Field<number>; color: Field<number>; ai: Field<string>; limit: Field<number>; lose: Field<"buildings" \| "ever…` | A side: the entity that holds a team's stock, its controller and its standing. |
-| `RtsTrain`<br>`RtsTrain: CommandType<{ building: Field<number>; type: Field<string>; }>` |  |
+| `RtsSide`<br>`RtsSide: Component<{ defeated: Field<boolean>; team: Field<string>; player: Field<number>; color: Field<number>; ai: Field<string>; limit: Field<number>; lose:…` | A side: the entity that holds a team's stock, its controller and its standing. |
+| `RtsTrain`<br>`RtsTrain: CommandType<{ building: Field<number>; type: Field<string>; }>` | Queues one of `type` at a producer. |
 | `RtsTypeKind`<br>`RtsTypeKind: Kind<{ prefab: Field<string>; time: Field<number>; text: Field<string>; action: Field<string>; costs: Field<DataOf<{ resource: Field<string>; amou…` | A unit or building type: what makes it, how long it takes, what it costs and what it is called. |
-| `RtsUnit`<br>`RtsUnit: Component<{ type: Field<string>; speed: Field<number>; sight: Field<number>; radius: Field<number>; height: Field<number>; orders: Field<DataOf<{ orde…` | A unit a side can order. |
+| `RtsUnit`<br>`RtsUnit: Component<{ orders: Field<DataOf<{ order: Field<"attack" \| "hold" \| "build" \| "attack-move" \| "move" \| "gather">; x: Field<number>; z: Field<number>; …` | A unit a side can order. |
 | `rtsVictorySystem`<br>`rtsVictorySystem: System` |  |
-| `RtsViewKind`<br>`RtsViewKind: Kind<{ ring: Field<number>; selectedRing: Field<number>; barWidth: Field<number>; barHeight: Field<number>; barBack: Field<number>; barGood: Field…` | How the page draws the kit: discs, bars, the fog and the minimap. The record `default` is read. |
+| `RtsViewKind`<br>`RtsViewKind: Kind<{ ring: Field<number>; selectedRing: Field<number>; barWidth: Field<number>; barHeight: Field<number>; barBack: Field<number>; barGood: Field…` | How the page draws discs, bars, the fog and the minimap. The record `default` is read. |
 | `RtsWeaponKind`<br>`RtsWeaponKind: Kind<{ damage: Field<number>; range: Field<number>; cooldown: Field<number>; building: Field<number>; }>` | A strategy weapon: it hits what it aims at, after its cooldown, within range. |
 | `SideDefeated`<br>`SideDefeated: EventType<{ side: Field<string>; }>` |  |
 | `SitePlaced`<br>`SitePlaced: EventType<{ entity: Field<number>; type: Field<string>; side: Field<string>; }>` |  |
@@ -123,24 +123,24 @@ display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit
 
 | Name | What it is |
 |---|---|
-| `FogView` |  |
+| `FogView` | Named `rts-fog-view`. |
 | `FormationUnit` |  |
-| `OrderRequest` |  |
+| `OrderRequest` | An order as code gives it: the fields of `rts-order` without the units. |
 | `OverlayStats` |  |
-| `Picked` | Something under the pointer, for selection and orders. |
-| `RtsControls` |  |
+| `Picked` | Something under the pointer. |
+| `RtsControls` | Named `rts-controls`. |
 | `RtsControlsOptions` |  |
-| `RtsHud` |  |
-| `RtsMinimap` |  |
-| `RtsOverlay` |  |
+| `RtsHud` | Named `rts-hud`. A page lists it before the ui plugin. |
+| `RtsMinimap` | Named `rts-minimap`. |
+| `RtsOverlay` | Named `rts-overlay`: discs, health bars, tracers and the building being placed. |
 | `Slot` |  |
 
 ## Types
 
 | Name | What it is |
 |---|---|
-| `ControlMode` |  |
-| `ControlRequest` | A command the HUD or the minimap asks for; done in the next `frameStart`. |
+| `ControlMode` | `place` is choosing where a building of `type` goes. |
+| `ControlRequest` | Something the HUD, the minimap or a game asks the controls for; done in the next `frameStart`. |
 | `OrderName` |  |
-| `Placement` | Where a building would stand, or why it cannot. |
+| `Placement` | Where a building would stand, snapped and on the ground, or why it cannot. |
 | `RtsOrderData` |  |

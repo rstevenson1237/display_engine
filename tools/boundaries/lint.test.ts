@@ -28,6 +28,10 @@ describe('placeOf', () => {
     expect(placeOf('packages/engine/src/contracts/third-person/checks/index.ts')).toMatchObject({ layer: 'kit', sim: false });
     expect(rules('packages/engine/src/kit-tps/sim/melee.ts', `import { Swing } from '../../contracts/third-person/sim/names.ts';`)).toEqual([]);
     expect(rules('packages/engine/src/contracts/third-person/sim/bot.ts', `import { x } from '../../../kit-tps/sim/melee.ts';`)).toEqual(['kit-to-kit']);
+    expect(placeOf('packages/engine/src/contracts/strategy/sim/bot.ts')).toMatchObject({ layer: 'kit', sim: true });
+    expect(placeOf('packages/engine/src/contracts/strategy-opponent/sim/names.ts')).toMatchObject({ layer: 'kit', sim: true });
+    // An opponent sees a strategy module only through the contract.
+    expect(rules('packages/engine/src/kit-rts-opponent/sim/opponent.ts', `import { order } from '../../kit-rts/sim/orders.ts';`)).toEqual(['kit-to-kit']);
     // A game's own module takes the names by package name.
     expect(rules('examples/arena/src/third-person/sim/melee.ts', `import { Swing } from 'display-engine/contracts/third-person/sim';`)).toEqual([]);
   });

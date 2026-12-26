@@ -14,7 +14,7 @@ decides what is specific to one game and what is general enough to keep.
 | Home | What goes there | Examples |
 |---|---|---|
 | Engine code | What must be exactly the same everywhere, or whose faults are hard to see | Ticks, content, saves, drawing, physics, maps, sound, `kit-common`, `ai` |
-| A contract | What every game of a kind needs, and each may write in its own way | Third-person fighting, making a model |
+| A contract | What every game of a kind needs, and each may write in its own way | Third-person fighting, a strategy game's opponent, making a model |
 | The game | Everything else | Its rules, levels and numbers, and its modules written from contracts |
 
 `kit-common` and `ai` stay code. Contracts work together only because they share the same `health`, teams, damage and events, so
