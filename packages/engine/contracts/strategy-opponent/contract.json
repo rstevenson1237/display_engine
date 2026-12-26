@@ -1,0 +1,9 @@
+{
+  "checks": "strategyOpponentChecks",
+  "module": { "type": "StrategyOpponent", "export": "opponent" },
+  "needs": ["strategy"],
+  "example": {
+    "source": "packages/engine/src/kit-rts-opponent",
+    "module": { "file": "sim/index.ts", "export": "rtsOpponent", "call": true }
+  }
+}

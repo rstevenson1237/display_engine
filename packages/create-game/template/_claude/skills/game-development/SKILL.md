@@ -147,7 +147,8 @@ module no longer meets.
 ## Use a genre kit
 
 The kits give a whole genre: `kit-fps` (first person: weapons, enemies, doors), `kit-tps` (third person: melee, target
-lock, dodge), `kit-rts` (strategy: orders, economy, fog, an opponent), all on `kit-common` (health, damage, waves). Each
+lock, dodge), `kit-rts` (strategy: orders, economy, fog; its computer opponent is
+`kit-rts-opponent`), all on `kit-common` (health, damage, waves). Each
 has a `sim` entry for `src/sim/` and a view entry for the page, and a content layer of defaults
 (`KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` from `display-engine/content/node`). Copy the set-up from the
 matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.config.ts`, the plugin list in

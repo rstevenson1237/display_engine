@@ -13,15 +13,16 @@ import {
   loadSave, makeSave, playBundle, readBundle, readSave, Recorder, type HeadlessGame, type Sim,
 } from 'display-engine/core';
 import { contentOf, findByName, loadContent, loadLevel, type CompiledContent } from 'display-engine/content';
-import { Health } from 'display-engine/kit-common/sim';
+import { Health, Team } from 'display-engine/kit-common/sim';
 import { NavAgent } from 'display-engine/nav';
 import { ThirdPersonBot } from 'display-engine/contracts/third-person/sim';
-import { RtsOrder, RtsUnit, sideOf } from 'display-engine/kit-rts/sim';
+import { RtsOrder } from 'display-engine/contracts/strategy/sim';
 import { HEADLESS as crypt, createGameSim as cryptSim } from '../../examples/crypt/src/headless.ts';
 import { HEADLESS as depths } from '../../examples/depths/src/headless.ts';
 import { HEADLESS as arena } from '../../examples/arena/src/headless.ts';
 import { thirdPerson as arenaThirdPerson } from '../../examples/arena/src/third-person.ts';
 import { HEADLESS as skirmish } from '../../examples/skirmish/src/headless.ts';
+import { strategy } from '../../examples/skirmish/src/strategy.ts';
 import { HEADLESS as fpsSlice } from '../../examples/fps-slice/src/headless.ts';
 import { HEADLESS as tpsSlice } from '../../examples/tps-slice/src/headless.ts';
 import { HEADLESS as rtsSlice } from '../../examples/rts-slice/src/headless.ts';
@@ -56,7 +57,7 @@ const CASES: Case[] = [
     driver: () => (sim) => {
       const w = sim.world;
       if (w.tick % 150 !== 5) return;
-      const own = w.query(RtsUnit).entities().filter((e) => sideOf(w, e) === 'blue' && w.get(e, RtsUnit)!.type !== 'worker');
+      const own = w.query(strategy.Unit).entities().filter((e) => w.get(e, Team)?.name === 'blue' && w.get(e, strategy.Unit)!['type'] !== 'worker');
       const order = w.tick > 400 ? 'attack-move' : 'move';
       sim.send(RtsOrder, { units: own, order, x: -6 + (w.tick % 7), z: -10 + (w.tick % 5) });
     },

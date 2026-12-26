@@ -6,6 +6,7 @@ import { Vector3 } from 'three';
 import { defineSystem, Transform, type Entity, type World } from '../../core/index.ts';
 import { NavAgent, setGoal, stopAgent } from '../../nav/index.ts';
 import { alive, hostile } from '../../kit-common/sim/index.ts';
+import { type OrderRequest } from '../../contracts/strategy/sim/names.ts';
 import {
   Builder, Gatherer, Producer, Refused, ResourceNode, RtsArmed, RtsBuild, RtsBuilding, RtsCancel, RtsOrder, RtsOrdered,
   RtsTrain, RtsUnit, type RtsOrderData,
@@ -13,16 +14,6 @@ import {
 import { rtsSettings, sideOf, teamOfPlayer } from './common.ts';
 import { formationSlots } from './formation.ts';
 import { cancelTraining, placeBuilding, train } from './economy.ts';
-
-export type OrderName = 'move' | 'attack-move' | 'attack' | 'gather' | 'build' | 'stop' | 'hold' | 'rally';
-
-export interface OrderRequest {
-  order: OrderName;
-  x?: number;
-  z?: number;
-  target?: Entity;
-  queue?: boolean;
-}
 
 const order = (o: Partial<RtsOrderData> & Pick<RtsOrderData, 'order'>): RtsOrderData =>
   ({ x: 0, z: 0, target: 0, type: '', speed: 0, ...o });

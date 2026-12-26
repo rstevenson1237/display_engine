@@ -6,14 +6,10 @@
 import { type ClientPlugin, type Engine } from '../render/index.ts';
 import { type UiPlugin } from '../ui/index.ts';
 import { alive } from '../kit-common/sim/index.ts';
+import { type RtsControls, type RtsHud } from '../contracts/strategy/view.ts';
 import { Producer, RtsBuilding, RtsResourceKind, RtsSide, RtsTypeKind, RtsUnit } from './sim/components.ts';
 import { canAfford, limitOf, sideEntity, sideOf, stockOf, typeOf, usedLimit } from './sim/common.ts';
-import { selectionTypes, type RtsControls } from './controls.ts';
-
-export interface RtsHud extends ClientPlugin {
-  /** The command card's buttons now, for checks: type, label, enabled. */
-  card(): { type: string; text: string; enabled: boolean }[];
-}
+import { selectionTypes } from './controls.ts';
 
 /**
  * Values set: one per `rts-resource` id (the side's stock, whole), `units` and `limit`, `selected` (count),
