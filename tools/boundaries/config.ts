@@ -26,6 +26,8 @@ export const ENGINE_AREAS: Record<string, Area> = {
   'scene/': { layer: 'core', sim: true },
   // The theme record and what assets get of it (E25): menus, light, sound and the content compiler all read it.
   'theme/': { layer: 'core', sim: true },
+  // Makers (E27): what code that makes an asset gives, and the files it becomes. Plain functions, so an asset is the same wherever it is made.
+  'makers/': { layer: 'core', sim: true },
   // The content compiler's Node and Vite entry points: they read files and watch folders, so the simulation rules
   // do not apply. Nothing in the sim imports them.
   'content/dev/': { layer: 'client', sim: false },

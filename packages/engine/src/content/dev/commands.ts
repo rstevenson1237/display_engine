@@ -18,8 +18,9 @@ import { APPROVAL_FILES, approvalWarnings, parseAnswers } from '../../review/app
 import { briefWarnings } from '../../review/brief.ts';
 import { audioContent } from '../../audio/kinds.ts';
 import { readArt } from './art.ts';
+import { makeFiles, madeStale, writeMade } from './makers.ts';
 import { importInNode, readApprovals, reviewItems, saveReview } from './review.ts';
-import { artgenState, artLayerFile, runArtgenExport, type ArtConfig } from '../../artgen/dev/node.ts';
+import { artgenState, artLayerFile, runArtgenExport } from '../../artgen/dev/node.ts';
 
 /** Which games a command covers. */
 export interface Games {
@@ -90,6 +91,29 @@ export async function contentCommand(command: 'check' | 'build', games: Games): 
   return 0;
 }
 
+/** The makers' half of `art sync` and `art check` for one game (docs/design/E27-asset-contracts.md section 3). Returns the number of problems. */
+function makersCommand(command: 'check' | 'sync', dir: string, config: ContentConfig, root: string): number {
+  const name = path.relative(root, dir) || '.';
+  try {
+    const made = makeFiles(dir, config);
+    if (made === undefined) {
+      log(`${name}: the makers' records have errors: run the content check`);
+      return 1;
+    }
+    if (command === 'sync') {
+      for (const file of writeMade(made)) log(`${existsSync(file) ? 'wrote' : 'deleted'} ${path.relative(root, file)}`);
+      return 0;
+    }
+    const { changed, left } = madeStale(made);
+    for (const file of changed) log(`${path.relative(root, file)} is not what its maker makes now: run art:sync`);
+    for (const file of left) log(`${path.relative(root, file)} is made by no maker any more: run art:sync`);
+    return changed.length + left.length;
+  } catch (err) {
+    log(`${name}: ${err instanceof Error ? err.message : String(err)}`);
+    return 1;
+  }
+}
+
 /**
  * `sync`: for every game whose content.config.ts has an `art` section, run artgen's export when the game has artgen
  * installed, then write the generated art layer. `check`: count the art layers that differ. Returns the exit code.
@@ -99,10 +123,12 @@ export async function artCommand(command: 'check' | 'sync', games: Games): Promi
   let problems = 0;
   let checked = 0;
   for (const dir of games.dirs) {
-    const config = await configOf<{ art?: ArtConfig }>(dir);
-    if (config.art === undefined) continue;
+    const config = await configOf<ContentConfig>(dir);
+    if (config.art === undefined && config.makers === undefined) continue;
     checked++;
     const name = path.relative(root, dir) || '.';
+    problems += makersCommand(command, dir, config, root);
+    if (config.art === undefined) continue;
     if (command === 'sync' && runArtgenExport(dir)) log(`${name}: ran artgen export --models`);
     else if (command === 'sync' && artgenState(dir) === 'unlocked') log(`${name}: artgen has no locked art direction yet, so there is nothing to export`);
     const { file, text } = artLayerFile(dir, config.art, root);

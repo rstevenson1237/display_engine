@@ -36,6 +36,9 @@ those must not differ between games.
 | `npm run contract -- sync` | Copies the texts again after an engine update |
 | `npm run content:check` | Fails when a copy was edited by hand or is behind the engine |
 
+The contracts for assets (`model`, `sprite`, `portrait` and `icon`) are for code that makes art from a record and the theme. Their checks run on every asset
+that the game has, so they go on checking each time a record is added. The rest of this document holds for them too.
+
 A game made before these commands calls `npx display-engine contract …`, and adds `display-engine contract check` to its `content:check` script.
 
 ## 3. How a game reports back

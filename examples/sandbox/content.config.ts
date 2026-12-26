@@ -10,12 +10,14 @@ import { navContent } from 'display-engine/nav';
 import { aiContent } from 'display-engine/ai';
 import { game } from './src/sim/game.ts';
 import { guards } from './src/sim/guard.ts';
+import { makers } from './src/makers/index.ts';
 
 export default defineContentConfig({
   title: 'sandbox',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, navContent, aiContent, game, guards],
   art: { exportDir: 'public/assets' },
+  makers,
   // The review page shows the sandbox's models, sprites and painted icons, at sandbox/review/ on the published site.
   pictures: './src/pictures.ts',
   review: true,

@@ -1,0 +1,13 @@
+// What the sandbox's makers make (docs/design/E27-asset-contracts.md), drawn as any other model or sprite.
+prefab "straw-dummy" {
+    art-model "straw-dummy"
+    animator
+}
+prefab "stout-dummy" {
+    art-model "stout-dummy"
+    animator state="hurt"
+}
+prefab "slime" {
+    art-sprite "slime"
+    animator state="walk"
+}

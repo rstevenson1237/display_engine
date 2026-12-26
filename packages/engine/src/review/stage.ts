@@ -11,8 +11,10 @@ import { EnvironmentView, type ShadowSwitch } from '../render/lights.ts';
 
 /** The camera's opening from top to bottom, in degrees: narrow, so that a model keeps its proportions. */
 const OPENING = 30;
-/** How much taller than the model the picture is, to leave room for a swing. */
+/** How much taller than the model the picture is, at least, to leave room for a swing. */
 const ROOM = 1.35;
+/** In how many moments of a clip its reach is measured. */
+const MOMENTS = 12;
 /** How far above the model the camera looks from, as a share of its distance. */
 const RAISED = 0.18;
 
@@ -44,6 +46,8 @@ export class Shown {
   readonly clips: ReadonlyMap<string, AnimationClip>;
   readonly triangles: number;
   readonly bounds = new Box3();
+  /** What it takes up at rest and in every state. */
+  readonly reach = new Box3();
   readonly #mixer: AnimationMixer;
   #state = '';
 
@@ -65,6 +69,16 @@ export class Shown {
       this.bounds.expandByObject(mesh);
     });
     this.triangles = Math.round(triangles);
+    this.reach.copy(this.bounds);
+    for (const [state, clip] of this.clips) {
+      for (let i = 0; i < MOMENTS; i++) {
+        this.pose(state, (clip.duration * i) / MOMENTS, true);
+        root.updateMatrixWorld(true);
+        root.traverseVisible((o) => { if ((o as Mesh).isMesh === true) this.reach.expandByObject(o, true); });
+      }
+    }
+    this.#mixer.stopAllAction();
+    this.#state = '';
   }
 
   /** Takes the pose of a state after some seconds. A state that does not loop holds its end. */
@@ -94,14 +108,20 @@ export class Shown {
 }
 
 /** Where the camera stands to show one or more models alike. */
-export interface Framing { centre: number; tall: number; wide: number }
+export interface Framing { centre: number; tall: number; wide: number; /** How tall the picture is, as a share of `tall`. */ room: number }
 
 /** The framing that holds every version, so that one that grew looks larger. */
 export function frame(models: readonly Shown[]): Framing {
-  const box = new Box3();
-  for (const m of models) box.union(m.bounds);
+  const box = new Box3(), reach = new Box3();
+  for (const m of models) { box.union(m.bounds); reach.union(m.reach); }
   const size = box.getSize(new Vector3());
-  return { centre: (box.min.y + box.max.y) / 2, tall: Math.max(size.y, 0.01), wide: Math.max(Math.hypot(size.x, size.z), 0.01) };
+  const centre = (box.min.y + box.max.y) / 2, tall = Math.max(size.y, 0.01);
+  // It turns about x 0 and z 0, so what counts is how far it reaches from there.
+  const far = Math.hypot(Math.max(-reach.min.x, reach.max.x), Math.max(-reach.min.z, reach.max.z));
+  return {
+    centre, tall, wide: Math.max(Math.hypot(size.x, size.z), 2 * far / ROOM, 0.01),
+    room: Math.max(ROOM, (2.1 * Math.max(reach.max.y - centre, centre - reach.min.y)) / tall),
+  };
 }
 
 /** How a picture is drawn. */
@@ -141,14 +161,14 @@ export class Stage {
 
   /** Draws a model on a canvas, which takes the picture's size. */
   draw(canvas: HTMLCanvasElement, model: Shown, shot: Shot): void {
-    const { tall, wide, centre } = shot.framing;
+    const { tall, wide, centre, room } = shot.framing;
     const metre = shot.pixels / tall;
-    const height = Math.max(1, Math.round(tall * ROOM * metre));
+    const height = Math.max(1, Math.round(tall * room * metre));
     const width = Math.max(1, Math.round(Math.max(wide * ROOM, tall * 0.6) * metre));
     // The renderer only grows, since a new size costs more than a part of the old one.
     const size = this.#renderer.domElement;
     if (size.width < width || size.height < height) this.#renderer.setSize(Math.max(size.width, width), Math.max(size.height, height), false);
-    const distance = (tall * ROOM) / 2 / Math.tan((OPENING / 2) * (Math.PI / 180));
+    const distance = (tall * room) / 2 / Math.tan((OPENING / 2) * (Math.PI / 180));
     this.#camera.aspect = width / height;
     this.#camera.near = distance / 20;
     this.#camera.far = Math.max(distance * 10, 100);

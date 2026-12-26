@@ -1,0 +1,296 @@
+{
+  "format": 1,
+  "model": {
+    "raider": {
+      "approved": {
+        "key": "model-090ff56eeb0c7f29",
+        "date": "2026-12-26",
+        "model": "af388c4489c9888c.glb"
+      }
+    },
+    "warden": {
+      "approved": {
+        "key": "model-98c91b08890e995c",
+        "date": "2026-12-26",
+        "model": "b9ddac379a644d86.glb"
+      }
+    }
+  },
+  "sprite": {
+    "hound": {
+      "approved": {
+        "key": "sprite-c422d6a6caf16613",
+        "date": "2026-12-26",
+        "views": {
+          "idle s": {
+            "hash": "4cefaaa5217321bb",
+            "width": 96,
+            "height": 60,
+            "frames": 4,
+            "durations": [
+              210,
+              210,
+              210,
+              210
+            ],
+            "loop": true
+          },
+          "idle e": {
+            "hash": "247dc1be7142a45d",
+            "width": 96,
+            "height": 60,
+            "frames": 4,
+            "durations": [
+              210,
+              210,
+              210,
+              210
+            ],
+            "loop": true
+          },
+          "idle n": {
+            "hash": "8d0b52a1b2a65dbf",
+            "width": 96,
+            "height": 60,
+            "frames": 4,
+            "durations": [
+              210,
+              210,
+              210,
+              210
+            ],
+            "loop": true
+          },
+          "walk s": {
+            "hash": "ca7507914124e5c8",
+            "width": 96,
+            "height": 60,
+            "frames": 8,
+            "durations": [
+              70,
+              70,
+              70,
+              70,
+              70,
+              70,
+              70,
+              70
+            ],
+            "loop": true
+          },
+          "walk e": {
+            "hash": "eaa638389d3b78ba",
+            "width": 96,
+            "height": 60,
+            "frames": 8,
+            "durations": [
+              70,
+              70,
+              70,
+              70,
+              70,
+              70,
+              70,
+              70
+            ],
+            "loop": true
+          },
+          "walk n": {
+            "hash": "1e633b3d001d6747",
+            "width": 96,
+            "height": 60,
+            "frames": 8,
+            "durations": [
+              70,
+              70,
+              70,
+              70,
+              70,
+              70,
+              70,
+              70
+            ],
+            "loop": true
+          },
+          "attack s": {
+            "hash": "34c0f0c8866d2c2f",
+            "width": 96,
+            "height": 60,
+            "frames": 6,
+            "durations": [
+              110,
+              190,
+              60,
+              90,
+              90,
+              120
+            ],
+            "loop": false
+          },
+          "attack e": {
+            "hash": "8249493f3d38cf1b",
+            "width": 96,
+            "height": 60,
+            "frames": 6,
+            "durations": [
+              110,
+              190,
+              60,
+              90,
+              90,
+              120
+            ],
+            "loop": false
+          },
+          "attack n": {
+            "hash": "8e1effbd915a5d9b",
+            "width": 96,
+            "height": 60,
+            "frames": 6,
+            "durations": [
+              110,
+              190,
+              60,
+              90,
+              90,
+              120
+            ],
+            "loop": false
+          },
+          "hurt s": {
+            "hash": "10e87f521a9990ca",
+            "width": 96,
+            "height": 60,
+            "frames": 3,
+            "durations": [
+              70,
+              110,
+              130
+            ],
+            "loop": false
+          },
+          "hurt e": {
+            "hash": "bf7d674f49ddc57f",
+            "width": 96,
+            "height": 60,
+            "frames": 3,
+            "durations": [
+              70,
+              110,
+              130
+            ],
+            "loop": false
+          },
+          "hurt n": {
+            "hash": "5d0cd580e9989c19",
+            "width": 96,
+            "height": 60,
+            "frames": 3,
+            "durations": [
+              70,
+              110,
+              130
+            ],
+            "loop": false
+          }
+        }
+      }
+    }
+  },
+  "picture": {
+    "deed/dodge": {
+      "approved": {
+        "key": "picture-6ee875ee504e8615",
+        "date": "2026-12-26",
+        "views": {
+          "default": {
+            "hash": "cb6ab3afd75a0bb5",
+            "width": 24,
+            "height": 24,
+            "frames": 1
+          }
+        }
+      }
+    },
+    "deed/lock": {
+      "approved": {
+        "key": "picture-a0e08b8b65a0572d",
+        "date": "2026-12-26",
+        "views": {
+          "default": {
+            "hash": "9263312102792b35",
+            "width": 24,
+            "height": 24,
+            "frames": 1
+          }
+        }
+      }
+    },
+    "deed/strike": {
+      "approved": {
+        "key": "picture-38bd800ca40b2e9d",
+        "date": "2026-12-26",
+        "views": {
+          "default": {
+            "hash": "44de665330225daf",
+            "width": 24,
+            "height": 24,
+            "frames": 1
+          }
+        }
+      }
+    },
+    "face/champion": {
+      "approved": {
+        "key": "picture-2150a2e449142a7b",
+        "date": "2026-12-26",
+        "views": {
+          "calm": {
+            "hash": "1532f881a8ac3d00",
+            "width": 96,
+            "height": 96,
+            "frames": 1
+          },
+          "angry": {
+            "hash": "2cb8963d43804ff9",
+            "width": 96,
+            "height": 96,
+            "frames": 1
+          },
+          "hurt": {
+            "hash": "610fb20c3c1fcc7c",
+            "width": 96,
+            "height": 96,
+            "frames": 1
+          }
+        }
+      }
+    },
+    "face/pit-master": {
+      "approved": {
+        "key": "picture-58ec7c2b7bfbd1ed",
+        "date": "2026-12-26",
+        "views": {
+          "calm": {
+            "hash": "1df49c75f17b74ad",
+            "width": 96,
+            "height": 96,
+            "frames": 1
+          },
+          "angry": {
+            "hash": "be09decd5d5be763",
+            "width": 96,
+            "height": 96,
+            "frames": 1
+          },
+          "hurt": {
+            "hash": "89129cc5f1b5e703",
+            "width": 96,
+            "height": 96,
+            "frames": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -123,6 +123,12 @@ export const BriefKind = defineKind('brief', {
   pixels: t.int(0),
   /** The states it must have. */
   states: t.list(t.str()),
+  /** The most triangles that a model may have. 0: not said. */
+  triangles: t.int(0),
+  /** The named places that a model must have, such as a hand for a sword. */
+  sockets: t.list(t.str()),
+  /** From how many sides a sprite is drawn, counting a mirrored side: 1, 4 or 8. 0: not said. */
+  facings: t.int(0),
   /** The level whose light the review page starts with. */
   level: t.ref('level'),
 });

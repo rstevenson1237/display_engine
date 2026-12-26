@@ -1,0 +1,19 @@
+// Models and a sprite that the sandbox makes in code (docs/design/E27-asset-contracts.md).
+level "made" {
+    environment background="#1a1d24" {
+        ambient "#b0b8c8" intensity=0.9
+        sun "#fff1dc" intensity=1.8 {
+            direction -0.4 -1 -0.5
+        }
+    }
+    spawn "floor"
+    spawn "straw-dummy" name="straw" {
+        at -1 0 0
+    }
+    spawn "stout-dummy" name="stout" {
+        at 1 0 0
+    }
+    spawn "slime" name="slime" {
+        at 0 0 1
+    }
+}

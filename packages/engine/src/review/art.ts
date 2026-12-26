@@ -2,17 +2,13 @@
 // changed since an approval. No files and no page here, so Node and the browser read an approval the same way.
 
 import { canonicalJson, type SaveValue } from '../core/index.ts';
+import { type Pixels } from '../makers/types.ts';
 import { hashBytes } from '../procgen/gen/codec.ts';
+
+export type { Pixels };
 
 export const ART_TYPES = ['model', 'sprite', 'picture'] as const;
 export type ArtType = (typeof ART_TYPES)[number];
-
-/** Red, green, blue and alpha for each pixel, row by row from the top left. */
-export interface Pixels {
-  width: number;
-  height: number;
-  data: Uint8ClampedArray | Uint8Array;
-}
 
 /** A picture that a game paints in code. */
 export interface Picture {
@@ -71,7 +67,7 @@ export interface ArtItem {
   id: string;
   key: string;
   kept: KeptArt;
-  /** The states its record has. A picture has none. */
+  /** The states its record has, or a picture's views. */
   states: string[];
   /** The states that go round, for a model. */
   loops?: string[];

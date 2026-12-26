@@ -1,0 +1,16 @@
+{
+  "checks": "modelChecks",
+  "assets": true,
+  "module": {
+    "type": "ModelMakers",
+    "export": "models"
+  },
+  "example": {
+    "source": "examples/sandbox/src/makers/model",
+    "content": "examples/sandbox/content/makers/model.kdl",
+    "module": {
+      "file": "index.ts",
+      "export": "models"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+// The portrait contract's example: two villagers, and what their portraits must do.
+villager "miller" skin="#c98f6b" beard=#true face=10 cloth="focus"
+villager "weaver" skin="#8a5a3c" style="long" face=8 hair="accent" cloth="muted"
+
+brief "miller" of="picture" asset="villager/miller" pixels=192 reads="A broad man with a beard, whose mood is clear without words" {
+    states "calm" "angry" "hurt"
+}
+brief "weaver" of="picture" asset="villager/weaver" pixels=192 reads="A long-haired weaver, whose mood is clear without words" {
+    states "calm" "angry" "hurt"
+}

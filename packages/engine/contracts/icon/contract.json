@@ -1,0 +1,16 @@
+{
+  "checks": "iconChecks",
+  "assets": true,
+  "module": {
+    "type": "IconMakers",
+    "export": "icons"
+  },
+  "example": {
+    "source": "examples/sandbox/src/makers/icon",
+    "content": "examples/sandbox/content/makers/icon.kdl",
+    "module": {
+      "file": "index.ts",
+      "export": "icons"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+// The sprite contract's example: a slime, the pack that it goes in, and what it must do.
+pack "made" pixels-per-metre=24
+slime "slime"
+
+brief "slime" of="sprite" height=0.75 facings=4 pixels=110 reads="A soft blob that slides: which way it looks is clear from its eyes" {
+    states "idle" "walk" "hurt"
+}

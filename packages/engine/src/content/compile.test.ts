@@ -43,6 +43,14 @@ describe('compileContent', () => {
     expect(loadContent(other).hash).not.toBe(c.hash);
   });
 
+  it('reads only the kinds that it is asked for, and lets their references to others be (E27)', () => {
+    const files = [{ path: 'a.kdl', text: 'prefab "a" {\n    no-such-component\n}\ncue "bell" bus="effects"\n' }];
+    const result = compileContent([{ name: 'game', files }], [standIns], { only: new Set(['cue']) });
+    expect(result.errors).toEqual([]);
+    expect(Object.keys(result.content!.kinds['cue']!)).toEqual(['bell']);
+    expect(compileContent([{ name: 'game', files }], [standIns]).errors).not.toEqual([]);
+  });
+
   it('writes typed ids per kind', () => {
     const ts = contentTs(compileContent([{ name: 'game', files: APPENDIX_B }], [standIns]).content!);
     expect(ts).toContain('export const Prefabs = {\n  "warden": "warden",\n} as const;');

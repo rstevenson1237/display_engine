@@ -44,6 +44,13 @@ export const Banners = {
 export type BannerId = keyof typeof Banners;
 
 export const Briefs = {
+  "champion": "champion",
+  "dodge": "dodge",
+  "hound": "hound",
+  "lock": "lock",
+  "pit-master": "pit-master",
+  "raider": "raider",
+  "strike": "strike",
   "warden": "warden",
 } as const;
 export type BriefId = keyof typeof Briefs;
@@ -88,6 +95,13 @@ export const Cues = {
 } as const;
 export type CueId = keyof typeof Cues;
 
+export const Deeds = {
+  "dodge": "dodge",
+  "lock": "lock",
+  "strike": "strike",
+} as const;
+export type DeedId = keyof typeof Deeds;
+
 export const Displays = {
   "pixel": "pixel",
   "smooth": "smooth",
@@ -106,10 +120,21 @@ export const Effects = {
 } as const;
 export type EffectId = keyof typeof Effects;
 
+export const Faces = {
+  "champion": "champion",
+  "pit-master": "pit-master",
+} as const;
+export type FaceId = keyof typeof Faces;
+
 export const Flows = {
   "default": "default",
 } as const;
 export type FlowId = keyof typeof Flows;
+
+export const Hounds = {
+  "hound": "hound",
+} as const;
+export type HoundId = keyof typeof Hounds;
 
 export const Huds = {
   "play": "play",
@@ -147,6 +172,7 @@ export const MeleeAttacks = {
 export type MeleeAttackId = keyof typeof MeleeAttacks;
 
 export const Models = {
+  "raider": "raider",
   "warden": "warden",
 } as const;
 export type ModelId = keyof typeof Models;
@@ -155,6 +181,11 @@ export const Musics = {
   "pit-battle": "pit-battle",
 } as const;
 export type MusicId = keyof typeof Musics;
+
+export const Packs = {
+  "beasts": "beasts",
+} as const;
+export type PackId = keyof typeof Packs;
 
 export const Particles = {
   "hit": "hit",
@@ -189,6 +220,11 @@ export const Qualities = {
   "medium": "medium",
 } as const;
 export type QualityId = keyof typeof Qualities;
+
+export const Raiders = {
+  "raider": "raider",
+} as const;
+export type RaiderId = keyof typeof Raiders;
 
 export const RenderSettings = {
   "default": "default",
@@ -228,6 +264,11 @@ export const Sounds = {
   "whoosh": "whoosh",
 } as const;
 export type SoundId = keyof typeof Sounds;
+
+export const Sprites = {
+  "hound": "hound",
+} as const;
+export type SpriteId = keyof typeof Sprites;
 
 export const Themes = {
   "default": "default",

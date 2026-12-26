@@ -2,7 +2,7 @@
 
 - **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
 - **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 to E26, E28 to E30 and E32 are built.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 to E30 and E32 are built.
 - **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
   differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
@@ -454,8 +454,8 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20, E23 to E26, E28 to E30 and E32 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
-feature becomes a new phase. E27 and E31 are planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
+**E0 to E20, E23 to E30 and E32 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+feature becomes a new phase. E31 is planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
 The next free number is E33.
 
 Sizes follow the artgen plans: S is about one session, M is two or three, L is four or more. "Windows" are five-hour
@@ -726,7 +726,7 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
   what a machine can judge: the same input gives the same output, size, triangles, states, sockets, colours from the theme, and everything
   freed.
 - **Accept:** each contract is tried on one real asset by a session that sees only the contract, and Robert judges the result on the review page. Broken
-  assets fail the right check.
+  assets fail the right check. *Built 2026-12-26*, and the trial follows it: [the E27 design](design/E27-asset-contracts.md).
 
 ### E28. Turn the first-person kit into a contract (M)
 

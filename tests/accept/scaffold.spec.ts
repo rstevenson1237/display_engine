@@ -158,6 +158,15 @@ test('the game takes each contract with one command, runs its checks, and report
   for (const c of contracts) {
     expect(run(game, 'npm', ['run', 'contract', '--', 'add', c.name, '--example'])).toContain(`npm test now runs the contract's checks on src/${c.name}.ts`);
   }
+  // An asset contract's makers go in the config, and their files are made (docs/design/E27-asset-contracts.md section 5).
+  const makers = contracts.filter((c) => c.manifest.assets === true);
+  expect(makers.length).toBeGreaterThan(0);
+  const config = path.join(game, 'content.config.ts');
+  const imports = makers.map((c) => `import { ${c.manifest.module.export} } from './src/${c.name}.ts';\n`).join('');
+  writeFileSync(config, imports + readFileSync(config, 'utf8').replace('  art: {', `  makers: [${makers.map((c) => `...${c.manifest.module.export}`).join(', ')}],\n  art: {`));
+  run(game, 'npm', ['run', 'art:sync']);
+  // The development server above follows the config too, and may have written them first.
+  expect(existsSync(path.join(game, 'public/assets/models/made/straw-dummy.glb'))).toBe(true);
   run(game, 'npm', ['run', 'check']);
   const tests = run(game, 'npm', ['test']);
   // One test for each rule that has a check, and the starter's own two.

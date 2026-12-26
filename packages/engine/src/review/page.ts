@@ -300,7 +300,8 @@ export function startReview(options: ReviewOptions): ReviewPage {
     }
     if (brief.reads !== '') root.append(el('p', { textContent: brief.reads }));
     const wants = [...(brief.height > 0 ? [`${brief.height} m tall`] : []), ...(brief.pixels > 0 ? [`about ${brief.pixels} pixels tall on the screen`] : []),
-      ...(brief.states.length > 0 ? [`states ${list(brief.states)}`] : [])];
+      ...(brief.states.length > 0 ? [`states ${list(brief.states)}`] : []), ...(brief.triangles > 0 ? [`at most ${brief.triangles} triangles`] : []),
+      ...(brief.sockets.length > 0 ? [`sockets ${list(brief.sockets)}`] : []), ...(brief.facings > 0 ? [`${brief.facings} facings`] : [])];
     if (wants.length > 0) root.append(el('p', { className: 'soft', textContent: `Asks for: ${wants.join('; ')}.` }));
     for (const problem of isSound(item) ? [] : briefProblems(brief, item)) root.append(el('p', { className: 'flag', textContent: `△ It ${problem}.` }));
     return root;

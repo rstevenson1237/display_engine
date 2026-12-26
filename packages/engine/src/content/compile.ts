@@ -47,6 +47,11 @@ const ID = /^[a-z0-9-]+$/;
 export interface CompileOptions {
   /** Data files for `file` fields and `scene` nodes (E12 design note 2.1). Without it, naming a file is an error. */
   readonly files?: DataFiles;
+  /**
+   * Reads only the records of these kinds, and checks references only into them. The makers' first pass (docs/design/E27-asset-contracts.md section 3):
+   * they write records that the rest of the content names.
+   */
+  readonly only?: ReadonlySet<string>;
 }
 
 /** A `scene` node, finished once prefabs are flattened (E12 design note 5). */
@@ -118,6 +123,7 @@ export function compileContent(
       if (doc === undefined) continue;
       for (const node of doc.nodes) {
         const kindName = node.getName();
+        if (options.only?.has(kindName) === false) continue;
         const at = placeOf(file.path, node);
         const kind = registry.kinds.get(kindName);
         if (kind === undefined) {
@@ -226,6 +232,7 @@ export function compileContent(
     .map(([id, theme]) => ({ what: `theme "${id}"`, names: colorNames(theme) }));
   if (themes.length === 0) themes.push({ what: 'the menu colours, and the game has no theme', names: colorNames({ colors: [] }) });
   for (const r of refs) {
+    if (options.only !== undefined && r.kind !== THEME_COLOR && !options.only.has(r.kind)) continue;
     if (r.kind === 'text') {
       if (!textIds.includes(r.id)) {
         report.error(r.at, 'E-MISSING-REF', `no text "${r.id}" in the default language "${defaultLanguage}".${suggest(r.id, textIds, false)}`);

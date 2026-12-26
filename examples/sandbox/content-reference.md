@@ -178,6 +178,9 @@ Written `brief "<id>"`.
 | `height` | a number | 0 | config | property |
 | `pixels` | a whole number | 0 | config | property |
 | `states` | a list of text | (empty) | config | child node |
+| `triangles` | a whole number | 0 | config | property |
+| `sockets` | a list of text | (empty) | config | child node |
+| `facings` | a whole number | 0 | config | property |
 | `level` | the id of a level | "" | config | property |
 
 ### `shape-form`
@@ -748,6 +751,53 @@ Written `icon-style "<id>"`.
 |---|---|---|---|---|
 | `ink` | a colour written "#rrggbb" | "#000000" | config | property |
 | `light` | a colour written "#rrggbb" | "#ffffff" | config | property |
+
+### `dummy`
+
+Written `dummy "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `sack` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `wood` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `band` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `height` | a number | 1.7 | config | property |
+| `girth` | a number | 0.62 | config | property |
+
+### `slime`
+
+Written `slime "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `body` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `eyes` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `width` | a whole number | 22 | config | property |
+| `height` | a whole number | 18 | config | property |
+
+### `villager`
+
+Written `villager "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `skin` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `hair` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `cloth` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `back` | a colour of the theme by name, or "#rrggbb" | "panel" | config | property |
+| `style` | one of "short", "long", "bald" | "short" | config | property |
+| `beard` | #true or #false | #false | config | property |
+| `face` | a whole number | 9 | config | property |
+
+### `item`
+
+Written `item "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `shape` | one of "flask", "coin", "sword" | "flask" | config | property |
+| `main` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `other` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
 
 ## Components
 

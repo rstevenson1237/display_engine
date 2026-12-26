@@ -39,9 +39,17 @@ export const Axis2s = {
 export type Axis2Id = keyof typeof Axis2s;
 
 export const Briefs = {
+  "blade": "blade",
   "ghoul": "ghoul",
+  "gold": "gold",
   "key": "key",
+  "miller": "miller",
+  "potion": "potion",
+  "slime": "slime",
+  "stout-dummy": "stout-dummy",
+  "straw-dummy": "straw-dummy",
   "warden": "warden",
+  "weaver": "weaver",
 } as const;
 export type BriefId = keyof typeof Briefs;
 
@@ -90,6 +98,12 @@ export const Displays = {
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
+
+export const Dummies = {
+  "stout-dummy": "stout-dummy",
+  "straw-dummy": "straw-dummy",
+} as const;
+export type DummyId = keyof typeof Dummies;
 
 export const Echos = {
   "cave": "cave",
@@ -148,6 +162,13 @@ export const IsometricCameras = {
 } as const;
 export type IsometricCameraId = keyof typeof IsometricCameras;
 
+export const Items = {
+  "blade": "blade",
+  "gold": "gold",
+  "potion": "potion",
+} as const;
+export type ItemId = keyof typeof Items;
+
 export const Languages = {
   "en": "en",
   "fr": "fr",
@@ -160,6 +181,7 @@ export const Levels = {
   "dungeon": "dungeon",
   "empty": "empty",
   "forms": "forms",
+  "made": "made",
   "missing": "missing",
   "night": "night",
   "outdoors": "outdoors",
@@ -176,6 +198,8 @@ export type LevelId = keyof typeof Levels;
 
 export const Models = {
   "ghost": "ghost",
+  "stout-dummy": "stout-dummy",
+  "straw-dummy": "straw-dummy",
   "urn": "urn",
   "warden": "warden",
 } as const;
@@ -191,6 +215,7 @@ export const Orbits = {
   "default": "default",
   "dungeon": "dungeon",
   "forms": "forms",
+  "made": "made",
   "night": "night",
   "outdoors": "outdoors",
   "outdoors-large": "outdoors-large",
@@ -200,6 +225,7 @@ export const Orbits = {
 export type OrbitId = keyof typeof Orbits;
 
 export const Packs = {
+  "made": "made",
   "main": "main",
 } as const;
 export type PackId = keyof typeof Packs;
@@ -246,11 +272,14 @@ export const Prefabs = {
   "room-floor": "room-floor",
   "room-wall": "room-wall",
   "runner": "runner",
+  "slime": "slime",
   "smooth-ball": "smooth-ball",
   "soldier": "soldier",
   "spike": "spike",
   "steep-ramp": "steep-ramp",
   "stone": "stone",
+  "stout-dummy": "stout-dummy",
+  "straw-dummy": "straw-dummy",
   "tree": "tree",
   "urn-plain": "urn-plain",
   "urn-refused": "urn-refused",
@@ -303,6 +332,11 @@ export const ShapeForms = {
 } as const;
 export type ShapeFormId = keyof typeof ShapeForms;
 
+export const Slimes = {
+  "slime": "slime",
+} as const;
+export type SlimeId = keyof typeof Slimes;
+
 export const Sprites = {
   "ghoul": "ghoul",
   "iron-bed": "iron-bed",
@@ -312,6 +346,7 @@ export const Sprites = {
   "orderly": "orderly",
   "pill-bottle": "pill-bottle",
   "rat": "rat",
+  "slime": "slime",
   "ward-wall": "ward-wall",
   "wheelchair": "wheelchair",
 } as const;
@@ -342,6 +377,12 @@ export const TopDownCameras = {
   "pixels": "pixels",
 } as const;
 export type TopDownCameraId = keyof typeof TopDownCameras;
+
+export const Villagers = {
+  "miller": "miller",
+  "weaver": "weaver",
+} as const;
+export type VillagerId = keyof typeof Villagers;
 
 export const Texts = {
   "action-fire": "action-fire",

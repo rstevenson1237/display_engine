@@ -124,6 +124,20 @@ export default definePictures((content) => [{ id: 'items/key', views: { default:
 
 `data` holds red, green, blue and alpha for each pixel. A picture in several styles has one view for each, under one approval.
 
+## Make models, sprites, portraits and icons in code
+
+Take the contract for what you need: `npm run contract -- add model --example` (or `sprite`, `portrait`, `icon`). Load the skill that it brings. You write a
+maker, which is a function from a KDL record and the theme's colours to plain data, and list it in `content.config.ts`:
+
+```ts
+import { makers } from './src/makers.ts'; // every maker of the game, in one list
+export default defineContentConfig({ /* … */ makers });
+```
+
+Then each asset is a record, with a `brief` that says what it must do. `npm run art:sync` writes models and sprites as files, which
+`art-model` and `art-sprite` draw like any others, and `npm run dev` does it while you edit. Commit the files; never edit them. `npm test` holds every
+asset to the contract, and the person judges how it looks on the review page.
+
 ## Build a part from a contract
 
 `npm run contract -- list` shows the engine's contracts and what this game follows. To take one:
@@ -132,7 +146,7 @@ export default definePictures((content) => [{ id: 'items/key', views: { default:
    `contracts.json`. Add `--example` to start from the engine's example module, or `--module <file>` to put the module elsewhere.
 2. Load the new skill and write the module it describes. `npm test` fails until the module passes every check. How it works
    inside is yours to choose, and it may do more than the contract asks.
-3. Plug it in: its `content` in `content.config.ts`, its `plugin` in the page and in `src/headless.ts`, and its page half in
+3. Plug it in (a maker of assets goes in `makers`, as above): its `content` in `content.config.ts`, its `plugin` in the page and in `src/headless.ts`, and its page half in
    `src/main.ts`. The rest of the game imports only `display-engine/contracts/<name>` and the module's one file, so that another
    module can take its place. The engine repo's `examples/arena` shows this for `third-person`.
 4. Ask the person to play it. Passing the checks does not make it feel good.
