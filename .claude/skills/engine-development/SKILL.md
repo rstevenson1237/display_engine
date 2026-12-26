@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20, E23 to E26, E28, E30 and E32 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23 to E26, E28 to E30 and E32 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -227,6 +227,9 @@ From E28 (docs/design/E28-first-person-contract.md). `first-person` is the secon
 share `brokenKit` in `broken.testkit.ts`. When a broken copy no longer finds its text, the kit's line changed: update the copy, and see that it still
 fails in the check's own words.
 
+From E29 (docs/design/E29-strategy-contract.md): `strategy` and `strategy-opponent` (a computer player for any strategy module). The skirmish names
+its modules in `src/strategy.ts` and runs both sets of checks in `src/contract.test.ts`. When a kit takes its names from a contract, first compare the game's state hash before and after.
+
 From E30 (docs/design/E30-contracts-in-games.md). A game takes a contract with `display-engine contract add <name>` (`content/dev/contracts.ts`).
 The command reads the front matter, the version line and the `- **S2**` rules of `SKILL.md`, so keep their form. `contract.json` beside it names
 the exports and the example module. `example.source` is any module in this repo that passes the checks: packing copies it to
@@ -247,12 +250,13 @@ clearance every frame. `tps-dodge` gives a short guard (kit-common `health guard
 
 ## Strategy games
 
-From E14 (docs/design/E14-strategy-kit.md). Content configs list `kitCommonContent` and `kitRtsContent`; sims and pages
-list `kitCommon` then `kitRts` (after nav and ai; physics because kit-common needs it). A level holds an entity with
+From E14 (docs/design/E14-strategy-kit.md). Content configs list `kitCommonContent`, then the `content` of
+the strategy module and of the opponent; sims and pages list `kitCommon`, then the `plugin` of each (after nav and ai; physics because kit-common
+needs it). The kit's are `kitRtsModule` (`kit-rts/sim`) and `rtsOpponent(kitRtsModule)` (`kit-rts-opponent/sim`). A level holds an entity with
 `rts-map` (and a `nav-grid` over it), one `rts-side "<team>" player=` per side (`ai="<rts-ai>"` for a computer side),
 and units and buildings whose `team` names their side. Costs, times and hotkeys are `rts-type` records; producers list
 `trains`, builders `builds`. Players send `rts-order`, `rts-build`, `rts-train`, `rts-cancel`; the opponent calls
-`orderUnits`, `placeBuilding` and `train` directly. Selection and control groups live in the page's `rtsControls`,
+the module's `order`, `place` and `train`, and code that asks about a match uses its `unit`, `building`, `stock` and `match`. Selection and control groups live in the page's `rtsControls`,
 not the sim. The page lists `rtsControls(input)`, `rtsHud(ui, controls)` before the ui, then `rtsOverlay(controls)`,
 `fogView(controls)` and `rtsMinimap(ui, controls)`; call `controls.start()` once the level has its sides. Fog is saved
 sim state; only the view reads it. `examples/skirmish` is the whole game; its `battle` level is the fifty-a-side

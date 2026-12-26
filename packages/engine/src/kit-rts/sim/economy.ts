@@ -6,6 +6,7 @@ import { defineSystem, sameTan, Transform, type Entity, type World } from '../..
 import { contentOf } from '../../content/index.ts';
 import { NavAgent, NavObstacle, navOf, NavRef, setGoal, stopAgent } from '../../nav/index.ts';
 import { alive, Health, Team } from '../../kit-common/sim/index.ts';
+import { type Placement } from '../../contracts/strategy/sim/names.ts';
 import {
   Built, Builder, Deposited, RtsSide, DropOff, Gatherer, Producer, ResourceNode, RtsBuilding, RtsUnit, SitePlaced, Trained,
 } from './components.ts';
@@ -14,9 +15,6 @@ import {
   usedLimit,
 } from './common.ts';
 import { giveOrder, popOrder, refuse } from './orders.ts';
-
-/** Where a building would stand, or why it cannot. */
-export type Placement = { ok: true; x: number; y: number; z: number } | { ok: false; reason: string };
 
 /** The footprint a type's prefab declares, in metres, or undefined when the type is not a building. */
 export function footprintOf(world: World, type: string): { x: number; z: number } | undefined {
