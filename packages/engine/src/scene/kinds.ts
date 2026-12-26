@@ -105,6 +105,27 @@ export const BudgetKind = defineKind('budget', {
   frameMs: t.num(16.7),
 });
 
+/**
+ * What an asset must do, for the person who reviews it and for whoever makes it (docs/design/E26-review-page.md section 3). It is a kind of its
+ * own because `art:sync` writes the `model` and `sprite` records again. The game never reads it.
+ */
+export const BriefKind = defineKind('brief', {
+  /** The type of asset. */
+  of: t.oneOf('model', 'sprite', 'picture', 'sound', 'tune'),
+  /** The asset's id, when it differs from this record's. */
+  asset: t.str(''),
+  /** What a player must see or hear at a glance. */
+  reads: t.str(''),
+  /** Metres. 0: not said. */
+  height: t.num(0),
+  /** How tall the game usually draws it, on a screen 1080 pixels high. 0: not said. */
+  pixels: t.int(0),
+  /** The states it must have. */
+  states: t.list(t.str()),
+  /** The level whose light the review page starts with. */
+  level: t.ref('level'),
+});
+
 /** Render settings. The engine layer has one record, `default`; a game record of the same id replaces it. */
 export const RenderSettingsKind = defineKind('render-settings', {
   quality: t.ref('quality', 'medium'),
@@ -134,6 +155,6 @@ export const Environment = defineLevelBlock('environment', {
 });
 
 export const SCENE_KINDS = [
-  ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind, PaletteKind, BudgetKind,
+  ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind, PaletteKind, BudgetKind, BriefKind,
   ShapeFormKind,
 ];

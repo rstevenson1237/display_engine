@@ -135,6 +135,20 @@ Written `budget "<id>"`.
 | `tick-ms` | a number | 8 | config | property |
 | `frame-ms` | a number | 16.7 | config | property |
 
+### `brief`
+
+Written `brief "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `of` | one of "model", "sprite", "picture", "sound", "tune" | "model" | config | property |
+| `asset` | text | "" | config | property |
+| `reads` | text | "" | config | property |
+| `height` | a number | 0 | config | property |
+| `pixels` | a whole number | 0 | config | property |
+| `states` | a list of text | (empty) | config | child node |
+| `level` | the id of a level | "" | config | property |
+
 ### `shape-form`
 
 Written `shape-form "<id>"`.
@@ -703,6 +717,23 @@ Written `camera-cycle "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `rigs` | a list of text | (empty) | config | child node |
+
+### `icon`
+
+Written `icon "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `rows` | a list of text | (empty) | config | child node |
+
+### `icon-style`
+
+Written `icon-style "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `ink` | a colour written "#rrggbb" | "#000000" | config | property |
+| `light` | a colour written "#rrggbb" | "#ffffff" | config | property |
 
 ## Components
 

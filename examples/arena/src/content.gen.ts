@@ -38,6 +38,11 @@ export const Axis2s = {
 } as const;
 export type Axis2Id = keyof typeof Axis2s;
 
+export const Briefs = {
+  "warden": "warden",
+} as const;
+export type BriefId = keyof typeof Briefs;
+
 export const Budgets = {
   "default": "default",
 } as const;

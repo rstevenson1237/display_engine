@@ -3,7 +3,8 @@
 - **Purpose:** Build phase E20: a page that plays every generated sound and tune of a game, shows what can be measured about
   it, and records which versions a person has approved.
 - **For:** The session that builds E20, and Robert, whose ear is the only test of whether a sound is good.
-- **Version:** 1, 2026-12-23. Status: built 2026-12-23 (sections 6 to 8).
+- **Version:** 1, 2026-12-23. Status: built 2026-12-23 (sections 6 to 8). Since
+  E26 the page covers every type of asset and is at `/review/`: see [the E26 design](E26-review-page.md).
 - **Read first:** [the plan](../PLAN.md) phase E20, and [the E19 design](E19-generated-sound.md), whose records and keys this
   phase reads.
 

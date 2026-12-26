@@ -4,19 +4,14 @@
 
 `import { … } from 'display-engine/audio';` Source: `packages/engine/src/audio/index.ts`.
 
-display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D positioning, music with crossfade, sounds from game events and captions (docs/design/E9-audio.md), and sounds rendered before a level starts, sources that move and loop, and echo by place (docs/design/E18-sound-playback.md), and sounds and layered music that the soundgen library generates (docs/design/E19-generated-sound.md). `approvals.ts` holds which of those a person has approved (docs/design/E20-listening-page.md).
+display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D positioning, music with crossfade, sounds from game events and captions (docs/design/E9-audio.md), and sounds rendered before a level starts, sources that move and loop, and echo by place (docs/design/E18-sound-playback.md), and sounds and layered music that the soundgen library generates (docs/design/E19-generated-sound.md). `approvals.ts` lists those for a person to approve (docs/design/E20-listening-page.md).
 
 ## Functions
 
 | Name | What it is |
 |---|---|
-| `alreadyHolds`<br>`alreadyHolds(approvals: Approvals, answer: Answer): boolean` | True when an answer would change nothing. |
-| `answersText`<br>`answersText(game: string, answers: readonly Answer[]): string` | Answers as lines: the game's title, then one line each. |
-| `applyAnswer`<br>`applyAnswer(items: readonly ListenItem[], approvals: Approvals, answer: Answer): Approvals` | The approvals after an answer. Throws when the answer cannot hold: the game has no such sound, or it has changed since the listener heard it. A note is kept even then, because it still says something about the sound. |
-| `approvalsText`<br>`approvalsText(approvals: Approvals): string` | The file's text, with ids in order so that a change is a small diff. |
-| `approvalWarnings`<br>`approvalWarnings(items: readonly ListenItem[], approvals: Approvals): string[]` | What `content:check` says about a game's approvals: a line for each thing a person has still to do. |
 | `audioPlugin`<br>`audioPlugin(options?: AudioOptions): AudioPlugin` |  |
-| `canRemake`<br>`canRemake(type: "sound" \| "tune", id: string, approval: Approval): boolean` | True when the approved version can be made again: the generator still gives its recipe the key it had. |
+| `canRemake`<br>`canRemake(type: "sound" \| "tune", id: string, approval: Recipe & { key: string; }): boolean` | True when the approved version can be made again: the generator still gives its recipe the key it had. |
 | `checkRequest`<br>`checkRequest(r: SoundRequest): Check[]` | The library's checks of a generated sound, over all its variants, or of a tune. Cues and echoes have none. |
 | `chooseLoops`<br>`chooseLoops(candidates: readonly LoopCandidate[], perCue: (cue: string) => number, total: number): Set<string>` | Which looping sources sound (E18 design note 1.5): the nearest `perCue(cue)` of each cue, then the nearest `total` of those. A limit below 1 is taken as 1. |
 | `cueLength`<br>`cueLength(cue: Pick<DataOf<{ bus: Field<"effects" \| "music" \| "interface">; volume: Field<number>; spatial: Field<boolean>; near: Field<number>; far: Field<num…` | Seconds a cue lasts: its longest layer. |
@@ -28,8 +23,6 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `layerSpan`<br>`layerSpan(layer: DataOf<{ wave: Field<"noise" \| "sine" \| "square" \| "triangle" \| "saw">; pitch: Field<number>; slide: Field<number>; delay: Field<number>; atta…` | Seconds a whole layer lasts, with its delay and repeats. |
 | `levelSounds`<br>`levelSounds(content: Content, registry: Registry, level: string): SoundNames` | The sounds a level's content names, and the levels it can lead to. An unknown level names none. |
 | `listenItems`<br>`listenItems(content: Pick<CompiledContent, "kinds">): ListenItem[]` | Every generated sound and tune in the content, sounds first, each in id order. |
-| `parseAnswers`<br>`parseAnswers(text: string): { game: string; answers: Answer[]; }` | Reads `answersText` back. Blank lines and code fences are skipped. Throws at a line it cannot read. |
-| `parseApprovals`<br>`parseApprovals(text: string): Approvals` | Reads the file. Throws, saying where, when it does not hold what `approvalsText` writes. |
 | `randomStream`<br>`randomStream(seed: number): () => number` | Mulberry32: a small seeded random stream, 0 to 1. |
 | `recipeRequest`<br>`recipeRequest(type: "sound" \| "tune", id: string, recipe: Recipe, variant?: number): SoundRequest` | The request that makes one version of a sound, or of a tune. |
 | `renderCue`<br>`renderCue(id: string, cue: CueSamples, rate: number): Float32Array<ArrayBuffer>` | Renders a cue's layers to mono samples at `rate`, clamped to -1 to 1. `id` seeds the noise, so two cues with the same layers differ and one cue is the same every time. |
@@ -38,10 +31,10 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `rms`<br>`rms(samples: ArrayLike<number>): number` | Root mean square of samples: 0 for silence. |
 | `samplesHash`<br>`samplesHash(samples: Float32Array<ArrayBufferLike>): string` | A short stable hash of samples, for tests: FNV-1a over the samples rounded to 16 bits. |
 | `seedOf`<br>`seedOf(text: string): number` | FNV-1a of a string: the seed of a cue's noise. |
+| `soundChanges`<br>`soundChanges(item: Pick<ListenItem, "type" \| "id" \| "kept">, approved: { key: string; } & Recipe): string[]` | What is different between an approved version and the sound as it is now, such as `the style`. |
 | `soundKey`<br>`soundKey(r: SoundRequest): string` | The key of a request: the same samples always have the same key, and an edited record has another. Generated sounds and tunes have the library's own key, after their type. Throws when the library refuses the request. |
 | `soundRequests`<br>`soundRequests(id: string, sound: DataOf<Schema>, style: StyleSpec, rate: number): SoundRequest[]` | The requests for every variant of a `sound` record, in order. |
 | `soundSpec`<br>`soundSpec(record: DataOf<Schema>): SoundSpec` | The library's spec for a `sound` record: its blocks grouped by kind, each group in file order. |
-| `stateOf`<br>`stateOf(item: ListenItem, approvals: Approvals): ItemState` | Where an item stands: approved as it is now, changed since it was approved, or never approved. |
 | `tuneRequest`<br>`tuneRequest(id: string, tune: DataOf<Schema>, style: StyleSpec, rate: number): SoundRequest` | The request for a `tune` record. |
 | `tuneSpec`<br>`tuneSpec(record: DataOf<Schema>): TuneSpec` | The library's spec for a `tune` record. |
 | `variation`<br>`variation(random: () => number, pitch: number, volume: number): { rate: number; gain: number; }` | One play's playback rate and gain, from fractions `pitch` and `volume` and a random number source. |
@@ -75,7 +68,6 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `MusicIntensity`<br>`MusicIntensity: Action` |  |
 | `MusicKind`<br>`MusicKind: Kind<{ cue: Field<string>; tune: Field<string>; file: Field<string>; volume: Field<number>; loop: Field<boolean>; fade: Field<number>; }>` | A music track: a generated tune (E19), a generated cue looped, or a file under the asset base. |
 | `MusicRequested`<br>`MusicRequested: EventType<{ track: Field<string>; fade: Field<number>; }>` | A rule or a system asks for a music track; an empty track fades the music out. `fade` below 0: the track's own. |
-| `noApprovals`<br>`noApprovals: () => Approvals` |  |
 | `PlayMusic`<br>`PlayMusic: Action` |  |
 | `PlaySound`<br>`PlaySound: Action` |  |
 | `SoundKind`<br>`SoundKind: Kind<Schema>` | A generated sound: blocks that play together, and how many variants of it there are. A cue plays it. |
@@ -92,21 +84,15 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 
 | Name | What it is |
 |---|---|
-| `Answer` | One answer from a listener. `text` is a note's; an empty one removes the note. |
-| `Approval` | An approved version: its key, and what it takes to make it again. |
-| `Approvals` | The contents of `audio-approvals.json`. |
 | `AudioOptions` |  |
 | `AudioPlugin` |  |
 | `AudioStats` |  |
 | `BankOptions` |  |
 | `BankStats` | How sounds were rendered so far, for checks. |
 | `Check` | A check's result, in the shape of the repo's other checks. |
-| `Entry` |  |
-| `ItemState` |  |
 | `ListenItem` | A sound or tune of a game as it is now. |
 | `LoopCandidate` | A looping source in earshot. `playing` says whether it holds a voice now. |
 | `Recipe` | Everything one version of a sound is made from, apart from its id. |
-| `Remark` | A note, and the version it was written about. |
 | `SoundNames` |  |
 | `TuneLayer` | What the player needs of a tune's layer: its name, the intensity it joins at (empty: always) and its side. |
 | `Voice` | A voice that is playing: its cue, when it started (a counter) and whatever the player needs to stop it. |

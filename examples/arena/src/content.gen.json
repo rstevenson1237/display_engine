@@ -177,6 +177,22 @@
         "scale": 1
       }
     },
+    "brief": {
+      "warden": {
+        "asset": "",
+        "height": 1.7,
+        "level": "",
+        "of": "model",
+        "pixels": 230,
+        "reads": "A heavy guard with a blade: a swing that is about to land is clear from across the ring",
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ]
+      }
+    },
     "budget": {
       "default": {
         "calls": 80,
