@@ -7,6 +7,7 @@ import path from 'node:path';
 import { type Plugin as VitePlugin } from 'vite';
 import { formatError } from '../errors.ts';
 import { type CompiledContent } from '../kinds.ts';
+import { makeFiles, writeMade, type MadeCache } from './makers.ts';
 import { reviewPlugin } from './review.ts';
 import { compileGame, outputsOf, writeChanged, type ContentConfig } from './node.ts';
 
@@ -24,7 +25,12 @@ export function contentPlugin(config: ContentConfig): VitePlugin[] {
   let last: CompiledContent | undefined;
   const generated = (file: string): boolean => /content\.gen\.(json|ts)$/.test(file) || file.endsWith('content-reference.md');
 
+  const made: MadeCache = new Map();
+
   const compile = () => {
+    // What the makers make comes first, because the rest of the content names its records (docs/design/E27-asset-contracts.md).
+    const files = config.makers === undefined ? undefined : makeFiles(root, config, made);
+    if (files !== undefined) writeMade(files);
     const result = compileGame(root, config);
     if (result.content !== undefined) writeChanged(outputsOf(root, config, result));
     return result;
@@ -66,7 +72,16 @@ export function contentPlugin(config: ContentConfig): VitePlugin[] {
       };
       const recompile = (): void => {
         timer = undefined;
-        const result = compile();
+        let result: ReturnType<typeof compile>;
+        try {
+          result = compile();
+        } catch (err) {
+          // A maker failed on what was saved.
+          const lines = [err instanceof Error ? err.message : String(err)];
+          server.config.logger.error(lines[0]!);
+          server.ws.send({ type: 'custom', event: CONTENT_ERROR_EVENT, data: lines });
+          return;
+        }
         if (result.content === undefined) {
           const lines = result.errors.map(formatError);
           server.config.logger.error(`content has errors:\n${lines.join('\n')}`);

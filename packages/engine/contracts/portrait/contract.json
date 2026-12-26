@@ -1,0 +1,16 @@
+{
+  "checks": "portraitChecks",
+  "assets": true,
+  "module": {
+    "type": "PortraitMakers",
+    "export": "portraits"
+  },
+  "example": {
+    "source": "examples/sandbox/src/makers/portrait",
+    "content": "examples/sandbox/content/makers/portrait.kdl",
+    "module": {
+      "file": "index.ts",
+      "export": "portraits"
+    }
+  }
+}

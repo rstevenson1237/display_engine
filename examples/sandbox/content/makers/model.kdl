@@ -1,0 +1,12 @@
+// The model contract's example: two training dummies from one maker, and what they must do.
+dummy "straw-dummy" height=1.7
+dummy "stout-dummy" height=1.4 girth=0.85 band="focus"
+
+brief "straw-dummy" of="model" height=1.7 triangles=700 pixels=260 reads="A sack on a post to hit: the band to aim at shows, and so does its front" {
+    states "idle" "hurt"
+    sockets "head"
+}
+brief "stout-dummy" of="model" height=1.4 triangles=700 pixels=210 reads="A shorter and fatter dummy than the other" {
+    states "idle" "hurt"
+    sockets "head"
+}

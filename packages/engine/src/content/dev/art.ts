@@ -10,6 +10,7 @@ import { type RecipeBundle } from '../../artgen/generated.ts';
 import {
   artKey, clearHidden, hashJson, hashPixels, type ArtItem, type ArtView, type KeptArt, type KeptRecipe, type Picture, type Pixels,
 } from '../../review/art.ts';
+import { assetSources, pictureProblems, type PictureMaker } from '../../makers/index.ts';
 import { ModelKind, SpriteKind } from '../../scene/index.ts';
 import { type PackAsset, type PackManifest } from '../../sprites/types.ts';
 import { type CompiledContent } from '../kinds.ts';
@@ -38,7 +39,9 @@ export async function readArt(gameDir: string, config: ContentConfig, content: C
   const dir = config.art !== undefined ? exportDirOf(gameDir, config.art) : path.resolve(gameDir, config.assets ?? 'public/assets');
   await readModels(dir, content, art);
   readSprites(dir, content, art);
-  if (config.pictures !== undefined) await readPictures(path.resolve(gameDir, config.pictures), content, importModule, art);
+  const pictures = paintMade(config, content);
+  if (config.pictures !== undefined) pictures.push(...await paintPictures(path.resolve(gameDir, config.pictures), content, importModule));
+  addPictures(pictures, art);
   return art;
 }
 
@@ -174,23 +177,32 @@ const PICTURE_ID = /^[a-z0-9-]+\/[a-z0-9-]+$/;
 /** What is wrong with a painted picture, or undefined. The game's own code made it, so nothing about it is sure. */
 function pictureProblem(p: Picture): string | undefined {
   if (!PICTURE_ID.test(p.id)) return 'its id is not `<group>/<name>` in lower-case letters, digits and hyphens';
-  if (Object.keys(p.views ?? {}).length === 0) return 'it has no views';
-  for (const [name, v] of Object.entries(p.views)) {
-    if (!Number.isInteger(v.width) || !Number.isInteger(v.height) || v.width < 1 || v.height < 1) return `its view "${name}" has no size`;
-    if (v.data.length !== v.width * v.height * 4) return `its view "${name}" is ${v.width} by ${v.height}, which takes ${v.width * v.height * 4} values, and has ${v.data.length}`;
-  }
-  return undefined;
+  return pictureProblems(p)[0];
 }
 
-async function readPictures(file: string, content: CompiledContent, importModule: ImportModule, art: GameArt): Promise<void> {
+/** What the game's picture makers paint, one picture for each of their records. */
+function paintMade(config: ContentConfig, content: CompiledContent): Picture[] {
+  const makers = (config.makers ?? []).filter((m): m is PictureMaker => m.type === 'picture');
+  return assetSources(makers, loadContent(content)).map(({ maker, id, data, look }) => {
+    try {
+      return { id, views: { ...maker.make(data, look).views } };
+    } catch (err) {
+      throw new Error(`picture "${id}" could not be painted: ${message(err)}`);
+    }
+  });
+}
+
+async function paintPictures(file: string, content: CompiledContent, importModule: ImportModule): Promise<Picture[]> {
   const paint = (await importModule(file))['default'] as PaintPictures | undefined;
   if (typeof paint !== 'function') throw new Error(`${path.basename(file)} has no default export made with definePictures`);
-  let pictures: Picture[];
   try {
-    pictures = await paint(loadContent(content));
+    return await paint(loadContent(content));
   } catch (err) {
     throw new Error(`${path.basename(file)} could not paint: ${message(err)}`);
   }
+}
+
+function addPictures(pictures: readonly Picture[], art: GameArt): void {
   const seen = new Set<string>();
   for (const p of [...pictures].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     const problem = seen.has(p.id) ? 'another picture has the same id' : pictureProblem(p);

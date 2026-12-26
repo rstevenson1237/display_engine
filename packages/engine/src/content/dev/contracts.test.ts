@@ -119,6 +119,20 @@ describe('display-engine contract add', () => {
     expect(contractProblems(root, both)).toEqual([expect.stringContaining('foe builds on third-person')]);
   });
 
+  it('runs an asset contract on the game\'s content, and copies the example\'s records', () => {
+    put('example/index.ts', 'export const icons = [];\n');
+    put('example/content.kdl', 'item "potion"\n');
+    const root = path.join(game, 'g');
+    const icon: Contract = { ...contracts.get('icon')!, example: path.join(game, 'example') };
+    addContract(root, icon, contracts, { example: true });
+    expect(readFileSync(path.join(root, 'content/icon.kdl'), 'utf8')).toBe('item "potion"\n');
+    expect(readdirSync(path.join(root, 'src/icon'))).toEqual(['index.ts']);
+    const test = readFileSync(path.join(root, 'src/icon.contract.test.ts'), 'utf8');
+    expect(test).toContain("import { content } from './content.gen.ts'");
+    expect(test).toContain('c.run({ makers: icons, content })');
+    expect(contractProblems(root, contracts)).toEqual([]);
+  });
+
   it('runs a rule with an exception as one that must fail', () => {
     expect(testText(third, 'src/a.ts', 'src/a.contract.test.ts')).toContain('c.rule in exceptions ? it.fails : it');
   });

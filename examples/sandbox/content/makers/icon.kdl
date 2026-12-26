@@ -1,0 +1,8 @@
+// The icon contract's example: three things to carry, and what their icons must do.
+item "potion" shape="flask"
+item "gold" shape="coin" other="accent-text"
+item "blade" shape="sword" main="text" other="accent"
+
+brief "potion" of="picture" asset="item/potion" pixels=48 reads="A flask with something in it"
+brief "gold" of="picture" asset="item/gold" pixels=48 reads="A coin with a mark"
+brief "blade" of="picture" asset="item/blade" pixels=48 reads="A sword, not a dagger or a key"

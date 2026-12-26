@@ -3,7 +3,7 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { type Contract } from '../../packages/engine/src/content/dev/contracts.ts';
+import { EXAMPLE_CONTENT, type Contract } from '../../packages/engine/src/content/dev/contracts.ts';
 
 const ENGINE_SRC = 'packages/engine/src';
 
@@ -47,6 +47,7 @@ export function exampleFiles(root: string, contract: Contract, exports: Record<s
   const dir = path.join(root, example.source);
   const files = new Map(walk(dir).filter((f) => !f.endsWith('.test.ts'))
     .map((f) => [f, rewriteImports(readFileSync(path.join(dir, f), 'utf8'), `${example.source}/${f}`, example.source, exports)]));
+  if (example.content !== undefined) files.set(EXAMPLE_CONTENT, readFileSync(path.join(root, example.content), 'utf8'));
   for (const half of [example.module, example.view]) {
     if (half !== undefined && !existsSync(path.join(dir, half.file))) throw new Error(`the ${contract.name} example has no ${half.file}`);
   }

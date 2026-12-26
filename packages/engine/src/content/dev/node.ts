@@ -10,6 +10,7 @@ import { type DataFiles } from '../scene.ts';
 import { contentReference } from '../reference.ts';
 import { type Picture, type Pixels } from '../../review/art.ts';
 import { type Content } from '../store.ts';
+import { makersPlugin, type Maker } from '../../makers/index.ts';
 
 export type { Picture, Pixels };
 
@@ -73,6 +74,11 @@ export interface ContentConfig {
    * `definePictures`. The review page shows them (docs/design/E26-review-page.md section 5).
    */
   pictures?: string;
+  /**
+   * What makes the game's models, sprites and pictures from their records (docs/design/E27-asset-contracts.md). Their kinds are registered with
+   * `plugins`. `npm run art:sync` and the development server write what they make into the asset folder, and its records into the art layer.
+   */
+  makers?: readonly Maker[];
   /**
    * Also build the review page (docs/design/E26-review-page.md) into the site, at `review/`, so that people can see, hear and approve the
    * game's assets with no development server. Default false.
@@ -163,12 +169,20 @@ export function outputsOf(gameDir: string, config: ContentConfig, result: Compil
   return out;
 }
 
+/** The game's plugins, and one with the makers' kinds that none of them registers. */
+export function pluginsOf(config: ContentConfig): Plugin[] {
+  const known = new Set(config.plugins.flatMap((p) => p.kinds ?? []));
+  const { kinds = [], ...rest } = makersPlugin(config.makers ?? []);
+  const missing = kinds.filter((k) => !known.has(k));
+  return missing.length === 0 ? config.plugins : [...config.plugins, { ...rest, kinds: missing }];
+}
+
 /**
  * Compiles a game's content. `base` is where error paths start. A layer whose folder does not exist counts as empty, with a
  * warning.
  */
 export function compileGame(gameDir: string, config: ContentConfig, base = gameDir): CompileResult {
-  const result = compileContent(readLayers(gameDir, config.layers, base), config.plugins, { files: dataFiles(gameDir, config, base) });
+  const result = compileContent(readLayers(gameDir, config.layers, base), pluginsOf(config), { files: dataFiles(gameDir, config, base) });
   const file = path.relative(base, path.join(gameDir, 'content.config.ts')).split(path.sep).join('/');
   const missing = config.layers.filter((l) => !existsSync(path.resolve(gameDir, l)))
     .map((l) => ({ file, line: 1, column: 1, message: `the layer "${l}" is not a folder, so nothing is read from it` }));

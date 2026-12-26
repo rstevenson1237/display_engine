@@ -173,40 +173,167 @@
       }
     },
     "brief": {
+      "blade": {
+        "asset": "item/blade",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 48,
+        "reads": "A sword, not a dagger or a key",
+        "sockets": [],
+        "states": [],
+        "triangles": 0
+      },
       "ghoul": {
         "asset": "",
+        "facings": 0,
         "height": 0,
         "level": "",
         "of": "sprite",
         "pixels": 170,
         "reads": "A hunched shape that shambles: its eight facings differ at a glance",
+        "sockets": [],
         "states": [
           "idle",
           "walk"
-        ]
+        ],
+        "triangles": 0
+      },
+      "gold": {
+        "asset": "item/gold",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 48,
+        "reads": "A coin with a mark",
+        "sockets": [],
+        "states": [],
+        "triangles": 0
       },
       "key": {
         "asset": "icons/key",
+        "facings": 0,
         "height": 0,
         "level": "",
         "of": "picture",
         "pixels": 36,
         "reads": "A key, not a sword: the ring and the teeth show",
-        "states": []
+        "sockets": [],
+        "states": [],
+        "triangles": 0
+      },
+      "miller": {
+        "asset": "villager/miller",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 192,
+        "reads": "A broad man with a beard, whose mood is clear without words",
+        "sockets": [],
+        "states": [
+          "calm",
+          "angry",
+          "hurt"
+        ],
+        "triangles": 0
+      },
+      "potion": {
+        "asset": "item/potion",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 48,
+        "reads": "A flask with something in it",
+        "sockets": [],
+        "states": [],
+        "triangles": 0
+      },
+      "slime": {
+        "asset": "",
+        "facings": 4,
+        "height": 0.75,
+        "level": "",
+        "of": "sprite",
+        "pixels": 110,
+        "reads": "A soft blob that slides: which way it looks is clear from its eyes",
+        "sockets": [],
+        "states": [
+          "idle",
+          "walk",
+          "hurt"
+        ],
+        "triangles": 0
+      },
+      "stout-dummy": {
+        "asset": "",
+        "facings": 0,
+        "height": 1.4,
+        "level": "",
+        "of": "model",
+        "pixels": 210,
+        "reads": "A shorter and fatter dummy than the other",
+        "sockets": [
+          "head"
+        ],
+        "states": [
+          "idle",
+          "hurt"
+        ],
+        "triangles": 700
+      },
+      "straw-dummy": {
+        "asset": "",
+        "facings": 0,
+        "height": 1.7,
+        "level": "",
+        "of": "model",
+        "pixels": 260,
+        "reads": "A sack on a post to hit: the band to aim at shows, and so does its front",
+        "sockets": [
+          "head"
+        ],
+        "states": [
+          "idle",
+          "hurt"
+        ],
+        "triangles": 700
       },
       "warden": {
         "asset": "",
+        "facings": 0,
         "height": 1.7,
         "level": "",
         "of": "model",
         "pixels": 260,
         "reads": "A guard seen from a few metres: broad shoulders, and which way it faces is clear at once",
+        "sockets": [],
         "states": [
           "idle",
           "walk",
           "attack",
           "hurt"
-        ]
+        ],
+        "triangles": 0
+      },
+      "weaver": {
+        "asset": "villager/weaver",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 192,
+        "reads": "A long-haired weaver, whose mood is clear without words",
+        "sockets": [],
+        "states": [
+          "calm",
+          "angry",
+          "hurt"
+        ],
+        "triangles": 0
       }
     },
     "budget": {
@@ -685,6 +812,22 @@
         "maxPixelRatio": 2
       }
     },
+    "dummy": {
+      "stout-dummy": {
+        "band": "focus",
+        "girth": 0.85,
+        "height": 1.4,
+        "sack": "text",
+        "wood": "muted"
+      },
+      "straw-dummy": {
+        "band": "accent",
+        "girth": 0.62,
+        "height": 1.7,
+        "sack": "text",
+        "wood": "muted"
+      }
+    },
     "echo": {
       "cave": {
         "cutoff": 2400,
@@ -880,6 +1023,23 @@
         "yaw": 0.7853981633974483,
         "zoom": "zoom",
         "zoomStep": 1
+      }
+    },
+    "item": {
+      "blade": {
+        "main": "text",
+        "other": "accent",
+        "shape": "sword"
+      },
+      "gold": {
+        "main": "accent",
+        "other": "accent-text",
+        "shape": "coin"
+      },
+      "potion": {
+        "main": "accent",
+        "other": "text",
+        "shape": "flask"
       }
     },
     "language": {
@@ -1301,6 +1461,91 @@
         "generate": [],
         "rules": [],
         "spawns": []
+      },
+      "made": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11581640,
+              "intensity": 0.9
+            },
+            "background": 1711396,
+            "sun": {
+              "color": 16773596,
+              "direction": [
+                -0.4,
+                -1,
+                -0.5
+              ],
+              "intensity": 1.8
+            }
+          }
+        },
+        "generate": [],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "floor",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -1,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": "straw",
+            "prefab": "straw-dummy",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": "stout",
+            "prefab": "stout-dummy",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": "slime",
+            "prefab": "slime",
+            "spacing": 0
+          }
+        ]
       },
       "missing": {
         "anchors": [],
@@ -2865,6 +3110,68 @@
         "rigged": true,
         "variants": 0
       },
+      "stout-dummy": {
+        "bounds": {
+          "max": [
+            0.434,
+            1.4,
+            0.39984
+          ],
+          "min": [
+            -0.434,
+            0,
+            -0.39984
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2.4,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.45,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/stout-dummy.glb",
+        "height": 1.4,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "straw-dummy": {
+        "bounds": {
+          "max": [
+            0.527,
+            1.7,
+            0.35414
+          ],
+          "min": [
+            -0.527,
+            0,
+            -0.35414
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2.4,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.45,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/straw-dummy.glb",
+        "height": 1.7,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
       "urn": {
         "bounds": {
           "max": [
@@ -2967,6 +3274,13 @@
         "radius": 0.5,
         "targetHeight": 0
       },
+      "made": {
+        "angle": 0.17453292519943295,
+        "fov": 50,
+        "height": 1.9,
+        "radius": 4.2,
+        "targetHeight": 0.8
+      },
       "night": {
         "angle": 0.6108652381980153,
         "fov": 60,
@@ -3004,6 +3318,10 @@
       }
     },
     "pack": {
+      "made": {
+        "normals": false,
+        "pixelsPerMetre": 24
+      },
       "main": {
         "normals": true,
         "pixelsPerMetre": 24
@@ -3627,6 +3945,17 @@
           "Steering": {}
         }
       },
+      "slime": {
+        "children": [],
+        "components": {
+          "Animator": {
+            "state": "walk"
+          },
+          "ArtSprite": {
+            "sprite": "slime"
+          }
+        }
+      },
       "spike": {
         "children": [],
         "components": {
@@ -3653,6 +3982,26 @@
               0.2,
               2
             ]
+          }
+        }
+      },
+      "stout-dummy": {
+        "children": [],
+        "components": {
+          "Animator": {
+            "state": "hurt"
+          },
+          "ArtModel": {
+            "model": "stout-dummy"
+          }
+        }
+      },
+      "straw-dummy": {
+        "children": [],
+        "components": {
+          "Animator": {},
+          "ArtModel": {
+            "model": "straw-dummy"
           }
         }
       },
@@ -4184,6 +4533,14 @@
         "value": 0.8
       }
     },
+    "slime": {
+      "slime": {
+        "body": "accent",
+        "eyes": "text",
+        "height": 18,
+        "width": 22
+      }
+    },
     "sprite": {
       "ghoul": {
         "anchor": [
@@ -4312,6 +4669,24 @@
         ],
         "states": [
           "idle"
+        ]
+      },
+      "slime": {
+        "anchor": [
+          16,
+          30
+        ],
+        "facings": 3,
+        "kind": "slime",
+        "pack": "made",
+        "size": [
+          32,
+          32
+        ],
+        "states": [
+          "idle",
+          "walk",
+          "hurt"
         ]
       },
       "ward-wall": {
@@ -4465,6 +4840,26 @@
         "yaw": 0,
         "zoom": "",
         "zoomStep": 1
+      }
+    },
+    "villager": {
+      "miller": {
+        "back": "panel",
+        "beard": true,
+        "cloth": "focus",
+        "face": 10,
+        "hair": "muted",
+        "skin": "#c98f6b",
+        "style": "short"
+      },
+      "weaver": {
+        "back": "panel",
+        "beard": false,
+        "cloth": "muted",
+        "face": 8,
+        "hair": "accent",
+        "skin": "#8a5a3c",
+        "style": "long"
       }
     }
   },

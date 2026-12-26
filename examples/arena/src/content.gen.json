@@ -191,17 +191,20 @@
     "brief": {
       "warden": {
         "asset": "",
+        "facings": 0,
         "height": 1.7,
         "level": "",
         "of": "model",
         "pixels": 230,
         "reads": "A heavy guard with a blade: a swing that is about to land is clear from across the ring",
+        "sockets": [],
         "states": [
           "idle",
           "walk",
           "attack",
           "hurt"
-        ]
+        ],
+        "triangles": 0
       }
     },
     "budget": {

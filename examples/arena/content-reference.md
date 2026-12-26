@@ -178,6 +178,9 @@ Written `brief "<id>"`.
 | `height` | a number | 0 | config | property |
 | `pixels` | a whole number | 0 | config | property |
 | `states` | a list of text | (empty) | config | child node |
+| `triangles` | a whole number | 0 | config | property |
+| `sockets` | a list of text | (empty) | config | child node |
+| `facings` | a whole number | 0 | config | property |
 | `level` | the id of a level | "" | config | property |
 
 ### `first-person-camera`

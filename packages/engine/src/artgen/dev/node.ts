@@ -4,6 +4,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { MADE_PACK } from '../../makers/pack.ts';
 import { artKdl, type ModelsJson, type PackJson, type RecipesJson } from './sync.ts';
 
 /** The `art` section of a game's `content.config.ts`. */
@@ -61,7 +62,9 @@ export function readExport(dir: string): {
   const packs = readdirSync(dir).sort()
     .map((name) => path.join(dir, name, 'pack.json'))
     .filter((file) => existsSync(file))
-    .map((file) => JSON.parse(readFileSync(file, 'utf8')) as PackJson);
+    .map((file) => JSON.parse(readFileSync(file, 'utf8')) as PackJson & { generator?: string })
+    // Those that the game's makers wrote have their records in made.kdl.
+    .filter((pack) => pack.generator !== MADE_PACK);
   const modelsFile = path.join(dir, 'models/models.json');
   const models = existsSync(modelsFile) ? JSON.parse(readFileSync(modelsFile, 'utf8')) as ModelsJson : undefined;
   const recipesFile = path.join(dir, 'recipes/recipes.json');

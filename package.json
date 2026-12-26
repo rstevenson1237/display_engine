@@ -38,6 +38,7 @@
     "accept:generated-sound": "playwright test --trace off tests/accept/generated-sound.spec.ts",
     "accept:theme": "playwright test --trace off tests/accept/theme.spec.ts",
     "accept:review": "playwright test --trace off tests/accept/review.spec.ts",
+    "accept:made": "playwright test --trace off tests/accept/made.spec.ts",
     "accept:nav": "playwright test --trace off tests/accept/nav.spec.ts",
     "accept:crypt": "playwright test --trace off tests/accept/crypt.spec.ts",
     "accept:depths": "playwright test --trace off tests/accept/depths.spec.ts",

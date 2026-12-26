@@ -32,6 +32,11 @@ interface ExampleHalf {
 export interface ContractManifest {
   /** The export of `display-engine/contracts/<name>/checks`. */
   checks: string;
+  /**
+   * An asset contract (docs/design/E27-asset-contracts.md section 5): the module is a list of makers, its type comes from
+   * `display-engine/contracts/<name>`, and the checks run on it together with the game's content.
+   */
+  assets?: boolean;
   /** The half that the checks run on. Its type comes from `display-engine/contracts/<name>/sim`. */
   module: Half;
   /** The page half, whose type comes from `display-engine/contracts/<name>`. */
@@ -39,7 +44,13 @@ export interface ContractManifest {
   /** Contracts whose modules this one builds on. A game takes those first. */
   needs?: string[];
   /** A module to copy. `source` is its folder in the engine repo, which packing copies to `contracts/<name>/example/`. */
-  example?: { source: string; module: ExampleHalf; view?: ExampleHalf };
+  example?: {
+    source: string;
+    /** For an asset contract: the KDL file in the engine repo with the example's records and briefs. Packing copies it as `example/content.kdl`. */
+    content?: string;
+    module: ExampleHalf;
+    view?: ExampleHalf;
+  };
 }
 
 /** One of the engine's contracts. */
@@ -72,6 +83,9 @@ export interface TakenContract {
 }
 
 export type TakenContracts = Record<string, TakenContract>;
+
+/** An example's records and briefs, in its folder in the released package. */
+export const EXAMPLE_CONTENT = 'content.kdl';
 
 const slashed = (file: string): string => file.split(path.sep).join('/');
 /** Git may change line endings, so they do not count as an edit. */
@@ -168,21 +182,24 @@ function importPath(from: string, to: string): string {
 
 /** The test file that runs a contract's checks on the game's module. */
 export function testText(c: Contract, module: string, test: string): string {
-  const { checks, module: half } = c.manifest;
+  const { checks, module: half, assets = false } = c.manifest;
+  // An asset contract is checked on every record that the game has.
+  const content = assets ? `import { content } from '${importPath(test, 'src/content.gen.ts')}';\n` : '';
+  const subject = assets ? `{ makers: ${half.export}, content }` : half.export;
   return `// Runs the ${c.name} contract's checks on this game's module. The rules are in ${skillFile(c)}.
 // A rule under "exceptions" in ${CONTRACTS_FILE} is expected to fail. If it passes, take the exception out.
 
 import { describe, it } from 'vitest';
 import { ${checks} } from 'display-engine/contracts/${c.name}/checks';
 import contracts from '${importPath(test, CONTRACTS_FILE)}';
-import { ${half.export} } from '${importPath(test, module)}';
+${content}import { ${half.export} } from '${importPath(test, module)}';
 
 const exceptions: Record<string, string> = contracts['${c.name}'].exceptions;
 
-describe('the ${c.name} module', () => {
+describe('the ${c.name} ${assets ? 'makers' : 'module'}', () => {
   for (const c of ${checks}) {
     const run = c.rule in exceptions ? it.fails : it;
-    run(\`\${c.rule} \${c.name}\`, () => c.run(${half.export}), 60_000);
+    run(\`\${c.rule} \${c.name}\`, () => c.run(${subject}), 60_000);
   }
 });
 `;
@@ -233,6 +250,10 @@ export function addContract(root: string, c: Contract, contracts: ReadonlyMap<st
     }
   }
 
+  if (options.example === true && existsSync(path.join(c.example!, EXAMPLE_CONTENT))) {
+    files.set(`content/${c.name}.kdl`, readFileSync(path.join(c.example!, EXAMPLE_CONTENT), 'utf8'));
+  }
+
   for (const [file, text] of files) {
     const full = path.join(root, file);
     if (existsSync(full) && plain(readFileSync(full, 'utf8')) !== plain(text)) throw new Error(`${file} is already there, and is not what this would write`);
@@ -240,7 +261,7 @@ export function addContract(root: string, c: Contract, contracts: ReadonlyMap<st
   for (const [file, text] of files) write(root, file, text);
   const written = [...files.keys()];
   if (options.example === true) {
-    cpSync(c.example!, path.join(root, base), { recursive: true });
+    cpSync(c.example!, path.join(root, base), { recursive: true, filter: (file) => path.basename(file) !== EXAMPLE_CONTENT });
     written.push(`${base}/`);
   }
   taken[c.name] = { version: c.version, text: hashOf(c.text), module, test, exceptions: {} };
@@ -369,15 +390,16 @@ export function contractCommand(args: readonly string[], root: string, dir = ENG
       if (names.length !== 1) return usage();
       const c = findContract(contracts, names[0]!);
       for (const file of addContract(root, c, contracts, options)) log(`wrote ${file}`);
-      const { module, view } = c.manifest;
+      const { module, view, assets = false } = c.manifest;
       const file = readTaken(root)[c.name]!.module;
       if (!existsSync(path.join(root, file))) {
-        log(`Next: read ${skillFile(c)} and write ${file}, which exports ${module.export}, a ${module.type} from display-engine/contracts/${c.name}/sim.`);
+        log(`Next: read ${skillFile(c)} and write ${file}, which exports ${module.export}, ${assets ? '' : 'a '}${module.type} from display-engine/contracts/${c.name}${assets ? '' : '/sim'}.`);
         if (view !== undefined) log(`Its page half is ${view.export}, a ${view.type} from display-engine/contracts/${c.name}.`);
         log('npm test fails until the module is there and passes every check.');
       } else {
         log(`npm test now runs the contract's checks on ${file}.`);
       }
+      if (assets) log(`List them in content.config.ts as makers: ${module.export}, or makers: [...${module.export}, ...others]. Then run npm run art:sync.`);
       return 0;
     }
   } catch (err) {

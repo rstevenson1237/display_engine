@@ -1,0 +1,16 @@
+{
+  "checks": "spriteChecks",
+  "assets": true,
+  "module": {
+    "type": "SpriteMakers",
+    "export": "sprites"
+  },
+  "example": {
+    "source": "examples/sandbox/src/makers/sprite",
+    "content": "examples/sandbox/content/makers/sprite.kdl",
+    "module": {
+      "file": "index.ts",
+      "export": "sprites"
+    }
+  }
+}
