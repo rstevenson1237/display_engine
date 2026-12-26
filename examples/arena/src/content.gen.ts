@@ -38,6 +38,11 @@ export const Axis2s = {
 } as const;
 export type Axis2Id = keyof typeof Axis2s;
 
+export const Banners = {
+  "pit": "pit",
+} as const;
+export type BannerId = keyof typeof Banners;
+
 export const Briefs = {
   "warden": "warden",
 } as const;
@@ -157,6 +162,7 @@ export const Particles = {
 export type ParticlesId = keyof typeof Particles;
 
 export const Prefabs = {
+  "banner": "banner",
   "brazier": "brazier",
   "brute": "brute",
   "door": "door",
@@ -222,11 +228,6 @@ export const Sounds = {
   "whoosh": "whoosh",
 } as const;
 export type SoundId = keyof typeof Sounds;
-
-export const SoundStyles = {
-  "default": "default",
-} as const;
-export type SoundStyleId = keyof typeof SoundStyles;
 
 export const Themes = {
   "default": "default",

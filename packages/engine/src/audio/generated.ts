@@ -3,36 +3,18 @@
 // content is built, so a mistake is an error with a file and line.
 
 import {
-  FIELDS, soundKey, tuneKey, type Block, type Fields, type SoundSpec, type StyleSpec, type TuneSpec,
+  FIELDS, soundKey, tuneKey, type Block, type SoundSpec, type StyleSpec, type TuneSpec,
 } from '../soundgen/index.ts';
-import { defineKind, t, type DataOf, type Field, type Kind, type Schema } from '../core/index.ts';
+import { defineKind, loadData, t, type DataOf, type Field, type Kind, type SaveValue, type Schema } from '../core/index.ts';
+import { type CompiledContent } from '../content/index.ts';
+import { contentFields, soundStyleProblems } from '../theme/kind.ts';
+import { themeIn } from '../theme/index.ts';
 
 /** The kinds of block a sound is made of, in the order the engine passes them. */
 export const BLOCK_KINDS = Object.keys(FIELDS.blocks) as Block['kind'][];
 
 /** The style records name when they name none. */
 export const DEFAULT_STYLE = 'default';
-
-/** One library field as a content field. One that the library requires is null until it is written. */
-function contentField(field: Fields[string]): Field<any> {
-  switch (field.type) {
-    case 'number': return t.num(field.default as number);
-    case 'integer': return t.int(field.default as number);
-    case 'text': return t.str((field.default as string | undefined) ?? '');
-    case 'choice': {
-      const values = field.values as [string, ...string[]];
-      // `oneOf` takes its first value as the default, so the library's default goes first.
-      return field.default === undefined ? t.maybe(t.oneOf(...values))
-        : t.oneOf(field.default as string, ...values.filter((v) => v !== field.default));
-    }
-    case 'list': throw new Error('a list field needs a schema of its own');
-  }
-}
-
-/** Library fields as a schema, without the ones named in `skip`. Its keys are the library's names, `sway-rate` too. */
-function contentFields(fields: Fields, skip: readonly string[] = []): Schema {
-  return Object.fromEntries(Object.entries(fields).filter(([name]) => !skip.includes(name)).map(([name, f]) => [name, contentField(f)]));
-}
 
 const blockList = (kind: Block['kind']): Field<any> => {
   const fields = { ...contentFields(FIELDS.block, ['kind']), ...contentFields(FIELDS.blocks[kind]) };
@@ -41,9 +23,12 @@ const blockList = (kind: Block['kind']): Field<any> => {
 
 const styleField = () => t.ref('sound-style', '');
 
-/** Settings shared by a game's sounds. The record `default` holds for every sound and tune that names no other. */
+/**
+ * Settings shared by a game's sounds. The record `default` holds for every sound and tune that names no other. Without one,
+ * the theme's `sound` does (E25 design note 2).
+ */
 export const SoundStyleKind: Kind<Schema> = defineKind('sound-style', contentFields(FIELDS.style), {
-  check: (data) => problemsOf(() => soundKey({ blocks: [{ kind: 'tone' }] }, data as StyleSpec)),
+  check: (data) => soundStyleProblems(data as StyleSpec),
 });
 
 /** A generated sound: blocks that play together, and how many variants of it there are. A cue plays it. */
@@ -78,6 +63,14 @@ export type TuneRecord = DataOf<typeof TuneKind.schema>;
 /** A struct's written fields: a required one that nobody wrote is left out, so the library says that it is missing. */
 const written = (data: Record<string, unknown>): Record<string, unknown> =>
   Object.fromEntries(Object.entries(data).filter(([, v]) => v !== null));
+
+/** The style of a sound or tune whose record names the style `id`: that one, else `default`, else the theme's sound. */
+export function styleIn(kinds: CompiledContent['kinds'], id: string): StyleSpec {
+  const name = id === '' ? DEFAULT_STYLE : id;
+  const json = kinds[SoundStyleKind.name]?.[name];
+  if (json !== undefined) return loadData(SoundStyleKind.schema, json as Record<string, SaveValue>, `sound-style ${name}`) as StyleSpec;
+  return (themeIn(kinds).sound ?? {}) as StyleSpec;
+}
 
 /** The library's spec for a `sound` record: its blocks grouped by kind, each group in file order. */
 export function soundSpec(record: SoundRecord): SoundSpec {

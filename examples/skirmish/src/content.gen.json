@@ -806,6 +806,7 @@
         "language": "en",
         "profile": "smooth",
         "startLevel": "skirmish",
+        "theme": "",
         "tickRate": 30,
         "title": "Skirmish"
       }
@@ -3060,12 +3061,24 @@
         "accent": 14725184,
         "accentText": 1446410,
         "background": 724240,
+        "colors": [],
         "focus": 9425151,
         "font": "system-ui, sans-serif",
+        "light": null,
+        "line": 1709088,
         "muted": 11844806,
         "panel": 1711910,
         "radius": 4,
+        "shade": {
+          "contrast": 1,
+          "highlight": 16774352,
+          "highlightPull": 0.25,
+          "saturation": 1,
+          "shadow": 1710656,
+          "shadowPull": 0.35
+        },
         "size": 15,
+        "sound": null,
         "text": 15659250
       }
     }

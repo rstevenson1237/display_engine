@@ -7,6 +7,8 @@ import { Quaternion, Vector3 } from 'three';
 import {
   corePlugin, kebab, loadData, registerPlugins, setYaw, t, type Plugin, type Registry, type SaveValue,
 } from '../core/index.ts';
+import { colorNames, THEME_COLOR, ThemeKind, type Theme } from '../theme/index.ts';
+import { HEX_COLOR } from '../theme/kind.ts';
 import { decodeFields, placeOf, type DecodeContext, type Partial } from './decode.ts';
 import { Report, suggest, type ContentError, type ContentWarning, type Place } from './errors.ts';
 import {
@@ -219,10 +221,22 @@ export function compileContent(
   const text: Record<string, Record<string, string>> = {};
   for (const [lang, { texts }] of languages) text[lang] = texts;
   const textIds = Object.keys(text[defaultLanguage] ?? {});
+  // A colour must be in every theme, so that the game can use any of them. With no theme there are the menu colours' defaults.
+  const themes = Object.entries((kinds[ThemeKind.name] ?? {}) as Record<string, Pick<Theme, 'colors'>>)
+    .map(([id, theme]) => ({ what: `theme "${id}"`, names: colorNames(theme) }));
+  if (themes.length === 0) themes.push({ what: 'the menu colours, and the game has no theme', names: colorNames({ colors: [] }) });
   for (const r of refs) {
     if (r.kind === 'text') {
       if (!textIds.includes(r.id)) {
         report.error(r.at, 'E-MISSING-REF', `no text "${r.id}" in the default language "${defaultLanguage}".${suggest(r.id, textIds, false)}`);
+      }
+      continue;
+    }
+    if (r.kind === THEME_COLOR) {
+      if (r.id === '' || HEX_COLOR.test(r.id)) continue;
+      const lacking = themes.filter((theme) => !theme.names.includes(r.id));
+      if (lacking.length > 0) {
+        report.error(r.at, 'E-MISSING-REF', `no colour "${r.id}" in ${lacking.map((theme) => theme.what).join(' or ')}.${suggest(r.id, lacking[0]!.names, false)}`);
       }
       continue;
     }

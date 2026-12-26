@@ -5,7 +5,8 @@ release notes, so write it for someone updating a game: what is new, what change
 
 ## Unreleased
 
-The maps, the sound generator and the sprite player are now part of the engine. They make exactly what they made before.
+The maps, the sound generator and the sprite player are now part of the engine. They make exactly what they made before. One `theme`
+record can now hold a game's colours, light, menus and sound.
 
 ### When you update a game
 
@@ -15,7 +16,11 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   `display-engine/sprites`, `artgen-runtime/three` becomes `display-engine/sprites/three`, and `soundgen` becomes
   `display-engine/soundgen`. The engine no longer brings the old packages with it, so an import of one that the game's own
   `package.json` does not list stops working.
-- Saves, replays, seeds, cached levels and sound approvals stay valid.
+- Seeds, cached levels and sound approvals stay valid.
+- **Run `npm run content:build` and commit the result.** `theme` and `game` records have new fields, so the content hash changes. Saves load as they
+  do after any content change. A replay recorded before the update does not match the new content.
+- `theme` is now a kind that every game has. A game that defines a kind of its own with that name must rename it.
+- `content:check` now warns about menu colours with too little contrast, in every theme. It does not fail for them.
 - A strategy game with a computer side must now list the opponent itself. After `kitRts`, add `rtsOpponent(kitRtsModule).plugin`, with
   `rtsOpponent` from `display-engine/kit-rts-opponent/sim` and `kitRtsModule` from `display-engine/kit-rts/sim`. In `content.config.ts` add its
   `.content` after `kitRtsContent`. Without it, a side with `ai` does nothing. An old save of such a match still loads, but an attack under way starts
@@ -44,6 +49,10 @@ The maps, the sound generator and the sprite player are now part of the engine. 
 - **`display-engine/maps`**: terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and
   LDtk files. Settlement maps stay in image_tools, but an existing one can be turned into tiles.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.
+- **One theme record** (`display-engine/theme`): a `theme` gains named `color`s, `shade`, `line`, `light` and `sound`, all optional.
+  `game theme="<id>"` picks one of several. A level's `environment` and a `sound-style` still win over it. Code that draws an asset gets
+  the colours its record names, their shades and a key that changes only when something it uses does. Saving the theme in development
+  changes the open menus at once.
 - **Two contracts for strategy games**, version 1: `contracts/strategy` (sides, orders, fighting, gathering, building, training, sight and
   winning) and `contracts/strategy-opponent` (a computer player for any module that follows the first). Their names, scripted player and checks are in
   `display-engine/contracts/strategy` and `display-engine/contracts/strategy-opponent`.

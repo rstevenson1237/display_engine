@@ -9,13 +9,14 @@ import { navContent } from 'display-engine/nav';
 import { aiContent } from 'display-engine/ai';
 import { kitCommonContent } from 'display-engine/kit-common/sim';
 import { effectsContent } from 'display-engine/effects/sim';
+import { banners } from './src/sim/banner.ts';
 import { thirdPerson } from './src/third-person.ts';
 
 export default defineContentConfig({
   title: 'arena',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_COMMON_CONTENT, KIT_TPS_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, physicsContent, inputContent, uiContent, audioContent, navContent, aiContent, kitCommonContent, effectsContent,
-    thirdPerson.content],
+    thirdPerson.content, banners],
   // The published site has the arena's review page at arena/review/.
   review: true,
   art: { exportDir: 'public/assets' },

@@ -35,6 +35,7 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `soundKey`<br>`soundKey(r: SoundRequest): string` | The key of a request: the same samples always have the same key, and an edited record has another. Generated sounds and tunes have the library's own key, after their type. Throws when the library refuses the request. |
 | `soundRequests`<br>`soundRequests(id: string, sound: DataOf<Schema>, style: StyleSpec, rate: number): SoundRequest[]` | The requests for every variant of a `sound` record, in order. |
 | `soundSpec`<br>`soundSpec(record: DataOf<Schema>): SoundSpec` | The library's spec for a `sound` record: its blocks grouped by kind, each group in file order. |
+| `styleIn`<br>`styleIn(kinds: Record<string, Record<string, unknown>>, id: string): StyleSpec` | The style of a sound or tune whose record names the style `id`: that one, else `default`, else the theme's sound. |
 | `tuneRequest`<br>`tuneRequest(id: string, tune: DataOf<Schema>, style: StyleSpec, rate: number): SoundRequest` | The request for a `tune` record. |
 | `tuneSpec`<br>`tuneSpec(record: DataOf<Schema>): TuneSpec` | The library's spec for a `tune` record. |
 | `variation`<br>`variation(random: () => number, pitch: number, volume: number): { rate: number; gain: number; }` | One play's playback rate and gain, from fractions `pitch` and `volume` and a random number source. |
@@ -74,7 +75,7 @@ display-engine/audio: sound over the Web Audio API, with cues generated from par
 | `SoundOn`<br>`SoundOn: Component<{ event: Field<string>; cue: Field<string>; }>` | Plays `cue` when an event named `event` names this entity in any of its entity fields. |
 | `SoundRequested`<br>`SoundRequested: EventType<{ cue: Field<string>; entity: Field<number>; }>` | A rule or a system asks for a cue, placed at `entity` when it is spatial and the entity is alive. |
 | `Sounds`<br>`Sounds: Component<{ on: Field<DataOf<{ event: Field<string>; cue: Field<string>; field: Field<string>; at: Field<string>; }>[]>; loop: Field<string[]>; }>` | An entity's sounds (E18 design note 2). Each `on` plays its cue when an event named `event` names this entity, in its entity field `field` (any entity field when empty), at the entity or at the event's point field `at` when set. Each `loop` cue plays over and over while the entity lives, wherever it goes. A place with a sound is an entity with this and no drawing. |
-| `SoundStyleKind`<br>`SoundStyleKind: Kind<Schema>` | Settings shared by a game's sounds. The record `default` holds for every sound and tune that names no other. |
+| `SoundStyleKind`<br>`SoundStyleKind: Kind<Schema>` | Settings shared by a game's sounds. The record `default` holds for every sound and tune that names no other. Without one, the theme's `sound` does (E25 design note 2). |
 | `StopMusic`<br>`StopMusic: Action` | Fades the music out over `fade` seconds (below 0: the playing track's own). |
 | `SYNTH_VERSION`<br>`SYNTH_VERSION: 1` | Bump it when the same cue would render to other samples: it is part of every rendered sound's key. |
 | `TuneKind`<br>`TuneKind: Kind<Schema>` | A generated piece of music: layers that play in step. A music track plays it. |

@@ -102,6 +102,7 @@
         "language": "en",
         "profile": "smooth",
         "startLevel": "field",
+        "theme": "",
         "tickRate": 30,
         "title": "Strategy slice"
       }

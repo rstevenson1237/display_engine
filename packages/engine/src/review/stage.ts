@@ -18,7 +18,7 @@ const RAISED = 0.18;
 
 /** What the page knows of a level's light. */
 export interface LevelLight {
-  /** The level's `environment` block. */
+  /** The level's `environment` block, with the theme's light for what it leaves out. */
   environment: unknown;
   /** One of its lamps, which the page puts near the model. */
   lamp?: { color: number; intensity: number; range: number; decay: number };
@@ -162,8 +162,9 @@ export class Stage {
       const { level } = shot.light;
       const source = {
         hash: String(this.#edition),
+        data: { kinds: {} },
         level: (id: string) => ({ blocks: { environment: id === PLAIN_ID ? PLAIN : this.#levels[id]?.environment } }),
-      } as unknown as Pick<Content, 'hash' | 'level'>;
+      } as unknown as Pick<Content, 'hash' | 'level' | 'data'>;
       this.#environment.update(source, level === '' ? PLAIN_ID : level, NO_SHADOWS, this.#camera);
       const lamp = this.#levels[level]?.lamp;
       if (lamp === undefined) this.#lamp.removeFromParent();

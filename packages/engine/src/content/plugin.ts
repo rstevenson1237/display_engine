@@ -8,7 +8,7 @@ import { CORE_ACTIONS, levelChangeSystem, rulesSystem } from './rules.ts';
 import { Content, ContentRef, instantiatePrefab } from './store.ts';
 import { fitLevelState } from './reload.ts';
 
-/** What the content module registers: the four core kinds, the core actions, the level state and the rules system. */
+/** What the content module registers: the core kinds, the core actions, the level state and the rules system. */
 export const contentPluginBase: Plugin = {
   name: 'content',
   kinds: CORE_KINDS,

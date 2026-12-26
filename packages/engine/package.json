@@ -10,6 +10,7 @@
     "./content": "./src/content/index.ts",
     "./content/node": "./src/content/dev/node.ts",
     "./content/vite": "./src/content/dev/vite.ts",
+    "./theme": "./src/theme/index.ts",
     "./scene": "./src/scene/index.ts",
     "./assets": "./src/assets/index.ts",
     "./render": "./src/render/index.ts",

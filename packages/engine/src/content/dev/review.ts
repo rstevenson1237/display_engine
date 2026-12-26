@@ -13,8 +13,9 @@ import {
 } from '../../review/approvals.ts';
 import { ART_TYPES, filesOf, type ArtItem, type KeptArt } from '../../review/art.ts';
 import { type LevelLight } from '../../review/stage.ts';
-import { loadData, type SaveValue } from '../../core/index.ts';
+import { loadData, saveData, type SaveValue } from '../../core/index.ts';
 import { Light } from '../../scene/index.ts';
+import { LIGHT_FIELDS, lightFor, themeIn } from '../../theme/index.ts';
 import { type CompiledContent, type LevelRecord, type PrefabRecord } from '../kinds.ts';
 import { readArt, type GameArt, type ImportModule } from './art.ts';
 import { type ContentConfig } from './node.ts';
@@ -126,15 +127,17 @@ export interface ReviewData {
   approvals: Approvals;
 }
 
-const PAGE_KINDS = ['sound', 'tune', 'sound-style', 'cue', 'music', 'intensity', 'audio-settings', 'brief', 'game', 'display'];
+const PAGE_KINDS = ['sound', 'tune', 'sound-style', 'cue', 'music', 'intensity', 'audio-settings', 'brief', 'theme', 'game', 'display'];
 
 export function reviewData(gameDir: string, title: string, content: CompiledContent, art: GameArt): ReviewData {
   const kinds = Object.fromEntries(PAGE_KINDS.flatMap((k) => (content.kinds[k] === undefined ? [] : [[k, content.kinds[k]]])));
   const prefabs = (content.kinds['prefab'] ?? {}) as Record<string, PrefabRecord>;
+  const theme = themeIn(content.kinds);
   const levels: Record<string, LevelLight> = {};
   for (const [id, level] of Object.entries((content.kinds['level'] ?? {}) as Record<string, LevelRecord>)) {
-    const environment = level.blocks['environment'];
-    if (environment === undefined) continue;
+    const own = level.blocks['environment'] as Record<string, SaveValue> | undefined;
+    if (own === undefined && theme.light === null) continue;
+    const environment = saveData(LIGHT_FIELDS, lightFor(theme, own), 'environment');
     const lamp = lampOf(level, prefabs);
     levels[id] = { environment, ...(lamp === undefined ? {} : { lamp }) };
   }

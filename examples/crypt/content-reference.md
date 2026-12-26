@@ -37,6 +37,37 @@ A body of `text "<id>" "<text>"` nodes. `{name}` in a text is filled by the call
 | `language` | text | "en" | config | property |
 | `kits` | a list of text | (empty) | config | child node |
 | `profile` | one of "smooth", "pixel" | "smooth" | config | property |
+| `theme` | the id of a theme | "" | config | property |
+
+### `theme`
+
+Written `theme "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `background` | a colour written "#rrggbb" | "#0b0d14" | config | property |
+| `panel` | a colour written "#rrggbb" | "#161a26" | config | property |
+| `text` | a colour written "#rrggbb" | "#e8ecf4" | config | property |
+| `muted` | a colour written "#rrggbb" | "#aab3c5" | config | property |
+| `accent` | a colour written "#rrggbb" | "#f0b84a" | config | property |
+| `accent-text` | a colour written "#rrggbb" | "#14110a" | config | property |
+| `focus` | a colour written "#rrggbb" | "#7fd1ff" | config | property |
+| `font` | text | "system-ui, sans-serif" | config | property |
+| `size` | a number | 16 | config | property |
+| `radius` | a number | 6 | config | property |
+| `line` | a colour written "#rrggbb" | "#1a1420" | config | property |
+| `colors` | a list of a child node | (empty) | config | one `color` child node per item |
+| `color › name` | text | "" | config | property, or argument 1 |
+| `color › value` | a colour written "#rrggbb" | "#ffffff" | config | property, or argument 2 |
+| `shade` | a child node | (see fields) | config | child node |
+| `shade › shadow` | a colour written "#rrggbb" | "#1a1a40" | config | property |
+| `shade › highlight` | a colour written "#rrggbb" | "#fff4d0" | config | property |
+| `shade › shadow-pull` | a number | 0.35 | config | property |
+| `shade › highlight-pull` | a number | 0.25 | config | property |
+| `shade › contrast` | a number | 1 | config | property |
+| `shade › saturation` | a number | 1 | config | property |
+| `light` | a child node or #null | #null | config | child node |
+| `sound` | a child node or #null | #null | config | child node |
 
 ### `model`
 
@@ -372,23 +403,6 @@ Written `axis2 "<id>"`.
 | `mouse` | one of "none", "move" | "none" | config | property |
 | `scale` | a number | 1 | config | property |
 | `deadzone` | a number | 0.15 | config | property |
-
-### `theme`
-
-Written `theme "<id>"`.
-
-| Name | Type | Default | Kind | Written as |
-|---|---|---|---|---|
-| `background` | a colour written "#rrggbb" | "#0b0d14" | config | property |
-| `panel` | a colour written "#rrggbb" | "#161a26" | config | property |
-| `text` | a colour written "#rrggbb" | "#e8ecf4" | config | property |
-| `muted` | a colour written "#rrggbb" | "#aab3c5" | config | property |
-| `accent` | a colour written "#rrggbb" | "#f0b84a" | config | property |
-| `accent-text` | a colour written "#rrggbb" | "#14110a" | config | property |
-| `focus` | a colour written "#rrggbb" | "#7fd1ff" | config | property |
-| `font` | text | "system-ui, sans-serif" | config | property |
-| `size` | a number | 16 | config | property |
-| `radius` | a number | 6 | config | property |
 
 ### `setting`
 
@@ -1198,6 +1212,7 @@ No fields.
 | `ambient` | a child node or #null | #null | config | child node |
 | `sky` | a child node or #null | #null | config | child node |
 | `sun` | a child node or #null | #null | config | child node |
+| `theme` | #true or #false | #true | config | property |
 
 ## Generators
 

@@ -52,7 +52,7 @@ The content module: KDL content files checked against the schemas plugins regist
 | Name | What it is |
 |---|---|
 | `CONTENT_FORMAT`<br>`CONTENT_FORMAT: 1` |  |
-| `contentPluginBase`<br>`contentPluginBase: Plugin` | What the content module registers: the four core kinds, the core actions, the level state and the rules system. |
+| `contentPluginBase`<br>`contentPluginBase: Plugin` | What the content module registers: the core kinds, the core actions, the level state and the rules system. |
 | `ContentRef`<br>`ContentRef: Resource<{ content: Content \| undefined; registry: Registry \| undefined; }>` | Where systems find the content and the registry. Rebuilt at start-up, never saved. |
 | `CORE_ACTIONS`<br>`CORE_ACTIONS: Action[]` | The actions the core provides (data contract 5.5). `after` is run by the rules system itself. |
 | `CORE_KINDS`<br>`CORE_KINDS: Kind<{}>[]` |  |

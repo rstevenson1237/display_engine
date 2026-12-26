@@ -43,6 +43,25 @@ reads commands with `world.commands(Type)`, queries entities with `world.query(A
 - Cameras are records (`third-person-camera`, `first-person-camera`, `top-down-camera`…) used with
   `engine.cameras.use(id, { target })`.
 
+## One theme for look and sound
+
+The `theme` record in `content/ui/theme.kdl` colours the menus. It can also hold the rest of the game's look and sound:
+
+```kdl
+theme "default" background="#101418" accent="#7cc4a0" line="#14100e" {
+    color "cloth" "#8c2f28"
+    shade shadow="#1c1430" highlight="#ffe8b8"
+    light background="#0c0a0e" {
+        ambient "#8a8098" intensity=1.1
+    }
+    sound key="D" scale="minor"
+}
+```
+
+Levels take from `light` what their `environment` leaves out. Sounds and tunes take `sound` when the game has no `sound-style "default"`. For an
+asset that code draws, give its record `themeColor()` fields and draw it from `lookFor(…)` and `shades(…)` in `display-engine/theme`.
+`game theme="<id>"` picks another theme. `npm run content:check` warns about menu colours with too little contrast.
+
 ## Menus, HUD and text
 
 Screens, the HUD, settings, the theme and the flow are in `content/ui/`; every string is a text id in
