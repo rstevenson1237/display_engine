@@ -559,7 +559,14 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
         const silence = ctx.createConstantSource();
         silence.offset.value = 0;
         for (const bus of BUSES) silence.connect(buses[bus]);
-        silence.start();
+        // Started once the context runs. Starting a source before the person's first key or click makes Chromium log a warning.
+        const begin = (): void => {
+          if (ctx.state !== 'running') return;
+          ctx.removeEventListener('statechange', begin);
+          silence.start();
+        };
+        ctx.addEventListener('statechange', begin);
+        begin();
         graph = { ctx, buses, meters, sides: {}, effects, echo: new EchoUnits(ctx, effects, buses.effects) };
         for (const bus of BUSES) buses[bus].gain.value = volumes[bus];
         bank = new SoundBank<AudioBuffer>({
