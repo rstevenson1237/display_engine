@@ -3,15 +3,11 @@
 // anything shows up here.
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { brokenKit, type Change } from '../../broken.testkit.ts';
 import { type ThirdPersonSim } from '../sim/index.ts';
 import { thirdPersonChecks } from './index.ts';
 
-const src = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const kit = path.join(src, 'kit-tps/sim');
-const out = path.resolve(src, '../../../.session', `teeth-${process.pid}`);
+const kit = brokenKit('kit-tps/sim');
 
 /** The rule it breaks, the file, the text to change and what to put there. */
 const BROKEN: [rule: string, file: string, find: string, put: string][] = [
@@ -53,7 +49,7 @@ const BROKEN: [rule: string, file: string, find: string, put: string][] = [
 ];
 
 /** Some faults need more than one change. */
-const ALSO: Record<string, [file: string, find: string, put: string][]> = {
+const ALSO: Record<string, Change[]> = {
   E5: [['enemy.ts', 'if (alive(c.world, en.target)) meleeAttack', 'meleeAttack']],
   R1: [['enemy.ts', 'en.restJitter * c.world.random()', 'en.restJitter * ((calls++ % 7) / 7)']],
   R2: [
@@ -64,30 +60,13 @@ const ALSO: Record<string, [file: string, find: string, put: string][]> = {
   ],
 };
 
-function brokenCopy(rule: string, changes: [file: string, find: string, put: string][]): string {
-  const dir = path.join(out, rule);
-  mkdirSync(dir, { recursive: true });
-  cpSync(kit, dir, { recursive: true });
-  for (const name of readdirSync(dir)) {
-    if (name.endsWith('.test.ts')) { rmSync(path.join(dir, name)); continue; }
-    let text = readFileSync(path.join(dir, name), 'utf8');
-    for (const [file, find, put] of changes) {
-      if (file !== name) continue;
-      if (text.split(find).length !== 2) throw new Error(`${rule}: ${file} must hold this text once, so update the broken copy: ${find}`);
-      text = text.replace(find, () => put);
-    }
-    writeFileSync(path.join(dir, name), text.replaceAll("from '../../", `from '${src}/`));
-  }
-  return path.join(dir, 'plugin.ts');
-}
-
-beforeAll(() => rmSync(out, { recursive: true, force: true }));
-afterAll(() => rmSync(out, { recursive: true, force: true }));
+beforeAll(kit.clear);
+afterAll(kit.clear);
 
 describe('the third-person checks', () => {
   for (const [rule, file, find, put] of BROKEN) {
     it(`${rule} fails a kit that breaks it`, async () => {
-      const entry = brokenCopy(rule, [[file, find, put], ...(ALSO[rule] ?? [])]);
+      const entry = kit.copy(rule, [[file, find, put], ...(ALSO[rule] ?? [])]);
       const { kitTpsModule } = await import(/* @vite-ignore */ entry) as { kitTpsModule: ThirdPersonSim };
       const found = thirdPersonChecks.filter((c) => c.rule === rule);
       expect(found).toHaveLength(1);

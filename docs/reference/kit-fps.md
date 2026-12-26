@@ -15,8 +15,8 @@ display-engine/kit-fps: the first-person kit for pages (docs/design/E11-first-pe
 | `eyeHeight`<br>`eyeHeight(world: World, player: number): number` | The player's eye height: the `eye-height` of its camera rig, or 1.6 when it names none. |
 | `findPlayer`<br>`findPlayer(world: World, player?: number): number` | The first entity with an `fps-player` for this player number, or 0. |
 | `fpsControls`<br>`fpsControls(input: InputPlugin, options?: FpsControlsOptions): FpsControls` |  |
-| `fpsHud`<br>`fpsHud(ui: UiPlugin, options?: { player?: number; }): ClientPlugin & { readonly flash: number; }` | Values set: `health` (0 to 1), `hp` and `max-hp` (whole numbers), `ammo` (a number, or ∞ for no limit), `enemies` (living enemies), `items` (the item names, each the text `item-<id>`, joined by commas) and `has-<item>` (1 or 0) for each item the player holds, `weapon` (the weapon in hand: its `text`, or its id) and `weapons` (how many it carries). |
-| `weaponView`<br>`weaponView(options?: { player?: number; }): WeaponView` |  |
+| `fpsHud`<br>`fpsHud(ui: UiPlugin, options?: FpsHudOptions): FpsHud` | Values set: `health` (0 to 1), `hp` and `max-hp` (whole numbers), `ammo` (a number, or ∞ for no limit), `enemies` (living enemies), `items` (the item names, each the text `item-<id>`, joined by commas) and `has-<item>` (1 or 0) for each item the player holds, `weapon` (the weapon in hand: its `text`, or its id) and `weapons` (how many it carries). |
+| `weaponView`<br>`weaponView(options?: WeaponViewOptions): WeaponView` |  |
 
 ## Classes
 
@@ -30,7 +30,7 @@ display-engine/kit-fps: the first-person kit for pages (docs/design/E11-first-pe
 |---|---|
 | `fpsActionsSystem`<br>`fpsActionsSystem: System` |  |
 | `fpsDeathsSystem`<br>`fpsDeathsSystem: System` |  |
-| `FpsEnemy`<br>`FpsEnemy: Component<{ attackRange: Field<number>; giveUp: Field<number>; repath: Field<number>; aimError: Field<number>; alert: Field<number>; target: Field<nu…` | An enemy's tuning and its memory of what it is after. |
+| `FpsEnemy`<br>`FpsEnemy: Component<{ target: Field<number>; provoked: Field<boolean>; unseen: Field<number>; retarget: Field<number>; heardTick: Field<number>; attackRange: F…` | An enemy's tuning and its memory of what it is after. |
 | `fpsEnemyAlarmSystem`<br>`fpsEnemyAlarmSystem: System` | Hurt enemies go after what hurt them, even when they cannot see it. |
 | `fpsEnemyMachine`<br>`fpsEnemyMachine: System` |  |
 | `FpsFire`<br>`FpsFire: CommandType<{ yaw: Field<number>; pitch: Field<number>; }>` | Fires along the rig's aim: yaw 0 looks along -z, pitch above 0 looks up (E4 rig convention). |
@@ -38,22 +38,25 @@ display-engine/kit-fps: the first-person kit for pages (docs/design/E11-first-pe
 | `FpsMove`<br>`FpsMove: CommandType<{ x: Field<number>; z: Field<number>; }>` | A walking direction on the ground in world space, length at most 1, sent when it changes. |
 | `fpsMoveSystem`<br>`fpsMoveSystem: System` |  |
 | `fpsNoiseSystem`<br>`fpsNoiseSystem: System` | Every shot of a weapon with a `loudness` makes a noise at the shooter, which hearing picks up (E10). |
-| `FpsPlayer`<br>`FpsPlayer: Component<{ camera: Field<string>; speed: Field<number>; reach: Field<number>; player: Field<number>; dirX: Field<number>; dirZ: Field<number>; }>` | The player's body: its camera rig, walking speed and how far `use` reaches. |
+| `FpsPlayer`<br>`FpsPlayer: Component<{ dirX: Field<number>; dirZ: Field<number>; camera: Field<string>; speed: Field<number>; reach: Field<number>; player: Field<number>; }>` | The player's body: its camera rig, walking speed and how far `use` reaches. |
 | `FpsSwitch`<br>`FpsSwitch: CommandType<{ slot: Field<number>; step: Field<number>; }>` | Takes another carried weapon in hand: `slot` 1 for the first carried, or `step` +1 / -1 for the next or last. |
 | `FpsUse`<br>`FpsUse: CommandType<{ yaw: Field<number>; pitch: Field<number>; }>` | Uses what the aim falls on within reach, such as a door. |
 | `kitFps`<br>`kitFps: Plugin` |  |
 | `kitFpsContent`<br>`kitFpsContent: Plugin` |  |
+| `kitFpsModule`<br>`kitFpsModule: FirstPersonSim` | This kit as the first-person contract describes one (docs/design/E28-first-person-contract.md). |
+| `kitFpsView`<br>`kitFpsView: FirstPersonView` | This kit's view half as the first-person contract describes one (docs/design/E28-first-person-contract.md). |
 | `PlayerDied`<br>`PlayerDied: EventType<{ entity: Field<number>; }>` | A player's health reached 0. Raised by the kit that owns the player (kit-fps, kit-tps). |
-| `WeaponViewKind`<br>`WeaponViewKind: Kind<{ offset: Field<Vector3>; kick: Field<number>; bob: Field<number>; parts: Field<DataOf<{ shape: Field<"box" \| "sphere" \| "cylinder" \| "cap…` | The look of a held weapon, by weapon id. |
+| `WeaponViewKind`<br>`WeaponViewKind: Kind<{ offset: Field<Vector3>; kick: Field<number>; bob: Field<number>; parts: Field<DataOf<{ shape: Field<"box" \| "sphere" \| "cylinder" \| "cap…` | The look of a held weapon, by weapon id. The simulation never reads it; it is here so content configs can check it. |
 
 ## Interfaces
 
 | Name | What it is |
 |---|---|
 | `FpsBotOptions` |  |
-| `FpsControls` |  |
+| `FpsControls` | Named `fps-controls`. |
 | `FpsControlsOptions` |  |
-| `WeaponView` |  |
+| `FpsHud` | Named `fps-hud`. A page lists it before the ui plugin. |
+| `WeaponView` | Named `weapon-view`. |
 
 ## Types
 

@@ -36,6 +36,10 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   figure is then one entity, batched with `batch=#true` and recoloured by a palette like any shape. A game with a loader of its own for this can
   drop it.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.
+- **The first-person contract**, version 1, in `contracts/first-person/SKILL.md`: what a first-person module must do, for a game that writes its
+  own. Its names are in `display-engine/contracts/first-person` and its checks in `display-engine/contracts/first-person/checks`.
+- A first-person enemy with a long-range weapon no longer stops behind a wall near its target. It comes until it sees it.
+- A first-person game saved while walking and loaded with no key held no longer walks on by itself.
 - `artgen-generate` is the only artgen package the engine still installs.
 
 ## 0.3.0

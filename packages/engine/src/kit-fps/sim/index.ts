@@ -6,6 +6,6 @@ export {
   fpsNoiseSystem, fpsDeathsSystem,
 } from './player.ts';
 export { FpsEnemy, fpsEnemyMachine, fpsEnemyAlarmSystem, attackRange } from './enemy.ts';
-export { WeaponViewKind } from './kinds.ts';
-export { kitFps, kitFpsContent } from './plugin.ts';
+export { WeaponViewKind } from '../../contracts/first-person/sim/names.ts';
+export { kitFps, kitFpsContent, kitFpsModule } from './plugin.ts';
 export { FpsBot, type FpsBotOptions, type BotSend, type BotState } from './bot.ts';

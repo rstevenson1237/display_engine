@@ -4,30 +4,12 @@
 
 import { Vector3 } from 'three';
 import { type Entity, type World } from '../core/index.ts';
-import { forwardOf, rightOf, type ClientPlugin, type Engine } from '../render/index.ts';
+import { forwardOf, rightOf, type Engine } from '../render/index.ts';
 import { type InputPlugin } from '../input/index.ts';
+import { type FpsControls, type FpsControlsOptions } from '../contracts/first-person/view.ts';
 import { FpsFire, FpsJump, FpsMove, FpsPlayer, FpsSwitch, FpsUse } from './sim/index.ts';
 
-export interface FpsControlsOptions {
-  /** Action and axis names. Defaults: `move`, `fire`, `use`, `jump`, `weapon-next`, `weapon-last`. */
-  move?: string;
-  fire?: string;
-  use?: string;
-  jump?: string;
-  next?: string;
-  last?: string;
-  /** Actions that take the first, second... carried weapon in hand. Default `weapon-1` to `weapon-4`. */
-  slots?: string[];
-  /** The player number whose body the camera follows. Default 0. */
-  player?: number;
-}
-
-export interface FpsControls extends ClientPlugin {
-  /** Puts the camera in the player's eyes, through the rig its `fps-player` names. Call after a level loads. */
-  start(): void;
-  /** The player's entity, or 0. */
-  readonly player: Entity;
-}
+export type { FpsControls, FpsControlsOptions };
 
 /** The first entity with an `fps-player` for this player number, or 0. */
 export function findPlayer(world: World, player = 0): Entity {
@@ -81,6 +63,8 @@ export function fpsControls(input: InputPlugin, options: FpsControlsOptions = {}
           else if (input.justPressed(names.next)) e.sim.send(FpsSwitch, { step: 1 }, { player: number });
           else if (input.justPressed(names.last)) e.sim.send(FpsSwitch, { step: -1 }, { player: number });
         },
+        // The body may walk another way than the one last sent, so the next frame sends the keys' direction again.
+        restored() { last = [Number.NaN, Number.NaN]; },
       };
     },
   };

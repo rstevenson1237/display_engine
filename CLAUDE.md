@@ -1,6 +1,6 @@
 # display-engine
 
-A three.js game engine, built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases E0 to E20, E23, E24, E30 and E32 are built. Before
+A three.js game engine, built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases E0 to E20, E23, E24, E28, E30 and E32 are built. Before
 changing a module, read its design note in docs/design/. New features get a phase of their own: add it to the plan, with a design
 note, before writing code. For how to run a phase, add a module, add an example or add a browser check, load the
 `engine-development` skill.
