@@ -270,7 +270,7 @@ export class EnvironmentView {
   }
 
   /** Applies the level's environment block when the level or the content changed. */
-  update(content: Content, level: string, shadows: ShadowSwitch, camera: Camera): void {
+  update(content: Pick<Content, 'hash' | 'level' | 'data'>, level: string, shadows: ShadowSwitch, camera: Camera): void {
     const key = `${content.hash}|${level}|${shadows.shadows}|${shadows.shadowMapSize}|${shadows.shadowDistance}|`
       + `${this.drawDistance}`;
     if (key !== this.#key) {

@@ -1,7 +1,7 @@
 // The listening page's pictures (docs/design/E20-listening-page.md section 5), checked against tones of a known pitch.
 
 import { describe, expect, it } from 'vitest';
-import { frequencyAt, heightOf, LOUDEST, mix, peaks, QUIETEST, spectrum } from './picture.ts';
+import { frequencyAt, heightOf, LOUDEST, mix, peaks, QUIETEST, spectrum } from './sound-picture.ts';
 
 const RATE = 44_100;
 const tone = (hz: number, seconds: number, size = 0.05): Float32Array =>

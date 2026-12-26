@@ -29,7 +29,7 @@ for CI and GitHub Pages.
 | `content*/` | The engine's content layers (`ENGINE_CONTENT`, `AUDIO_CONTENT`, `KIT_*_CONTENT`) |
 | `CHANGELOG.md` | What each release changed |
 
-The `display-engine` command runs from a game's root: `content check|build`, `art check|sync`, `audio review <file>`,
+The `display-engine` command runs from a game's root: `content check|build`, `art check|sync`, `review <file>`,
 `contract list|add|sync|check`, `feedback "<title>"`,
 `version`.
 

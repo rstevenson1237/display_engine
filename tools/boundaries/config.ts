@@ -46,8 +46,8 @@ export const ENGINE_AREAS: Record<string, Area> = {
   // Components, actions and events that ask for sound (E9 design note 2.2): game state, so the sim rules apply.
   'audio/sim/': { layer: 'simulation', sim: true },
   'audio/': { layer: 'client', sim: false },
-  // The listening page (E20): a tool for people, never part of a running game.
-  'listen/': { layer: 'client', sim: false },
+  // The review page (E20, E26): a tool for people, never part of a running game.
+  'review/': { layer: 'client', sim: false },
   'ui/': { layer: 'client', sim: false },
   'artgen/': { layer: 'client', sim: false },
   // The sprite player and its adapters (E24).

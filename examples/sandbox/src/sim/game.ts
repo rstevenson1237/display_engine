@@ -51,6 +51,17 @@ export const CameraCycle = defineKind('camera-cycle', {
   rigs: t.list(t.str()),
 });
 
+/** A small picture for a menu, one character a pixel: `#` is ink, `+` is the lighter colour, and anything else is clear (E26). */
+export const Icon = defineKind('icon', {
+  rows: t.list(t.str()),
+});
+
+/** The colours of the icons in one look of the game. */
+export const IconStyle = defineKind('icon-style', {
+  ink: t.color('#000000'),
+  light: t.color('#ffffff'),
+});
+
 const toward = new Vector3();
 const UP = new Vector3(0, 1, 0);
 
@@ -130,6 +141,6 @@ export const game: Plugin = {
   requires: ['scene', 'physics'],
   components: [Patrol, Walker],
   commands: [Walk, Jump],
-  kinds: [Orbit, Stress, CameraCycle],
+  kinds: [Orbit, Stress, CameraCycle, Icon, IconStyle],
   systems: [patrolSystem, walkSystem, jumpSystem],
 };

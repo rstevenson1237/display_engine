@@ -43,6 +43,11 @@ export const Banners = {
 } as const;
 export type BannerId = keyof typeof Banners;
 
+export const Briefs = {
+  "warden": "warden",
+} as const;
+export type BriefId = keyof typeof Briefs;
+
 export const Budgets = {
   "default": "default",
 } as const;

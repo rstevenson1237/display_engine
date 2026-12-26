@@ -166,6 +166,20 @@ Written `budget "<id>"`.
 | `tick-ms` | a number | 8 | config | property |
 | `frame-ms` | a number | 16.7 | config | property |
 
+### `brief`
+
+Written `brief "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `of` | one of "model", "sprite", "picture", "sound", "tune" | "model" | config | property |
+| `asset` | text | "" | config | property |
+| `reads` | text | "" | config | property |
+| `height` | a number | 0 | config | property |
+| `pixels` | a whole number | 0 | config | property |
+| `states` | a list of text | (empty) | config | child node |
+| `level` | the id of a level | "" | config | property |
+
 ### `first-person-camera`
 
 Written `first-person-camera "<id>"`.

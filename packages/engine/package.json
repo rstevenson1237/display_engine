@@ -31,7 +31,7 @@
     "./ui": "./src/ui/index.ts",
     "./audio": "./src/audio/index.ts",
     "./soundgen": "./src/soundgen/index.ts",
-    "./listen": "./src/listen/index.ts",
+    "./review": "./src/review/index.ts",
     "./save": "./src/save/index.ts",
     "./debug": "./src/debug/index.ts",
     "./effects/sim": "./src/effects/sim/index.ts",

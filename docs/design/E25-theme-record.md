@@ -81,7 +81,7 @@ the theme; the mistakes in section 2 are errors at their line; the look holds on
 the menu, the banner and the tune; a second theme that nothing uses changes no key; light and sound follow the order in section 2.
 
 In the browser: with the development server, saving the arena's theme changes its open menu and its banners without a reload,
-and the listening page says that the tune's style changed. The arena's picture shows the banners.
+and the review page says that the tune's style changed. The arena's picture shows the banners.
 
 ## 5. Left out
 
@@ -98,6 +98,7 @@ and the listening page says that the tune's style changed. The arena's picture s
 | `themeOf`, `lookFor`, `shades`, `assetKey`, `lightFor` | `theme/look.ts` |
 | The kind for every game, `game theme=`, and the check of colour names | `content/kinds.ts`, `content/compile.ts` |
 | Menus, light and sound from the theme | `ui/plugin.ts`, `render/lights.ts`, `audio/generated.ts` (`styleIn`) |
+| The review page's sounds and level lights follow the theme | `content/dev/review.ts` |
 | Contrast warnings | `content/dev/commands.ts` |
 | The example: theme, painted banners and their drawing | `examples/arena`: `content/theme.kdl`, `src/sim/banner.ts`, `src/banner-view.ts` |
 | Node tests | `theme/theme.test.ts`, `audio/theme.test.ts`, `examples/arena/src/theme.test.ts` |

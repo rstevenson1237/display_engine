@@ -8,6 +8,10 @@ import { type Plugin } from '../../core/index.ts';
 import { compileContent, contentJson, contentTs, type CompileResult, type ContentLayer } from '../compile.ts';
 import { type DataFiles } from '../scene.ts';
 import { contentReference } from '../reference.ts';
+import { type Picture, type Pixels } from '../../review/art.ts';
+import { type Content } from '../store.ts';
+
+export type { Picture, Pixels };
 
 /**
  * The engine's own content layer: render settings and other engine tuning numbers in KDL. A game that draws lists it
@@ -65,10 +69,29 @@ export interface ContentConfig {
    */
   assets?: string;
   /**
-   * Also build the listening page (docs/design/E20-listening-page.md) into the site, at `listen/`, so that people can hear and
-   * approve the game's generated sounds with no development server. Default false.
+   * The module that paints the game's pictures in code, relative to the game folder, such as `./src/pictures.ts`. Its default export is made with
+   * `definePictures`. The review page shows them (docs/design/E26-review-page.md section 5).
    */
+  pictures?: string;
+  /**
+   * Also build the review page (docs/design/E26-review-page.md) into the site, at `review/`, so that people can see, hear and approve the
+   * game's assets with no development server. Default false.
+   */
+  review?: boolean;
+  /** The name `review` had while the page covered only sound. It means the same. */
   listen?: boolean;
+}
+
+/** Paints every picture that a game makes in code. */
+export type PaintPictures = (content: Content) => Picture[] | Promise<Picture[]>;
+
+/**
+ * Type help for the module that `pictures` names in `content.config.ts`. It runs in Node, so it can use no canvas and no other part of a page.
+ *
+ *   export default definePictures((content) => [{ id: 'items/key', views: { default: paintKey(content) } }]);
+ */
+export function definePictures(paint: PaintPictures): PaintPictures {
+  return paint;
 }
 
 /** Type help for `content.config.ts`. */

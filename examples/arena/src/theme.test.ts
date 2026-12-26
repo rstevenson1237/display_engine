@@ -5,10 +5,11 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { listenItems, parseApprovals, stateOf } from 'display-engine/audio';
+import { listenItems } from 'display-engine/audio';
 import { compileContent, loadContent, type Content } from 'display-engine/content';
 import { readLayers } from 'display-engine/content/node';
 import { assetKey, lookFor, themeOf } from 'display-engine/theme';
+import { noApprovals, parseApprovals, stateOf } from 'display-engine/review';
 import { themeProblems, themeVariables } from 'display-engine/ui';
 import config from '../content.config.ts';
 import { BANNER_VERSION, BannerKind, paintBanner } from './sim/banner.ts';
@@ -58,7 +59,8 @@ describe('the arena\'s theme', () => {
   });
 
   it('kept every sound approval when the sound style moved into it', () => {
-    const approvals = parseApprovals(readFileSync(path.join(game, 'audio-approvals.json'), 'utf8'));
+    const file = readFileSync(path.join(game, 'audio-approvals.json'), 'utf8');
+    const approvals = { ...noApprovals(), ...parseApprovals(file, ['sound', 'tune']) };
     const items = listenItems(arena().data);
     expect(items.filter((i) => stateOf(i, approvals).state === 'changed')).toEqual([]);
     expect(items.some((i) => stateOf(i, approvals).state === 'approved')).toBe(true);

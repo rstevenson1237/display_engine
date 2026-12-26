@@ -1,0 +1,10 @@
+// Pictures that src/pictures.ts paints, for the review page (docs/design/E26-review-page.md section 5).
+icon-style "day" ink="#3a2a18" light="#e8b040"
+icon-style "night" ink="#101830" light="#90b0e8"
+
+icon "key" {
+    rows ".####........" "#++++#......." "#+..+########" "#+..++++++++#" "#++++####+#+#" ".####....#.#."
+}
+icon "heart" {
+    rows ".###...###." "#+++#.#+++#" "#++++#++++#" "#+++++++++#" ".#+++++++#." "..#+++++#.." "...#+++#..." "....#+#...." ".....#....."
+}

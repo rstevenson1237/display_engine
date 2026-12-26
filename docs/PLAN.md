@@ -2,7 +2,7 @@
 
 - **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
 - **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 to E25, E28 and E30 are built.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 to E26, E28 and E30 are built.
 - **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
   differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
@@ -454,8 +454,8 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20, E23 to E25, E28 and E30 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
-feature becomes a new phase. The rest of E26 to E31 is planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
+**E0 to E20, E23 to E26, E28 and E30 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+feature becomes a new phase. The rest of E27 to E31 is planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
 The next free number is E32.
 
 Sizes follow the artgen plans: S is about one session, M is two or three, L is four or more. "Windows" are five-hour
@@ -714,6 +714,8 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
 - **Builds:** the listening page grown into one review page for models, pictures and sound. Art is shown at the size the game draws it, with its
   silhouette, in the game's light and beside the version last approved. An asset's record gains a brief: what must read at a glance, its size and its
   states. Takes over from the E21 design (pull request 50) and answers issue 44.
+  *Built 2026-12-25*: [the E26 design](design/E26-review-page.md). The second half of issue 44, screenshots from saved moments of
+  play, is not part of it and has no phase yet.
 - **Accept:** only a person approves, and an approval names an exact version. A changed asset shows as out of date, whatever its kind. Existing sound
   approvals still hold. `content:check` warns about unapproved assets and does not fail for them.
 
@@ -782,7 +784,8 @@ mistakes instead of re-reading files.
 - Game state changes only in fixed ticks (section 5.2).
 - Game logic is written as systems. There is no second way.
 - Tuning numbers, asset names and player-facing text live in KDL, never in TypeScript.
-- No binary asset is committed without a recipe that regenerates it. Music files are the one exception.
+- No binary asset is committed without a recipe that regenerates it. The exceptions are music files, and the approved copies in
+  `approved-art/`, which the review page writes and the game never loads.
 - A feature moves from a kit into a shared module only when a second kit needs it.
 - Every drawable and every loaded asset is released when its entity or level goes. Tests check for leaks.
 - A missing asset shows a placeholder and a warning. It never stops the game.

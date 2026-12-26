@@ -91,11 +91,36 @@ In a level's rules, `play-music "battle"` starts it, and `music-intensity "fight
 (`calm`, `explore` and `fight` come with `AUDIO_CONTENT`). `npm run content:check` finds mistakes. You cannot hear: ask the
 person to listen.
 
-They do that on the listening page, which `npm run dev` serves at `/listen/`: it plays every `sound` and `tune`, compares a changed
-one with the version last approved, and saves approvals and notes to `audio-approvals.json`. Commit that file, never write an
-approval into it yourself, and read the notes that `npm run content:check` prints. A person with no development server can use
-the published site's `listen/` once `content.config.ts` has `listen: true`: they send you lines, which
-`npm run audio:review -- <file>` saves.
+They do that on the review page (below).
+
+## Let a person review the assets
+
+Whether an asset is good is the person's to say. `npm run dev` serves the review page at `/review/`. It shows every `model`, `sprite`, `sound` and `tune`
+record and every picture the game paints in code, compares a changed one with the version last approved, and saves approvals and notes to
+`art-approvals.json`, `audio-approvals.json` and `approved-art/`. Commit all three, never write an approval yourself, and read the notes that
+`npm run content:check` prints. A person with no development server can use the published site's `review/` once `content.config.ts` has
+`review: true`: they send you lines, which `npm run review -- <file>` saves.
+
+Say what an asset must do before it is made:
+
+```kdl
+brief "guard" of="model" height=1.8 pixels=200 reads="A heavy guard: which way it faces is clear at once" {
+    states "idle" "walk" "attack" "hurt"
+}
+```
+
+`pixels` is how tall it usually is on a screen 1,080 pixels high. The page and `content:check` say what the asset lacks.
+
+To show pictures that the game paints in code, name a module with `pictures: './src/pictures.ts'` in `content.config.ts`. It runs in Node, so it uses no
+canvas:
+
+```ts
+import { definePictures } from 'display-engine/content/node';
+
+export default definePictures((content) => [{ id: 'items/key', views: { default: { width, height, data } } }]);
+```
+
+`data` holds red, green, blue and alpha for each pixel. A picture in several styles has one view for each, under one approval.
 
 ## Build a part from a contract
 

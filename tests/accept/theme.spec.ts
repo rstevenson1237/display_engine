@@ -1,5 +1,5 @@
 // E25 acceptance (docs/design/E25-theme-record.md section 4). On a copy of the arena, saving its theme changes the open menu and
-// the banners in the running page, frees what they replace, and gives the music another version on the listening page.
+// the banners in the running page, frees what they replace, and gives the music another version on the review page.
 
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -50,10 +50,13 @@ test('one record changes the menu, the banners and the music', async ({ page, de
   expect(after.stats.textures).toBe(before.stats.textures);
   expect(await page.evaluate(() => (globalThis as { samePage?: boolean }).samePage), 'the page was not reloaded').toBe(true);
 
-  await page.goto(`${dev.url}listen/`);
+  await page.goto(`${dev.url}review/`);
   await expect(page.getByRole('navigation').getByRole('button', { name: /last-stand/ })).toContainText('changed');
   await expect(page.getByRole('navigation').getByRole('button', { name: /^whoosh/ })).toContainText('approved');
   await page.getByRole('navigation').getByRole('button', { name: /last-stand/ }).click();
   await expect(page.getByText(/and the style changed since/)).toBeVisible();
+  // The pit's light is the theme's, and the page still shows models in it.
+  await page.getByRole('navigation').getByRole('button', { name: /^warden/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Light' })).toHaveValue('pit');
   expect(errors).toEqual([]);
 });

@@ -172,6 +172,43 @@
         "scale": 1
       }
     },
+    "brief": {
+      "ghoul": {
+        "asset": "",
+        "height": 0,
+        "level": "",
+        "of": "sprite",
+        "pixels": 170,
+        "reads": "A hunched shape that shambles: its eight facings differ at a glance",
+        "states": [
+          "idle",
+          "walk"
+        ]
+      },
+      "key": {
+        "asset": "icons/key",
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 36,
+        "reads": "A key, not a sword: the ring and the teeth show",
+        "states": []
+      },
+      "warden": {
+        "asset": "",
+        "height": 1.7,
+        "level": "",
+        "of": "model",
+        "pixels": 260,
+        "reads": "A guard seen from a few metres: broad shoulders, and which way it faces is clear at once",
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ]
+      }
+    },
     "budget": {
       "default": {
         "calls": 60,
@@ -764,6 +801,41 @@
             "type": "label"
           }
         ]
+      }
+    },
+    "icon": {
+      "heart": {
+        "rows": [
+          ".###...###.",
+          "#+++#.#+++#",
+          "#++++#++++#",
+          "#+++++++++#",
+          ".#+++++++#.",
+          "..#+++++#..",
+          "...#+++#...",
+          "....#+#....",
+          ".....#....."
+        ]
+      },
+      "key": {
+        "rows": [
+          ".####........",
+          "#++++#.......",
+          "#+..+########",
+          "#+..++++++++#",
+          "#++++####+#+#",
+          ".####....#.#."
+        ]
+      }
+    },
+    "icon-style": {
+      "day": {
+        "ink": 3811864,
+        "light": 15249472
+      },
+      "night": {
+        "ink": 1054768,
+        "light": 9482472
       }
     },
     "input-context": {
