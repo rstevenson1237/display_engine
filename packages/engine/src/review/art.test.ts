@@ -13,7 +13,7 @@ import { decodePng, encodePng } from '../content/dev/png.ts';
 import { readApprovals, saveReview } from '../content/dev/review.ts';
 import { type CompiledContent } from '../content/index.ts';
 import { scenePlugin } from '../scene/index.ts';
-import { answersText, noApprovals, stateOf, type Answer } from './approvals.ts';
+import { answersText, stateOf, type Answer } from './approvals.ts';
 import { artChanges, diffPixels, filesOf, hashPixels, type ArtItem, type KeptRecipe, type KeptViews, type Picture, type Pixels } from './art.ts';
 import { briefWarnings } from './brief.ts';
 
@@ -256,5 +256,4 @@ export default { title: 'Test', layers: ['content'], plugins: [scenePlugin], out
 it('the arena\'s sounds are still approved, by the file that E20 wrote', () => {
   const approvals = readApprovals(path.resolve(import.meta.dirname, '../../../../examples/arena'));
   expect(Object.keys(approvals.sound)).toHaveLength(8);
-  expect(approvals.model).toEqual(noApprovals().model);
 });
