@@ -36,3 +36,6 @@ prefab "brazier" {
     }
     light "point" color="#ffb066" intensity=10 range=16 decay=1.2
 }
+prefab "banner" {
+    banner "pit"
+}

@@ -9,13 +9,14 @@ import {
   createData, Parent, Transform, worldTransform, type DataOf, type Entity, type EventType, type World,
 } from '../core/index.ts';
 import { type ClientPart, type ClientPlugin, type Engine } from '../render/index.ts';
+import { type StyleSpec } from '../soundgen/index.ts';
 import { GenCache } from '../procgen/cache.ts';
 import { defaultWorker, type ProcgenPlugin } from '../procgen/plugin.ts';
 import { WorkerPool, type WorkerLike } from '../procgen/pool.ts';
 import { FlowKind, SettingKind, type UiPlugin } from '../ui/index.ts';
 import { SoundBank, type BankStats } from './bank.ts';
 import { echoAt, EchoUnits } from './echo.ts';
-import { DEFAULT_STYLE, IntensityKind, SoundKind, SoundStyleKind, TuneKind, VariantPicker } from './generated.ts';
+import { IntensityKind, SoundKind, styleIn, TuneKind, VariantPicker } from './generated.ts';
 import { AUDIO_KINDS, AudioSettingsKind, BUSES, CueKind, EchoKind, MusicKind, type Bus } from './kinds.ts';
 import { levelSounds } from './names.ts';
 import { cueRequest, echoRequest, soundKey, soundRequests, tuneRequest, type SoundRequest } from './render.ts';
@@ -190,11 +191,7 @@ export function audioPlugin(options: AudioOptions = {}): AudioPlugin {
     }
     return r;
   };
-  const styleOf = (id: string): Record<string, unknown> => {
-    const content = engine!.content;
-    const style = id === '' ? DEFAULT_STYLE : id;
-    return content.has(SoundStyleKind, style) ? content.get(SoundStyleKind, style) : {};
-  };
+  const styleOf = (id: string): StyleSpec => styleIn(engine!.content.data.kinds, id);
   /** A cue's sounds: one, or one for each variant of the generated sound it names. */
   const cueSounds = (id: string, cue: CueData): Keyed[] => {
     const rate = settingsRecord().sampleRate;

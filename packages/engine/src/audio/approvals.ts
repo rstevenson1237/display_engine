@@ -4,7 +4,7 @@
 import { type Check, type SoundSpec, type StyleSpec, type TuneSpec } from '../soundgen/index.ts';
 import { canonicalJson, loadData, type DataOf, type Kind, type SaveValue, type Schema } from '../core/index.ts';
 import { type CompiledContent } from '../content/index.ts';
-import { DEFAULT_STYLE, SoundKind, soundSpec, SoundStyleKind, TuneKind, tuneSpec } from './generated.ts';
+import { SoundKind, soundSpec, styleIn, TuneKind, tuneSpec } from './generated.ts';
 import { AudioSettingsKind, CueKind, MusicKind } from './kinds.ts';
 import { soundKey, type SoundRequest } from './render.ts';
 
@@ -54,13 +54,11 @@ export function listenItems(content: Pick<CompiledContent, 'kinds'>): ListenItem
   const all = <S extends Schema>(kind: Kind<S>): [string, DataOf<S>][] =>
     Object.entries(content.kinds[kind.name] ?? {}).sort(([a], [b]) => (a < b ? -1 : 1))
       .map(([id, json]) => [id, loadData(kind.schema, json as Record<string, SaveValue>, `${kind.name} ${id}`)]);
-  const styles = new Map(all(SoundStyleKind));
-  const styleOf = (id: string): StyleSpec => (styles.get(id === '' ? DEFAULT_STYLE : id) ?? {}) as StyleSpec;
   const rate = new Map(all(AudioSettingsKind)).get('default')?.sampleRate ?? loadData(AudioSettingsKind.schema, {}, 'audio-settings').sampleRate;
   const cues = all(CueKind);
   const music = all(MusicKind);
   const item = (type: ListenType, id: string, spec: Recipe['spec'], style: string, usedBy: ListenItem['usedBy']): ListenItem => {
-    const recipe: Recipe = { rate, spec, style: styleFor(type, styleOf(style)) };
+    const recipe: Recipe = { rate, spec, style: styleFor(type, styleIn(content.kinds, style)) };
     return { type, id, kept: recipe, key: soundKey(recipeRequest(type, id, recipe)), usedBy };
   };
   return [

@@ -1,0 +1,15 @@
+// The arena's look and sound in one record (docs/design/E25-theme-record.md): torchlight on sand. The menus, the banners, the pit's
+// light and the key of the music all come from here. Every menu pair passes the contrast check.
+theme "default" background="#0c0a0e" panel="#1d1820" text="#efe8e0" muted="#bdb2a6" accent="#e0a040" accent-text="#1a1208" \
+    focus="#8fd0ff" font="Georgia, serif" size=16 radius=4 line="#14100e" {
+    color "blood" "#8c2f28"
+    shade shadow="#1c1430" highlight="#ffe8b8" shadow-pull=0.35 highlight-pull=0.25
+    light background="#0c0a0e" {
+        fog "#0c0a0e" near=18 far=40
+        ambient "#8a8098" intensity=1.1
+        sun "#ffe2c0" intensity=0.9 {
+            direction -0.4 -1 -0.3
+        }
+    }
+    sound key="D" scale="minor"
+}

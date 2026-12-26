@@ -9,14 +9,8 @@
 //         ╲  ●         ●  ╱
 //          └──────┬──────┘
 //              south gate
+// The light is the theme's (content/theme.kdl).
 level "pit" {
-    environment background="#0c0a0e" {
-        fog "#0c0a0e" near=18 far=40
-        ambient "#8a8098" intensity=1.1
-        sun "#ffe2c0" intensity=0.9 {
-            direction -0.4 -1 -0.3
-        }
-    }
     spawn "floor"
     spawn "wall" {
         at 0.000 0 13.000
@@ -93,6 +87,39 @@ level "pit" {
     }
     spawn "brazier" {
         at -8.5 0 -8.5
+    }
+    // Two banners on each gate's wall, one on either side of the arch.
+    spawn "banner" {
+        at -2.4 1.3 -12.56
+        facing 0
+    }
+    spawn "banner" {
+        at 2.4 1.3 -12.56
+        facing 0
+    }
+    spawn "banner" {
+        at 12.56 1.3 -2.4
+        facing 270
+    }
+    spawn "banner" {
+        at 12.56 1.3 2.4
+        facing 270
+    }
+    spawn "banner" {
+        at 2.4 1.3 12.56
+        facing 180
+    }
+    spawn "banner" {
+        at -2.4 1.3 12.56
+        facing 180
+    }
+    spawn "banner" {
+        at -12.56 1.3 2.4
+        facing 90
+    }
+    spawn "banner" {
+        at -12.56 1.3 -2.4
+        facing 90
     }
     spawn "waves" name="waves"
     spawn "hero" name="player" {

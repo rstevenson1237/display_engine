@@ -1,8 +1,10 @@
 // Shared Playwright fixtures for browser checks. `example` serves the example named by the test file's
 // `test.use({ exampleName })` once per worker and closes it at the end.
 
+import { cpSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { test as base, expect, type Page } from '@playwright/test';
-import { serveExample, type ServedExample } from '../../tools/harness/serve.ts';
+import { repoRoot, serveExample, type ServedExample } from '../../tools/harness/serve.ts';
 
 export { waitForHook } from '../../tools/harness/hook.ts';
 
@@ -36,4 +38,18 @@ export function mouseLook(page: Page, dx: number, dy: number): Promise<void> {
   return page.evaluate(([x, y]) => {
     globalThis.dispatchEvent(new MouseEvent('mousemove', { movementX: x!, movementY: y! }));
   }, [dx, dy]);
+}
+
+/**
+ * Copies an example into `.session/<to>`, so that a check can edit its files. The copy lies in the repository to find the same
+ * packages. `without` names files to leave out. Remove the folder when done.
+ */
+export function copyExample(example: string, to: string, without: readonly string[] = []): string {
+  const dir = path.join(repoRoot, '.session', to);
+  rmSync(dir, { recursive: true, force: true });
+  cpSync(path.join(repoRoot, 'examples', example), dir, {
+    recursive: true, filter: (from) => !/[\\/](node_modules|dist)$/.test(from) && !without.includes(path.basename(from)),
+  });
+  writeFileSync(path.join(dir, 'tsconfig.json'), '{}');
+  return dir;
 }

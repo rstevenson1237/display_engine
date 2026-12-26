@@ -4,9 +4,10 @@ import {
   AmbientLight, BackSide, Color, DirectionalLight, Fog, Mesh, Object3D, PointLight, ShaderMaterial, SphereGeometry,
   SpotLight, Vector3, type Camera, type Scene,
 } from 'three';
-import { loadData, type DataOf, type Entity } from '../core/index.ts';
-import { type Content, type Partial } from '../content/index.ts';
-import { Environment, Light } from '../scene/index.ts';
+import { type DataOf, type Entity } from '../core/index.ts';
+import { type Content } from '../content/index.ts';
+import { Light } from '../scene/index.ts';
+import { lightFor, themeOf } from '../theme/index.ts';
 import { type View, type ViewContext, type ViewType } from './views.ts';
 
 type ShadowMap = NonNullable<PointLight['shadow']['map']>;
@@ -176,7 +177,7 @@ export function lightView(shadows: ShadowSwitch): ViewType {
   return { name: 'light', needs: [Light], create: () => new LightView(shadows) };
 }
 
-type EnvironmentData = DataOf<typeof Environment.schema>;
+type EnvironmentData = ReturnType<typeof lightFor>;
 
 const SKY_VERTEX = /* glsl */ `
 varying vec3 vDir;
@@ -269,13 +270,13 @@ export class EnvironmentView {
   }
 
   /** Applies the level's environment block when the level or the content changed. */
-  update(content: Pick<Content, 'hash' | 'level'>, level: string, shadows: ShadowSwitch, camera: Camera): void {
+  update(content: Pick<Content, 'hash' | 'level' | 'data'>, level: string, shadows: ShadowSwitch, camera: Camera): void {
     const key = `${content.hash}|${level}|${shadows.shadows}|${shadows.shadowMapSize}|${shadows.shadowDistance}|`
       + `${this.drawDistance}`;
     if (key !== this.#key) {
       this.#key = key;
       const record = level === '' ? undefined : content.level(level)?.blocks['environment'];
-      this.#apply(loadData(Environment.schema, (record ?? {}) as Partial, 'environment'), shadows);
+      this.#apply(lightFor(themeOf(content), record), shadows);
     }
     if (this.#sky.parent !== null) {
       this.#sky.position.copy(camera.position);

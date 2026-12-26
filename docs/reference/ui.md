@@ -13,8 +13,8 @@ display-engine/ui: the 2D layer in HTML over the canvas, with screens, a HUD, a 
 | `contrast`<br>`contrast(a: number, b: number): number` | The WCAG contrast ratio of two colours, from 1 to 21. |
 | `controlLabel`<br>`controlLabel(control: string): string` | A short label for a control name from input.kdl: `KeyW` is `W`, `Digit1` is `1`, `Mouse0` is `M1`. |
 | `luminance`<br>`luminance(c: number): number` | WCAG relative luminance of a 0xRRGGBB colour. |
-| `themeProblems`<br>`themeProblems(theme: DataOf<{ background: Field<number>; panel: Field<number>; text: Field<number>; muted: Field<number>; accent: Field<number>; accentText: Fi…` | Every pair below its ratio, as a sentence. Empty when the theme passes. |
-| `themeVariables`<br>`themeVariables(theme: DataOf<{ background: Field<number>; panel: Field<number>; text: Field<number>; muted: Field<number>; accent: Field<number>; accentText: F…` | The theme as CSS custom properties, for the overlay's `style`. |
+| `themeProblems`<br>`themeProblems(theme: MenuTheme, name?: string): string[]` | Every pair below its ratio, as a sentence. Empty when the theme passes. |
+| `themeVariables`<br>`themeVariables(theme: MenuTheme, scale: number): Record<string, string>` | The theme as CSS custom properties, for the overlay's `style`. |
 | `uiPlugin`<br>`uiPlugin(options?: UiOptions): UiPlugin` |  |
 
 ## Classes
@@ -30,7 +30,7 @@ display-engine/ui: the 2D layer in HTML over the canvas, with screens, a HUD, a 
 | Name | What it is |
 |---|---|
 | `ANCHORS`<br>`ANCHORS: readonly ["top-left", "top", "top-right", "bottom-left", "bottom", "bottom-right", "center"]` |  |
-| `CONTRAST_PAIRS`<br>`CONTRAST_PAIRS: readonly ["text" \| "size" \| "radius" \| "background" \| "panel" \| "muted" \| "accent" \| "accentText" \| "focus" \| "font", "text" \| "size" \| "radius…` | The pairs the check measures: foreground, background, the least ratio. |
+| `CONTRAST_PAIRS`<br>`CONTRAST_PAIRS: readonly ["text" \| "size" \| "background" \| "panel" \| "muted" \| "accent" \| "accentText" \| "focus" \| "font" \| "radius", "text" \| "size" \| "backgr…` | The pairs the check measures: foreground, background, the least ratio. |
 | `FlowKind`<br>`FlowKind: Kind<{ menu: Field<string>; pause: Field<string>; loading: Field<string>; hud: Field<string>; context: Field<string>; pauseAction: Field<string>; bac…` | The game-state flow: which screens each state shows and which actions drive the menus. |
 | `hex`<br>`hex: (c: number) => string` | A colour as 0xRRGGBB, written `#rrggbb`. |
 | `HudKind`<br>`HudKind: Kind<{ items: Field<DataOf<{ type: Field<"bar" \| "setting" \| "button" \| "binding" \| "heading" \| "label">; text: Field<string>; target: Field<string>; …` | A HUD: items pinned to the corners and edges of the view. |
@@ -41,8 +41,8 @@ display-engine/ui: the 2D layer in HTML over the canvas, with screens, a HUD, a 
 | `SETTING_EFFECTS`<br>`SETTING_EFFECTS: readonly ["none", "quality", "language", "interface-scale", "reduced-motion", "hold-toggle", "volume", "captions"]` |  |
 | `SettingKind`<br>`SettingKind: Kind<{ type: Field<"range" \| "toggle" \| "choice">; value: Field<number>; min: Field<number>; max: Field<number>; step: Field<number>; choice: Fiel…` | A player setting: a toggle (0 or 1), a range or a choice among options. |
 | `settingsKey`<br>`settingsKey: (title: string) => string` | The key the browser store uses for a game. |
-| `ThemeKind`<br>`ThemeKind: Kind<{ background: Field<number>; panel: Field<number>; text: Field<number>; muted: Field<number>; accent: Field<number>; accentText: Field<number>;…` | Colours, font and size of the 2D layer. The flow uses the record `default`. |
-| `UI_KINDS`<br>`UI_KINDS: (Kind<{ background: Field<number>; panel: Field<number>; text: Field<number>; muted: Field<number>; accent: Field<number>; accentText: Field<number>;…` |  |
+| `ThemeKind`<br>`ThemeKind: Kind<{ background: Field<number>; panel: Field<number>; text: Field<number>; muted: Field<number>; accent: Field<number>; accentText: Field<number>;…` | A game's colours, shading, light, menus and sound. `game theme=` names the one it uses; without it, `default`. |
+| `UI_KINDS`<br>`UI_KINDS: (Kind<{ type: Field<"range" \| "toggle" \| "choice">; value: Field<number>; min: Field<number>; max: Field<number>; step: Field<number>; choice: Field<…` |  |
 | `uiContent`<br>`uiContent: Plugin` | The ui kinds alone, for `content.config.ts`. The browser plugin, `uiPlugin()`, brings the same kinds. |
 
 ## Interfaces
@@ -59,6 +59,7 @@ display-engine/ui: the 2D layer in HTML over the canvas, with screens, a HUD, a 
 |---|---|
 | `FlowState` |  |
 | `Layer` |  |
+| `MenuTheme` | The part of a theme that menus use. |
 | `SettingEffect` |  |
 | `SettingRecord` |  |
 | `SettingValue` | A toggle (0 or 1) or range is a number; a choice is its option's id. |

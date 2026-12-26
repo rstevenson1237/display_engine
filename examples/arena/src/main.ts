@@ -23,8 +23,9 @@ import {
   Damaged, findWaves, Health, kitCommon, PlayerDied, WaveCleared, Waves, WavesDone, wavesOf, worldLabels,
 } from 'display-engine/kit-common';
 import { Struck, Swing, ThirdPersonBot, type TpsBotSend } from 'display-engine/contracts/third-person';
-import { content } from './content.gen.ts';
+import { Banners, content } from './content.gen.ts';
 import { HEADLESS, replayHash, SEED } from './headless.ts';
+import { bannerKey, bannerView } from './banner-view.ts';
 import { thirdPerson } from './third-person.ts';
 import { thirdPersonView } from './third-person-view.ts';
 
@@ -201,6 +202,7 @@ function report(engine: Engine): void {
     stats: engine.stats(),
     budget: budgets.state ?? null,
     effects: effects.stats(),
+    banner: bannerKey(engine.content, Banners.pit),
   };
 }
 
@@ -212,7 +214,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, ai, kitCommon, thirdPerson.plugin, input, follow, botDriver, controls, hud, arenaHud,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, ai, kitCommon, thirdPerson.plugin, bannerView, input, follow, botDriver, controls, hud, arenaHud,
       ui, labels, audio, artgenPlugin(), cameraWatch],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',

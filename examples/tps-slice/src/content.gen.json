@@ -96,6 +96,7 @@
         "language": "en",
         "profile": "smooth",
         "startLevel": "course",
+        "theme": "",
         "tickRate": 30,
         "title": "Third-person slice"
       }

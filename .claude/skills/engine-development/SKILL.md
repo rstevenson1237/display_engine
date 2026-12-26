@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20, E23, E24, E26, E28 and E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23 to E26, E28 and E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -108,6 +108,16 @@ Menus move with the actions the flow names (in a context that blocks play), neve
 `engine.paused` stops ticks. Client code fills HUD values with `ui.values.set(name, value)` in `frameEnd`, listed before
 the ui plugin, and reads settings with `ui.settings.get(id)`. A theme must pass `themeProblems`. The sandbox shows the
 flow with `?ui=1` (on by default outside manual mode); `tests/accept/ui.spec.ts` drives it with the keyboard.
+
+## The theme, and assets drawn from it
+
+From E25 (docs/design/E25-theme-record.md). A game's one `theme` record holds the menu colours, named `color`s, `shade`, `line`, `light` and
+`sound`; `game theme=` picks it, else `default`. An asset's record names colours with `themeColor()` fields, never values, and
+`content:check` finds a name that any theme lacks. Give such a field a menu colour as its default, because defaults are not checked.
+Draw an asset with a plain function of its record and `lookFor(kind.schema, record, themeOf(content))`, take its shades from
+`shades(look, name)`, and put `assetKey(kind, record, look, version)` in its asset key and its approval. Never pass a maker the theme itself:
+its key would miss what it used. A level's `environment` wins over the theme's `light` part by part (`theme=#false` takes none), and
+`sound-style "default"` wins over its `sound`. The arena shows all of it: `content/theme.kdl`, `src/sim/banner.ts`, `src/banner-view.ts`.
 
 ## Sound and captions
 

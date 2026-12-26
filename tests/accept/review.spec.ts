@@ -2,12 +2,11 @@
 // plays each variant and the tune, and gives answers as lines to copy. The development server's page, on copies of the arena and the sandbox,
 // writes the approvals files, follows edits, and shows the approved version beside the changed one.
 
-import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { type Page } from '@playwright/test';
 import { build, createServer, preview } from 'vite';
-import { repoRoot } from '../../tools/harness/serve.ts';
-import { expect, test as base } from './fixtures.ts';
+import { copyExample, expect, test as base } from './fixtures.ts';
 
 interface State { ready: string | null; playing: boolean; level: number; warnings: string[]; memory: { geometries: number; textures: number } }
 
@@ -35,25 +34,14 @@ const look = (page: Page, section: string | RegExp, picture: string): Promise<{ 
     return { middle: [...data.slice(at, at + 4)], colours: new Set(new Uint32Array(data.buffer)).size, width: canvas.getBoundingClientRect().width };
   });
 
-/**
- * Copies an example without its approvals, so that checks neither change its files nor depend on what is approved. The
- * copy lies in the repository to find the same packages.
- */
-function copyExample(example: string, name: string): string {
-  const dir = path.join(repoRoot, '.session', name);
-  rmSync(dir, { recursive: true, force: true });
-  cpSync(path.join(repoRoot, 'examples', example), dir, {
-    recursive: true, filter: (from) => !/[\\/](node_modules|dist)$/.test(from) && !/(-approvals\.json|approved-art)$/.test(from),
-  });
-  writeFileSync(path.join(dir, 'tsconfig.json'), '{}');
-  return dir;
-}
+/** Copies are made without approvals, so that checks neither change an example's files nor depend on what is approved. */
+const ANSWERS = ['audio-approvals.json', 'art-approvals.json', 'approved-art'];
 
 const SERVER = { port: 0, host: '127.0.0.1', open: false };
 
 const test = base.extend<{}, { dev: { url: string; dir: string }; art: { url: string; dir: string }; built: { url: string } }>({
   dev: [async ({}, use) => {
-    const dir = copyExample('arena', 'review-dev');
+    const dir = copyExample('arena', 'review-dev', ANSWERS);
     const server = await createServer({ root: dir, logLevel: 'warn', server: SERVER });
     await server.listen();
     await use({ url: server.resolvedUrls!.local[0]!, dir });
@@ -61,7 +49,7 @@ const test = base.extend<{}, { dev: { url: string; dir: string }; art: { url: st
     rmSync(dir, { recursive: true, force: true });
   }, { scope: 'worker' }],
   art: [async ({}, use) => {
-    const dir = copyExample('sandbox', 'review-art');
+    const dir = copyExample('sandbox', 'review-art', ANSWERS);
     const server = await createServer({ root: dir, logLevel: 'warn', server: SERVER });
     await server.listen();
     await use({ url: server.resolvedUrls!.local[0]!, dir });
@@ -69,7 +57,7 @@ const test = base.extend<{}, { dev: { url: string; dir: string }; art: { url: st
     rmSync(dir, { recursive: true, force: true });
   }, { scope: 'worker' }],
   built: [async ({}, use) => {
-    const dir = copyExample('arena', 'review-built');
+    const dir = copyExample('arena', 'review-built', ANSWERS);
     await build({ root: dir, logLevel: 'error' });
     const server = await preview({ root: dir, logLevel: 'warn', preview: SERVER });
     await use({ url: server.resolvedUrls!.local[0]! });

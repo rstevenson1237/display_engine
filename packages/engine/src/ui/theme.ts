@@ -1,10 +1,10 @@
 // The theme as CSS, and the contrast check (docs/design/E8-ui-and-flow.md section 2.5). WCAG 2.2's relative luminance
 // and contrast ratio, with its thresholds: 4.5 for text, 3 for the focus ring.
 
-import { type DataOf } from '../core/index.ts';
-import { type ThemeKind } from './kinds.ts';
+import { MENU_COLORS, type Theme } from '../theme/index.ts';
 
-export type Theme = DataOf<typeof ThemeKind.schema>;
+/** The part of a theme that menus use. */
+export type MenuTheme = Pick<Theme, (typeof MENU_COLORS)[keyof typeof MENU_COLORS] | 'font' | 'size' | 'radius'>;
 
 /** A colour as 0xRRGGBB, written `#rrggbb`. */
 export const hex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
@@ -25,7 +25,7 @@ export function contrast(a: number, b: number): number {
 }
 
 /** The pairs the check measures: foreground, background, the least ratio. */
-export const CONTRAST_PAIRS: readonly [keyof Theme, keyof Theme, number][] = [
+export const CONTRAST_PAIRS: readonly [keyof MenuTheme, keyof MenuTheme, number][] = [
   ['text', 'background', 4.5],
   ['text', 'panel', 4.5],
   ['muted', 'background', 4.5],
@@ -36,7 +36,7 @@ export const CONTRAST_PAIRS: readonly [keyof Theme, keyof Theme, number][] = [
 ];
 
 /** Every pair below its ratio, as a sentence. Empty when the theme passes. */
-export function themeProblems(theme: Theme, name = 'theme'): string[] {
+export function themeProblems(theme: MenuTheme, name = 'theme'): string[] {
   const problems: string[] = [];
   for (const [fg, bg, least] of CONTRAST_PAIRS) {
     const ratio = contrast(theme[fg] as number, theme[bg] as number);
@@ -48,7 +48,7 @@ export function themeProblems(theme: Theme, name = 'theme'): string[] {
 }
 
 /** The theme as CSS custom properties, for the overlay's `style`. */
-export function themeVariables(theme: Theme, scale: number): Record<string, string> {
+export function themeVariables(theme: MenuTheme, scale: number): Record<string, string> {
   return {
     '--ui-background': hex(theme.background),
     '--ui-panel': hex(theme.panel),

@@ -153,6 +153,7 @@
         "language": "en",
         "profile": "smooth",
         "startLevel": "props",
+        "theme": "",
         "tickRate": 30,
         "title": "Benchmark"
       }

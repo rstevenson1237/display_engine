@@ -1,9 +1,10 @@
-// The four kinds the engine itself defines (data contract 5.1), and the shapes they compile to.
+// The kinds the content module itself registers (data contract 5.1; `theme` is E25's), and the shapes they compile to.
 //
 // `prefab`, `level` and `language` have bodies with their own rules (sections 5.3, 5.4 and 5.9), so their schemas are
 // empty and the compiler reads them specially. `game` is an ordinary record with no id, and there is one.
 
 import { canonicalJson, defineKind, fnv64, t, type DataOf, type SaveValue } from '../core/index.ts';
+import { ThemeKind } from '../theme/index.ts';
 import { type Partial } from './decode.ts';
 
 /** A prefab: what a thing is made of. Its body holds component nodes, `use`, `without` and `child`. */
@@ -23,9 +24,11 @@ export const GameKind = defineKind('game', {
   language: t.str('en'),
   kits: t.list(t.str()),
   profile: t.oneOf('smooth', 'pixel'),
+  /** The game's look and sound (E25). Empty: the theme `default`. */
+  theme: t.ref('theme', ''),
 });
 
-export const CORE_KINDS = [PrefabKind, LevelKind, LanguageKind, GameKind];
+export const CORE_KINDS = [PrefabKind, LevelKind, LanguageKind, GameKind, ThemeKind];
 
 /** The game settings as the store hands them out. */
 export type GameSettings = DataOf<typeof GameKind.schema>;
