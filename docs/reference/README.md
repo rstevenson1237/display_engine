@@ -14,11 +14,19 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/assets](assets.md) | 10 | display-engine/assets: loading, holder counts, level groups and placeholders (docs/design/E3-render-and-art.md 7). |
 | [display-engine/audio](audio.md) | 83 | display-engine/audio: sound over the Web Audio API, with cues generated from parameters in audio.kdl, four volume buses, voice limits, 3D p… |
 | [display-engine/content](content.md) | 74 | The content module: KDL content files checked against the schemas plugins register, compiled to one data file, and read at run time. Built … |
-| [display-engine/content/node](content-node.md) | 19 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
+| [display-engine/content/node](content-node.md) | 20 | Reading content folders and writing the generated files, in Node. Shared by `npm run content:check` and `content:build` (cli.ts) and the Vi… |
 | [display-engine/content/vite](content-vite.md) | 3 | The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the generated files. In developme… |
 | [display-engine/contracts/first-person](contracts-first-person.md) | 21 | display-engine/contracts/first-person: the first-person contract for pages: the simulation half's names, and the shape of the controls, the… |
 | [display-engine/contracts/first-person/checks](contracts-first-person-checks.md) | 2 | display-engine/contracts/first-person/checks: the first-person contract's tests (docs/design/E28-first-person-contract.md). They see a modu… |
 | [display-engine/contracts/first-person/sim](contracts-first-person-sim.md) | 14 | display-engine/contracts/first-person/sim: what the simulation code of any first-person module shares: the names, the shape of a module, an… |
+| [display-engine/contracts/icon](contracts-icon.md) | 6 | The names of the icon contract (docs/design/E27-asset-contracts.md). The rules are in contracts/icon/SKILL.md. |
+| [display-engine/contracts/icon/checks](contracts-icon-checks.md) | 1 | The icon contract's checks (docs/design/E27-asset-contracts.md section 4), one for each rule in contracts/icon/SKILL.md that a machine can … |
+| [display-engine/contracts/model](contracts-model.md) | 12 | The names of the model contract (docs/design/E27-asset-contracts.md). The rules are in contracts/model/SKILL.md. |
+| [display-engine/contracts/model/checks](contracts-model-checks.md) | 1 | The model contract's checks (docs/design/E27-asset-contracts.md section 4), one for each rule in contracts/model/SKILL.md that a machine ca… |
+| [display-engine/contracts/portrait](contracts-portrait.md) | 6 | The names of the portrait contract (docs/design/E27-asset-contracts.md). The rules are in contracts/portrait/SKILL.md. |
+| [display-engine/contracts/portrait/checks](contracts-portrait-checks.md) | 1 | The portrait contract's checks (docs/design/E27-asset-contracts.md section 4), one for each rule in contracts/portrait/SKILL.md that a mach… |
+| [display-engine/contracts/sprite](contracts-sprite.md) | 6 | The names of the sprite contract (docs/design/E27-asset-contracts.md). The rules are in contracts/sprite/SKILL.md. |
+| [display-engine/contracts/sprite/checks](contracts-sprite-checks.md) | 1 | The sprite contract's checks (docs/design/E27-asset-contracts.md section 4), one for each rule in contracts/sprite/SKILL.md that a machine … |
 | [display-engine/contracts/third-person](contracts-third-person.md) | 25 | display-engine/contracts/third-person: the third-person contract for pages: the simulation half's names, and the shape of the controls and … |
 | [display-engine/contracts/third-person/checks](contracts-third-person-checks.md) | 2 | display-engine/contracts/third-person/checks: the third-person contract's tests (docs/design/E23-contract-trial.md). They see a module only… |
 | [display-engine/contracts/third-person/sim](contracts-third-person-sim.md) | 20 | display-engine/contracts/third-person/sim: what the simulation code of any third-person module shares: the names, the shape of a module, an… |
@@ -35,6 +43,7 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/kit-rts/sim](kit-rts-sim.md) | 95 | display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design/E14-strategy-kit.md section 2): sides and stock, order que… |
 | [display-engine/kit-tps](kit-tps.md) | 44 | display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the simulation half, the controls a… |
 | [display-engine/kit-tps/sim](kit-tps-sim.md) | 37 | display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md section 2): the player's movem… |
+| [display-engine/makers](makers.md) | 31 | Makers (docs/design/E27-asset-contracts.md): code that makes a game's assets from their records and the theme, and the files that the engin… |
 | [display-engine/maps](maps.md) | 19 | Terrain, dungeon and tile maps from a seed or a map file, the same in every JavaScript engine: `terrain`, `dungeon` and `tiles`, with drawi… |
 | [display-engine/maps/dungeon](maps-dungeon.md) | 281 | Dungeon maps: rooms, corridors and doors from a seed, a graph or a design, the map file's format, its checks and edits, symbols, and drawin… |
 | [display-engine/maps/terrain](maps-terrain.md) | 99 | Terrain maps: the generator, the map file's format, themes, symbols, hex and square grids, facts about a map, and drawing to SVG. |

@@ -207,14 +207,16 @@ describe('approvals of art', () => {
     expect(() => readApprovals(dir)).toThrow(/model\.warden\.approved\.key is missing/);
   });
 
-  it('are held against briefs, which end no approval', async () => {
+  it('are held against briefs, a picture by its views, which end no approval', async () => {
     const content = compile(`${CONTENT}
 brief "warden" of="model" height=1.2 { states "idle" "walk" "hurt"; }
 brief "rat-look" of="sprite" asset="rat" height=9 { states "idle"; }
-brief "crown" of="picture"`);
+brief "crown" of="picture"
+brief "key" of="picture" asset="items/key" { states "day" "dusk"; }`);
     const a = await art(content);
     expect(briefWarnings(content, a.items)).toEqual([
       'the brief for picture crown is about an asset that is not there yet',
+      'picture items/key has no state dusk',
       'model warden has no states walk, hurt', 'model warden is 1.686 m high, and the brief says 1.2 m',
     ]);
     expect(find(a, 'warden').key).toBe(find(await art(), 'warden').key);

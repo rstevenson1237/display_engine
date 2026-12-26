@@ -29,6 +29,7 @@ record can now hold a game's colours, light, menus and sound.
   `"review": "display-engine review"`, and `listen: true` in `content.config.ts` to `review: true`. The old names and links still work, and sound approvals still hold.
 - `content check` now warns about models and sprites that nobody approved. It still passes.
 - `display-engine/listen` is now `display-engine/review`. The functions about approvals moved there from `display-engine/audio`.
+- `content.gen.json` changes for a game with `brief` records, which have three new fields. `npm run content:build` writes it.
 - Commit `art-approvals.json` and `approved-art/` once somebody approves art, and copy the new line about them into the game's `CLAUDE.md`.
 
 ### What is new and changed
@@ -51,6 +52,12 @@ record can now hold a game's colours, light, menus and sound.
   changes the open menus at once.
 - **The first-person contract**, version 1, in `contracts/first-person/SKILL.md`: what a first-person module must do, for a game that writes its
   own. Its names are in `display-engine/contracts/first-person` and its checks in `display-engine/contracts/first-person/checks`.
+- **Contracts for making assets:** `model`, `sprite`, `portrait` and `icon`, all version 1. Each says what the code that makes such an asset must do,
+  and its checks hold every asset of the game to it: the same record gives the same asset, its colours come from the theme, and it has the size,
+  triangles, states and sockets that its brief asks for. `contract add icon --example` takes one with something to start from.
+- **`makers` in `content.config.ts`** (`display-engine/makers`): functions that make a model, a sprite or a picture from a KDL record. `art:sync` and the
+  development server write the models and sprites as files with their records, `art check` finds files that are out of date, and the review page shows all of them.
+- A `brief` gains `triangles`, `sockets` and `facings`. Its `states` now count for a painted picture too, as the names of its views.
 - A first-person enemy with a long-range weapon no longer stops behind a wall near its target. It comes until it sees it.
 - A first-person game saved while walking and loaded with no key held no longer walks on by itself.
 - `artgen-generate` is the only artgen package the engine still installs.

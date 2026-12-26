@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20, E23 to E26, E28 and E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23 to E28 and E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -232,6 +232,13 @@ The command reads the front matter, the version line and the `- **S2**` rules of
 the exports and the example module. `example.source` is any module in this repo that passes the checks: packing copies it to
 `contracts/<name>/example/` without its tests, and rewrites imports that leave its folder. `accept:scaffold` adds every contract's example to a new
 game and runs its checks there, so a new contract is covered without a check of its own.
+
+From E27 (docs/design/E27-asset-contracts.md). `model`, `sprite`, `portrait` and `icon` are contracts for makers: `defineModelMaker` and the others in
+`display-engine/makers`, plain functions from a record and its look to plain data, listed as `makers` in `content.config.ts`. `npm run art:sync` writes
+their models, packs and `art.gen/made.kdl`; never edit those. The shared rules (N, R, C) are checked in `src/contracts/assets.ts`, the rest in each
+contract's `checks/`, and the broken assets are in the sandbox's `teeth.test.ts`. The checks run on a game's own records, so a new record is
+checked with no new test. The sandbox's `src/makers/` holds the examples that games copy, and its `made` level draws them. A maker's `version` rises when
+the same record gives another asset; a change to the file writer (`makers/glb.ts`, `makers/pack.ts`) needs `art:sync` in every game with makers, so say so in the changelog.
 
 ## Third-person games
 

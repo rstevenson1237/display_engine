@@ -210,6 +210,6 @@ function addPictures(pictures: readonly Picture[], art: GameArt): void {
     seen.add(p.id);
     const views = Object.fromEntries(Object.entries(p.views).map(([name, v]): [string, ArtView] =>
       [name, { hash: keepPixels(art, v), width: v.width, height: v.height, frames: 1 }]));
-    add(art, { type: 'picture', id: p.id, states: [], kept: { views } });
+    add(art, { type: 'picture', id: p.id, states: Object.keys(p.views), kept: { views } });
   }
 }

@@ -126,7 +126,7 @@ Dungeon maps: rooms, corridors and doors from a seed, a graph or a design, the m
 | `corridorWidth`<br>`corridorWidth: (c: Pick<Corridor, "width" \| "span">, m: Pick<DungeonSpec, "scale">) => number` | A corridor's width in cells: its `span` in the scale unit, else its `width` (default 1). |
 | `CURVED_ARROW_SWEEP`<br>`CURVED_ARROW_SWEEP: 120` | The default turn of a `curved-arrow`, in degrees. |
 | `CURVES`<br>`CURVES: readonly ["none", "smooth"]` |  |
-| `DEFAULTS`<br>`DEFAULTS: Omit<DungeonSpec, "id" \| "seed" \| "corridors" \| "rooms" \| "version" \| "overlay">` |  |
+| `DEFAULTS`<br>`DEFAULTS: Omit<DungeonSpec, "id" \| "seed" \| "version" \| "corridors" \| "rooms" \| "overlay">` |  |
 | `DOOR_GLYPHS`<br>`DOOR_GLYPHS: readonly ["bar", "square"]` |  |
 | `DOOR_KINDS`<br>`DOOR_KINDS: readonly ["door", "secret", "locked", "portcullis", "arch", "double"]` |  |
 | `DOOR_NAMES`<br>`DOOR_NAMES: Record<"door" \| "locked" \| "secret" \| "portcullis" \| "arch" \| "double", string>` |  |

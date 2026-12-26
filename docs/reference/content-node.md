@@ -16,6 +16,7 @@ Reading content folders and writing the generated files, in Node. Shared by `npm
 | `defineContentConfig`<br>`defineContentConfig(config: ContentConfig): ContentConfig` | Type help for `content.config.ts`. |
 | `definePictures`<br>`definePictures(paint: PaintPictures): PaintPictures` | Type help for the module that `pictures` names in `content.config.ts`. It runs in Node, so it can use no canvas and no other part of a page. |
 | `outputsOf`<br>`outputsOf(gameDir: string, config: ContentConfig, result: CompileResult): Map<string, string>` | The files a successful compile produces, by path. |
+| `pluginsOf`<br>`pluginsOf(config: ContentConfig): Plugin[]` | The game's plugins, and one with the makers' kinds that none of them registers. |
 | `readLayers`<br>`readLayers(gameDir: string, layers: readonly string[], base?: string): ContentLayer[]` | Reads every `.kdl` file of each layer folder, naming files relative to `base`. |
 | `staleFiles`<br>`staleFiles(files: ReadonlyMap<string, string>): string[]` | The files whose content on disk differs from `files`. |
 | `writeChanged`<br>`writeChanged(files: ReadonlyMap<string, string>): string[]` | Writes the files that differ from what is on disk. Returns the paths written. |

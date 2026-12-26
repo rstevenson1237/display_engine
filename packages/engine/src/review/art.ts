@@ -67,7 +67,7 @@ export interface ArtItem {
   id: string;
   key: string;
   kept: KeptArt;
-  /** The states its record has. A picture has none. */
+  /** The states its record has, or a picture's views. */
   states: string[];
   /** The states that go round, for a model. */
   loops?: string[];

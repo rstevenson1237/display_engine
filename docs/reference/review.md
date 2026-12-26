@@ -13,19 +13,19 @@ display-engine/review: the page on which a person sees and hears a game's assets
 | `alreadyHolds`<br>`alreadyHolds(approvals: Approvals, answer: Answer): boolean` | True when an answer would change nothing. |
 | `answersText`<br>`answersText(game: string, answers: readonly Answer[]): string` | Answers as lines: the game's title, then one line each. |
 | `applyAnswer`<br>`applyAnswer(items: readonly ReviewItem[], approvals: Approvals, answer: Answer): Approvals` | The approvals after an answer. Throws when the answer cannot hold: the game has no such asset, or it has changed since the reviewer saw or heard it. A note is kept even then, because it still says something about the asset. |
-| `approvalsText`<br>`approvalsText(approvals: Approvals, types: readonly ("sound" \| "tune" \| "sprite" \| "model" \| "picture")[]): string` | The text of the file that holds these types, with ids in order so that a change is a small diff. |
+| `approvalsText`<br>`approvalsText(approvals: Approvals, types: readonly ("sound" \| "tune" \| "picture" \| "model" \| "sprite")[]): string` | The text of the file that holds these types, with ids in order so that a change is a small diff. |
 | `approvalWarnings`<br>`approvalWarnings(items: readonly ReviewItem[], approvals: Approvals): string[]` | What `content:check` says about a game's approvals: a line for each thing a person has still to do. |
 | `artChanges`<br>`artChanges(now: KeptArt, approved: KeptArt): string[]` | What is different between an approved version and the asset as it is now, such as `idle s` or `the model`. |
-| `artKey`<br>`artKey(type: "sprite" \| "model" \| "picture", kept: KeptArt): string` | The key of a version: its type, and a hash of everything the approval keeps that a player can see. |
-| `briefProblems`<br>`briefProblems(brief: DataOf<{ of: Field<"sound" \| "tune" \| "sprite" \| "model" \| "picture">; asset: Field<string>; reads: Field<string>; height: Field<number>; …` | What an asset lacks that its brief asks for: a line for each. |
-| `briefsOf`<br>`briefsOf(content: Pick<CompiledContent, "kinds">): Map<string, DataOf<{ of: Field<"sound" \| "tune" \| "sprite" \| "model" \| "picture">; asset: Field<string>; rea…` | Every brief, by `<type> <asset id>`. |
+| `artKey`<br>`artKey(type: "picture" \| "model" \| "sprite", kept: KeptArt): string` | The key of a version: its type, and a hash of everything the approval keeps that a player can see. |
+| `briefProblems`<br>`briefProblems(brief: DataOf<{ of: Field<"sound" \| "tune" \| "picture" \| "model" \| "sprite">; asset: Field<string>; reads: Field<string>; height: Field<number>; …` | What an asset lacks that its brief asks for: a line for each. |
+| `briefsOf`<br>`briefsOf(content: Pick<CompiledContent, "kinds">): Map<string, DataOf<{ of: Field<"sound" \| "tune" \| "picture" \| "model" \| "sprite">; asset: Field<string>; rea…` | Every brief, by `<type> <asset id>`. |
 | `briefWarnings`<br>`briefWarnings(content: Pick<CompiledContent, "kinds">, assets: readonly Briefed[]): string[]` | What `content:check` says about a game's briefs. |
 | `diffPixels`<br>`diffPixels(a: Pixels, b: Pixels): { count: number; marked: Pixels; }` | How many pixels differ between two pictures, and a picture that marks them. Two that differ in size are compared from the top left, and what only one of them has counts as different. |
 | `filesOf`<br>`filesOf(kept: KeptArt): string[]` | The files in `approved-art/` that show a version, in no special order. |
 | `hashPixels`<br>`hashPixels(p: Pixels): string` | The hash of a picture's size and visible pixels. |
 | `mix`<br>`mix(channels: readonly Float32Array<ArrayBufferLike>[], gains: readonly number[]): Float32Array<ArrayBufferLike>` | Several channels as one, each times its gain. |
 | `parseAnswers`<br>`parseAnswers(text: string): { game: string; answers: Answer[]; }` | Reads `answersText` back. Blank lines and code fences are skipped. Throws at a line it cannot read. |
-| `parseApprovals`<br>`parseApprovals(text: string, types: readonly ("sound" \| "tune" \| "sprite" \| "model" \| "picture")[]): Partial<Approvals>` | Reads the file that holds these types. Throws, saying where, when it does not hold what `approvalsText` writes. |
+| `parseApprovals`<br>`parseApprovals(text: string, types: readonly ("sound" \| "tune" \| "picture" \| "model" \| "sprite")[]): Partial<Approvals>` | Reads the file that holds these types. Throws, saying where, when it does not hold what `approvalsText` writes. |
 | `peaks`<br>`peaks(samples: Float32Array<ArrayBufferLike>, rate: number, columns: number, span: number): Float32Array<ArrayBufferLike>` | The lowest and highest sample of each column, as pairs, when `span` seconds fill all the columns. |
 | `spectrum`<br>`spectrum(samples: Float32Array<ArrayBufferLike>, rate: number, columns: number, rows: number, span: number): Float32Array<ArrayBufferLike>` | How strong each frequency is over time: `rows` values for each of `columns`, the lowest frequency first, from 0 (at or below `QUIETEST`) to 1 (at or above `LOUDEST`). `span` seconds fill all the columns; past the samples' end it is 0. |
 | `startReview`<br>`startReview(options: ReviewOptions): ReviewPage` | Fills the document with the page. |
@@ -35,7 +35,7 @@ display-engine/review: the page on which a person sees and hears a game's assets
 
 | Name | What it is |
 |---|---|
-| `APPROVAL_FILES`<br>`APPROVAL_FILES: Readonly<Record<string, readonly ("sound" \| "tune" \| "sprite" \| "model" \| "picture")[]>>` | The approvals files, which lie beside the game's `content.config.ts`, and the types that each holds. |
+| `APPROVAL_FILES`<br>`APPROVAL_FILES: Readonly<Record<string, readonly ("sound" \| "tune" \| "picture" \| "model" \| "sprite")[]>>` | The approvals files, which lie beside the game's `content.config.ts`, and the types that each holds. |
 | `ART_TYPES`<br>`ART_TYPES: readonly ["model", "sprite", "picture"]` |  |
 | `ASSET_TYPES`<br>`ASSET_TYPES: readonly ["model", "sprite", "picture", "sound", "tune"]` | Every type of asset that a person can approve, in the order that the page lists them. |
 | `frequencyAt`<br>`frequencyAt: (height: number) => number` | The frequency at a height in the picture: 0 is the bottom edge, 1 the top. |

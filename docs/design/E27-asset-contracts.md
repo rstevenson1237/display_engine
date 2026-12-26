@@ -3,7 +3,7 @@
 - **Purpose:** Let a session write the code that makes a game's assets from a contract alone, and let a machine check everything about the
   result that a machine can judge.
 - **For:** The session that builds E27, and later sessions that change an asset contract.
-- **Version:** 1, 2026-12-26. Status: designed.
+- **Version:** 1, 2026-12-26. Status: built; the trial is still to come.
 - **Read first:** [the rules for contracts](../contracts.md), [the E25 design](E25-theme-record.md) section 3 for records and looks, and
   [the E26 design](E26-review-page.md) sections 2 to 5 for briefs and review.
 
@@ -108,3 +108,22 @@ records and briefs, which goes to `content/icon.kdl` with the example. The comma
 - **Variants from a seed.** A game writes a record for each asset. Crowds made from a seed can wait for a game that wants them.
 - **Making assets while the game runs.** Nothing stops a page from calling a maker, but the engine adds no loader for it.
 - **Tiles, effects and animated pictures.** Each would be a contract of its own.
+
+## 8. What was built
+
+Everything in sections 1 to 6 but the trial. The makers are in `packages/engine/src/makers/`, the files are written by `content/dev/makers.ts`, the shared checks are
+in `contracts/assets.ts`, and each contract's own are in its `checks/`. The sandbox makes two training dummies, a slime, two villagers and three items, and they
+are the examples that a game copies.
+
+Each broken asset was read for what its check says, not only for whether it fails.
+
+## 9. Where it differs from the design
+
+- **A picture's views count as its states** when the review holds it to its brief. Until then a brief that asked a portrait for `angry` was told that there was none.
+
+## 10. What was not done
+
+- **The trial** (section 6) comes after the pull request, in a session of its own.
+- **`content:check` does not hold assets to `triangles`, `sockets` and `facings`.** Only the contracts' checks do. artgen's models have budgets of their own.
+- **The arena's banner** (E25) stays as it is. It is drawn while the game runs, which the makers leave to the game.
+- `wargame` and `crpg` get the contracts with the release, in E31.

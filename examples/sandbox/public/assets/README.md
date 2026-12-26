@@ -9,6 +9,8 @@ These files are build outputs of artgen, copied from the billboard-crawler examp
 | `models/warden.rigged.glb`, `models/models.json` | `artgen export --models` | `examples/billboard-crawler/art/assets/character/warden` | commit `5fdc603` |
 | `recipes/recipes.json`, `recipes/modules/urn.aa5cd462.js`, `recipes/modules/urn.finish.aa5cd462.js` | `artgen export --recipes` | `examples/iso-dungeon/art/assets/prop/urn` | commit `0b94d68` (release `artgen-v0.17.0`) |
 
+`made/` and `models/made/` are not artgen's: `npm run art:sync` makes them from the makers in `../../src/makers/`.
+
 The recipe bundle is the example's `public/assets/recipes/recipes.json` with every recipe but `urn` removed. The urn is approved
 for variants 1 to 64 with `belly` and `lid` open. The sandbox's `urns` level generates these models while it loads
 (docs/design/E7-generation.md section 9).

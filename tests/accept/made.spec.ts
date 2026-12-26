@@ -71,9 +71,9 @@ test('the review page shows all four types against their briefs, and follows a r
 
   // Its triangles stay as they are, and its height follows the record.
   await choose(/^straw-dummy/);
-  await expect(page.getByText('1.7 m high', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText(/^1\.\d\d m tall/)).toBeVisible();
   const file = path.join(dev.dir, 'content/makers/model.kdl');
   writeFileSync(file, readFileSync(file, 'utf8').replace('dummy "straw-dummy" height=1.7', 'dummy "straw-dummy" height=2.5'));
-  await expect(page.getByText('2.5 m high', { exact: false }).first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/^2\.\d\d m tall/)).toBeVisible({ timeout: 20_000 });
   expect(errors).toEqual([]);
 });
