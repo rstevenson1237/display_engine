@@ -3,7 +3,7 @@
 - **Purpose:** Let a session write the code that makes a game's assets from a contract alone, and let a machine check everything about the
   result that a machine can judge.
 - **For:** The session that builds E27, and later sessions that change an asset contract.
-- **Version:** 1, 2026-12-26. Status: built; the trial is still to come.
+- **Version:** 1, 2026-12-26. Status: built and tried. Robert has not judged the trial's art yet.
 - **Read first:** [the rules for contracts](../contracts.md), [the E25 design](E25-theme-record.md) section 3 for records and looks, and
   [the E26 design](E26-review-page.md) sections 2 to 5 for briefs and review.
 
@@ -111,7 +111,7 @@ records and briefs, which goes to `content/icon.kdl` with the example. The comma
 
 ## 8. What was built
 
-Everything in sections 1 to 6 but the trial. The makers are in `packages/engine/src/makers/`, the files are written by `content/dev/makers.ts`, the shared checks are
+Everything in sections 1 to 6. The makers are in `packages/engine/src/makers/`, the files are written by `content/dev/makers.ts`, the shared checks are
 in `contracts/assets.ts`, and each contract's own are in its `checks/`. The sandbox makes two training dummies, a slime, two villagers and three items, and they
 are the examples that a game copies.
 
@@ -121,9 +121,26 @@ Each broken asset was read for what its check says, not only for whether it fail
 
 - **A picture's views count as its states** when the review holds it to its brief. Until then a brief that asked a portrait for `angry` was told that there was none.
 
+- **A sprite is shown at its brief's height,** where the review page counted its whole frame. **A model's picture has room for its widest swing.**
+
+### The trial
+
+A session that saw the contracts and none of the examples made a raider, a hound, two portraits and three icons for the arena in about 20 minutes. All 57 checks
+passed. They are in `examples/arena/src/makers/`, and its notes are beside them. What they changed, all in version 1, since no game had it yet:
+
+| It found | What changed |
+|---|---|
+| A test that compiles content with `config.plugins` did not know the makers' kinds | `defineContentConfig` adds them |
+| A list that a maker gives twice failed R1, and then six other checks with odd messages | R1 puts everything back, and says what to look for |
+| P5 said half and checked 40% | It checks half |
+| The model contract did not say when a blow lands, how fast a walk is, whether a weapon counts in the height, or that metal looks dark | It says so |
+| The sprite contract did not speak of the size of a pixel or the camera's height | It says whose choice they are |
+| A thigh showed through a tunic while every check passed | Nothing. That is rule V5, for the person who looks |
+
 ## 10. What was not done
 
-- **The trial** (section 6) comes after the pull request, in a session of its own.
+- **No check compares an attack's poses with `hit-from` and `hit-to`.** A model does not know which attacks will use it.
+- **The new art is not in the arena's fights.** It is on the review page, and waits for Robert's judgement.
 - **`content:check` does not hold assets to `triangles`, `sockets` and `facings`.** Only the contracts' checks do. artgen's models have budgets of their own.
 - **The arena's banner** (E25) stays as it is. It is drawn while the game runs, which the makers leave to the game.
 - `wargame` and `crpg` get the contracts with the release, in E31.

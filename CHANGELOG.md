@@ -57,6 +57,7 @@ record can now hold a game's colours, light, menus and sound.
   triangles, states and sockets that its brief asks for. `contract add icon --example` takes one with something to start from.
 - **`makers` in `content.config.ts`** (`display-engine/makers`): functions that make a model, a sprite or a picture from a KDL record. `art:sync` and the
   development server write the models and sprites as files with their records, `art check` finds files that are out of date, and the review page shows all of them.
+- **The review page** shows a sprite at the height that its brief gives, where it used the whole frame, and leaves room for a model's widest swing.
 - A `brief` gains `triangles`, `sockets` and `facings`. Its `states` now count for a painted picture too, as the names of its views.
 - A first-person enemy with a long-range weapon no longer stops behind a wall near its target. It comes until it sees it.
 - A first-person game saved while walking and loaded with no key held no longer walks on by itself.

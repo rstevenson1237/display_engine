@@ -44,7 +44,7 @@ export const portraits: PortraitMakers = [
 `make` gives a `MadePicture`: `views`, one for each expression by name, and `points`, with `eyes`. A view is `{ width, height, data }`: red, green, blue and alpha for
 each pixel, row by row from the top left.
 
-List the makers in `content.config.ts` as `makers: portraits`, or `makers: [...portraits, ...others]`. That registers their kinds. Each is one picture on the review page. The game calls the same maker where it draws its interface, and puts the pixels on a canvas or a texture.
+List the makers in `content.config.ts` as `makers: portraits`, or `makers: [...portraits, ...others]`. That registers their kinds, and adds them to the config's `plugins` for a test that compiles content. Each is one picture on the review page. The game calls the same maker where it draws its interface, and puts the pixels on a canvas or a texture.
 
 Each portrait needs a brief in KDL:
 
@@ -130,7 +130,8 @@ No check can judge these. Look at the review page yourself, at the size of the g
 
 ## 6. Limits
 
-- Painting one view should take under 20 ms, because a page may paint a whole cast when it starts. No check measures this.
+- A game's portraits and icons look best when a pixel is the same size on the screen in both.
+- Painting one view should take under 20 ms, because a page may paint a whole cast when it starts. No check measures this, so time it.
 
 ## 7. Facts that have cost time
 
@@ -138,6 +139,8 @@ These are facts about the engine and the web, not advice on how to paint.
 
 - A default for a `themeColor` field must be a menu colour, such as `accent` or `text`, because every theme has those. A record may also write `#rrggbb`.
 - `shades(look, record.cloth)` takes the name that the record gives, not the value.
-- `t.oneOf` has its first value as the default.
+- `t.oneOf` has its first value as the default. A list's default is written `t.list(item, { value: [...] })`.
+- A maker that gives the same list twice, such as a constant of its module, fails R1, because whoever gets the asset may change it. Give a new list each time.
+- Kinds are shared with the engine, which already has `action`, `effect`, `sound`, `model`, `sprite` and others. The content check says when a name is taken.
 - The background is part of the picture. Leave it clear (alpha 0) when the game puts portraits on panels of its own.
 - A skin colour is best written in the record as `#rrggbb`, since few themes have one.

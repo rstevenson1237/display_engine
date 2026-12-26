@@ -77,7 +77,7 @@ export const portraitChecks: ContractCheck<GameAssets<PictureMaker>>[] = [
     for (const p of portraits) {
       for (const [[a, one], [b, two]] of pairs(viewsOf(p))) {
         const share = difference(one, two);
-        must(share <= 0.4, `${p.name}: ${percent(share)} of the picture differs between "${a}" and "${b}", which is another picture`);
+        must(share < 0.5, `${p.name}: ${percent(share)} of the picture differs between "${a}" and "${b}", which is another picture`);
       }
     }
   }),

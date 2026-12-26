@@ -72,7 +72,7 @@ test('the built page plays every variant and the tune, and shows pictures and ch
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`${example.url}review/`);
-  await expect(page.getByRole('navigation').getByRole('button')).toHaveCount(10);
+  await expect(page.getByRole('navigation').getByRole('button')).toHaveCount(19);
   await choose(page, 'sword-hit', 'sound sword-hit');
   expect(await colours(page, 'Listen')).toBeGreaterThan(50);
   await expect(page.getByRole('region', { name: 'Checks' })).toContainText('variants');
@@ -110,7 +110,7 @@ test('the built page plays every variant and the tune, and shows pictures and ch
 
 test('the built page keeps answers and gives them as lines (answers)', async ({ page, built }) => {
   await page.goto(`${built.url}review/`);
-  await ready(page, 'model warden');
+  await ready(page, 'model raider');
   await choose(page, 'bell-toll', 'sound bell-toll');
   await page.getByRole('button', { name: 'Approve', exact: true }).click();
   await page.getByRole('navigation').getByRole('button', { name: /^whoosh/ }).click();
@@ -121,12 +121,12 @@ test('the built page keeps answers and gives them as lines (answers)', async ({ 
   const expected = /^asset review: arena\napprove sound bell-toll sound-[0-9a-f]{16} \d{4}-\d\d-\d\d\nnote sound whoosh sound-[0-9a-f]{16} \d{4}-\d\d-\d\d a little harsh\n$/;
   expect(await lines.textContent()).toMatch(expected);
   await page.reload();
-  await expect(page.getByText('1 of 10 approved')).toBeVisible();
+  await expect(page.getByText('1 of 17 approved')).toBeVisible();
   expect(await lines.textContent()).toMatch(expected);
   // Taking an answer back leaves nothing to copy.
   await choose(page, 'bell-toll', 'sound bell-toll');
   await page.getByRole('button', { name: 'Withdraw approval' }).click();
-  await expect(page.getByText('0 of 10 approved')).toBeVisible();
+  await expect(page.getByText('0 of 17 approved')).toBeVisible();
   expect(await lines.textContent()).not.toContain('bell-toll');
 });
 
@@ -134,12 +134,12 @@ test('the development page writes approvals, follows an edit and compares (compa
   const file = path.join(dev.dir, 'audio-approvals.json');
   const kdl = path.join(dev.dir, 'content/audio.kdl');
   await page.goto(`${dev.url}review/`);
-  await ready(page, 'model warden');
+  await ready(page, 'model raider');
   await choose(page, 'bell-toll', 'sound bell-toll');
   expect(existsSync(file)).toBe(false);
   await choose(page, 'punch', 'sound punch');
   await page.getByRole('button', { name: 'Approve', exact: true }).click();
-  await expect(page.getByText('1 of 10 approved')).toBeVisible();
+  await expect(page.getByText('1 of 17 approved')).toBeVisible();
   const { approved } = JSON.parse(readFileSync(file, 'utf8')).sound.punch;
   expect(approved.key).toMatch(/^sound-[0-9a-f]{16}$/);
   expect(approved.spec.level).toBe(-17);
@@ -162,7 +162,7 @@ test('the development page writes approvals, follows an edit and compares (compa
   writeFileSync(kdl, before.replace('force=1.5', 'forse=1.5'));
   await expect(page.getByRole('alert')).toContainText('forse', { timeout: 20_000 });
   writeFileSync(kdl, before);
-  await expect(page.getByText('1 of 10 approved')).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('1 of 17 approved')).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole('alert')).toHaveCount(0);
   // Another site's form cannot write the file.
   const refused = await page.request.post(`${dev.url}review/review`, { headers: { 'content-type': 'text/plain' }, data: '{"text":""}' });

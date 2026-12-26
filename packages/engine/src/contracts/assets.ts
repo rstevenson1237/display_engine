@@ -55,13 +55,23 @@ export function assetsOf<M extends Maker>(game: GameAssets<M>): Asset<M>[] {
 const written = (value: unknown): string =>
   JSON.stringify(value, (_key, v: unknown) => (ArrayBuffer.isView(v) ? Array.from(v as unknown as ArrayLike<number>) : v));
 
-/** Overwrites what a maker gave, as code that thinks it owns the asset may. */
-function scribble(value: unknown): void {
+/**
+ * Overwrites what a maker gave, as code that thinks it owns the asset may. `undo` gets what puts it back, so that a list that the maker still
+ * uses fails its own check and does not spoil the others.
+ */
+function scribble(value: unknown, undo: (() => void)[]): void {
   if (value === null || typeof value !== 'object' || Object.isFrozen(value)) return;
-  if (ArrayBuffer.isView(value)) (value as Uint8Array).fill(0);
-  else {
-    for (const v of Object.values(value)) scribble(v);
-    if (Array.isArray(value)) value.length = 0;
+  if (ArrayBuffer.isView(value)) {
+    const list = value as Uint8Array, was = list.slice();
+    undo.push(() => list.set(was));
+    list.fill(0);
+    return;
+  }
+  for (const v of Object.values(value)) scribble(v, undo);
+  if (Array.isArray(value)) {
+    const was = [...value as unknown[]];
+    undo.push(() => value.splice(0, value.length, ...was));
+    value.length = 0;
   }
 }
 
@@ -152,6 +162,7 @@ export function sharedChecks<M extends Maker>(judged: Judged<M>): ContractCheck<
     }),
     check('R1', 'the same record and look give the same asset', (game) => {
       const all = sources(game);
+      const undo: (() => void)[] = [];
       const first = all.map((s) => {
         let made: Made<M>;
         try {
@@ -160,10 +171,18 @@ export function sharedChecks<M extends Maker>(judged: Judged<M>): ContractCheck<
           throw new Error(`${nameOf(s)} cannot be made from a record and a look that may not be changed: ${err instanceof Error ? err.message : String(err)}`);
         }
         const text = written(made);
-        scribble(made);
+        scribble(made, undo);
         return text;
       });
-      all.forEach((s, i) => must(written(make(s)) === first[i], `${nameOf(s)} is different the second time: its maker keeps something from one asset to the next, or uses chance`));
+      const same = all.map((s, i) => {
+        try {
+          return written(make(s)) === first[i];
+        } catch {
+          return false;
+        }
+      });
+      for (const put of undo) put();
+      all.forEach((s, i) => must(same[i]!, `${nameOf(s)} is different the second time: its maker uses chance, or keeps something, such as a list that it gives twice`));
     }),
     check('R2', 'nothing hangs on the clock, on chance or on the last digit of a sine', (game) => {
       for (const s of sources(game)) {

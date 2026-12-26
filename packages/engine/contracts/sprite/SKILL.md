@@ -46,7 +46,7 @@ export const sprites: SpriteMakers = [
 `make` gives a `MadeSprite`: the `width` and `height` of every frame, the `anchor`, the `facings`, and the `states`. Each state has the milliseconds of each frame
 (`durations`), whether it loops, and its `frames`: for each facing, for each duration, the red, green, blue and alpha of every pixel, row by row from the top left.
 
-List the makers in `content.config.ts` as `makers: sprites`, or `makers: [...sprites, ...others]`. That registers their kinds. `npm run art:sync` turns each into a pack and a `sprite` record, so a prefab draws it with `art-sprite "<id>"` and `animator` plays its states.
+List the makers in `content.config.ts` as `makers: sprites`, or `makers: [...sprites, ...others]`. That registers their kinds, and adds them to the config's `plugins` for a test that compiles content. `npm run art:sync` turns each into a pack and a `sprite` record, so a prefab draws it with `art-sprite "<id>"` and `animator` plays its states.
 
 Each sprite needs a brief in KDL:
 
@@ -115,7 +115,7 @@ No check can judge these. Look at the review page yourself, at the size of the g
 
 - **V1** `s` shows its front, `n` its back, and `e` its right-hand side on the screen.
 - **V2** What the brief's `reads` says is clear at the brief's `pixels`.
-- **V3** Its silhouette alone says what it is.
+- **V3** Its silhouette alone says what it is, in one facing at least. An animal seen from the front seldom does.
 - **V4** Each state is clear when it plays. An attack shows that it is coming before it lands.
 - **V5** Its feet do not slide or jitter from one frame to the next.
 - **V6** It belongs with the game's other sprites: the same size of pixel, the same line, the same light from the same side.
@@ -127,6 +127,9 @@ No check can judge these. Look at the review page yourself, at the size of the g
 - **The simulation** sees none of this. A sprite's clip lengths are not in its record, so a swing takes its length from the attack's `duration`.
 - **Pixels.** In a game with a pixel display, one pixel of the sprite is one pixel of the screen only when the pack's `pixels-per-metre` and
   the camera agree.
+- **How many pixels a metre.** That is the game's choice, in its `pack` record, and all its sprites share it. The brief's `pixels` divided by its height in pixels says how
+  large each pixel is on the screen, and a whole number looks even.
+- **The camera** may look from the side or from above. A contract cannot know which: look at the game's camera, and draw far feet higher than near ones when it looks down.
 - **Light.** A made sprite has no normal map. `lit=#true` lights it as if it were flat.
 
 ## 5. What it must never do
@@ -147,7 +150,9 @@ These are facts about the engine and the web, not advice on how to paint.
 
 - A default for a `themeColor` field must be a menu colour, such as `accent` or `text`, because every theme has those. A record may also write `#rrggbb`.
 - `shades(look, record.cloth)` takes the name that the record gives, not the value.
-- `t.oneOf` has its first value as the default.
+- `t.oneOf` has its first value as the default. A list's default is written `t.list(item, { value: [...] })`.
+- A maker that gives the same list twice, such as a constant of its module, fails R1, because whoever gets the asset may change it. Give a new list each time.
+- Kinds are shared with the engine, which already has `action`, `effect`, `sound`, `model`, `sprite` and others. The content check says when a name is taken.
 - The anchor counts from the top left corner of the frame, and may lie between two pixels: x 16 is the middle of a frame 32 wide.
 - Alpha between 0 and 255 is drawn as it is, but a sprite behind it may be missing there. Alpha 0 or 255 has no such trouble.
 - When a state starts, its first frame shows at once. There is no blend.

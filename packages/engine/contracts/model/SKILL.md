@@ -51,7 +51,7 @@ export const models: ModelMakers = [
 | `clips` | By state: length, whether it loops, and for each bone the times and values of its `turn` (quaternions) and `move` (metres from its place at rest) |
 | `sockets` | By name: a place, and the bone that it follows |
 
-List the makers in `content.config.ts` as `makers: models`, or `makers: [...models, ...others]`. That registers their kinds. `npm run art:sync` turns each into a `.glb` file and a `model` record, so a prefab draws it with `art-model "<id>"` and `animator` plays its states.
+List the makers in `content.config.ts` as `makers: models`, or `makers: [...models, ...others]`. That registers their kinds, and adds them to the config's `plugins` for a test that compiles content. `npm run art:sync` turns each into a `.glb` file and a `model` record, so a prefab draws it with `art-model "<id>"` and `animator` plays its states.
 
 Each model needs a brief in KDL:
 
@@ -103,7 +103,7 @@ Each rule has a check with the same number.
 ### The shape
 
 - **M1** At rest it stands on the ground (y 0) with x 0 and z 0 inside it. Metres, y up.
-- **M2** At rest it is as high as its brief says, within a tenth.
+- **M2** At rest it is as high as its brief says, within a tenth. That is from the ground to its highest point, a weapon or a hat included.
 - **M3** It has no more triangles than its brief allows.
 - **M4** Triangles run anticlockwise as seen from outside, and normals point to the same side. A sheet that is seen from behind, such as a cape, has a surface with
   `bothSides`.
@@ -138,7 +138,11 @@ No check can judge these. Look at the review page yourself, at the size of the g
   a flat picture.
 - **The simulation** reads the clips' lengths from the `model` record. A melee swing lasts as long as the `attack` clip and a stagger as long as `hurt`,
   so a clip's length is part of how the game plays.
-- **Sockets** are nodes called `socket_<name>` in the loaded model. `modelSocket` in `display-engine/sprites/three` finds one.
+- **A blow lands** between `hit-from` and `hit-to` of the `melee-attack` record, as shares of the `attack` clip. Look up those of the attacks that the model will
+  use, and have the weapon cross in front of it then. No check compares them.
+- **Walking.** The game sets the speed. Feet slide unless a step of the `walk` clip covers the ground that the character covers in that time, so
+  let the record say how many metres a second the clip is made for.
+- **Sockets** are nodes called `socket_<name>` in the loaded model. `modelSocket` in `display-engine/sprites/three` finds one. A weapon that is part of the model still has its socket, at the grip.
 - **Colliders** are not made from the model. A prefab has its own.
 
 ## 5. What it must never do
@@ -160,9 +164,12 @@ These are facts about the engine and the web, not advice on how to model.
 
 - A default for a `themeColor` field must be a menu colour, such as `accent` or `text`, because every theme has those. A record may also write `#rrggbb`.
 - `shades(look, record.cloth)` takes the name that the record gives, not the value.
-- `t.oneOf` has its first value as the default.
+- `t.oneOf` has its first value as the default. A list's default is written `t.list(item, { value: [...] })`.
+- A maker that gives the same list twice, such as a constant of its module, fails R1, because whoever gets the asset may change it. Give a new list each time.
+- Kinds are shared with the engine, which already has `action`, `effect`, `sound`, `model`, `sprite` and others. The content check says when a name is taken.
 - three.js geometries such as `CylinderGeometry` work in Node. A maker may take their numbers. It may not return the geometry itself.
 - Their indexed shapes share vertices between faces, so give one colour to a face only after `toNonIndexed()`.
 - Two bones that turn by the same angle add up: the child turns with its parent, and then by its own.
 - Between two keys a turn goes the short way round, so half a turn or more needs a key in the middle.
+- There are no surroundings to reflect, so a surface with `metal` near 1 looks almost black. About a third still looks like metal.
 - When a state starts, the engine blends from the last one over 0.12 seconds.

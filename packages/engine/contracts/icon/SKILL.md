@@ -44,7 +44,7 @@ export const icons: IconMakers = [
 `make` gives a `MadePicture`: `views`, with one view called `default`, or one for each style. A view is `{ width, height, data }`: red, green, blue and alpha for each
 pixel, row by row from the top left.
 
-List the makers in `content.config.ts` as `makers: icons`, or `makers: [...icons, ...others]`. That registers their kinds. Each is one picture on the review page. The game calls the same maker where it draws its interface, and puts the pixels on a canvas or a texture.
+List the makers in `content.config.ts` as `makers: icons`, or `makers: [...icons, ...others]`. That registers their kinds, and adds them to the config's `plugins` for a test that compiles content. Each is one picture on the review page. The game calls the same maker where it draws its interface, and puts the pixels on a canvas or a texture.
 
 Each icon needs a brief in KDL:
 
@@ -93,7 +93,7 @@ Each rule has a check with the same number.
 
 - **I1** Every icon is square, and all the icons of a game have one size.
 - **I2** The brief's `pixels` is a whole multiple of the icon's height, so that its pixels are shown whole and even.
-- **I3** It fills its square: its longer side takes at least 70% of it, and it sits in the middle.
+- **I3** It fills its square: its longer side takes at least 70% of it, and it sits in the middle. An outline counts, though a player may not see it on a dark panel.
 - **I4** Its outermost pixels are clear, so that it never looks cut off.
 
 ### Telling it apart
@@ -125,7 +125,8 @@ No check can judge these. Look at the review page yourself, at the size of the g
 
 ## 6. Limits
 
-- Painting one icon should take under 5 ms, because a page may paint hundreds when it starts. No check measures this.
+- A game's portraits and icons look best when a pixel is the same size on the screen in both.
+- Painting one icon should take under 5 ms, because a page may paint hundreds when it starts. No check measures this, so time it.
 
 ## 7. Facts that have cost time
 
@@ -133,6 +134,8 @@ These are facts about the engine and the web, not advice on how to paint.
 
 - A default for a `themeColor` field must be a menu colour, such as `accent` or `text`, because every theme has those. A record may also write `#rrggbb`.
 - `shades(look, record.cloth)` takes the name that the record gives, not the value.
-- `t.oneOf` has its first value as the default.
+- `t.oneOf` has its first value as the default. A list's default is written `t.list(item, { value: [...] })`.
+- A maker that gives the same list twice, such as a constant of its module, fails R1, because whoever gets the asset may change it. Give a new list each time.
+- Kinds are shared with the engine, which already has `action`, `effect`, `sound`, `model`, `sprite` and others. The content check says when a name is taken.
 - I5 compares the first view of each icon, pixel by pixel. Two that show the same thing at different places still look alike to a player, and only a person sees that.
 - The theme's `line` colour is often close to its panel, so an outline alone does not make an icon stand out.

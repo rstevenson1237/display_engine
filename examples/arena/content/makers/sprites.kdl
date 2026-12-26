@@ -1,0 +1,10 @@
+// The arena's made sprites (packages/engine/contracts/sprite/SKILL.md): their pack, a record for each, and what it must do.
+pack "beasts" pixels-per-metre=48
+
+// It crouches for 0.3 s before it leaps.
+hound "hound" coat="#6b5a5c" mark="#c08a55" collar="blood" spikes="text" eyes="accent" mouth="blood" height=0.8
+
+brief "hound" of="sprite" height=0.8 facings=4 pixels=110 \
+    reads="A deep-chested fighting dog in a spiked collar: which way it looks is clear from its muzzle, and it crouches with its teeth bared before it leaps" {
+    states "idle" "walk" "attack" "hurt"
+}

@@ -1,0 +1,12 @@
+// The arena's portraits (packages/engine/contracts/portrait/SKILL.md): a record for each face, and what it must show.
+face "champion" person="fighter" skin="#c08560" hair="#4a3630" cloth="#66798a" leather="#7a5238" metal="accent" eyes="#6f8f6a" white="text" blood="blood"
+face "pit-master" person="master" skin="#c98d70" hair="#a59c94" cloth="blood" leather="#85695a" metal="accent" eyes="#7d8fa8" white="text" blood="blood"
+
+brief "champion" of="picture" asset="face/champion" pixels=192 \
+    reads="A lean young fighter, hair tied back, with a scarred cheek and a nose once broken: wary at rest, and the mood is clear at a glance" {
+    states "calm" "angry" "hurt"
+}
+brief "pit-master" of="picture" asset="face/pit-master" pixels=192 \
+    reads="A broad old man, bald and richly bearded, in fur and gold: whoever sees him knows that he owns the place" {
+    states "calm" "angry" "hurt"
+}

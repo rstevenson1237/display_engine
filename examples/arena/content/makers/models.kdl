@@ -1,0 +1,10 @@
+// The arena's made models (packages/engine/contracts/model/SKILL.md): a record for each, and what it must do.
+
+// Red and stooped where the warden is blue-grey and upright. Its blow lasts 0.6 s, and the blade is drawn back for the first half of it.
+raider "raider" cloth="blood" tunic="#93887a" leather="#5f4433" skin="#c98f68" steel="#c9ccd2" height=1.6 blade=0.72
+
+brief "raider" of="model" height=1.6 triangles=2500 pixels=210 \
+    reads="A lean, hooded raider, stooped and quick, with a curved blade held out and a scarf behind: never the upright warden. The blade is drawn back over its shoulder before it lands" {
+    states "idle" "walk" "attack" "hurt"
+    sockets "hand"
+}

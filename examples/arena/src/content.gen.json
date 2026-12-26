@@ -189,6 +189,110 @@
       }
     },
     "brief": {
+      "champion": {
+        "asset": "face/champion",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 192,
+        "reads": "A lean young fighter, hair tied back, with a scarred cheek and a nose once broken: wary at rest, and the mood is clear at a glance",
+        "sockets": [],
+        "states": [
+          "calm",
+          "angry",
+          "hurt"
+        ],
+        "triangles": 0
+      },
+      "dodge": {
+        "asset": "deed/dodge",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 48,
+        "reads": "A boot that springs aside, fast",
+        "sockets": [],
+        "states": [],
+        "triangles": 0
+      },
+      "hound": {
+        "asset": "",
+        "facings": 4,
+        "height": 0.8,
+        "level": "",
+        "of": "sprite",
+        "pixels": 110,
+        "reads": "A deep-chested fighting dog in a spiked collar: which way it looks is clear from its muzzle, and it crouches with its teeth bared before it leaps",
+        "sockets": [],
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 0
+      },
+      "lock": {
+        "asset": "deed/lock",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 48,
+        "reads": "A foe held in the marks of an aim",
+        "sockets": [],
+        "states": [],
+        "triangles": 0
+      },
+      "pit-master": {
+        "asset": "face/pit-master",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 192,
+        "reads": "A broad old man, bald and richly bearded, in fur and gold: whoever sees him knows that he owns the place",
+        "sockets": [],
+        "states": [
+          "calm",
+          "angry",
+          "hurt"
+        ],
+        "triangles": 0
+      },
+      "raider": {
+        "asset": "",
+        "facings": 0,
+        "height": 1.6,
+        "level": "",
+        "of": "model",
+        "pixels": 210,
+        "reads": "A lean, hooded raider, stooped and quick, with a curved blade held out and a scarf behind: never the upright warden. The blade is drawn back over its shoulder before it lands",
+        "sockets": [
+          "hand"
+        ],
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 2500
+      },
+      "strike": {
+        "asset": "deed/strike",
+        "facings": 0,
+        "height": 0,
+        "level": "",
+        "of": "picture",
+        "pixels": 48,
+        "reads": "A blade in the middle of a swing",
+        "sockets": [],
+        "states": [],
+        "triangles": 0
+      },
       "warden": {
         "asset": "",
         "facings": 0,
@@ -690,6 +794,26 @@
         "volume": 0.7
       }
     },
+    "deed": {
+      "dodge": {
+        "main": "#b27d50",
+        "mark": "accent",
+        "shows": "dodge",
+        "trim": "muted"
+      },
+      "lock": {
+        "main": "#8f9aa8",
+        "mark": "accent",
+        "shows": "lock",
+        "trim": "#ff6a4a"
+      },
+      "strike": {
+        "main": "#cfd3da",
+        "mark": "accent",
+        "shows": "strike",
+        "trim": "#a0714a"
+      }
+    },
     "display": {
       "pixel": {
         "antialias": false,
@@ -740,6 +864,32 @@
         "sprite": ""
       }
     },
+    "face": {
+      "champion": {
+        "blood": "blood",
+        "cloth": "#66798a",
+        "eyes": "#6f8f6a",
+        "hair": "#4a3630",
+        "leather": "#7a5238",
+        "metal": "accent",
+        "person": "fighter",
+        "scowl": 4,
+        "skin": "#c08560",
+        "white": "text"
+      },
+      "pit-master": {
+        "blood": "blood",
+        "cloth": "blood",
+        "eyes": "#7d8fa8",
+        "hair": "#a59c94",
+        "leather": "#85695a",
+        "metal": "accent",
+        "person": "master",
+        "scowl": 4,
+        "skin": "#c98d70",
+        "white": "text"
+      }
+    },
     "flow": {
       "default": {
         "accept": "ui-accept",
@@ -770,6 +920,35 @@
         "theme": "",
         "tickRate": 60,
         "title": "Arena"
+      }
+    },
+    "hound": {
+      "hound": {
+        "attackFrames": [
+          110,
+          190,
+          60,
+          90,
+          90,
+          120
+        ],
+        "coat": "#6b5a5c",
+        "collar": "blood",
+        "eyes": "accent",
+        "girth": 1,
+        "height": 0.8,
+        "hurtFrames": [
+          70,
+          110,
+          130
+        ],
+        "idleFrame": 210,
+        "lunge": 0.16,
+        "mark": "#c08a55",
+        "mouth": "blood",
+        "spikes": "text",
+        "stride": 0.3,
+        "walkFrame": 70
       }
     },
     "hud": {
@@ -1639,6 +1818,47 @@
       }
     },
     "model": {
+      "raider": {
+        "bounds": {
+          "max": [
+            0.37693,
+            1.6,
+            0.80238
+          ],
+          "min": [
+            -0.66352,
+            0,
+            -0.42903
+          ]
+        },
+        "clips": [
+          {
+            "duration": 1.8,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.56,
+            "loop": true,
+            "state": "walk"
+          },
+          {
+            "duration": 0.6,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.3,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/raider.glb",
+        "height": 1.6,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
       "warden": {
         "bounds": {
           "max": [
@@ -1693,6 +1913,12 @@
         "loop": true,
         "tune": "last-stand",
         "volume": 0.8
+      }
+    },
+    "pack": {
+      "beasts": {
+        "normals": false,
+        "pixelsPerMetre": 48
       }
     },
     "particles": {
@@ -2204,6 +2430,25 @@
         "resolutionScale": 1,
         "shadowDistance": 30,
         "shadowMapSize": 1024
+      }
+    },
+    "raider": {
+      "raider": {
+        "attackTime": 0.6,
+        "blade": 0.72,
+        "cloth": "blood",
+        "girth": 1,
+        "height": 1.6,
+        "hurtTime": 0.3,
+        "idleTime": 1.8,
+        "leather": "#5f4433",
+        "lunge": 0.2,
+        "skin": "#c98f68",
+        "steel": "#c9ccd2",
+        "stride": 0.62,
+        "strikeAt": 0.56,
+        "tunic": "#93887a",
+        "walkTime": 0.56
       }
     },
     "render-settings": {
@@ -2744,6 +2989,27 @@
         "style": "",
         "tone": [],
         "variants": 6
+      }
+    },
+    "sprite": {
+      "hound": {
+        "anchor": [
+          48,
+          56
+        ],
+        "facings": 3,
+        "kind": "hound",
+        "pack": "beasts",
+        "size": [
+          96,
+          60
+        ],
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ]
       }
     },
     "theme": {

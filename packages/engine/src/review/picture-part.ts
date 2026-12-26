@@ -1,7 +1,7 @@
 // A sprite or a painted picture on the review page (docs/design/E26-review-page.md section 6): one view at a time, large, at its size in the
 // game and as a silhouette, beside the approved version and with the pixels that differ.
 
-import { type ArtItem, type ArtView, type KeptViews, diffPixels } from './art.ts';
+import { type ArtItem, type ArtView, type KeptViews, type Pixels, diffPixels } from './art.ts';
 import { el } from './dom.ts';
 import { titles, type Part, type PartOptions } from './part.ts';
 import { canvasOf, silhouette, type Loaded, type PictureFiles } from './pixels.ts';
@@ -24,6 +24,18 @@ function figure(title: string, scale: number, background: string): { root: HTMLE
   if (background !== 'chequered') canvas.style.background = background;
   const caption = el('figcaption', { textContent: title });
   return { root: el('figure', {}, canvas, caption), canvas, caption, scale };
+}
+
+/** The rows of a view's first frame that hold a pixel that can be seen. */
+function rowsSeen({ width, data }: Pixels, frame: number): number {
+  let first = -1, last = -1;
+  for (let i = 3; i < data.length; i += 4) {
+    const pixel = (i - 3) / 4;
+    if (data[i] === 0 || pixel % width >= frame) continue;
+    last = Math.floor(pixel / width);
+    if (first < 0) first = last;
+  }
+  return first < 0 ? 0 : last - first + 1;
 }
 
 export function picturePart(files: PictureFiles, levels: readonly Background[], options: PartOptions<ArtItem, KeptViews>): Part {
@@ -83,7 +95,9 @@ export function picturePart(files: PictureFiles, levels: readonly Background[], 
     cancelAnimationFrame(clock);
     drawControls();
     const mine = ++turn;
-    const [a, b] = await Promise.all([load(now[view]), load(before[view])]);
+    // A brief says how tall a sprite is in the game, which is less than its frame. All its views keep the scale of the first, where it rests.
+    const rest = item.type === 'sprite' ? now[Object.keys(now)[0]!] : undefined;
+    const [a, b, r] = await Promise.all([load(now[view]), load(before[view]), load(rest)]);
     if (gone || mine !== turn) return;
     const css = (backgrounds.find((x) => x.name === chosen.background) ?? backgrounds[0]!).css;
     const v = now[view], w = before[view];
@@ -109,7 +123,7 @@ export function picturePart(files: PictureFiles, levels: readonly Background[], 
       }
     } else if (older !== undefined) figures.push(el('p', { className: 'soft', textContent: 'This view is the approved one.' }));
     if (a !== undefined && v !== undefined) {
-      const scale = brief !== undefined && brief.pixels > 0 ? brief.pixels / v.height : 1;
+      const scale = brief !== undefined && brief.pixels > 0 ? brief.pixels / ((r !== undefined && rest !== undefined && rowsSeen(r.pixels, rest.width)) || v.height) : 1;
       put(brief !== undefined && brief.pixels > 0 ? 'At its size in the game' : 'At its own size', a.canvas, v, scale, css);
       put('Silhouette', canvasOf(silhouette(a.pixels)), v, scale, '#f0f0f0');
     }

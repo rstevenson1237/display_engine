@@ -771,6 +771,77 @@ Written `banner "<id>"`.
 | `detail` | a number | 24 | config | property |
 | `folds` | a whole number | 3 | config | property |
 
+### `raider`
+
+Written `raider "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cloth` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `tunic` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `leather` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `skin` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `steel` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `height` | a number | 1.6 | config | property |
+| `girth` | a number | 1 | config | property |
+| `blade` | a number | 0.7 | config | property |
+| `lunge` | a number | 0.2 | config | property |
+| `stride` | a number | 0.62 | config | property |
+| `idle-time` | a number | 1.8 | config | property |
+| `walk-time` | a number | 0.56 | config | property |
+| `attack-time` | a number | 0.6 | config | property |
+| `hurt-time` | a number | 0.3 | config | property |
+| `strike-at` | a number | 0.56 | config | property |
+
+### `hound`
+
+Written `hound "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `coat` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `mark` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `collar` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `spikes` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `eyes` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `mouth` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `height` | a number | 0.8 | config | property |
+| `girth` | a number | 1 | config | property |
+| `stride` | a number | 0.3 | config | property |
+| `lunge` | a number | 0.16 | config | property |
+| `idle-frame` | a whole number | 210 | config | property |
+| `walk-frame` | a whole number | 70 | config | property |
+| `attack-frames` | a list of a whole number | [110,190,60,90,90,120] | config | child node |
+| `hurt-frames` | a list of a whole number | [70,110,130] | config | child node |
+
+### `face`
+
+Written `face "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `person` | one of "fighter", "master" | "fighter" | config | property |
+| `skin` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `hair` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `cloth` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `leather` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `metal` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `eyes` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `white` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `blood` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `scowl` | a number | 4 | config | property |
+
+### `deed`
+
+Written `deed "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `shows` | one of "strike", "dodge", "lock" | "strike" | config | property |
+| `main` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `trim` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `mark` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+
 ## Components
 
 ### `transform` (Transform)

@@ -219,3 +219,16 @@ describe('the icon checks', () => haveTeeth(iconChecks, {
   }) }),
   'I6 as dark as the panel': () => ({ makers: icons, content: changed((kinds) => { for (const i of Object.values(kinds['item']!)) i['main'] = i['other'] = 'panel'; }) }),
 }));
+
+it('a list that a maker gives twice fails its own check and spoils no other', async () => {
+  const kept = spoiled<MadeModel>(models, (() => {
+    const clips = new Map<unknown, unknown>();
+    return (m: MadeModel, record: unknown) => {
+      if (!clips.has(record)) clips.set(record, m.clips);
+      return { ...m, clips: clips.get(record) };
+    };
+  })());
+  const run = (rule: string): Promise<void> => modelChecks.find((c) => c.rule === rule)!.run(kept);
+  await expect(run('R1')).rejects.toThrow(/keeps something/);
+  await run('A2');
+});

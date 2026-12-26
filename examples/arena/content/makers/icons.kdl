@@ -1,0 +1,8 @@
+// The arena's icons (packages/engine/contracts/icon/SKILL.md): the three things that the player does, each a thing and what happens to it.
+deed "strike" shows="strike" main="#cfd3da" trim="#a0714a" mark="accent"
+deed "dodge" shows="dodge" main="#b27d50" trim="muted" mark="accent"
+deed "lock" shows="lock" main="#8f9aa8" trim="#ff6a4a" mark="accent"
+
+brief "strike" of="picture" asset="deed/strike" pixels=48 reads="A blade in the middle of a swing"
+brief "dodge" of="picture" asset="deed/dodge" pixels=48 reads="A boot that springs aside, fast"
+brief "lock" of="picture" asset="deed/lock" pixels=48 reads="A foe held in the marks of an aim"

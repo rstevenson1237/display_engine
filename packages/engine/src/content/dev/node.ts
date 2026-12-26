@@ -75,8 +75,8 @@ export interface ContentConfig {
    */
   pictures?: string;
   /**
-   * What makes the game's models, sprites and pictures from their records (docs/design/E27-asset-contracts.md). Their kinds are registered with
-   * `plugins`. `npm run art:sync` and the development server write what they make into the asset folder, and its records into the art layer.
+   * What makes the game's models, sprites and pictures from their records (docs/design/E27-asset-contracts.md). Their kinds join
+   * `plugins` by themselves. `npm run art:sync` and the development server write what they make into the asset folder, and its records into the art layer.
    */
   makers?: readonly Maker[];
   /**
@@ -102,7 +102,7 @@ export function definePictures(paint: PaintPictures): PaintPictures {
 
 /** Type help for `content.config.ts`. */
 export function defineContentConfig(config: ContentConfig): ContentConfig {
-  return config;
+  return { ...config, plugins: pluginsOf(config) };
 }
 
 function kdlFiles(dir: string): string[] {
