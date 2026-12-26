@@ -180,6 +180,7 @@ export const Levels = {
   "crowd": "crowd",
   "dungeon": "dungeon",
   "empty": "empty",
+  "forms": "forms",
   "made": "made",
   "missing": "missing",
   "night": "night",
@@ -213,6 +214,7 @@ export const Orbits = {
   "crowd": "crowd",
   "default": "default",
   "dungeon": "dungeon",
+  "forms": "forms",
   "made": "made",
   "night": "night",
   "outdoors": "outdoors",
@@ -228,6 +230,11 @@ export const Packs = {
 } as const;
 export type PackId = keyof typeof Packs;
 
+export const Palettes = {
+  "form-teams": "form-teams",
+} as const;
+export type PaletteId = keyof typeof Palettes;
+
 export const Prefabs = {
   "anchor-marker": "anchor-marker",
   "ball": "ball",
@@ -240,16 +247,20 @@ export const Prefabs = {
   "crate-body": "crate-body",
   "crowd-field": "crowd-field",
   "crowd-wall": "crowd-wall",
+  "crowned-tree": "crowned-tree",
+  "fir": "fir",
   "flat-bed": "flat-bed",
   "flat-floor": "flat-floor",
   "flat-ghoul": "flat-ghoul",
   "floor": "floor",
+  "forms-ground": "forms-ground",
   "ghost": "ghost",
   "ghoul": "ghoul",
   "guard": "guard",
   "hero": "hero",
   "intruder": "intruder",
   "lamp": "lamp",
+  "low-ball": "low-ball",
   "mover": "mover",
   "pad": "pad",
   "patrol-mesh": "patrol-mesh",
@@ -262,8 +273,11 @@ export const Prefabs = {
   "room-wall": "room-wall",
   "runner": "runner",
   "slime": "slime",
+  "smooth-ball": "smooth-ball",
+  "soldier": "soldier",
   "spike": "spike",
   "steep-ramp": "steep-ramp",
+  "stone": "stone",
   "stout-dummy": "stout-dummy",
   "straw-dummy": "straw-dummy",
   "tree": "tree",
@@ -310,6 +324,13 @@ export const Settings = {
   "volume-music": "volume-music",
 } as const;
 export type SettingId = keyof typeof Settings;
+
+export const ShapeForms = {
+  "crown": "crown",
+  "fir": "fir",
+  "soldier": "soldier",
+} as const;
+export type ShapeFormId = keyof typeof ShapeForms;
 
 export const Slimes = {
   "slime": "slime",

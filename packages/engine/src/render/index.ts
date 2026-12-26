@@ -8,7 +8,7 @@ export { ViewSet, type View, type ViewType, type ViewContext, type FrameInfo } f
 export { Blender } from './blend.ts';
 export { animationTime, ClipClock } from './anim.ts';
 export { bufferSize, type BufferSize, type DisplaySettings, type QualitySettings } from './display.ts';
-export { buildGeometry, geometryKey, greyboxLoaders, shapeView } from './greybox.ts';
+export { buildForm, buildGeometry, geometryKey, greyboxLoaders, shapeView } from './greybox.ts';
 export { lightView, EnvironmentView, type ShadowSwitch } from './lights.ts';
 export { DebugLines } from './debug.ts';
 export { CameraDirector, type ControlSource, type UseOptions } from './rigs/director.ts';

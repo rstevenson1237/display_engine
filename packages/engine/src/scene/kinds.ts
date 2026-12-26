@@ -65,6 +65,32 @@ export const PaletteKind = defineKind('palette', {
 });
 
 /**
+ * Several greybox shapes merged into one, so that a whole tree or figure is one entity and one drawing (E32 design note
+ * 3). A `shape` names it with `form=`. `size` is the box in metres that the parts are written for; a shape of another
+ * size stretches the form to match.
+ */
+export const ShapeFormKind = defineKind('shape-form', {
+  size: t.vec3(1, 1, 1),
+  parts: t.list(t.struct({
+    kind: t.oneOf('box', 'sphere', 'capsule', 'cylinder', 'cone', 'plane', 'icosahedron'),
+    /** Where the middle of the part's base is. */
+    at: t.vec3(),
+    /** Turns the part about its base. */
+    turn: t.rot(),
+    size: t.vec3(1, 1, 1),
+    /** The part's colour. Without one it takes the shape's. */
+    color: t.maybe(t.color()),
+    /** As a shape's `detail`. 0 takes the shape's, but for an icosahedron, where it means the plain 20 faces. */
+    detail: t.int(0),
+  }, { args: ['kind'] }), { each: 'part' }),
+}, {
+  check: (form) => [
+    ...(form.parts.length === 0 ? ['a shape-form needs at least one part'] : []),
+    ...(Math.min(form.size.x, form.size.y, form.size.z) <= 0 ? ['size must be above 0 on every axis'] : []),
+  ],
+});
+
+/**
  * What a frame and a tick may cost (E16 design note 1.7). The record named after the level applies, else `default`.
  * The debug overlay shows the frame against it, and the checks hold every game to it.
  */
@@ -118,4 +144,5 @@ export const Environment = defineLevelBlock('environment', { ...LIGHT_FIELDS, th
 
 export const SCENE_KINDS = [
   ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind, PaletteKind, BudgetKind, BriefKind,
+  ShapeFormKind,
 ];

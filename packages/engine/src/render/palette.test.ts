@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { MeshLambertMaterial, Texture } from 'three';
 import { compileOrThrow } from '../content/fixtures.ts';
 import { scenePlugin } from '../scene/index.ts';
-import { INSTANCED, Palettes } from './palette.ts';
+import { INSTANCED, Palettes, VERTEX_KEYS } from './palette.ts';
 
 const content = compileOrThrow({
   'game.kdl': 'game title="Colours"',
@@ -62,5 +62,21 @@ describe('palettes', () => {
     expect(shader.fragmentShader.indexOf('#include <map_fragment>')).toBeLessThan(shader.fragmentShader.indexOf('paletteKeys[i]'));
     expect((shader.uniforms['paletteColors']!.value as unknown[]).length).toBe(4);
     expect(m.customProgramCacheKey()).toContain('palette:2:2:true');
+  });
+
+  it('swap after the vertex colours for a material whose colours they are', () => {
+    const palettes = new Palettes(content, () => {});
+    const patched = (source: MeshLambertMaterial): string => {
+      const shader = {
+        uniforms: {}, vertexShader: '#include <begin_vertex>', fragmentShader: '#include <map_fragment>\n#include <color_fragment>',
+      };
+      palettes.material(source, 'teams', 0).onBeforeCompile(shader as never, undefined as never);
+      return shader.fragmentShader;
+    };
+    const at = (s: string): boolean => s.indexOf('#include <color_fragment>') < s.indexOf('vec3 seen');
+    const parts = new MeshLambertMaterial({ vertexColors: true });
+    parts.userData[VERTEX_KEYS] = true;
+    expect(at(patched(parts))).toBe(true);
+    expect(at(patched(new MeshLambertMaterial({ vertexColors: true })))).toBe(false);
   });
 });

@@ -211,7 +211,7 @@ export async function createEngine(options: EngineOptions): Promise<Engine> {
 
   const assets = new AssetStore({ warn: warnSink });
   registerPlaceholder(assets);
-  for (const [kind, loader] of Object.entries(greyboxLoaders())) assets.register(kind, loader);
+  for (const [kind, loader] of Object.entries(greyboxLoaders(content))) assets.register(kind, loader);
   const env: AssetEnv = { base: options.assetBase ?? '/assets/', content };
   for (const p of plugins as ClientPlugin[]) {
     for (const [kind, loader] of Object.entries(p.assets?.(env) ?? {})) assets.register(kind, loader);

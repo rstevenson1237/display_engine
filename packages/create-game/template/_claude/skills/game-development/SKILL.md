@@ -37,6 +37,8 @@ reads commands with `world.commands(Type)`, queries entities with `world.query(A
 
 - A prefab in `content/prefabs/` is a list of components: `shape` (greybox), `art-model` (artgen model),
   `collider`, `rigid-body`, `character-body`, `light`, your own. Spawn it in a level with `spawn "<prefab>" { at x y z }`.
+- For a low-poly look, `shape` takes `detail=` (sides), `shading=` and the kind `icosahedron`. Build a tree or a figure of several shapes as a
+  `shape-form` record with `part`s, drawn by `shape "<kind>" form="<id>" batch=#true`, not as child entities: it is one drawing.
 - A level in `content/levels/` has `environment`, `spawn`s, `generate "terrain"|"scatter"|"dungeon"` nodes (list
   `procgenContent` in `content.config.ts` and `procgenPlugin()` in the page), anchors and `on` rules.
   `content.game.startLevel` in `content/game.kdl` picks the first one.
