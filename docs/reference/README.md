@@ -51,10 +51,10 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/procgen](procgen.md) | 77 | display-engine/procgen: generation at load time for the page (docs/design/E7-generation.md). The generators themselves are simulation code … |
 | [display-engine/procgen/gen](procgen-gen.md) | 44 | The simulation half of the procgen module (docs/design/E7-generation.md): the engine's generators, the components their entities carry, and… |
 | [display-engine/procgen/serve](procgen-serve.md) | 1 | The worker side of the pool (E7 design note 3.4). A worker entry calls `serveGenerators` with the generators it can run; the engine's own e… |
-| [display-engine/render](render.md) | 59 | display-engine/render: the browser host, views, greybox shapes, lights, display profiles, quality, context recovery and debug lines (docs/d… |
+| [display-engine/render](render.md) | 60 | display-engine/render: the browser host, views, greybox shapes, lights, display profiles, quality, context recovery and debug lines (docs/d… |
 | [display-engine/review](review.md) | 49 | display-engine/review: the page on which a person sees and hears a game's assets, compares each with the version last approved, and approve… |
 | [display-engine/save](save.md) | 6 | Save slots in browser storage (docs/design/E15-save-load-replay.md section 4.2). A client plugin: the sim never sees storage. Each slot is … |
-| [display-engine/scene](scene.md) | 33 | display-engine/scene: the data that drawing reads (docs/design/E3-render-and-art.md section 4). |
+| [display-engine/scene](scene.md) | 34 | display-engine/scene: the data that drawing reads (docs/design/E3-render-and-art.md section 4). |
 | [display-engine/soundgen](soundgen.md) | 33 | The sound generator: plain descriptions of sounds and tunes to audio samples, the same in every JavaScript engine. The calls are plain func… |
 | [display-engine/sprites](sprites.md) | 63 | The sprite player: loads the packs `artgen export` writes, picks frames (state, facing, frame, with mirrored facings), resolves autotiles, … |
 | [display-engine/sprites/canvas2d](sprites-canvas2d.md) | 7 | The Canvas 2D adapter: plain records drawn by a `Canvas2DLayer` (sorted by z) or by `drawNode`. It is the reference the adapter contract te… |

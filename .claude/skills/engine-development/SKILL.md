@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20, E23 to E26 and E28 to E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23 to E26, E28 to E30 and E32 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -294,6 +294,11 @@ differently in Node and Chromium, so a browser recording can replay to another h
 (`sim-maths`) rejects them, `**`, and three.js methods that use them (`setFromAxisAngle`, `applyAxisAngle`,
 `setFromEuler`, `slerp`, `angleTo`...). Use `sameSin`, `sameCos`, `sameTan`, `sameAtan2`, `sameHypot`, `wrapAngle`,
 `setYaw`, `setAxisAngle`, `rotateAxisAngle` and `setEulerYXZ` from `display-engine/core`.
+
+**Low-poly shapes and forms** (E32, docs/design/E32-low-poly-shapes.md): `shape` takes `detail`, `shading` and the kind `icosahedron`. A
+`shape-form` record merges `part`s into one geometry with a colour per vertex, and `shape "<kind>" form="<id>"` draws it stretched to
+`size`; `kind` is then only what colliders go by. Use a form, not child entities, for anything made of several shapes that do not move
+apart. A palette reads a form's vertex colours because its material is marked `VERTEX_KEYS`. The sandbox's `forms` level shows all of it.
 
 ## Packaging and game repos
 

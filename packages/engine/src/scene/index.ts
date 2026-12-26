@@ -4,8 +4,8 @@ export {
   Shape, ArtModel, ArtSprite, ArtSurface, Animator, Light, Recolor, Hidden, setAnimation, SCENE_COMPONENTS,
 } from './components.ts';
 export {
-  ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind, PaletteKind, BudgetKind, BriefKind, Environment,
-  SCENE_KINDS,
+  ModelKind, SpriteKind, PackKind, DisplayKind, QualityKind, RenderSettingsKind, PaletteKind, BudgetKind, BriefKind, ShapeFormKind,
+  Environment, SCENE_KINDS,
 } from './kinds.ts';
 export {
   FirstPersonCameraKind, ThirdPersonCameraKind, StrategyCameraKind, TopDownCameraKind, IsometricCameraKind, FreeCameraKind,

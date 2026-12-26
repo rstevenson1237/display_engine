@@ -2,7 +2,7 @@
 
 - **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
 - **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 to E26 and E28 to E30 are built.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 to E26, E28 to E30 and E32 are built.
 - **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
   differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
@@ -454,9 +454,9 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20, E23 to E26 and E28 to E30 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+**E0 to E20, E23 to E26, E28 to E30 and E32 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
 feature becomes a new phase. E27 and E31 are planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
-The next free number is E32.
+The next free number is E33.
 
 Sizes follow the artgen plans: S is about one session, M is two or three, L is four or more. "Windows" are five-hour
 usage windows, as in the artgen tooling plan, and are guesses. Every phase ends with all checks green (section 11.2).
@@ -494,6 +494,7 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E29 | The strategy kit as a contract | M | Opus | 2–3 |
 | E30 | Contracts in game repositories | S–M | Opus | 1–2 |
 | E31 | Take the kits out of the engine's entry points, and release | S–M | Opus | 1–2 |
+| E32 | Low-poly shapes and merged forms | S | Opus | 1 |
 
 **Order of E25 to E31.** E25, E26, E28, E29 and E30 do not depend on each other and can run side by side, each in its own session. E27 needs E25 and
 E26. E31 comes last. Robert decided on 2026-12-25 that no release is made before the plan is finished. The release then goes to `wargame` and `crpg`,
@@ -754,6 +755,12 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
 - **Builds:** `kit-fps`, `kit-tps` and `kit-rts` stop being import paths. Their code stays as the example module of each contract, still tested against it.
   Docs, skills and the changelog say so. The open issues are answered. Then the release, and an update in `wargame` and `crpg`.
 - **Accept:** a game made from the release passes its own checks. Both games pass theirs on it before their updates are proposed.
+
+### E32. Make greybox shapes low-poly, and merge them (S)
+
+- **Builds:** a number of sides, a shading switch and an icosahedron for `shape`, and `shape-form` records that merge several shapes into one drawing
+  ([issue 52](https://github.com/rstevenson1237/display_engine/issues/52)). *Built 2026-12-25*: [the E32 design](design/E32-low-poly-shapes.md).
+- **Accept:** shapes that use none of it look the same. Trees and soldiers made of many parts draw in one batch for each form, in team colours.
 
 ## 11. How each phase is run
 
