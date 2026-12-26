@@ -5,7 +5,8 @@ release notes, so write it for someone updating a game: what is new, what change
 
 ## Unreleased
 
-The maps, the sound generator and the sprite player are now part of the engine. They make exactly what they made before.
+The maps, the sound generator and the sprite player are now part of the engine. They make exactly what they made before. One `theme`
+record can now hold a game's colours, light, menus and sound.
 
 ### When you update a game
 
@@ -15,7 +16,11 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   `display-engine/sprites`, `artgen-runtime/three` becomes `display-engine/sprites/three`, and `soundgen` becomes
   `display-engine/soundgen`. The engine no longer brings the old packages with it, so an import of one that the game's own
   `package.json` does not list stops working.
-- Saves, replays, seeds, cached levels and sound approvals stay valid.
+- Seeds, cached levels and sound approvals stay valid.
+- **Run `npm run content:build` and commit the result.** `theme` and `game` records have new fields, so the content hash changes. Saves load as they
+  do after any content change. A replay recorded before the update does not match the new content.
+- `theme` is now a kind that every game has. A game that defines a kind of its own with that name must rename it.
+- `content:check` now warns about menu colours with too little contrast, in every theme. It does not fail for them.
 - **To use contracts in a game made before this release,** add `"contract": "display-engine contract"` to its scripts and
   `&& display-engine contract check` to `content:check`. `npm run contract -- list` then shows what there is. `tsconfig.json` needs
   `resolveJsonModule`, which the starter has always set.
@@ -45,6 +50,10 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   figure is then one entity, batched with `batch=#true` and recoloured by a palette like any shape. A game with a loader of its own for this can
   drop it.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.
+- **One theme record** (`display-engine/theme`): a `theme` gains named `color`s, `shade`, `line`, `light` and `sound`, all optional.
+  `game theme="<id>"` picks one of several. A level's `environment` and a `sound-style` still win over it. Code that draws an asset gets
+  the colours its record names, their shades and a key that changes only when something it uses does. Saving the theme in development
+  changes the open menus at once.
 - **The first-person contract**, version 1, in `contracts/first-person/SKILL.md`: what a first-person module must do, for a game that writes its
   own. Its names are in `display-engine/contracts/first-person` and its checks in `display-engine/contracts/first-person/checks`.
 - A first-person enemy with a long-range weapon no longer stops behind a wall near its target. It comes until it sees it.

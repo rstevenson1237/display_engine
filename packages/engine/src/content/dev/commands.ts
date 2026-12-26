@@ -12,6 +12,8 @@ import { scenePlugin } from '../../scene/index.ts';
 import { inputContent } from '../../input/kinds.ts';
 import { physicsContent } from '../../physics/kinds.ts';
 import { uiContent } from '../../ui/kinds.ts';
+import { themeProblems } from '../../ui/theme.ts';
+import { ThemeKind, type Theme } from '../../theme/index.ts';
 import { APPROVAL_FILES, approvalWarnings, parseAnswers } from '../../review/approvals.ts';
 import { briefWarnings } from '../../review/brief.ts';
 import { audioContent } from '../../audio/kinds.ts';
@@ -57,8 +59,11 @@ export async function contentCommand(command: 'check' | 'build', games: Games): 
     }
     for (const [file, text] of outputsOf(dir, config, result)) files.set(file, text);
     log(`${path.relative(root, dir) || '.'}: content compiles (hash ${result.content.hash})`);
-    // Whether an asset is good is a person's to say, so an unapproved one is a warning (E20, E26). A broken file or painter is an error.
     const name = path.relative(root, dir) || '.';
+    for (const [id, theme] of Object.entries(result.content.kinds[ThemeKind.name] ?? {})) {
+      for (const w of themeProblems(theme as Theme, `theme "${id}"`)) log(`${name}: contrast warning: ${w}`);
+    }
+    // Whether an asset is good is a person's to say, so an unapproved one is a warning (E20, E26). A broken file or painter is an error.
     try {
       const art = await readArt(dir, config, result.content, importInNode);
       const items = reviewItems(result.content, art);

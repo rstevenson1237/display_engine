@@ -5,6 +5,7 @@
 import { Quaternion } from 'three';
 import { getLocation, type Entry, type Node } from '@bgotink/kdl';
 import { kebab, setEulerYXZ, type Field, type SaveValue, type Schema } from '../core/index.ts';
+import { THEME_COLOR } from '../theme/index.ts';
 import { suggest, type Place, type Report } from './errors.ts';
 
 /** Partial data as JSON: only the fields a node wrote. */
@@ -54,7 +55,7 @@ export function typeName(field: Field<unknown>): string {
     case 'vec3': return '3 numbers';
     case 'rot': return '3 angles in degrees';
     case 'entity': return "an entity's name";
-    case 'ref': return `the id of a ${field.info.refKind}`;
+    case 'ref': return field.info.refKind === THEME_COLOR ? 'a colour of the theme by name, or "#rrggbb"' : `the id of a ${field.info.refKind}`;
     case 'list': return `a list of ${typeName(field.info.item!)}`;
     case 'struct': return 'a child node';
     case 'maybe': return `${typeName(field.info.item!)} or #null`;

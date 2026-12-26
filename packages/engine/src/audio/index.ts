@@ -12,7 +12,7 @@ export {
   renderCue, cueLength, layerLength, layerSpan, seedOf, randomStream, rms, samplesHash, SYNTH_VERSION, type CueRecord, type CueSamples, type SynthLayer,
 } from './synth.ts';
 export {
-  SoundKind, SoundStyleKind, TuneKind, IntensityKind, BLOCK_KINDS, DEFAULT_STYLE, soundSpec, tuneSpec, VariantPicker, type SoundRecord, type TuneRecord,
+  SoundKind, SoundStyleKind, TuneKind, IntensityKind, BLOCK_KINDS, DEFAULT_STYLE, styleIn, soundSpec, tuneSpec, VariantPicker, type SoundRecord, type TuneRecord,
 } from './generated.ts';
 export { layersAt, type TuneLayer } from './tune.ts';
 export { VoicePool, variation, chooseLoops, type Voice, type LoopCandidate } from './voices.ts';

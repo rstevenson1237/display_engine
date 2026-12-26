@@ -1,6 +1,6 @@
 # display-engine
 
-A three.js game engine, built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases E0 to E20, E23, E24, E26, E28, E30 and E32 are built. Before
+A three.js game engine, built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases E0 to E20, E23 to E26, E28, E30 and E32 are built. Before
 changing a module, read its design note in docs/design/. New features get a phase of their own: add it to the plan, with a design
 note, before writing code. For how to run a phase, add a module, add an example or add a browser check, load the
 `engine-development` skill.
@@ -39,7 +39,7 @@ contract or in a game, and how a game's report changes a contract.
 ## Layers (PLAN.md 5.1)
 
 core → simulation → client → kits → games. A file imports only from its own layer or the ones before it.
-Simulation code (`core`, `content`, `scene`, `physics`, `nav`, `ai`, `procgen/gen`, `maps`, `soundgen`, `primitives`, and every `sim/` folder in a module, kit or
+Simulation code (`core`, `content`, `theme`, `scene`, `physics`, `nav`, `ai`, `procgen/gen`, `maps`, `soundgen`, `primitives`, and every `sim/` folder in a module, kit or
 game) uses no `Math.random`, no inexact maths such as `Math.sin` or `**` (use `sameSin` and the others in `core`), `Date`, `performance`, timers or browser objects, takes only maths classes from three.js, and
 keeps no module-level `let` or `var`. `npm run lint:boundaries` enforces both; its table is
 `tools/boundaries/config.ts`.
