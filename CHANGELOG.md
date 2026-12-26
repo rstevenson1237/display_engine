@@ -3,10 +3,17 @@
 One section per release, newest first. The release workflow publishes the section for the tagged version as the
 release notes, so write it for someone updating a game: what is new, what changed, and what a game must do.
 
-## Unreleased
+## 0.4.0
 
-The maps, the sound generator and the sprite player are now part of the engine. They make exactly what they made before. One `theme`
-record can now hold a game's colours, light, menus and sound.
+One engine, with contracts for the rest. The maps, the sound generator and the sprite player are now part of the engine, and make exactly what they made
+before. One `theme` record can hold a game's colours, light, menus and sound, and one page reviews all of its art and sound. The genre kits become contracts:
+the engine says what such a module must do and checks it, and each game has its own.
+
+### Install
+
+A new game: `npx --package https://github.com/rstevenson1237/display_engine/releases/download/v0.4.0/create-display-game-0.4.0.tgz create-display-game my-game`.
+A game on 0.3.0: `npx npm@11 install https://github.com/rstevenson1237/display_engine/releases/download/v0.4.0/display-engine-0.4.0.tgz`,
+then follow the list below and run `npm run check`. A game on 0.2.0 follows the list under 0.3.0 first.
 
 ### When you update a game
 
@@ -21,10 +28,14 @@ record can now hold a game's colours, light, menus and sound.
   do after any content change. A replay recorded before the update does not match the new content.
 - `theme` is now a kind that every game has. A game that defines a kind of its own with that name must rename it.
 - `content:check` now warns about menu colours with too little contrast, in every theme. It does not fail for them.
-- A strategy game with a computer side must now list the opponent itself. After `kitRts`, add `rtsOpponent(kitRtsModule).plugin`, with
-  `rtsOpponent` from `display-engine/kit-rts-opponent/sim` and `kitRtsModule` from `display-engine/kit-rts/sim`. In `content.config.ts` add its
-  `.content` after `kitRtsContent`. Without it, a side with `ai` does nothing. An old save of such a match still loads, but an attack under way starts
-  afresh, and an old replay no longer ends the same.
+- **The genre kits are no longer imports.** `display-engine/kit-fps`, `kit-tps`, `kit-rts` and their `/sim` halves are gone. A game that used one takes
+  a copy of its own: `npx display-engine contract add first-person --example` (or `third-person`, or `strategy` and then `strategy-opponent`). That writes the
+  module to `src/<name>/`, with `src/<name>.ts` and `src/<name>-view.ts` naming its two halves, and its checks run in `npm test`. Then
+  import the module from those files, and the names it shares (`FpsPlayer`, `TpsMove`, `RtsOrder`…) from `display-engine/contracts/<name>/sim`. The first-person and strategy copies are
+  the kits' own code. The third-person one is a new module that passes the same checks and plays a little differently. `kit-common` and the `KIT_*_CONTENT` layers stay.
+- A strategy game with a computer side must now list the opponent itself: the `plugin` of the module in `src/strategy-opponent.ts` after the strategy
+  module's, and in `content.config.ts` its `.content` in the same place. Without it, a side with `ai` does nothing. An old save of such a match still loads, but an
+  attack under way starts afresh, and an old replay no longer ends the same.
 - **To use contracts in a game made before this release,** add `"contract": "display-engine contract"` to its scripts and
   `&& display-engine contract check` to `content:check`. `npm run contract -- list` then shows what there is. `tsconfig.json` needs
   `resolveJsonModule`, which the starter has always set.

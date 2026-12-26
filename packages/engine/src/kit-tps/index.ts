@@ -1,5 +1,6 @@
 // display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the
-// simulation half, the controls and the HUD's values. Game sim code imports display-engine/kit-tps/sim.
+// simulation half, the controls and the HUD's values.
+// Not a released entry point: a second module of the third-person contract (docs/design/E31-kits-as-examples.md).
 
 import { type ThirdPersonView } from '../contracts/third-person/index.ts';
 import { findTpsPlayer, tpsControls } from './controls.ts';

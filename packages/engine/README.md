@@ -1,8 +1,8 @@
 # display-engine
 
 A three.js game engine for single-player desktop browser games: a fixed-tick simulation that runs the same in Node and
-the browser, content in KDL, art from [artgen](https://github.com/rstevenson1237/image_tools), and kits for
-first-person, third-person and strategy games.
+the browser, content in KDL, art from [artgen](https://github.com/rstevenson1237/image_tools), and contracts, with
+example modules, for first-person, third-person and strategy games.
 
 ## Start a game
 
@@ -19,7 +19,7 @@ for CI and GitHub Pages.
 
 | Path | What it is |
 |---|---|
-| `dist/` | The engine, compiled, with type declarations. Import by entry point: `display-engine/core`, `display-engine/render`, `display-engine/kit-fps`… |
+| `dist/` | The engine, compiled, with type declarations. Import by entry point: `display-engine/core`, `display-engine/render`, `display-engine/kit-common`… |
 | `contracts/` | What a module must do, for parts that a game may write itself, each with an example module. `display-engine contract list` |
 | `docs/reference/` | One page per entry point: what it exports, with signatures and doc comments |
 | `docs/content-reference.md` | Every KDL record and component the engine defines |

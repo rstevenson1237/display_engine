@@ -1,6 +1,7 @@
 // display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit.md section 3): the simulation half,
 // the controls, the overlay of discs, health bars and tracers, the fog view, the minimap and the HUD. Game sim code
 // imports display-engine/kit-rts/sim.
+// Not a released entry point: the example module of the strategy contract (docs/design/E31-kits-as-examples.md).
 
 import { type StrategyView } from '../contracts/strategy/view.ts';
 import { rtsControls } from './controls.ts';

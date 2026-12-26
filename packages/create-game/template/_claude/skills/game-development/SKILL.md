@@ -160,15 +160,14 @@ module no longer meets.
 **Report what you learn,** with `npm run feedback -- "<short title>" --contract <name> --rule <rule>`. What is worth a report is in
 `node_modules/display-engine/docs/contracts.md` section 3.
 
-## Use a genre kit
+## First-person, third-person and strategy games
 
-The kits give a whole genre: `kit-fps` (first person: weapons, enemies, doors), `kit-tps` (third person: melee, target
-lock, dodge), `kit-rts` (strategy: orders, economy, fog; its computer opponent is
-`kit-rts-opponent`), all on `kit-common` (health, damage, waves). Each
-has a `sim` entry for `src/sim/` and a view entry for the page, and a content layer of defaults
-(`KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` from `display-engine/content/node`). Copy the set-up from the
-matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.config.ts`, the plugin list in
-`src/main.ts`, and the player prefab. The kit's reference page lists every component and function.
+First-person, third-person and strategy play each have a contract, with an example module that the game copies and then owns:
+`npm run contract -- add first-person --example` (or `third-person`, or `strategy` and then `strategy-opponent` for a computer side). All of them
+stand on `display-engine/kit-common`, which stays in the engine (health, damage, teams, weapons, doors, waves). Each has a content layer of
+default keys, camera and names (`KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` from `display-engine/content/node`). Copy the set-up from the
+matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.config.ts`, the plugin list in `src/main.ts`, and the player
+prefab. The reference page of `contracts/<name>/sim` lists every component and command.
 
 ## Paths on your own grid
 

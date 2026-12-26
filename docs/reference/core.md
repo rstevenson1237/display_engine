@@ -69,7 +69,7 @@ The core module: entities, components, systems, the fixed-tick loop, events, com
 |---|---|
 | `CORE_COMPONENTS`<br>`CORE_COMPONENTS: (Component<{ position: Field<Vector3>; rotation: Field<Quaternion>; scale: Field<Vector3>; }> \| Component<{ entity: Field<number>; }> \| Compon…` | The components every world has, in registration order. |
 | `corePlugin`<br>`corePlugin: Plugin` | The core plugin: the components every world has. It is always installed first. |
-| `ENGINE_VERSION`<br>`ENGINE_VERSION: "0.3.0"` | The engine's version. It goes into saved games and reproduction bundles (E15). |
+| `ENGINE_VERSION`<br>`ENGINE_VERSION: "0.4.0"` | The engine's version. It goes into saved games and reproduction bundles (E15). |
 | `FRAME_STAGES`<br>`FRAME_STAGES: readonly ["input", "update", "camera", "sync", "render", "ui"]` | The stages of one frame around the ticks, in order. They run only in the browser and must not change the world. |
 | `generationOf`<br>`generationOf: (id: number) => number` | The generation part of an id. |
 | `indexOf`<br>`indexOf: (id: number) => number` | The index part of an id. |

@@ -10,12 +10,13 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { publicExports } from '../release/exports.ts';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const engineDir = path.join(repoRoot, 'packages/engine');
 export const referenceDir = path.join(repoRoot, 'docs/reference');
 
-/** The page file for an export key: `./kit-fps/sim` is `kit-fps-sim.md`. */
+/** The page file for an export key: `./kit-common/sim` is `kit-common-sim.md`. */
 export function pageName(key: string): string {
   return `${key.replace(/^\.\//, '').replace(/\//g, '-')}.md`;
 }
@@ -124,7 +125,7 @@ function headerOf(file: ts.SourceFile): string {
 /** Every page by file path, with the index. */
 export function referencePages(): Map<string, string> {
   const pkg = JSON.parse(readFileSync(path.join(engineDir, 'package.json'), 'utf8')) as { exports: Record<string, string> };
-  const entries = Object.entries(pkg.exports).sort(([a], [b]) => a.localeCompare(b));
+  const entries = Object.entries(publicExports(pkg.exports)).sort(([a], [b]) => a.localeCompare(b));
   const files = entries.map(([, source]) => path.join(engineDir, source));
   const config = ts.getParsedCommandLineOfConfigFile(path.join(engineDir, 'tsconfig.json'), {}, {
     ...ts.sys, onUnRecoverableConfigFileDiagnostic: (d) => { throw new Error(ts.flattenDiagnosticMessageText(d.messageText, '\n')); },

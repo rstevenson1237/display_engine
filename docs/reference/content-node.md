@@ -28,9 +28,9 @@ Reading content folders and writing the generated files, in Node. Shared by `npm
 | `AUDIO_CONTENT`<br>`AUDIO_CONTENT: string` | The engine's starter sounds (docs/design/E9-audio.md section 4): generated cues a game plays or replaces by id. A game that lists `audioContent` among its plugins may list this layer after `ENGINE_CONTENT`. |
 | `ENGINE_CONTENT`<br>`ENGINE_CONTENT: string` | The engine's own content layer: render settings and other engine tuning numbers in KDL. A game that draws lists it first: `layers: [ENGINE_CONTENT, 'content']`. |
 | `KIT_COMMON_CONTENT`<br>`KIT_COMMON_CONTENT: string` | The prefab library (docs/design/E12-levels-from-maps.md section 2.3): `solid`, `trigger`, `door`, `door-locked`, `kit-door`, `kit-door-locked`, `exit`, `marker` and `waves`. A game that lists `kitCommonContent` may list this layer after `ENGINE_CONTENT`. |
-| `KIT_FPS_CONTENT`<br>`KIT_FPS_CONTENT: string` | The first-person kit's defaults (kit review, 2026-12-10): the `play` and `menu` input contexts, every action `fpsControls` reads by its default name, the menu actions, and the `eyes` rig. Needs `inputContent`, `scenePlugin` and `kitFpsContent`. A game lists it after `ENGINE_CONTENT` and replaces any record by id. |
-| `KIT_RTS_CONTENT`<br>`KIT_RTS_CONTENT: string` | The strategy kit's defaults: as `KIT_FPS_CONTENT`, for `rtsControls`, with the `overview` rig and the "default" `rts-settings`, `rts-controls` and `rts-view`. |
-| `KIT_TPS_CONTENT`<br>`KIT_TPS_CONTENT: string` | The third-person kit's defaults: as `KIT_FPS_CONTENT`, for `tpsControls`, with the `follow` rig. |
+| `KIT_FPS_CONTENT`<br>`KIT_FPS_CONTENT: string` | Defaults for a module of the first-person contract (kit review, 2026-12-10): the `play` and `menu` input contexts, every action its `controls` reads by its default name, the menu actions, and the `eyes` rig. Needs `inputContent`, `scenePlugin` and the module's `content`. A game lists it after `ENGINE_CONTENT` and replaces any record by id. |
+| `KIT_RTS_CONTENT`<br>`KIT_RTS_CONTENT: string` | The same for the strategy contract, with the `overview` rig and the "default" `rts-settings`, `rts-controls` and `rts-view`. |
+| `KIT_TPS_CONTENT`<br>`KIT_TPS_CONTENT: string` | The same for the third-person contract, with the `follow` rig. |
 
 ## Interfaces
 
