@@ -178,7 +178,7 @@ A layer may import only from the layers above it in this table. A script checks 
 | Core | `core`, `content`, `scene` (the data that drawing reads), `soundgen`, `primitives` (shared by `maps` and `soundgen`) | Entities, components, systems, the fixed-tick loop, events, player commands, seeded random numbers, save and restore, and content: prefabs, levels and tables read from compiled KDL | No |
 | Simulation | `physics`, `nav`, `ai`, `maps`, `procgen` (generators), and the `sim` halves of `audio` and `effects` | Bodies and collisions, pathfinding, steering, behaviour, and making levels and terrain from seeds | No |
 | Client | `render`, `assets`, `input`, `audio`, `ui`, `artgen`, `sprites`, `procgen` (workers and cache), `effects`, `save`, `listen`, `debug` | Drawing, loading, devices, sound, the 2D layer, the artgen bridge, asset generation, developer tools | Yes |
-| Kits | `kit-common`, `kit-fps`, `kit-tps`, `kit-rts` | Genre rules and controls. Each kit has a simulation half and a view half | View half only |
+| Kits | `kit-common`, and the modules of the contracts | Genre rules and controls. Each has a simulation half and a view half. Since E31 only `kit-common` is an import path: a game copies the others | View half only |
 | Games | `examples/*`, your games | Systems in TypeScript and content in KDL for one game | Yes |
 
 The core imports only the maths classes from three.js (`Vector3`, `Quaternion`, `Matrix4` and similar). They run in
@@ -454,8 +454,8 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20, E23 to E30 and E32 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
-feature becomes a new phase. E31 is planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
+**E0 to E20 and E23 to E32 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+feature becomes a new phase. E21 and E22 were a picture review design that was never built, and E26 takes its place.
 The next free number is E33.
 
 Sizes follow the artgen plans: S is about one session, M is two or three, L is four or more. "Windows" are five-hour
@@ -752,6 +752,7 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
 
 ### E31. Take the kits out of the engine's entry points, and release (S–M)
 
+- **Built 2026-12-26:** [the E31 design](design/E31-kits-as-examples.md).
 - **Builds:** `kit-fps`, `kit-tps` and `kit-rts` stop being import paths. Their code stays as the example module of each contract, still tested against it.
   Docs, skills and the changelog say so. The open issues are answered. Then the release, and an update in `wargame` and `crpg`.
 - **Accept:** a game made from the release passes its own checks. Both games pass theirs on it before their updates are proposed.

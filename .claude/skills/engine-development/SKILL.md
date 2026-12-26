@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20, E23 to E30 and E32 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20 and E23 to E32 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -180,6 +180,10 @@ Debug lines: `navOf(world).debug`, `aiOf(world).debug`.
 The sandbox's `crowd` and `patrol` levels show all of it; `tests/accept/nav.spec.ts` checks them.
 
 ## First-person games and the kits
+
+Since E31 (docs/design/E31-kits-as-examples.md) games get `kit-fps`, `kit-rts` and `kit-rts-opponent` only as copies, with `contract add --example`. The
+example games here still import them by name, but `tools/release/exports.ts` keeps them out of the release. A new example module goes in
+its list. `kit-tps` has no entry point at all: it is a second module that the third-person checks and their broken copies run on.
 
 From E11 (docs/design/E11-first-person-kit.md). Kits have two entry points: game `sim/` code imports
 `display-engine/kit-common/sim` and `display-engine/kit-fps/sim`; pages import `display-engine/kit-common` and

@@ -19,7 +19,7 @@ Terrain maps: the generator, the map file's format, themes, symbols, hex and squ
 | `coverage`<br>`coverage(s: Shape, x: number, y: number, soft?: boolean): number` | Coverage of a shape at (x, y), 0..1; `soft` fades the outer half of discs and strokes (for elevate). |
 | `feetIn`<br>`feetIn(unit: string): number \| null` | Feet in one `unit` (`ft`, `yd`, `mi`, `m`, `km`, …), or null for a unit this does not know. |
 | `generateMap`<br>`generateMap(spec: MapSpec): MapField` |  |
-| `gridGeometry`<br>`gridGeometry(spec: Pick<MapSpec, "cols" \| "rows" \| "grid">, k?: number): { d: string; cells: GridCell[]; }` | Grid line path data (map units × k) and the named cells whose centre lies on the map. |
+| `gridGeometry`<br>`gridGeometry(spec: Pick<MapSpec, "grid" \| "cols" \| "rows">, k?: number): { d: string; cells: GridCell[]; }` | Grid line path data (map units × k) and the named cells whose centre lies on the map. |
 | `hexFacts`<br>`hexFacts(spec: MapSpec, field?: MapField \| undefined): HexFact[]` | Every hex whose centre is on the sheet, column by column: its icon and the ground it was matched to. |
 | `hexMap`<br>`hexMap(spec: MapSpec, field?: MapField): HexMap` | Every hex that shows on the sheet, with the ground under it and its icon. |
 | `isolines`<br>`isolines(f: Float32Array<ArrayBufferLike>, w: number, h: number, t: number): Line[]` | Marching squares over `f` (`w × h` samples) at level `t`. Returns joined polylines in sample coordinates (sample (i, j) at (i, j)); lines that reach the edge of the field stay open. Saddles are resolved by the cell's mean. |

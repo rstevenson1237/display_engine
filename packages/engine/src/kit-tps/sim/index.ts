@@ -1,6 +1,7 @@
 // display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md
 // section 2): the player's movement, swings and target lock from commands, melee attacks timed from clip data, and the
 // enemies' state machine.
+// Not a released entry point: a second module of the third-person contract (docs/design/E31-kits-as-examples.md).
 
 export {
   TpsPlayer, TpsMove, TpsJump, TpsAttack, TpsLock, TpsDodge, Dodged, lockTarget, switchTarget, tpsMoveSystem, tpsActionsSystem, tpsLockSystem,
