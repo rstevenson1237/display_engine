@@ -70,7 +70,7 @@ display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design
 | `kitRtsModule`<br>`kitRtsModule: StrategySim` | This kit as the strategy contract describes one (docs/design/E29-strategy-contract.md). |
 | `MatchOver`<br>`MatchOver: EventType<{ winner: Field<string>; }>` | One side is left. `winner` is empty when none is. |
 | `Producer`<br>`Producer: Component<{ queue: Field<string[]>; progress: Field<number>; rally: Field<Vector3>; rallied: Field<boolean>; types: Field<string[]>; queueLimit: Fiel…` | Trains the types it lists, one at a time, in order. |
-| `Refused`<br>`Refused: EventType<{ side: Field<string>; reason: Field<"cost" \| "limit" \| "type" \| "queue" \| "place">; }>` | Something a side asked for that could not be done, and why. |
+| `Refused`<br>`Refused: EventType<{ side: Field<string>; reason: Field<"type" \| "cost" \| "limit" \| "queue" \| "place">; }>` | Something a side asked for that could not be done, and why. |
 | `ResourceNode`<br>`ResourceNode: Component<{ resource: Field<string>; amount: Field<number>; radius: Field<number>; }>` | A field of a resource. |
 | `RTS_COMMANDS`<br>`RTS_COMMANDS: (CommandType<{ units: Field<number[]>; order: Field<"attack" \| "hold" \| "build" \| "attack-move" \| "stop" \| "move" \| "gather" \| "rally">; x: Field…` |  |
 | `RTS_COMPONENTS`<br>`RTS_COMPONENTS: (Component<{ defeated: Field<boolean>; team: Field<string>; player: Field<number>; color: Field<number>; ai: Field<string>; limit: Field<number…` |  |

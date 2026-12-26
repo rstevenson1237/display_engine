@@ -24,9 +24,18 @@ The maps, the sound generator and the sprite player are now part of the engine. 
   `&& display-engine contract check` to `content:check`. `npm run contract -- list` then shows what there is. `tsconfig.json` needs
   `resolveJsonModule`, which the starter has always set.
 - Copy the new `NOTICES.md`: it adds fflate and drops the three packages.
+- The listening page is now the review page, at `/review/`. Rename the script `"audio:review": "display-engine audio review"` to
+  `"review": "display-engine review"`, and `listen: true` in `content.config.ts` to `review: true`. The old names and links still work, and sound approvals still hold.
+- `content check` now warns about models and sprites that nobody approved. It still passes.
+- `display-engine/listen` is now `display-engine/review`. The functions about approvals moved there from `display-engine/audio`.
+- Commit `art-approvals.json` and `approved-art/` once somebody approves art, and copy the new line about them into the game's `CLAUDE.md`.
 
 ### What is new and changed
 
+- **Review page** (E26, the first half of issue 44): one page to compare and approve models, sprites, sounds, tunes, and pictures that a game paints in code. Art is
+  shown at the size the game draws it, as a silhouette, in a level's light, and beside the version last approved. `pictures` in
+  `content.config.ts` names the module that paints, made with `definePictures`. `display-engine review <file>` saves answers from a published page.
+- **`brief` records** say what an asset must do: what must read at a glance, its height, its size on the screen and its states.
 - **Contracts in games.** A contract says what a large part of a game must do, and has checks for it. `display-engine contract add
   third-person` copies the text to `.claude/skills/` and runs the checks in the game's `npm test`. `--example` also copies a module to start
   from. `contract sync` follows an engine update, and `contract check` reports a copy that was edited by hand.

@@ -23,7 +23,7 @@ display-engine/contracts/strategy: the strategy contract for pages: the simulati
 | `GATHERER_FIELDS`<br>`GATHERER_FIELDS: { rate: Field<number>; carry: Field<number>; reach: Field<number>; }` | `gatherer`: a unit that brings resources home. |
 | `MatchOver`<br>`MatchOver: EventType<{ winner: Field<string>; }>` | One side is left. `winner` is empty when none is. |
 | `PRODUCER_FIELDS`<br>`PRODUCER_FIELDS: { types: Field<string[]>; queueLimit: Field<number>; }` | `producer`: a building that trains the types it lists. |
-| `Refused`<br>`Refused: EventType<{ side: Field<string>; reason: Field<"cost" \| "limit" \| "type" \| "queue" \| "place">; }>` | Something a side asked for that could not be done, and why. |
+| `Refused`<br>`Refused: EventType<{ side: Field<string>; reason: Field<"type" \| "cost" \| "limit" \| "queue" \| "place">; }>` | Something a side asked for that could not be done, and why. |
 | `RESOURCE_NODE_FIELDS`<br>`RESOURCE_NODE_FIELDS: { resource: Field<string>; amount: Field<number>; radius: Field<number>; }` | `resource-node "<resource>"`: a field of a resource. |
 | `RTS_ARMED_FIELDS`<br>`RTS_ARMED_FIELDS: { weapon: Field<string>; }` | `rts-armed`: a unit or building that fires. |
 | `RTS_BUILDING_FIELDS`<br>`RTS_BUILDING_FIELDS: { type: Field<string>; size: Field<Vector2>; sight: Field<number>; height: Field<number>; }` | `rts-building`: a building with a footprint, turned in quarter turns with its entity. |

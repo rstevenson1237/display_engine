@@ -5,7 +5,8 @@
 //   display-engine content check|build   compile the game's content; check fails on errors or stale generated files
 //   display-engine art check|sync        write the generated art layer from artgen's export (sync runs the export first
 //                                        when artgen is installed)
-//   display-engine audio review <file>   save the answers copied from the game's listening page (- for standard input)
+//   display-engine review <file>         save the answers copied from the game's review page (- for standard input);
+//                                        `audio review <file>` is its old name
 //   display-engine contract list|add|sync|check
 //                                        the engine's contracts and the ones this game follows (E30)
 //   display-engine feedback "<title>"    write a report for the engine under feedback/ and print the issue link;
@@ -23,7 +24,7 @@ const USAGE = `display-engine ${ENGINE_VERSION}
 
   display-engine content check|build
   display-engine art check|sync
-  display-engine audio review <file>
+  display-engine review <file>
   display-engine contract list
   display-engine contract add <name> [--example] [--module <file>]
   display-engine contract sync [--force]
@@ -52,9 +53,8 @@ async function main(args: string[]): Promise<number> {
   const games: Games = { root, dirs };
   if (area === 'content' && (command === 'check' || command === 'build')) return contentCommand(command, games);
   if (area === 'art' && (command === 'check' || command === 'sync')) return artCommand(command, games);
-  if (area === 'audio' && command === 'review' && args[2] !== undefined) {
-    return reviewCommand(readFileSync(args[2] === '-' ? 0 : args[2], 'utf8'), games);
-  }
+  const review = area === 'review' ? command : area === 'audio' && command === 'review' ? args[2] : undefined;
+  if (review !== undefined) return reviewCommand(readFileSync(review === '-' ? 0 : review, 'utf8'), games);
   console.error(`Unknown command "${args.join(' ')}".\n\n${USAGE}`);
   return 2;
 }

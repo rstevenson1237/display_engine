@@ -16,7 +16,7 @@
     "content:check": "display-engine content check && display-engine art check && display-engine contract check",
     "content:build": "display-engine content build",
     "art:sync": "display-engine art sync && display-engine content build",
-    "audio:review": "display-engine audio review",
+    "review": "display-engine review",
     "contract": "display-engine contract",
     "feedback": "display-engine feedback"
   },

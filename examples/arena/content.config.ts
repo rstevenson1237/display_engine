@@ -16,7 +16,7 @@ export default defineContentConfig({
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_COMMON_CONTENT, KIT_TPS_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, physicsContent, inputContent, uiContent, audioContent, navContent, aiContent, kitCommonContent, effectsContent,
     thirdPerson.content],
-  // The published site has the arena's listening page at arena/listen/.
-  listen: true,
+  // The published site has the arena's review page at arena/review/.
+  review: true,
   art: { exportDir: 'public/assets' },
 });

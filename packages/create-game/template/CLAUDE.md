@@ -27,7 +27,8 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
   `display-engine/core`, never `Math.sin`, `Math.atan2`, `**` or three.js angle methods. They round differently in Node
   and the browser, and replays would differ.
 - The page (`src/main.ts`, `src/controls.ts`) turns input into commands; it never changes the world itself.
-- No binary asset is committed without a recipe that regenerates it. Music files are the one exception.
+- No binary asset is committed without a recipe that regenerates it. The exceptions are music files, and the approved copies in
+  `approved-art/`, which the review page writes and the game never loads.
 - A missing asset shows a placeholder and a warning. It never stops the game.
 
 ## Where things are

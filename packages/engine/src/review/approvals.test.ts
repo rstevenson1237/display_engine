@@ -1,5 +1,5 @@
-// E20 tests in Node (docs/design/E20-listening-page.md section 5): what makes an approval out of date, answers as text, the
-// file, and what the content check says. The page is covered by tests/accept/listening.spec.ts.
+// E20 and E26 tests in Node, on sounds (docs/design/E20-listening-page.md section 5): what makes an approval out of date, answers as text, the
+// file, and what the content check says. art.test.ts covers the other types, and tests/accept/review.spec.ts the page.
 
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -8,15 +8,16 @@ import { FIELDS, renderSound } from '../soundgen/index.ts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { compileOrThrow } from '../content/fixtures.ts';
 import { contentCommand, reviewCommand } from '../content/dev/commands.ts';
-import { readApprovals } from '../content/dev/listen.ts';
+import { readApprovals } from '../content/dev/review.ts';
 import { scenePlugin } from '../scene/index.ts';
+import { canRemake, listenItems, type ListenItem } from '../audio/approvals.ts';
+import { audioContent } from '../audio/kinds.ts';
 import {
-  alreadyHolds, answersText, applyAnswer, approvalsText, approvalWarnings, canRemake, listenItems, noApprovals, parseAnswers, parseApprovals,
-  stateOf, type Answer, type Approvals, type ListenItem,
+  alreadyHolds, answersText, applyAnswer, approvalsText, approvalWarnings, noApprovals, parseAnswers, parseApprovals, stateOf, type Answer, type Approvals,
 } from './approvals.ts';
-import { audioContent } from './kinds.ts';
 
 const DATE = '2026-12-23';
+const SOUND = ['sound', 'tune'] as const;
 const AUDIO = `
 audio-settings "default" sample-rate=8000
 sound-style "default" roughness=0.4 key="D" scale="minor"
@@ -41,14 +42,14 @@ const answer = (item: ListenItem, does: Answer['do'], text?: string): Answer =>
   ({ do: does, type: item.type, id: item.id, key: item.key, date: DATE, ...(text === undefined ? {} : { text }) });
 /** Every item approved, as read back from the file. */
 const approveAll = (list: ListenItem[]): Approvals =>
-  parseApprovals(approvalsText(list.reduce((a, i) => applyAnswer(list, a, answer(i, 'approve')), noApprovals())));
+  ({ ...noApprovals(), ...parseApprovals(approvalsText(list.reduce((a, i) => applyAnswer(list, a, answer(i, 'approve')), noApprovals()), SOUND), SOUND) });
 
 describe('states', () => {
   it('lists sounds and tunes with what plays them', () => {
     expect(items.map((i) => [i.type, i.id, i.usedBy])).toEqual([
       ['sound', 'beep', []], ['sound', 'clash', [{ id: 'hit', volume: 0.5 }]], ['tune', 'song', [{ id: 'battle', volume: 1 }]],
     ]);
-    expect(items.every((i) => i.rate === 8000)).toBe(true);
+    expect(items.every((i) => i.kept.rate === 8000)).toBe(true);
     expect(items.map((i) => stateOf(i, noApprovals()).state)).toEqual(['new', 'new', 'new']);
   });
 
@@ -106,7 +107,9 @@ describe('answers', () => {
   it('go to text and back', () => {
     const answers = [answer(clash, 'approve'), answer(find(items, 'song'), 'note', 'the drums\n are  too loud'), answer(clash, 'note', '')];
     const text = answersText('My game: two', answers);
-    expect(text.split('\n')[0]).toBe('listening review: My game: two');
+    expect(text.split('\n')[0]).toBe('asset review: My game: two');
+    // Lines from a page published before E26.
+    expect(parseAnswers(text.replace('asset review:', 'listening review:'))).toEqual(parseAnswers(text));
     const back = parseAnswers(`\`\`\`text\n${text}\n\`\`\``);
     expect(back.game).toBe('My game: two');
     expect(back.answers).toEqual([answers[0], { ...answers[1], text: 'the drums are too loud' }, answers[2]]);
@@ -149,8 +152,8 @@ describe('the content check', () => {
     a = applyAnswer(items, a, answer(find(items, 'beep'), 'note', 'too thin'));
     a.tune['gone'] = {};
     expect(approvalWarnings(items, a)).toEqual([
-      '2 not approved by a listener yet: sound "beep", tune "song"', 'sound "beep" has a note: too thin',
-      'answers about sounds the game no longer has: tune "gone"',
+      '2 not approved by a person yet: sound "beep", tune "song"', 'sound "beep" has a note: too thin',
+      'answers about assets the game no longer has: tune "gone"',
     ]);
     expect(approvalWarnings(itemsOf(AUDIO.replace('620', '600')), a).slice(1, 3)).toEqual([
       'sound "beep" has a note: too thin', 'sound "clash" is not the version that was approved: the sound changed',
@@ -171,7 +174,7 @@ export default { title: 'Test', layers: ['.'], plugins: [scenePlugin, audioConte
     const games = { root: dir, dirs: [dir] };
     expect(await contentCommand('build', games)).toBe(0);
     expect(await contentCommand('check', games)).toBe(0);
-    expect(said.some((l) => l.includes('3 not approved by a listener yet'))).toBe(true);
+    expect(said.some((l) => l.includes('3 not approved by a person yet'))).toBe(true);
 
     // One answer holds and one is about a version that is gone.
     const review = answersText('Test', [answer(find(items, 'clash'), 'approve'), { ...answer(find(items, 'song'), 'approve'), key: 'tune-old' }]);
@@ -182,7 +185,7 @@ export default { title: 'Test', layers: ['.'], plugins: [scenePlugin, audioConte
     expect(said.at(-1)).toMatch(/No game has the title "Other"/);
     said.length = 0;
     expect(await contentCommand('check', games)).toBe(0);
-    expect(said.some((l) => l.includes('2 not approved by a listener yet: sound "beep", tune "song"'))).toBe(true);
+    expect(said.some((l) => l.includes('2 not approved by a person yet: sound "beep", tune "song"'))).toBe(true);
 
     const file = path.join(dir, 'audio-approvals.json');
     writeFileSync(file, readFileSync(file, 'utf8').replace('"date"', '"day"'));

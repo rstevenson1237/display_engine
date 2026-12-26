@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20, E23, E24 and E28 to E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20, E23, E24, E26 and E28 to E30 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -141,12 +141,19 @@ across levels, so set it where a level starts its music. The starter layer has `
 shows all of it. You cannot hear: check with `checkSound` and `checkTune`, never say that a sound is good, and leave that to
 Robert.
 
-From E20 (docs/design/E20-listening-page.md). Robert listens on the listening page: `/listen/` under `npx vite` in any example, and
-`arena/listen/` on the published site (`listen: true` in a game's `content.config.ts` builds it). It covers `sound` and `tune`
-records. Approvals and notes are in the game's `audio-approvals.json`, beside `content.config.ts`: never write an approval
-yourself. When Robert sends lines that start with `listening review:`, save them to a file unchanged and run
-`npm run audio:review -- <file>`. `content:check` warns about sounds that are not approved, have changed, or have a note;
-that is not a failure. A new example with `sound` or `tune` records sets `listen: true`.
+## Review of assets
+
+From E26 (docs/design/E26-review-page.md; E20 for sound). Robert sees and hears every model, sprite, painted picture, sound and tune on the review page:
+`/review/` under `npx vite` in any example, and `arena/review/` and `sandbox/review/` on the published site (`review: true` in a game's
+`content.config.ts` builds it). Approvals and notes are in the game's `art-approvals.json` and `audio-approvals.json`, beside `content.config.ts`,
+and the approved versions of art in `approved-art/`: never write an approval yourself, and never edit those files. When Robert sends lines that
+start with `asset review:`, save them to a file unchanged and run `npm run review -- <file>`. `content:check` warns about assets that are not approved,
+have changed or have a note; that is not a failure. A new example with assets of its own sets `review: true`.
+
+Say what an asset must do in a `brief "<id>" of="<type>"` record: `reads=` (what must be clear at a glance), `height=`, `pixels=` (how tall it is
+on a screen 1,080 pixels high), `states` and `level=`. The page shows the asset against it. Pictures that a game paints in code come from the module that `pictures`
+names in `content.config.ts`, made with `definePictures` (`display-engine/content/node`); it runs in Node, and the sandbox has an example. A new type of asset
+needs a key that changes with what a player gets, what an approval keeps to show it again, and a part of the page: see `review/art.ts` and `review/part.ts`.
 
 ## Navigation and AI
 
@@ -343,4 +350,4 @@ hardware; results go in `docs/metrics/`.
 - Changing game state outside a fixed tick, or from a drawing, sound or 2D-layer callback.
 - Putting a number, asset name or player-facing string in TypeScript when it belongs in KDL.
 - Silencing the boundary lint by moving code into a lower layer. Move the shared part up instead.
-- Adding a binary asset with no recipe. Fixture art copied from image_tools names its source in a README beside it.
+- Adding a binary asset with no recipe (`approved-art/`, which the review page writes, is no such asset). Fixture art copied from image_tools names its source in a README beside it.
