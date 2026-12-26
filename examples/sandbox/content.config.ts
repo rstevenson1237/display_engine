@@ -16,4 +16,7 @@ export default defineContentConfig({
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, navContent, aiContent, game, guards],
   art: { exportDir: 'public/assets' },
+  // The review page shows the sandbox's models, sprites and painted icons, at sandbox/review/ on the published site.
+  pictures: './src/pictures.ts',
+  review: true,
 });

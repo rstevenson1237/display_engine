@@ -1,13 +1,13 @@
 // The Vite plugin for content (data contract 5.8). At build start it compiles the game's content and writes the
 // generated files. In development it watches the content folders, recompiles on a change, and sends the compiled
 // content to the page as the custom event `display-engine:content`, which the page applies between ticks with
-// `reloadContent`. A change to game.kdl reloads the page instead. The listening page (E20) comes with it: listen.ts.
+// `reloadContent`. A change to game.kdl reloads the page instead. The review page (E26) comes with it: review.ts.
 
 import path from 'node:path';
 import { type Plugin as VitePlugin } from 'vite';
 import { formatError } from '../errors.ts';
 import { type CompiledContent } from '../kinds.ts';
-import { listenPlugin } from './listen.ts';
+import { reviewPlugin } from './review.ts';
 import { compileGame, outputsOf, writeChanged, type ContentConfig } from './node.ts';
 
 /** The custom HMR event that carries newly compiled content to the page. */
@@ -16,7 +16,7 @@ export const CONTENT_EVENT = 'display-engine:content';
 export const CONTENT_ERROR_EVENT = 'display-engine:content-error';
 
 /**
- * Compiles a game's content for Vite, and serves the listening page (docs/design/E20-listening-page.md) at `/listen/` in
+ * Compiles a game's content for Vite, and serves the review page (docs/design/E26-review-page.md) at `/review/` in
  * development. List it in `plugins` in `vite.config.ts`.
  */
 export function contentPlugin(config: ContentConfig): VitePlugin[] {
@@ -30,7 +30,7 @@ export function contentPlugin(config: ContentConfig): VitePlugin[] {
     return result;
   };
 
-  const listen = listenPlugin({ title: config.title, build: config.listen === true, content: () => last });
+  const review = reviewPlugin({ config, content: () => last });
   return [{
     name: 'display-engine-content',
     // The engine's generation worker is a module worker that imports artgen-generate only when a recipe job comes
@@ -87,5 +87,5 @@ export function contentPlugin(config: ContentConfig): VitePlugin[] {
       if (generated(ctx.file) || ctx.file.endsWith('.kdl')) return [];
       return undefined;
     },
-  }, listen];
+  }, review];
 }

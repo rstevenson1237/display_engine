@@ -1,4 +1,4 @@
-// The listening page's look. It is a tool page, so it has a style of its own and not the game's theme.
+// The review page's look. It is a tool page, so it has a style of its own and not the game's theme.
 
 export const STYLE = `
 :root { color-scheme: light dark; --page: #f4f4f3; --card: #ffffff; --ink: #191919; --soft: #5f5f5f; --line: #dcdcda; --mark: #257de0;
@@ -23,9 +23,9 @@ nav button { display: flex; align-items: center; justify-content: space-between;
 nav button[aria-current=true] { background: var(--card); border-color: var(--line); font-weight: 600; }
 .state { font-weight: 400; font-size: .85em; white-space: nowrap; }
 .state.approved { color: var(--good); } .state.changed { color: var(--warn); } .state.new { color: var(--soft); }
-button, textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .7rem; }
+button, textarea, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .7rem; }
 button { cursor: pointer; } button:hover { border-color: var(--mark); } button:disabled { opacity: .5; cursor: default; }
-button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--mark); outline-offset: 1px; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--mark); outline-offset: 1px; }
 button.main, button[aria-pressed=true] { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
 textarea { width: 100%; resize: vertical; }
 main { display: flex; flex-direction: column; gap: 1rem; }
@@ -40,5 +40,15 @@ section { background: var(--card); border: 1px solid var(--line); border-radius:
 .under { display: flex; justify-content: space-between; font-size: .8rem; color: var(--soft); font-variant-numeric: tabular-nums; }
 .checks { display: grid; grid-template-columns: auto auto 1fr; gap: .15rem .8rem; margin: 0; padding: 0; font-size: .9rem; }
 .pass { color: var(--good); } .flag { color: var(--warn); } .fail { color: var(--bad); } .skip { color: var(--soft); }
+.absent { margin: 0 .6rem; font-size: .85em; }
+.figures { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+figure { margin: 0; max-width: 100%; } figure canvas { display: block; max-width: 100%; border-radius: 4px; }
+figcaption { margin-top: .3rem; font-size: .85em; color: var(--soft); }
+.pixels { image-rendering: pixelated; }
+.chequered { background: repeating-conic-gradient(#c8c8c8 0% 25%, #ececec 0% 50%) 0 0 / 16px 16px; }
+.versions { display: flex; flex-wrap: wrap; gap: 1rem; } .versions section { border: 0; padding: 0; flex: 1 1 18rem; min-width: 0; }
+.sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .8rem; }
+.cell { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: .6rem; min-width: 0; }
+.cell canvas { max-width: 100%; }
 pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .8rem/1.4 ui-monospace, monospace; }
 `;

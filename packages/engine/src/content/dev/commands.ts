@@ -12,9 +12,11 @@ import { scenePlugin } from '../../scene/index.ts';
 import { inputContent } from '../../input/kinds.ts';
 import { physicsContent } from '../../physics/kinds.ts';
 import { uiContent } from '../../ui/kinds.ts';
-import { approvalWarnings, listenItems, parseAnswers } from '../../audio/approvals.ts';
+import { APPROVAL_FILES, approvalWarnings, parseAnswers } from '../../review/approvals.ts';
+import { briefWarnings } from '../../review/brief.ts';
 import { audioContent } from '../../audio/kinds.ts';
-import { APPROVALS_FILE, readApprovals, saveReview } from './listen.ts';
+import { readArt } from './art.ts';
+import { importInNode, readApprovals, reviewItems, saveReview } from './review.ts';
 import { artgenState, artLayerFile, runArtgenExport, type ArtConfig } from '../../artgen/dev/node.ts';
 
 /** Which games a command covers. */
@@ -55,11 +57,15 @@ export async function contentCommand(command: 'check' | 'build', games: Games): 
     }
     for (const [file, text] of outputsOf(dir, config, result)) files.set(file, text);
     log(`${path.relative(root, dir) || '.'}: content compiles (hash ${result.content.hash})`);
-    // Whether a sound is good is a person's to say, so an unapproved one is a warning (E20). A broken file is an error.
+    // Whether an asset is good is a person's to say, so an unapproved one is a warning (E20, E26). A broken file or painter is an error.
+    const name = path.relative(root, dir) || '.';
     try {
-      for (const w of approvalWarnings(listenItems(result.content), readApprovals(dir))) log(`${path.relative(root, dir) || '.'}: sound warning: ${w}`);
+      const art = await readArt(dir, config, result.content, importInNode);
+      const items = reviewItems(result.content, art);
+      const warnings = [...approvalWarnings(items, readApprovals(dir)), ...briefWarnings(result.content, items)];
+      for (const w of warnings) log(`${name}: review warning: ${w}`);
     } catch (err) {
-      log(`${path.relative(root, path.join(dir, APPROVALS_FILE))}: ${err instanceof Error ? err.message : String(err)}`);
+      log(`${name}: ${err instanceof Error ? err.message : String(err)}`);
       failed++;
     }
   }
@@ -116,8 +122,8 @@ export async function artCommand(command: 'check' | 'sync', games: Games): Promi
 }
 
 /**
- * `audio review`: saves a listener's answers, copied from a published listening page (docs/design/E20-listening-page.md), in
- * the approvals file of the game they name. Returns the exit code: 1 when an answer was refused.
+ * `review`: saves a reviewer's answers, copied from a published review page (docs/design/E26-review-page.md), in the approvals
+ * files of the game they name. Returns the exit code: 1 when an answer was refused.
  */
 export async function reviewCommand(text: string, games: Games): Promise<number> {
   const { root } = games;
@@ -133,9 +139,10 @@ export async function reviewCommand(text: string, games: Games): Promise<number>
         for (const e of errors) log(formatError(e));
         return 1;
       }
-      const { applied, refused } = saveReview(dir, content, game, text);
+      const { applied, refused, wrote } = saveReview(dir, content, await readArt(dir, config, content, importInNode), game, text);
       for (const r of refused) log(`refused: ${r}`);
-      log(`${path.relative(root, path.join(dir, APPROVALS_FILE))}: ${applied} answer(s) saved, ${refused.length} refused.`);
+      const files = (wrote.length > 0 ? wrote : Object.keys(APPROVAL_FILES)).map((f) => path.relative(root, path.join(dir, f)));
+      log(`${files.join(', ')}: ${applied} answer(s) saved, ${refused.length} refused.`);
       return refused.length > 0 ? 1 : 0;
     }
     log(`No game has the title "${game}". Known: ${titles.join(', ')}.`);

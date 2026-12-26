@@ -29,8 +29,8 @@ interface Built {
   name: string;
   description: string;
   levels: string[];
-  /** Whether its build has a listening page (E20). */
-  listen: boolean;
+  /** Whether its build has a review page (E26). */
+  review: boolean;
 }
 
 function describe(name: string): Built {
@@ -40,7 +40,7 @@ function describe(name: string): Built {
   const levels = existsSync(levelsDir)
     ? readdirSync(levelsDir).filter((f) => f.endsWith('.kdl')).map((f) => f.slice(0, -4)).sort()
     : [];
-  return { name, description: pkg.description ?? '', levels, listen: existsSync(path.join(out, name, 'listen', 'index.html')) };
+  return { name, description: pkg.description ?? '', levels, review: existsSync(path.join(out, name, 'review', 'index.html')) };
 }
 
 const escape = (s: string): string =>
@@ -54,8 +54,8 @@ function landing(examples: Built[]): string {
           .map((l) => `<a href="./${e.name}/?level=${encodeURIComponent(l)}">${escape(l)}</a>`)
           .join(' · ')}</div>`
         : '';
-      const listen = e.listen ? `<div class="levels"><a href="./${e.name}/listen/">Listen to its sounds</a></div>` : '';
-      return `<li><a class="name" href="./${e.name}/">${escape(e.name)}</a><p>${escape(e.description)}</p>${levels}${listen}</li>`;
+      const review = e.review ? `<div class="levels"><a href="./${e.name}/review/">Review its assets</a></div>` : '';
+      return `<li><a class="name" href="./${e.name}/">${escape(e.name)}</a><p>${escape(e.description)}</p>${levels}${review}</li>`;
     })
     .join('\n      ');
   return `<!DOCTYPE html>

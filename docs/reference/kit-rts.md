@@ -79,7 +79,7 @@ display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit
 | `kitRtsContent`<br>`kitRtsContent: Plugin` | The records, components, commands and events: what content checking needs. |
 | `MatchOver`<br>`MatchOver: EventType<{ winner: Field<string>; }>` |  |
 | `Producer`<br>`Producer: Component<{ types: Field<string[]>; queueLimit: Field<number>; queue: Field<string[]>; progress: Field<number>; rally: Field<Vector3>; rallied: Field…` | Trains the types it lists, one at a time, in order. |
-| `Refused`<br>`Refused: EventType<{ side: Field<string>; reason: Field<"queue" \| "cost" \| "limit" \| "type" \| "place">; }>` |  |
+| `Refused`<br>`Refused: EventType<{ side: Field<string>; reason: Field<"type" \| "queue" \| "cost" \| "limit" \| "place">; }>` |  |
 | `ResourceNode`<br>`ResourceNode: Component<{ resource: Field<string>; amount: Field<number>; radius: Field<number>; }>` | A field of a resource. |
 | `RTS_COMMANDS`<br>`RTS_COMMANDS: (CommandType<{ units: Field<number[]>; order: Field<"attack" \| "hold" \| "move" \| "build" \| "attack-move" \| "stop" \| "gather" \| "rally">; x: Field…` |  |
 | `RTS_COMPONENTS`<br>`RTS_COMPONENTS: (Component<{ team: Field<string>; player: Field<number>; color: Field<number>; ai: Field<string>; limit: Field<number>; lose: Field<"buildings"…` |  |

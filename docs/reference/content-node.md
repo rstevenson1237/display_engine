@@ -14,6 +14,7 @@ Reading content folders and writing the generated files, in Node. Shared by `npm
 | `contractLinkOf`<br>`contractLinkOf(gameDir: string): string` | Where a game's content-reference.md links for the data contract: the relative path for an example in the engine repo, the engine repo on GitHub for a game repo (E17). |
 | `dataFiles`<br>`dataFiles(gameDir: string, config: Pick<ContentConfig, "layers" \| "assets">, base?: string): DataFiles` | Data files for a game's content: each layer folder, last first, then the asset folder. Paths are relative to the folder that holds them, and may not climb out of it. |
 | `defineContentConfig`<br>`defineContentConfig(config: ContentConfig): ContentConfig` | Type help for `content.config.ts`. |
+| `definePictures`<br>`definePictures(paint: PaintPictures): PaintPictures` | Type help for the module that `pictures` names in `content.config.ts`. It runs in Node, so it can use no canvas and no other part of a page. |
 | `outputsOf`<br>`outputsOf(gameDir: string, config: ContentConfig, result: CompileResult): Map<string, string>` | The files a successful compile produces, by path. |
 | `readLayers`<br>`readLayers(gameDir: string, layers: readonly string[], base?: string): ContentLayer[]` | Reads every `.kdl` file of each layer folder, naming files relative to `base`. |
 | `staleFiles`<br>`staleFiles(files: ReadonlyMap<string, string>): string[]` | The files whose content on disk differs from `files`. |
@@ -35,3 +36,11 @@ Reading content folders and writing the generated files, in Node. Shared by `npm
 | Name | What it is |
 |---|---|
 | `ContentConfig` | A game's content set-up: its `content.config.ts` exports one of these as default. |
+| `Picture` | A picture that a game paints in code. |
+| `Pixels` | Red, green, blue and alpha for each pixel, row by row from the top left. |
+
+## Types
+
+| Name | What it is |
+|---|---|
+| `PaintPictures` | Paints every picture that a game makes in code. |

@@ -1,4 +1,4 @@
-// One version of a sound or tune on the listening page: its buttons, its waveform and its frequency picture
+// One version of a sound or tune on the review page: its buttons, its waveform and its frequency picture
 // (docs/design/E20-listening-page.md section 4). The page shows one for the sound as it is now, and one for the approved
 // version when that is another.
 
@@ -8,7 +8,7 @@ import { type SoundBank } from '../audio/bank.ts';
 import { type SoundRequest } from '../audio/render.ts';
 import { layersAt, startTune } from '../audio/tune.ts';
 import { el } from './dom.ts';
-import { frequencyAt, heightOf, mix, peaks, spectrum } from './picture.ts';
+import { frequencyAt, heightOf, mix, peaks, spectrum } from './sound-picture.ts';
 import { type Player } from './player.ts';
 
 /** The pictures' size in canvas pixels. The page stretches them to its width. */

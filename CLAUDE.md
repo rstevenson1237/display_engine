@@ -1,6 +1,6 @@
 # display-engine
 
-A three.js game engine, built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases E0 to E20, E23, E24, E28 and E30 are built. Before
+A three.js game engine, built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases E0 to E20, E23, E24, E26, E28 and E30 are built. Before
 changing a module, read its design note in docs/design/. New features get a phase of their own: add it to the plan, with a design
 note, before writing code. For how to run a phase, add a module, add an example or add a browser check, load the
 `engine-development` skill.
@@ -25,7 +25,8 @@ Let the checks find mistakes instead of re-reading files. After a failure, re-ru
 - Game state changes only inside fixed ticks, and only from commands, other state and the seeded random numbers.
 - Game logic is written as systems. There is no second way.
 - Tuning numbers, asset names and player-facing text live in KDL, never in TypeScript.
-- No binary asset is committed without a recipe that regenerates it. Music files are the one exception.
+- No binary asset is committed without a recipe that regenerates it. The exceptions are music files, and the approved copies in
+  `approved-art/`, which the review page writes and the game never loads.
 - A feature moves from a kit into a shared module only when a second kit needs it.
 - Every drawable and every loaded asset is released when its entity or level goes. Tests check for leaks.
 - A missing asset shows a placeholder and a warning. It never stops the game.
