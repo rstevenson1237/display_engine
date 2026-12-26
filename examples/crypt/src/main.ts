@@ -1,4 +1,4 @@
-// The crypt (docs/design/E11-first-person-kit.md section 5): a small first-person game on kit-common and kit-fps. People
+// The crypt (docs/design/E11-first-person-kit.md section 5): a small first-person game on kit-common and a first-person module. People
 // get the main menu; browser checks run it in manual mode through the test hook, which steps ticks and reports state.
 // `?bot=1` lets the scripted player drive, through the same commands the controls send.
 
@@ -16,9 +16,10 @@ import { aiPlugin, Brain } from 'display-engine/ai';
 import { uiPlugin } from 'display-engine/ui';
 import { audioPlugin } from 'display-engine/audio';
 import {
-  Armed, Collector, Damaged, Door, Health, kitCommon, Shot, weaponSounds, worldLabels,
+  Armed, Collector, Damaged, Door, Health, kitCommon, PlayerDied, Shot, weaponSounds, worldLabels,
 } from 'display-engine/kit-common';
-import { findPlayer, fpsControls, fpsHud, FpsEnemy, kitFps, PlayerDied, weaponView } from 'display-engine/kit-fps';
+import { firstPerson } from './first-person.ts';
+import { firstPersonView } from './first-person-view.ts';
 import { content } from './content.gen.ts';
 import { crypt, Escaped } from './sim/game.ts';
 import { CryptBot, type Send } from './bot.ts';
@@ -53,10 +54,10 @@ const saves = saveSlots({ game: HEADLESS.id });
 const panel = replayPanel({ game: HEADLESS.id });
 const ui = uiPlugin({ input, saves });
 const audio = audioPlugin({ ui });
-const controls = fpsControls(input);
+const controls = firstPersonView.controls(input);
 const labels = worldLabels({ ui });
-const weapon = weaponView();
-const hud = fpsHud(ui);
+const weapon = firstPersonView.weapon();
+const hud = firstPersonView.hud(ui);
 let bot = new CryptBot();
 
 /** Puts the camera back in the player's eyes whenever a level load makes a new player. Reads the world only. */
@@ -65,7 +66,7 @@ const follow: ClientPlugin = {
   name: 'crypt-follow',
   client: (engine: Engine) => ({
     frameStart() {
-      const player = findPlayer(engine.world);
+      const player = firstPersonView.findPlayer(engine.world);
       if (player === following) return;
       following = player;
       if (player === 0) return;
@@ -101,8 +102,8 @@ let died = false;
 
 function report(engine: Engine): void {
   const world = engine.world;
-  const player = findPlayer(world);
-  const enemies = world.query(FpsEnemy, Transform).entities().map((e) => ({
+  const player = firstPersonView.findPlayer(world);
+  const enemies = world.query(firstPerson.Enemy, Transform).entities().map((e) => ({
     name: ['ghoul-west', 'ghoul-east', 'caster'].find((n) => findByName(world, n) === e) ?? String(e),
     state: world.get(e, Brain)?.state ?? '',
     hp: world.get(e, Health)?.hp ?? 0,
@@ -151,7 +152,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, ai, kitCommon, kitFps, crypt, input, follow, controls, botDriver, hud, ui,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, ai, kitCommon, firstPerson.plugin, crypt, input, follow, controls, botDriver, hud, ui,
       labels, audio, weaponSounds(audio), weapon],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -159,8 +160,8 @@ async function start(): Promise<void> {
     warn: (m) => { hook.warnings!.push(m); console.warn(m); },
   });
 
-  engine.sim.on(Shot, (e) => { if (e.shooter === findPlayer(engine.world)) { shots++; if (e.target !== 0) hits++; } });
-  engine.sim.on(Damaged, (e) => { if (e.entity === findPlayer(engine.world)) hurt++; });
+  engine.sim.on(Shot, (e) => { if (e.shooter === firstPersonView.findPlayer(engine.world)) { shots++; if (e.target !== 0) hits++; } });
+  engine.sim.on(Damaged, (e) => { if (e.entity === firstPersonView.findPlayer(engine.world)) hurt++; });
   // The end screens open over the main menu, so "Main menu" on them is a step back.
   engine.sim.on(Escaped, () => { escaped = true; if (menus) { ui.menu(); ui.open('escaped'); } });
   engine.sim.on(PlayerDied, () => { died = true; if (menus) { ui.menu(); ui.open('died'); } });

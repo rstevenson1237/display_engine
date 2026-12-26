@@ -59,6 +59,7 @@ export const ENGINE_AREAS: Record<string, Area> = {
   // Contracts (E23): the names a module of a game shares with the rest, and the checks it must pass. They sit with the
   // kits, which use them. The checks measure time, so only the `sim/` halves follow the simulation rules.
   'contracts/': { layer: 'kit', sim: false },
+  'contracts/first-person/sim/': { layer: 'kit', sim: true },
   'contracts/third-person/sim/': { layer: 'kit', sim: true },
   'contracts/strategy/sim/': { layer: 'kit', sim: true },
   'contracts/strategy-opponent/sim/': { layer: 'kit', sim: true },

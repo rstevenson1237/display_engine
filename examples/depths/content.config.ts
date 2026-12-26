@@ -12,13 +12,13 @@ import { navContent } from 'display-engine/nav';
 import { aiContent } from 'display-engine/ai';
 import { kitCommonContent } from 'display-engine/kit-common/sim';
 import { effectsContent } from 'display-engine/effects/sim';
-import { kitFpsContent } from 'display-engine/kit-fps/sim';
+import { firstPerson } from './src/first-person.ts';
 import { depths } from './src/sim/game.ts';
 
 export default defineContentConfig({
   title: 'depths',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_COMMON_CONTENT, KIT_FPS_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, navContent, aiContent,
-    kitCommonContent, effectsContent, kitFpsContent, depths],
+    kitCommonContent, effectsContent, firstPerson.content, depths],
   art: { exportDir: 'public/assets' },
 });

@@ -1,0 +1,10 @@
+{
+  "checks": "thirdPersonChecks",
+  "module": { "type": "ThirdPersonSim", "export": "thirdPerson" },
+  "view": { "type": "ThirdPersonView", "export": "thirdPersonView" },
+  "example": {
+    "source": "examples/arena/src/third-person",
+    "module": { "file": "sim/index.ts", "export": "thirdPerson" },
+    "view": { "file": "index.ts", "export": "thirdPersonView" }
+  }
+}

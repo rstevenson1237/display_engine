@@ -10,8 +10,8 @@ import { audioContent } from 'display-engine/audio';
 import { procgenContent } from 'display-engine/procgen/gen';
 import { kitCommon } from 'display-engine/kit-common/sim';
 import { effectsContent } from 'display-engine/effects/sim';
-import { kitFps } from 'display-engine/kit-fps/sim';
 import { content } from './content.gen.ts';
+import { firstPerson } from './first-person.ts';
 import { depths } from './sim/game.ts';
 
 /** The game seed the page uses. */
@@ -22,7 +22,7 @@ export async function createGameSim(): Promise<Sim> {
   return createSim({
     content,
     plugins: [scenePlugin, await physicsPlugin(), await navPlugin(), aiPlugin(), audioContent, procgenContent, effectsContent, kitCommon,
-      kitFps, depths],
+      firstPerson.plugin, depths],
     seed: SEED,
     tickRate: content.game.tickRate,
   });
