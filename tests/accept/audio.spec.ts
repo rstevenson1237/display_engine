@@ -161,6 +161,25 @@ test('the effects volume setting changes the output on its bus (volume)', async 
   expect(half / full).toBeLessThan(0.7);
 });
 
+test('a page logs no sound warning before the first key or click (quiet start)', async ({ page, example }) => {
+  const logged: string[] = [];
+  page.on('console', (m) => { if (m.text().includes('AudioContext')) logged.push(m.text()); });
+  await page.addInitScript(() => {
+    const Base = globalThis.AudioContext;
+    globalThis.AudioContext = class extends Base {
+      constructor(options?: AudioContextOptions) {
+        super(options);
+        setTimeout(() => console.log(`AudioContext is ${this.state}`), 1000);
+      }
+    };
+  });
+  // Nothing here may run code in the page before then: Playwright's `evaluate` counts as a person's click.
+  const made = page.waitForEvent('console', (m) => m.text().startsWith('AudioContext is'));
+  await page.goto(`${example.url}?loop=manual&ui=1`);
+  await made;
+  expect(logged).toEqual(['AudioContext is suspended']);
+});
+
 test('muting just as the last sound ends still mutes the next one (mute)', async ({ page, example }) => {
   await open(page, example.url);
   await setting(page, 'volume-music', 0);

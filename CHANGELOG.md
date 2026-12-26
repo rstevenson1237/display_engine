@@ -3,6 +3,13 @@
 One section per release, newest first. The release workflow publishes the section for the tagged version as the
 release notes, so write it for someone updating a game: what is new, what changed, and what a game must do.
 
+## Unreleased
+
+### What is fixed
+
+- A page no longer logs "The AudioContext was not allowed to start" when it opens. The warning did no harm, and came with 0.3.0. A game whose browser
+  check ignores that line can stop doing so.
+
 ## 0.4.0
 
 One engine, with contracts for the rest. The maps, the sound generator and the sprite player are now part of the engine, and make exactly what they made
