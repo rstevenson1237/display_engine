@@ -212,11 +212,12 @@ test('the development page approves art, follows an edit and compares (art)', as
   const at = (...parts: string[]): string => path.join(art.dir, ...parts);
   const saved = (): Record<string, Record<string, { approved?: { key: string } }>> => JSON.parse(readFileSync(at('art-approvals.json'), 'utf8'));
   await page.goto(`${art.url}review/`);
-  await ready(page, 'model urn');
+  await ready(page, 'model stout-dummy');
   await expect(page.getByText('model ghost: its file is not there')).toBeVisible();
 
   // A sheet shows a group at once and approves all of it.
-  await choose(page, 'All 2 at once', 'sheet Pictures: icons');
+  await page.getByRole('navigation').locator('h3:text-is("Pictures: icons") + button').click();
+  await ready(page, 'sheet Pictures: icons');
   await expect(page.getByRole('img', { name: 'icons/key night' })).toBeVisible();
   await page.getByRole('button', { name: 'Approve these 2' }).click();
   await expect(page.getByText('All of them are approved.')).toBeVisible();
