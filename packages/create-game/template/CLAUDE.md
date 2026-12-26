@@ -11,7 +11,7 @@ Every change ends with all of these green, locally and in CI:
 ```bash
 npm run check           # strict TypeScript
 npm test                # the game played in Node, and its state hash repeats
-npm run content:check   # every KDL file, and the generated files are current
+npm run content:check   # every KDL file, the generated files, and the copies of the engine's contracts are current
 ```
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
@@ -40,7 +40,18 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/content.gen.*`, `content-reference.md`, `art.gen/` | Generated. Rebuild with `npm run content:build` or `npm run art:sync` |
 | `node_modules/display-engine/docs/reference/` | Every engine entry point: what it exports, with signatures and doc comments |
 | `node_modules/display-engine/docs/content-reference.md` | Every engine KDL record and component; this game's own are in `content-reference.md` |
+| `contracts.json`, `.claude/skills/*-contract/` | The engine's contracts that this game follows (below), once it takes one |
 | `feedback/` | Reports for the engine (below) |
+
+## Contracts
+
+For a large part such as third-person fighting, the engine has a contract: what the part must do, the names it shares with the rest,
+and checks. The game writes the part itself. Before building such a part, run `npm run contract -- list`.
+
+- Never edit a contract's text or its checks. `npm run content:check` reports an edited copy.
+- When a rule is wrong for this game, put it under `exceptions` in `contracts.json` with the reason.
+- **Send what you learn to the engine:** a fault that the checks missed, a rule that is unclear or wrong, or something good that other games
+  may want. `npm run feedback -- "<short title>" --contract <name> --rule <rule>`.
 
 ## Engine problems
 

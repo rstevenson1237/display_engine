@@ -21,10 +21,18 @@ record can now hold a game's colours, light, menus and sound.
   do after any content change. A replay recorded before the update does not match the new content.
 - `theme` is now a kind that every game has. A game that defines a kind of its own with that name must rename it.
 - `content:check` now warns about menu colours with too little contrast, in every theme. It does not fail for them.
+- **To use contracts in a game made before this release,** add `"contract": "display-engine contract"` to its scripts and
+  `&& display-engine contract check` to `content:check`. `npm run contract -- list` then shows what there is. `tsconfig.json` needs
+  `resolveJsonModule`, which the starter has always set.
 - Copy the new `NOTICES.md`: it adds fflate and drops the three packages.
 
 ### What is new and changed
 
+- **Contracts in games.** A contract says what a large part of a game must do, and has checks for it. `display-engine contract add
+  third-person` copies the text to `.claude/skills/` and runs the checks in the game's `npm test`. `--example` also copies a module to start
+  from. `contract sync` follows an engine update, and `contract check` reports a copy that was edited by hand.
+- **`display-engine feedback "<title>" --contract <name> --rule <rule>`** writes a report on a contract and opens an issue form of its own.
+- **`create-display-game`** takes `--contract <name>`, more than once if needed, and `--example`.
 - **`display-engine/maps`**: terrain, dungeon and tile maps from a seed or a map file, with their symbols, drawing to SVG, and Tiled and
   LDtk files. Settlement maps stay in image_tools, but an existing one can be turned into tiles.
 - **`display-engine/soundgen`** and **`display-engine/sprites`**, with adapters for three.js and Canvas 2D.

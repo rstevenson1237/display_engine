@@ -21,6 +21,10 @@ describe('create-display-game', () => {
     expect(parseArgs(['a', 'b'])).toMatch(/Only one folder/);
     expect(parseArgs(['a', '--colour'])).toMatch(/Unknown option --colour/);
     expect(parseArgs(['a', '--title'])).toMatch(/--title needs a value/);
+    expect(parsed).toMatchObject({ contracts: [], example: false });
+    expect(parseArgs(['a', '--contract', 'x', '--contract', 'y', '--example'])).toMatchObject({ contracts: ['x', 'y'], example: true });
+    expect(parseArgs(['a', '--contract', 'x', '--no-install'])).toMatch(/needs the engine installed/);
+    expect(parseArgs(['a', '--example'])).toMatch(/--example needs --contract/);
   });
 
   it('makes names and titles from the folder', () => {
