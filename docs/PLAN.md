@@ -2,7 +2,7 @@
 
 - **Purpose:** The approved design of a reusable three.js game engine, and the order it was built in.
 - **For:** The Claude sessions that change the engine or add a phase, and the repo owner who approved the design.
-- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 to E25 and E30 are built.
+- **Version:** Draft 4, 2026-11-15, approved that day. Status updated 2026-12-25: E0 to E20, E23 to E25, E28 and E30 are built.
 - **Reading it now:** Sections 2 to 9 are the design as approved, and speak of the engine as still to come. Where the built engine
   differs, the phase's design note in [design/](design/) says so, and the note wins.
 - **Instead of this:** For how art is made, read the [artgen README in image_tools](https://github.com/rstevenson1237/image_tools/blob/main/README.md). This plan only covers how the engine uses that art.
@@ -454,7 +454,7 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20, E23 to E25 and E30 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+**E0 to E20, E23 to E25, E28 and E30 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
 feature becomes a new phase. The rest of E26 to E31 is planned below. E21 and E22 were a picture review design that was never built, and E26 takes its place.
 The next free number is E32.
 
@@ -728,7 +728,7 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
 ### E28. Turn the first-person kit into a contract (M)
 
 - **Builds:** the `first-person` contract in the form of [the E23 design](design/E23-contract-trial.md) section 2, from `kit-fps`. The crypt and the depths
-  know their module only through it.
+  know their module only through it. *Built 2026-12-25*: [the E28 design](design/E28-first-person-contract.md).
 - **Accept:** `kit-fps` passes every check, and a broken copy fails for each rule. Both games play to the same state hash as before. No fresh build is
   needed: the first game that uses the contract is its trial.
 

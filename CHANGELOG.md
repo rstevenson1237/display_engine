@@ -40,6 +40,10 @@ record can now hold a game's colours, light, menus and sound.
   `game theme="<id>"` picks one of several. A level's `environment` and a `sound-style` still win over it. Code that draws an asset gets
   the colours its record names, their shades and a key that changes only when something it uses does. Saving the theme in development
   changes the open menus at once.
+- **The first-person contract**, version 1, in `contracts/first-person/SKILL.md`: what a first-person module must do, for a game that writes its
+  own. Its names are in `display-engine/contracts/first-person` and its checks in `display-engine/contracts/first-person/checks`.
+- A first-person enemy with a long-range weapon no longer stops behind a wall near its target. It comes until it sees it.
+- A first-person game saved while walking and loaded with no key held no longer walks on by itself.
 - `artgen-generate` is the only artgen package the engine still installs.
 
 ## 0.3.0

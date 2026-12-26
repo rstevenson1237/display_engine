@@ -9,21 +9,11 @@ import {
 import { NavAgent, setGoal, stopAgent } from '../../nav/index.ts';
 import { defineMachine, Hearing, Noticeable, Sight, type MachineContext } from '../../ai/index.ts';
 import { alive, Armed, Damaged, fireWeapon, Health, hostile, Team, weaponOf } from '../../kit-common/sim/index.ts';
-
-const deg = (d: number): number => (d * Math.PI) / 180;
+import { FPS_ENEMY_FIELDS } from '../../contracts/first-person/sim/names.ts';
 
 /** An enemy's tuning and its memory of what it is after. */
 export const FpsEnemy = defineComponent('FpsEnemy', {
-  /** Metres from its target it attacks within; 0 takes 0.9 of its weapon's range. */
-  attackRange: t.num(0),
-  /** Seconds out of sight before it gives up the chase. */
-  giveUp: t.num(4),
-  /** Seconds between new chase goals. */
-  repath: t.num(0.5),
-  /** Each shot turns by up to this from the line to the target. */
-  aimError: t.angle(deg(3)),
-  /** Idle enemies of its team within this many metres join its chase. */
-  alert: t.num(8),
+  ...FPS_ENEMY_FIELDS,
   target: t.entity(),
   provoked: t.bool(false).state(),
   unseen: t.num(0).state(),
@@ -121,7 +111,8 @@ export const fpsEnemyMachine = defineMachine('fps-enemy', {
         en.retarget -= c.dt;
         if (en.retarget <= 1e-9 && w.get(c.entity, NavAgent) !== undefined) {
           en.retarget = en.repath;
-          w.get(c.entity, NavAgent)!.arrive = Math.max(0.3, range * 0.6);
+          // Out of sight, being near is not enough: it comes until it sees its target.
+          w.get(c.entity, NavAgent)!.arrive = seen ? Math.max(0.3, range * 0.6) : 0.3;
           setGoal(w, c.entity, w.get(en.target, Transform)!.position);
         }
         return undefined;

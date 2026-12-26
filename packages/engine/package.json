@@ -47,6 +47,9 @@
     "./kit-tps": "./src/kit-tps/index.ts",
     "./kit-rts/sim": "./src/kit-rts/sim/index.ts",
     "./kit-rts": "./src/kit-rts/index.ts",
+    "./contracts/first-person/sim": "./src/contracts/first-person/sim/index.ts",
+    "./contracts/first-person/checks": "./src/contracts/first-person/checks/index.ts",
+    "./contracts/first-person": "./src/contracts/first-person/index.ts",
     "./contracts/third-person/sim": "./src/contracts/third-person/sim/index.ts",
     "./contracts/third-person/checks": "./src/contracts/third-person/checks/index.ts",
     "./contracts/third-person": "./src/contracts/third-person/index.ts"
