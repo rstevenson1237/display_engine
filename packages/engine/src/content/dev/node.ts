@@ -34,17 +34,17 @@ export const AUDIO_CONTENT = fileURLToPath(new URL('../../../content-audio', imp
 export const KIT_COMMON_CONTENT = fileURLToPath(new URL('../../../content-kit-common', import.meta.url));
 
 /**
- * The first-person kit's defaults (kit review, 2026-12-10): the `play` and `menu` input contexts, every action
- * `fpsControls` reads by its default name, the menu actions, and the `eyes` rig. Needs `inputContent`, `scenePlugin`
- * and `kitFpsContent`. A game lists it after `ENGINE_CONTENT` and replaces any record by id.
+ * Defaults for a module of the first-person contract (kit review, 2026-12-10): the `play` and `menu` input contexts, every action
+ * its `controls` reads by its default name, the menu actions, and the `eyes` rig. Needs `inputContent`, `scenePlugin`
+ * and the module's `content`. A game lists it after `ENGINE_CONTENT` and replaces any record by id.
  */
 export const KIT_FPS_CONTENT = fileURLToPath(new URL('../../../content-kit-fps', import.meta.url));
 
-/** The third-person kit's defaults: as `KIT_FPS_CONTENT`, for `tpsControls`, with the `follow` rig. */
+/** The same for the third-person contract, with the `follow` rig. */
 export const KIT_TPS_CONTENT = fileURLToPath(new URL('../../../content-kit-tps', import.meta.url));
 
 /**
- * The strategy kit's defaults: as `KIT_FPS_CONTENT`, for `rtsControls`, with the `overview` rig and the "default"
+ * The same for the strategy contract, with the `overview` rig and the "default"
  * `rts-settings`, `rts-controls` and `rts-view`.
  */
 export const KIT_RTS_CONTENT = fileURLToPath(new URL('../../../content-kit-rts', import.meta.url));

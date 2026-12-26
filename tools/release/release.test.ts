@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ENGINE_VERSION } from '../../packages/engine/src/core/version.ts';
 import { compiledExports, releasedCreatePackage, releasedEnginePackage, releaseUrl, repoRoot, rewriteDocLinks, rewriteWorkerUrls } from './pack.ts';
 import { notesFor } from './notes.ts';
+import { EXAMPLE_FOLDERS, publicExports } from './exports.ts';
 import { entryOf, exampleFiles, rewriteImports } from './examples.ts';
 import { engineContracts } from '../../packages/engine/src/content/dev/contracts.ts';
 
@@ -11,9 +12,9 @@ const json = (file: string): Record<string, unknown> => JSON.parse(readFileSync(
 
 describe('the release files', () => {
   it('map every source export to its compiled file and declaration', () => {
-    expect(compiledExports({ './core': './src/core/index.ts', './kit-fps/sim': './src/kit-fps/sim/index.ts' })).toEqual({
+    expect(compiledExports({ './core': './src/core/index.ts', './effects/sim': './src/effects/sim/index.ts' })).toEqual({
       './core': { types: './dist/core/index.d.ts', default: './dist/core/index.js' },
-      './kit-fps/sim': { types: './dist/kit-fps/sim/index.d.ts', default: './dist/kit-fps/sim/index.js' },
+      './effects/sim': { types: './dist/effects/sim/index.d.ts', default: './dist/effects/sim/index.js' },
     });
     expect(() => compiledExports({ './x': './lib/x.js' })).toThrow(/does not name a \.ts file/);
   });
@@ -26,13 +27,18 @@ describe('the release files', () => {
     expect(rewriteWorkerUrls("path.join(dir, 'content.gen.ts')")).toBe("path.join(dir, 'content.gen.ts')");
   });
 
-  it('release the engine with its command and every entry point, and not as private', () => {
+  it('release the engine with its command and every entry point but the example modules, and not as private', () => {
     const source = json('packages/engine/package.json');
     const released = releasedEnginePackage(source);
     expect(released['private']).toBeUndefined();
     expect(released['bin']).toEqual({ 'display-engine': './dist/content/dev/bin.js' });
     const exports = released['exports'] as Record<string, unknown>;
-    for (const key of Object.keys(source['exports'] as object)) expect(exports[key]).toBeDefined();
+    const all = source['exports'] as Record<string, string>;
+    for (const key of Object.keys(publicExports(all))) expect(exports[key]).toBeDefined();
+    expect(Object.keys(exports).filter((key) => EXAMPLE_FOLDERS.some((folder) => key.startsWith(`./${folder}`)))).toEqual([]);
+    expect(exports['./kit-common/sim']).toBeDefined();
+    const { exclude } = json('packages/engine/tsconfig.build.json') as { exclude: string[] };
+    for (const folder of EXAMPLE_FOLDERS) expect(exclude).toContain(`src/${folder}`);
     expect(released['dependencies']).toEqual(source['dependencies']);
     expect((released['peerDependencies'] as Record<string, string>)['vite']).toBe((json('package.json')['devDependencies'] as Record<string, string>)['vite']);
     expect(released['files']).toContain('docs');
@@ -57,7 +63,7 @@ describe('the release files', () => {
   });
 
   it('ship each contract\'s example with imports that a game can follow, and without its tests', () => {
-    const exports = json('packages/engine/package.json')['exports'] as Record<string, string>;
+    const exports = publicExports(json('packages/engine/package.json')['exports'] as Record<string, string>);
     const third = engineContracts().get('third-person')!;
     const kit = { ...third, manifest: { ...third.manifest, example: { source: 'packages/engine/src/kit-tps', module: { file: 'sim/index.ts', export: 'kitTpsModule' } } } };
     for (const contract of [...engineContracts().values(), kit]) {

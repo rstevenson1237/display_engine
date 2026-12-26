@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engineContracts } from '../../packages/engine/src/content/dev/contracts.ts';
 import { exampleFiles } from './examples.ts';
+import { publicExports } from './exports.ts';
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -37,7 +38,7 @@ export function releasedEnginePackage(source: Json): Json {
   const { private: _private, exports, ...rest } = source;
   return {
     ...rest,
-    exports: { ...compiledExports(exports as Record<string, string>), './package.json': './package.json' },
+    exports: { ...compiledExports(publicExports(exports as Record<string, string>)), './package.json': './package.json' },
     bin: { 'display-engine': './dist/content/dev/bin.js' },
     // `content-*` alone would name the folders and pack nothing from them (issue 40).
     files: ['dist', 'content', 'content-*/**', 'contracts', 'docs', 'README.md', 'LICENSE', 'NOTICES.md', 'CHANGELOG.md'],
@@ -167,7 +168,7 @@ export function pack(out = path.join(repoRoot, '.release')): PackResult {
   const version = engineJson['version'] as string;
   // Each contract's example module, which a game copies with `display-engine contract add <name> --example`.
   for (const contract of engineContracts().values()) {
-    for (const [file, text] of exampleFiles(repoRoot, contract, engineJson['exports'] as Record<string, string>)) {
+    for (const [file, text] of exampleFiles(repoRoot, contract, publicExports(engineJson['exports'] as Record<string, string>))) {
       const full = path.join(engineOut, 'contracts', contract.name, 'example', file);
       mkdirSync(path.dirname(full), { recursive: true });
       writeFileSync(full, text);

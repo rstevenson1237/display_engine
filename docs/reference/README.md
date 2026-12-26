@@ -42,13 +42,6 @@ One page per entry point, generated from the doc comments in the source. Content
 | [display-engine/input](input.md) | 38 | display-engine/input: keyboard, mouse with pointer lock and gamepad, read as named actions and axes from input.kdl, with contexts and saved… |
 | [display-engine/kit-common](kit-common.md) | 65 | display-engine/kit-common: the shared kit for pages (docs/design/E11-first-person-kit.md section 2): the simulation half, and labels over c… |
 | [display-engine/kit-common/sim](kit-common-sim.md) | 60 | display-engine/kit-common/sim: the simulation half of the shared kit (docs/design/E11-first-person-kit.md section 2): health and damage, te… |
-| [display-engine/kit-fps](kit-fps.md) | 34 | display-engine/kit-fps: the first-person kit for pages (docs/design/E11-first-person-kit.md section 3): the simulation half, the controls, … |
-| [display-engine/kit-fps/sim](kit-fps-sim.md) | 25 | display-engine/kit-fps/sim: the simulation half of the first-person kit (docs/design/E11-first-person-kit.md section 3.1): the player's mov… |
-| [display-engine/kit-rts](kit-rts.md) | 114 | display-engine/kit-rts: the strategy kit for pages (docs/design/E14-strategy-kit.md section 3): the simulation half, the controls, the over… |
-| [display-engine/kit-rts-opponent/sim](kit-rts-opponent-sim.md) | 2 | display-engine/kit-rts-opponent/sim: a computer opponent for any module that follows the strategy contract (docs/design/E29-strategy-contra… |
-| [display-engine/kit-rts/sim](kit-rts-sim.md) | 94 | display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design/E14-strategy-kit.md section 2): sides and stock, order que… |
-| [display-engine/kit-tps](kit-tps.md) | 44 | display-engine/kit-tps: the third-person kit for pages (docs/design/E13-third-person-kit.md section 2): the simulation half, the controls a… |
-| [display-engine/kit-tps/sim](kit-tps-sim.md) | 37 | display-engine/kit-tps/sim: the simulation half of the third-person kit (docs/design/E13-third-person-kit.md section 2): the player's movem… |
 | [display-engine/makers](makers.md) | 31 | Makers (docs/design/E27-asset-contracts.md): code that makes a game's assets from their records and the theme, and the files that the engin… |
 | [display-engine/maps](maps.md) | 19 | Terrain, dungeon and tile maps from a seed or a map file, the same in every JavaScript engine: `terrain`, `dungeon` and `tiles`, with drawi… |
 | [display-engine/maps/dungeon](maps-dungeon.md) | 281 | Dungeon maps: rooms, corridors and doors from a seed, a graph or a design, the map file's format, its checks and edits, symbols, and drawin… |

@@ -1,5 +1,6 @@
 // display-engine/kit-fps: the first-person kit for pages (docs/design/E11-first-person-kit.md section 3): the
 // simulation half, the controls, the weapon view and the HUD's values. Game sim code imports display-engine/kit-fps/sim.
+// Not a released entry point: the example module of the first-person contract (docs/design/E31-kits-as-examples.md).
 
 import { type FirstPersonView } from '../contracts/first-person/index.ts';
 import { findPlayer, fpsControls } from './controls.ts';

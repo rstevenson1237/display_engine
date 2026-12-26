@@ -1,6 +1,7 @@
 // display-engine/kit-rts/sim: the simulation half of the strategy kit (docs/design/E14-strategy-kit.md section 2):
 // sides and stock, order queues and formations, combat, gathering, building, production, fog of war and victory. Game sim
 // code imports this. The computer opponent is display-engine/kit-rts-opponent/sim.
+// Not a released entry point: the example module of the strategy contract (docs/design/E31-kits-as-examples.md).
 
 export * from './components.ts';
 export { type OrderName, type OrderRequest, type Placement } from '../../contracts/strategy/sim/names.ts';
