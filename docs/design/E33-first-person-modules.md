@@ -2,7 +2,7 @@
 
 - **Purpose:** Say how a contract becomes a package of smaller contracts, and how the first-person one splits into a player and an enemy.
 - **For:** The session that builds E33, and the one that splits another contract the same way.
-- **Version:** 1, 2027-01-01. Status: designed.
+- **Version:** 1, 2027-01-01. Status: built (sections 7 to 9), but for the fresh builds.
 - **Read first:** [the E28 design](E28-first-person-contract.md), [the E30 design](E30-contracts-in-games.md) for the commands, and
   [contracts.md](../contracts.md). The proposal is [issue 85](https://github.com/rstevenson1237/display_engine/issues/85).
 
@@ -78,3 +78,24 @@ three files that the commands would write.
 - **A fresh build of each half,** by a session that has read only that module's text and the engine's documents, passes its checks and then W1 together. This is
   the trial that E28 left out ([issue 73](https://github.com/rstevenson1237/display_engine/issues/73)). Its questions show where the text is silent.
 - **If the halves have to know more of each other than their texts say,** the split stops here.
+
+## 7. What was built
+
+Sections 1 to 5. `fps-player` has 15 checked rules and eight for the page, `fps-enemy` has 15, and `first-person` has one. Each rule but the whole-game ones has a broken
+copy of the kit that fails in the check's own words, and A3, E8 and E10 have two. A test for `contract add` takes the package, one module, and the package after one module.
+`accept:scaffold` takes all of it in a game made from the packed engine.
+
+**The games play as before.** The depths reach every hash in section 6. The crypt's hashes differ, for one reason: a save also holds how far each system
+has read each event, and the enemies' noises are now a system of their own. The whole saved state at tick 2500, compared line by line, is otherwise the same.
+
+## 8. Where it differs from the design
+
+- **The crypt's hashes changed,** as section 7 says. Recordings and saves from before still load, and the new ones are the same in Node and in the browser.
+- **A shot by an entity of neither module makes no noise.** Before, the player's half made one for anybody. No example has such an entity.
+
+## 9. What was not done
+
+- **The fresh builds** of section 6.
+- **No limit on time per tick.** That is still open in [issue 70](https://github.com/rstevenson1237/display_engine/issues/70), as is the same check of a removed target for
+  third-person play.
+- Third-person and strategy, which wait for the result of the fresh builds and for Robert.
