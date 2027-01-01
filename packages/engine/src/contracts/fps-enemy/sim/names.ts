@@ -9,7 +9,7 @@ const deg = (d: number): number => (d * Math.PI) / 180;
 /** The contract's version. It rises when a module that passed the checks before may no longer pass. */
 export const FPS_ENEMY_CONTRACT = 1;
 
-/** What KDL may set on `fps-enemy`, an enemy with `brain "fps-enemy"`. A module adds its own `.state()` fields after these. */
+/** What KDL may set on `fps-enemy`, an enemy with `brain "fps-enemy"`. A module may add its own fields after these. */
 export const FPS_ENEMY_FIELDS = {
   /** Metres from its target it attacks within; 0 takes 0.9 of its weapon's range. */
   attackRange: t.num(0),

@@ -11,7 +11,7 @@ display-engine/contracts/fps-enemy/sim: what the simulation code of any first-pe
 | Name | What it is |
 |---|---|
 | `FPS_ENEMY_CONTRACT`<br>`FPS_ENEMY_CONTRACT: 1` | The contract's version. It rises when a module that passed the checks before may no longer pass. |
-| `FPS_ENEMY_FIELDS`<br>`FPS_ENEMY_FIELDS: { attackRange: Field<number>; giveUp: Field<number>; repath: Field<number>; aimError: Field<number>; alert: Field<number>; }` | What KDL may set on `fps-enemy`, an enemy with `brain "fps-enemy"`. A module adds its own `.state()` fields after these. |
+| `FPS_ENEMY_FIELDS`<br>`FPS_ENEMY_FIELDS: { attackRange: Field<number>; giveUp: Field<number>; repath: Field<number>; aimError: Field<number>; alert: Field<number>; }` | What KDL may set on `fps-enemy`, an enemy with `brain "fps-enemy"`. A module may add its own fields after these. |
 
 ## Interfaces
 

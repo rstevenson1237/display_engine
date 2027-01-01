@@ -9,7 +9,7 @@ import {
 /** The contract's version. It rises when a module that passed the checks before may no longer pass. */
 export const FPS_PLAYER_CONTRACT = 1;
 
-/** What KDL may set on `fps-player`, the player's body. A module adds its own `.state()` fields after these. */
+/** What KDL may set on `fps-player`, the player's body. A module may add its own fields after these. */
 export const FPS_PLAYER_FIELDS = {
   /** The `first-person-camera` record whose eye height the player fires and uses from. */
   camera: t.ref('first-person-camera'),

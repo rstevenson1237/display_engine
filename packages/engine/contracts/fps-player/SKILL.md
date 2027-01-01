@@ -25,10 +25,12 @@ Import these. Do not write your own versions.
 | `display-engine/contracts/fps-player/checks` | `fpsPlayerChecks`, the tests |
 | `display-engine/kit-common/sim` | Weapons and shots (`fireWeapon`, `switchWeapon`, `carriedWeapons`, `nextWeapon`, `weaponOf`), doors (`openDoor`), `Health`, `Team`, `alive`, `hostile`, and the events `shot`, `damaged`, `died` and `player-died` |
 | `display-engine/physics` | `CharacterBody`, which moves a body from `move` and `jump`, and rays (`physicsOf(world).ray`) |
+| `display-engine/content`, `display-engine/scene` | `contentOf(world).content.get(FirstPersonCameraKind, id)`, which reads the `camera` record |
 | `display-engine/ai` | `makeNoise`, which those with `hearing` hear, and `Brain` |
 | `KIT_FPS_CONTENT` in `display-engine/content/node` | The keys, the pad buttons, the camera record `eyes` and the English names for the controls screen |
 
-The reference pages for each are in the engine's `docs/reference/`. KDL records and components are in `docs/content-reference.md`.
+The reference pages for each are in the engine's `docs/reference/`. KDL records and components are in the game's own
+`content-reference.md`, which `npm run content:build` writes from the plugins in `content.config.ts`.
 
 ## 2. What you hand over
 
@@ -59,32 +61,37 @@ meanings and defaults are in the names file. Never put one of these numbers in c
 
 - **N1** Both plugins are named `fps-player`, and list the contract's own commands and `weapon-view` record. `plugin` requires
   `kit-common`, `physics` and `ai`, and not `fps-enemy`. `content` has no systems.
-- **N2** The component is `FpsPlayer`. It spreads the contract's fields (`...FPS_PLAYER_FIELDS`) and may add fields of its own, marked `.state()`.
+- **N2** The component is `FpsPlayer`. It spreads the contract's fields (`...FPS_PLAYER_FIELDS`) and may add fields of its own: with `.state()` for what the module
+  remembers, and without it for what a game may set in KDL.
 
 ### The player
 
 - **P1** `fps-move` sets a walking direction that lasts until the next one. It walks at `speed`, reached within a third of a second. A direction longer
   than 1 counts as 1.
 - **P2** A player acts only on commands from its own player number (`player`).
-- **P3** `fps-jump` jumps, from the ground only.
-- **P4** A dead player ignores commands and stands still. `player-died` is raised once.
-- **P5** Each `fps-fire` and `fps-use` turns the body to the yaw it carries, in the same tick, so that others see where it aims. Yaw 0 looks along -z, while a body's
+- **P3** `fps-jump` jumps, from the ground only. One sent in the air does nothing, and is not kept.
+- **P4** A dead player ignores commands and stands still. The module raises `player-died`, once for each death. Whether a
+  player who is brought back walks on is yours to choose.
+- **P5** Each `fps-fire` and `fps-use` turns the body to the yaw it carries, in the same tick, so that others see where it aims. Yaw 0 looks along -z and grows to the
+  left, so a quarter turn looks along -x. A body's
   heading 0 is along +z, as models face. Whether anything else turns the body is yours to choose.
 
 ### Shooting
 
 - **A1** `fps-fire` fires the weapon in hand through kit-common's `fireWeapon`, from the player's eye and along the yaw and pitch that it carries. Pitch above 0
-  looks up. The eye is `eye-height` of the `camera` record above the feet, or 1.6 m with no camera. `eyeHeight` gives the same number.
+  looks up. The eye is `eye-height` of the `camera` record above the feet, or 1.6 m with no camera. `eyeHeight` gives the same number. The `eye` of `armed` is for
+  entities with no camera, and does not count here.
 - **A2** One `fps-fire` gives one shot at most. Sent on every tick, it fires as often as the weapon's `cooldown` allows. Whether one that comes a
   little early is dropped or kept is yours to choose.
-- **A3** A player's shot with a weapon that has a `loudness` makes a noise that loud where the player stands. With `loudness` 0 there is none. Nobody else's shots
+- **A3** A player's shot with a weapon that has a `loudness` makes a noise that loud where the player stands. With `loudness` 0 there is none. Whether the
+  pellets of one shot make one noise or several is yours to choose. Nobody else's shots
   make a noise here: the module that they belong to sees to that.
 - **A4** `fps-switch` takes a carried weapon in hand: the one at `slot`, counted from 1, or the one `step` places on, wrapping round. A slot with nothing in it
-  changes nothing.
+  changes nothing. With both set, `slot` counts.
 
 ### Using things
 
-- **U1** `fps-use` opens the door that the aim falls on first, within `reach` of the eye, through kit-common's `openDoor` with the player as the one who opens it. Locks
+- **U1** `fps-use` opens the door that the aim falls on first, with nothing solid before it, within `reach` of the eye, through kit-common's `openDoor` with the player as the one who opens it. Locks
   and keys follow from that. What else it works on is yours to choose.
 
 ### The same game every time
@@ -118,7 +125,7 @@ No check in Node covers these. Test them in a browser, starting from the main me
 
 ## 4. How it fits with the rest
 
-- **Physics** moves bodies. Set `move` and `jump` on `character-body` in the `step` stage, and never move a `Transform` yourself. Turning it is
+- **Physics** moves bodies. Set `move` (metres a second) and `jump` on `character-body` in the `step` stage, and never move a `Transform` yourself. Turning it is
   yours.
 - **kit-common** owns weapons, ammunition, projectiles, doors, pickups, health, teams and death. Ask it, and do not keep your own copy.
 - **The camera** belongs to the page. The simulation cannot see it, so the aim travels in the commands.
@@ -146,6 +153,7 @@ These are facts about the engine and the web, not advice on how to write the mod
 - `Math.sin`, `cos`, `atan2`, `hypot` and `**` give different last digits in Node and in browsers. One is enough to make a recording end
   differently. `sameSin` and the others in `display-engine/core` do not. `npm run lint:boundaries` finds the banned ones in this
   repository.
+- `kit-common` needs the `scene` and `physics` plugins, and `ai` needs `nav`. A test of your own lists them too, or its world does not start.
 - A weapon with several pellets raises one `shot` event for each.
 - Adding up tick lengths drifts: sixty sixtieths are not 1. A wait can end a tick late.
 - `CharacterBody.velocity` and `grounded` are from the last tick. On the first tick of a level nothing is grounded yet.

@@ -9,6 +9,8 @@ release notes, so write it for someone updating a game: what is new, what change
 
 - **The first-person contract comes in modules** ([#85](https://github.com/rstevenson1237/display_engine/issues/85)). `contract add first-person` takes the whole
   package, as before. `contract add fps-player` or `contract add fps-enemy` takes one half. Neither needs the other, so a third-person game can have `fps-enemy`'s archers.
+- **Both halves were built from their text alone,** by sessions that had not seen the kit, and passed every check. Their questions are answered in the texts
+  ([#73](https://github.com/rstevenson1237/display_engine/issues/73), which stays open for the strategy contracts).
 - **`contract add` takes what a contract builds on** with it. It used to refuse and ask for that first. `contract list` says what a package holds.
 
 ### When you update a game

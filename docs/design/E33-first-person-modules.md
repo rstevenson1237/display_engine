@@ -2,7 +2,7 @@
 
 - **Purpose:** Say how a contract becomes a package of smaller contracts, and how the first-person one splits into a player and an enemy.
 - **For:** The session that builds E33, and the one that splits another contract the same way.
-- **Version:** 1, 2027-01-01. Status: built (sections 7 to 9), but for the fresh builds.
+- **Version:** 1, 2027-01-01. Status: built and tried (sections 7 to 9).
 - **Read first:** [the E28 design](E28-first-person-contract.md), [the E30 design](E30-contracts-in-games.md) for the commands, and
   [contracts.md](../contracts.md). The proposal is [issue 85](https://github.com/rstevenson1237/display_engine/issues/85).
 
@@ -81,12 +81,23 @@ three files that the commands would write.
 
 ## 7. What was built
 
-Sections 1 to 5. `fps-player` has 15 checked rules and eight for the page, `fps-enemy` has 15, and `first-person` has one. Each rule but the whole-game ones has a broken
+Sections 1 to 5. `fps-player` has 16 checked rules and eight for the page, `fps-enemy` has 15, and `first-person` has one. Each rule but the whole-game ones has a broken
 copy of the kit that fails in the check's own words, and A3, E8 and E10 have two. A test for `contract add` takes the package, one module, and the package after one module.
 `accept:scaffold` takes all of it in a game made from the packed engine.
 
 **The games play as before.** The depths reach every hash in section 6. The crypt's hashes differ, for one reason: a save also holds how far each system
 has read each event, and the enemies' noises are now a system of their own. The whole saved state at tick 2500, compared line by line, is otherwise the same.
+
+**The fresh builds passed.** Two sessions each read one module's text, its names file and the reference pages, and nothing of the kit, the checks or the other half. The player
+passed all 16 checks and the enemies all 15, each on the first run. W1 passes with both, and with each of them beside the kit's other half. So neither half needs to
+know more of the other than its text says, and the split stands. The two modules stay in `examples/sandbox/src/trials/` as second modules for the checks to run on.
+
+**What their notes changed.** The player's listed 14 places where the text was silent, and the enemies' 13. The texts now answer those that two builders could take in ways
+that matter, such as which way yaw grows and who raises `player-died`, and say of the others that the choice is the module's. No rule changed. Both found
+the reference pages too thin to write code from, since classes and interfaces are listed without their members. That holds for every contract, and has
+[an issue of its own](https://github.com/rstevenson1237/display_engine/issues/87).
+
+**What the trial does not show.** The page rules, V1 to V8, were not built afresh. Nobody has played either module. Neither session planted faults.
 
 ## 8. Where it differs from the design
 
@@ -95,7 +106,7 @@ has read each event, and the enemies' noises are now a system of their own. The 
 
 ## 9. What was not done
 
-- **The fresh builds** of section 6.
+- **The page half** was not built afresh.
 - **No limit on time per tick.** That is still open in [issue 70](https://github.com/rstevenson1237/display_engine/issues/70), as is the same check of a removed target for
   third-person play.
-- Third-person and strategy, which wait for the result of the fresh builds and for Robert.
+- Third-person and strategy, which wait for Robert.

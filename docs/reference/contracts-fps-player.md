@@ -17,7 +17,7 @@ display-engine/contracts/fps-player: the first-person player's contract for page
 | Name | What it is |
 |---|---|
 | `FPS_PLAYER_CONTRACT`<br>`FPS_PLAYER_CONTRACT: 1` | The contract's version. It rises when a module that passed the checks before may no longer pass. |
-| `FPS_PLAYER_FIELDS`<br>`FPS_PLAYER_FIELDS: { camera: Field<string>; speed: Field<number>; reach: Field<number>; player: Field<number>; }` | What KDL may set on `fps-player`, the player's body. A module adds its own `.state()` fields after these. |
+| `FPS_PLAYER_FIELDS`<br>`FPS_PLAYER_FIELDS: { camera: Field<string>; speed: Field<number>; reach: Field<number>; player: Field<number>; }` | What KDL may set on `fps-player`, the player's body. A module may add its own fields after these. |
 | `FpsFire`<br>`FpsFire: CommandType<{ yaw: Field<number>; pitch: Field<number>; }>` | Fires along the rig's aim: yaw 0 looks along -z, pitch above 0 looks up (E4 rig convention). |
 | `FpsJump`<br>`FpsJump: CommandType<{}>` |  |
 | `FpsMove`<br>`FpsMove: CommandType<{ x: Field<number>; z: Field<number>; }>` | A walking direction on the ground in world space, length at most 1, sent when it changes. |

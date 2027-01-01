@@ -25,7 +25,8 @@ Import these. Do not write your own versions.
 | `display-engine/nav` | Path finding (`NavAgent`, `setGoal`, `stopAgent`), which also walks the body |
 | `display-engine/ai` | Senses (`Sight`, `Hearing`, `Noticeable`, `makeNoise`) and state machines (`defineMachine`, run by the `brain` component) |
 
-The reference pages for each are in the engine's `docs/reference/`. KDL records and components are in `docs/content-reference.md`.
+The reference pages for each are in the engine's `docs/reference/`. KDL records and components are in the game's own
+`content-reference.md`, which `npm run content:build` writes from the plugins in `content.config.ts`.
 
 ## 2. What you hand over
 
@@ -51,22 +52,26 @@ meanings and defaults are in the names file. Never put one of these numbers in c
 ### Names
 
 - **N1** Both plugins are named `fps-enemy`. `plugin` requires `kit-common`, `nav` and `ai`, and not `fps-player`. `content` has no systems.
-- **N2** The component is `FpsEnemy`. It spreads the contract's fields (`...FPS_ENEMY_FIELDS`) and may add fields of its own, marked `.state()`.
+- **N2** The component is `FpsEnemy`. It spreads the contract's fields (`...FPS_ENEMY_FIELDS`) and may add fields of its own: with `.state()` for what the module
+  remembers, and without it for what a game may set in KDL.
 
 ### Enemies
 
-An enemy is any entity with `brain "fps-enemy"`. It holds a weapon and has `sight`, and it may have `hearing`.
+An enemy is any entity with `brain "fps-enemy"` and the `fps-enemy` component. Whether the module uses `defineMachine` under that name is yours to choose. It holds a weapon and has `sight`, and it may have `hearing`.
 
 - **E1** It stands until it sees a living hostile, then goes after it until it can attack. While it hunts, it sets a new path every `repath` seconds at most. How fast it
   turns, and what it does with its time between attacks, are yours to choose.
 - **E2** It starts to attack within `attack-range` of a target that it sees, or within 0.9 of its weapon's range when that is 0. It may go on up to 1.25 times
-  that distance. It does not fire at a target it cannot see, and comes closer until it does, however long its weapon's range.
+  that distance. It does not fire at a target it cannot see, and comes closer until it does, however long its weapon's range. Distances are between
+  the positions of the two entities.
 - **E3** It goes after a hostile whose noise it hears, but not after one of its own team.
 - **E4** An enemy that is hurt goes after what hurt it, also when it cannot see it. Whether it leaves a living target for that is yours to choose.
-- **E5** When it starts a hunt, those of its team that stand idle within `alert` metres of it join, with the same target.
+- **E5** When it starts a hunt, those of its team that stand idle within `alert` metres of it join, with the same target. Whether those call others in
+  turn is yours to choose.
 - **E6** When it has not seen its target for `give-up` seconds, it stops and stands. Until then it knows where the target is.
+  Whether being hurt by it or hearing it starts the seconds again is yours to choose.
 - **E7** It fires from its `armed` eye height towards the target's `noticeable` eye height (1 m if it has none), through `fireWeapon`. Each shot is off by up to
-  `aim-error`, from the seeded random numbers. Its body faces the target when it fires.
+  `aim-error` in any direction, from the seeded random numbers. How the shots spread within that is yours to choose. Its body faces the target when it fires.
 - **E8** When its target is dead, or has been removed from the world, and it finds no other, it stands. A dead enemy does nothing.
 - **E9** An enemy with no `nav-agent` stays where it is and attacks what comes into range.
 - **E10** An enemy's shot with a weapon that has a `loudness` makes a noise that loud where the enemy stands. With `loudness` 0 there is none. Nobody else's shots
@@ -80,7 +85,8 @@ An enemy is any entity with `brain "fps-enemy"`. It holds a weapon and has `sigh
 
 ## 4. How it fits with the rest
 
-- **Nav** walks the body along a path to the goal you set. Never move a `Transform` yourself. Turning it is yours.
+- **Nav** walks the body along a path to the goal you set. Never move a `Transform` yourself. Turning it is yours, and so is setting the agent's
+  `arrive`.
 - **kit-common** owns weapons, ammunition, projectiles, health, teams and death. Ask it, and do not keep your own copy.
 - **Sounds, sparks and score** hang on kit-common's events in KDL. This contract adds no events of its own.
 - **Level rules and other modules** may hurt, move, kill or remove any entity at any time, between any two ticks. The target is one of those
@@ -107,6 +113,7 @@ These are facts about the engine and the web, not advice on how to write the mod
   wall, near its target, and never see it.
 - `Sight` looks every few ticks (`every`), so `seen` can be some ticks old. It sees only entities with `noticeable`.
 - `Hearing` keeps the last noise until the next one. `heardTick` says when it came.
+- `kit-common` needs the `scene` and `physics` plugins, and `ai` needs `nav`. A test of your own lists them too, or its world does not start.
 - A weapon with several pellets raises one `shot` event for each.
 - Adding up tick lengths drifts: sixty sixtieths are not 1. A wait can end a tick late.
 - An entity that a component points to may be gone next tick. `alive(world, e)` is safe to ask about it.
