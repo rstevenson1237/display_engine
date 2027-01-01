@@ -9,5 +9,5 @@
   },
   "include": ["src"],
   "exclude": ["src/**/*.test.ts", "src/**/*testkit.ts", "src/**/__fixtures__", "src/sprites/adapters/contract.ts",
-    "src/kit-fps", "src/kit-tps", "src/kit-rts", "src/kit-rts-opponent"]
+    "src/kit-fps-player", "src/kit-fps-enemy", "src/kit-tps", "src/kit-rts", "src/kit-rts-opponent"]
 }

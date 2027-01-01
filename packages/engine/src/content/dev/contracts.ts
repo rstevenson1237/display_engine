@@ -41,8 +41,14 @@ export interface ContractManifest {
   module: Half;
   /** The page half, whose type comes from `display-engine/contracts/<name>`. */
   view?: Half;
-  /** Contracts whose modules this one builds on. A game takes those first. */
+  /** Contracts whose modules this one builds on. A game that takes this one takes those too. */
   needs?: string[];
+  /**
+   * A package (docs/design/E33-first-person-modules.md): the contracts that it is made of. It has no module of its own to write.
+   * `join`, from `display-engine/contracts/<name>/sim`, makes its module from theirs, in this order.
+   */
+  modules?: string[];
+  join?: string;
   /** A module to copy. `source` is its folder in the engine repo, which packing copies to `contracts/<name>/example/`. */
   example?: {
     source: string;
@@ -120,6 +126,9 @@ export function engineContracts(dir = ENGINE_CONTRACTS): Map<string, Contract> {
   const names = existsSync(dir) ? readdirSync(dir).sort().filter((n) => existsSync(path.join(dir, n, 'SKILL.md'))) : [];
   return new Map(names.map((n) => [n, readContract(path.join(dir, n))]));
 }
+
+/** The contracts that a game must have for this one: the modules of a package, and what a module builds on. */
+export const neededBy = (c: Contract): string[] => [...c.manifest.modules ?? [], ...c.manifest.needs ?? []];
 
 /** The contract called `name`. Throws with the names there are. */
 export function findContract(contracts: ReadonlyMap<string, Contract>, name: string): Contract {
@@ -206,40 +215,49 @@ describe('the ${c.name} ${assets ? 'makers' : 'module'}', () => {
 }
 
 export interface AddOptions {
-  /** Copy the engine's example module too. */
+  /** Copy the engine's example module too, for each contract that is taken. */
   example?: boolean;
-  /** The game's module file. Default `src/<name>.ts`. */
+  /** The file of the module that was asked for. Default `src/<name>.ts`. */
   module?: string;
 }
 
-/**
- * Takes a contract into a game: its text, its entry in contracts.json and the test that runs its checks, and the example
- * module when asked. Returns the files written. Throws, having written nothing, when that would overwrite a file or the game
- * has not taken a contract that this one needs.
- */
-export function addContract(root: string, c: Contract, contracts: ReadonlyMap<string, Contract>, options: AddOptions = {}): string[] {
-  const taken = readTaken(root);
-  if (taken[c.name] !== undefined) throw new Error(`This game already follows ${c.name}. To copy its text again: display-engine contract sync`);
-  const needs = c.manifest.needs ?? [];
-  const missing = needs.filter((name) => taken[name] === undefined);
-  if (missing.length > 0) throw new Error(`${c.name} builds on ${missing.join(' and ')}. Take that first: display-engine contract add ${missing[0]!}`);
+/** What taking one contract would write. */
+interface Plan {
+  contract: Contract;
+  entry: TakenContract;
+  files: Map<string, string>;
+  /** The folder the example module is copied to. */
+  copyTo: string | undefined;
+}
+
+/** Plans one contract, when everything it needs is in `taken`. Writes nothing. */
+function planContract(root: string, c: Contract, contracts: ReadonlyMap<string, Contract>, taken: TakenContracts, options: AddOptions): Plan {
   const module = path.posix.normalize(slashed(options.module ?? `src/${c.name}.ts`));
   if (path.isAbsolute(module) || module.startsWith('..') || !module.endsWith('.ts')) throw new Error(`--module must name a .ts file inside the game, not ${module}`);
   const base = module.slice(0, -'.ts'.length);
   const test = `${base}.contract.test.ts`;
   const files = new Map<string, string>([[skillFile(c), c.text]]);
   if (!existsSync(path.join(root, test))) files.set(test, testText(c, module, test));
+  /** The module exports of the contracts that this one is made from, and the lines that import them. */
+  const partsOf = (names: readonly string[]): { imports: string; list: string } => {
+    const parts = names.map((name) => ({ name: findContract(contracts, name).manifest.module.export, file: importPath(module, taken[name]!.module) }));
+    return { imports: parts.map((p) => `import { ${p.name} } from '${p.file}';\n`).join(''), list: parts.map((p) => p.name).join(', ') };
+  };
+  const plan: Plan = { contract: c, files, copyTo: undefined, entry: { version: c.version, text: hashOf(c.text), module, test, exceptions: {} } };
 
-  if (options.example === true) {
-    const { example, module: half, view } = c.manifest;
+  const { modules, join, example, module: half, view } = c.manifest;
+  if (modules !== undefined) {
+    const { imports, list } = partsOf(modules);
+    files.set(module, `// The ${c.name} package: this game's modules, joined. To change one, change its own file.\n\n`
+      + `import { ${join!} } from 'display-engine/contracts/${c.name}/sim';\n${imports}\nexport const ${half.export} = ${join!}(${list});\n`);
+  } else if (options.example === true) {
     if (example === undefined || c.example === undefined) throw new Error(`This engine package holds no example module for ${c.name}`);
     if (existsSync(path.join(root, base))) throw new Error(`${base}/ is already there: the example would go in it`);
     const line = (from: ExampleHalf, name: string): string => {
       const source = `./${path.posix.basename(base)}/${from.file}`;
       if (from.call === true) {
-        const parts = needs.map((need) => ({ name: findContract(contracts, need).manifest.module.export, file: importPath(module, taken[need]!.module) }));
-        const imports = parts.map((p) => `import { ${p.name} } from '${p.file}';\n`).join('');
-        return `${imports}import { ${from.export} } from '${source}';\n\nexport const ${name} = ${from.export}(${parts.map((p) => p.name).join(', ')});\n`;
+        const { imports, list } = partsOf(c.manifest.needs ?? []);
+        return `${imports}import { ${from.export} } from '${source}';\n\nexport const ${name} = ${from.export}(${list});\n`;
       }
       const names = from.export === name ? name : `${from.export} as ${name}`;
       return `export { ${names} } from '${source}';\n`;
@@ -248,23 +266,45 @@ export function addContract(root: string, c: Contract, contracts: ReadonlyMap<st
     if (view !== undefined && example.view !== undefined) {
       files.set(`${base}-view.ts`, `// The page half of this game's ${c.name} module: see ${path.posix.basename(module)}.\n\n${line(example.view, view.export)}`);
     }
-  }
-
-  if (options.example === true && existsSync(path.join(c.example!, EXAMPLE_CONTENT))) {
-    files.set(`content/${c.name}.kdl`, readFileSync(path.join(c.example!, EXAMPLE_CONTENT), 'utf8'));
+    if (existsSync(path.join(c.example, EXAMPLE_CONTENT))) files.set(`content/${c.name}.kdl`, readFileSync(path.join(c.example, EXAMPLE_CONTENT), 'utf8'));
+    plan.copyTo = base;
   }
 
   for (const [file, text] of files) {
     const full = path.join(root, file);
     if (existsSync(full) && plain(readFileSync(full, 'utf8')) !== plain(text)) throw new Error(`${file} is already there, and is not what this would write`);
   }
-  for (const [file, text] of files) write(root, file, text);
-  const written = [...files.keys()];
-  if (options.example === true) {
-    cpSync(c.example!, path.join(root, base), { recursive: true, filter: (file) => path.basename(file) !== EXAMPLE_CONTENT });
-    written.push(`${base}/`);
+  return plan;
+}
+
+/**
+ * Takes a contract into a game, and first what it needs that the game has not taken: the modules of a package, and what a module
+ * builds on. For each it writes the text, the entry in contracts.json, the test that runs its checks, and the example module
+ * when asked. Returns the files written. Throws, having written nothing, when that would overwrite a file.
+ */
+export function addContract(root: string, c: Contract, contracts: ReadonlyMap<string, Contract>, options: AddOptions = {}): string[] {
+  const taken = readTaken(root);
+  if (taken[c.name] !== undefined) throw new Error(`This game already follows ${c.name}. To copy its text again: display-engine contract sync`);
+  const plans: Plan[] = [];
+  const planWithNeeds = (next: Contract): void => {
+    for (const name of neededBy(next)) if (taken[name] === undefined) planWithNeeds(findContract(contracts, name));
+    const own = planContract(root, next, contracts, taken, next === c ? options : { example: options.example === true });
+    const twice = [...own.files.keys()].find((file) => plans.some((p) => p.files.has(file)));
+    if (twice !== undefined) throw new Error(`${twice} would be written for two contracts: give --module another file`);
+    taken[next.name] = own.entry;
+    plans.push(own);
+  };
+  planWithNeeds(c);
+
+  const written: string[] = [];
+  for (const { contract, files, copyTo } of plans) {
+    for (const [file, text] of files) write(root, file, text);
+    written.push(...files.keys());
+    if (copyTo !== undefined) {
+      cpSync(contract.example!, path.join(root, copyTo), { recursive: true, filter: (file) => path.basename(file) !== EXAMPLE_CONTENT });
+      written.push(`${copyTo}/`);
+    }
   }
-  taken[c.name] = { version: c.version, text: hashOf(c.text), module, test, exceptions: {} };
   writeTaken(root, taken);
   return [...written, CONTRACTS_FILE];
 }
@@ -289,7 +329,7 @@ export function contractProblems(root: string, contracts: ReadonlyMap<string, Co
       const versions = entry.version === c.version ? `its text changed, still version ${c.version}` : `version ${entry.version} here, ${c.version} in the engine`;
       problems.push(`${skillFile(c)} is not the installed engine's (${versions}): run display-engine contract sync`);
     }
-    for (const need of c.manifest.needs ?? []) if (taken[need] === undefined) problems.push(`${CONTRACTS_FILE}: ${name} builds on ${need}, which this game has not taken`);
+    for (const need of neededBy(c)) if (taken[need] === undefined) problems.push(`${CONTRACTS_FILE}: ${name} builds on ${need}, which this game has not taken: run display-engine contract add ${need}`);
     if (!existsSync(path.join(root, entry.test))) problems.push(`${CONTRACTS_FILE}: ${name} has no test ${entry.test}, so nothing runs its checks`);
     for (const [rule, why] of Object.entries(entry.exceptions)) {
       if (!c.rules.includes(rule)) problems.push(`${CONTRACTS_FILE}: ${name} has no rule ${rule}, but there is an exception for it`);
@@ -334,8 +374,10 @@ export function listLines(root: string, contracts: ReadonlyMap<string, Contract>
   for (const c of contracts.values()) {
     const entry = taken[c.name];
     lines.push(`${c.name}, version ${c.version}: ${c.summary}`);
+    if (c.manifest.modules !== undefined) lines.push(`  a package of ${c.manifest.modules.join(' and ')}, which can also be taken alone`);
+    if (c.manifest.needs !== undefined) lines.push(`  builds on ${c.manifest.needs.join(' and ')}, which is taken with it`);
     if (entry === undefined) {
-      lines.push(`  not used here. To take it: display-engine contract add ${c.name}${c.example === undefined ? '' : ' [--example]'}`);
+      lines.push(`  not used here. To take it: display-engine contract add ${c.name}${c.example === undefined && c.manifest.modules === undefined ? '' : ' [--example]'}`);
       continue;
     }
     const written = existsSync(path.join(root, entry.module)) ? '' : ', which is not written yet';
@@ -343,6 +385,21 @@ export function listLines(root: string, contracts: ReadonlyMap<string, Contract>
     for (const [rule, why] of Object.entries(entry.exceptions)) lines.push(`  does not meet ${rule}: ${why}`);
   }
   for (const name of Object.keys(taken)) if (!contracts.has(name)) lines.push(`${name}: this game follows it, but the engine no longer has it`);
+  return lines;
+}
+
+/** What to do after taking a contract, as lines to print. */
+function nextSteps(root: string, c: Contract, entry: TakenContract): string[] {
+  const { module, modules, view, assets = false } = c.manifest;
+  const lines: string[] = [];
+  if (modules !== undefined) lines.push(`npm test now runs the contract's checks on ${entry.module}, which joins ${modules.join(' and ')}.`);
+  else if (existsSync(path.join(root, entry.module))) lines.push(`npm test now runs the contract's checks on ${entry.module}.`);
+  else {
+    lines.push(`Next: read ${skillFile(c)} and write ${entry.module}, which exports ${module.export}, ${assets ? '' : 'a '}${module.type} from display-engine/contracts/${c.name}${assets ? '' : '/sim'}.`);
+    if (view !== undefined) lines.push(`Its page half is ${view.export}, a ${view.type} from display-engine/contracts/${c.name}.`);
+    lines.push('npm test fails until the module is there and passes every check.');
+  }
+  if (assets) lines.push(`List them in content.config.ts as makers: ${module.export}, or makers: [...${module.export}, ...others]. Then run npm run art:sync.`);
   return lines;
 }
 
@@ -389,17 +446,12 @@ export function contractCommand(args: readonly string[], root: string, dir = ENG
       }
       if (names.length !== 1) return usage();
       const c = findContract(contracts, names[0]!);
+      const before = readTaken(root);
       for (const file of addContract(root, c, contracts, options)) log(`wrote ${file}`);
-      const { module, view, assets = false } = c.manifest;
-      const file = readTaken(root)[c.name]!.module;
-      if (!existsSync(path.join(root, file))) {
-        log(`Next: read ${skillFile(c)} and write ${file}, which exports ${module.export}, ${assets ? '' : 'a '}${module.type} from display-engine/contracts/${c.name}${assets ? '' : '/sim'}.`);
-        if (view !== undefined) log(`Its page half is ${view.export}, a ${view.type} from display-engine/contracts/${c.name}.`);
-        log('npm test fails until the module is there and passes every check.');
-      } else {
-        log(`npm test now runs the contract's checks on ${file}.`);
-      }
-      if (assets) log(`List them in content.config.ts as makers: ${module.export}, or makers: [...${module.export}, ...others]. Then run npm run art:sync.`);
+      const after = readTaken(root);
+      // What was needed comes first, as it was taken.
+      const inOrder = (next: Contract): Contract[] => [...neededBy(next).flatMap((name) => inOrder(findContract(contracts, name))), next];
+      for (const one of new Set(inOrder(c))) if (before[one.name] === undefined) for (const line of nextSteps(root, one, after[one.name]!)) log(line);
       return 0;
     }
   } catch (err) {

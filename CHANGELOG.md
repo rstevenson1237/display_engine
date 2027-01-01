@@ -5,6 +5,22 @@ release notes, so write it for someone updating a game: what is new, what change
 
 ## Unreleased
 
+### What is new
+
+- **The first-person contract comes in modules** ([#85](https://github.com/rstevenson1237/display_engine/issues/85)). `contract add first-person` takes the whole
+  package, as before. `contract add fps-player` or `contract add fps-enemy` takes one half. Neither needs the other, so a third-person game can have `fps-enemy`'s archers.
+- **`contract add` takes what a contract builds on** with it. It used to refuse and ask for that first. `contract list` says what a package holds.
+
+### When you update a game
+
+- **`first-person` is now version 2, a package of `fps-player` 1 and `fps-enemy` 1.** We know of no game that follows version 1. One that does splits its module in two:
+  the player's plugin is named `fps-player` and the enemies' `fps-enemy`, not `kit-fps`. Each makes the noise of its own shots only (A3, and E10, which is new), and
+  the HUD's `enemies` counts the living that have a `brain` and are hostile to the player (V6). Then run `contract add` for both modules, and join them with `firstPersonOf`.
+  The player's rules keep their numbers, and so do the enemies'.
+- **An enemy must go on when its target is removed from the world,** not only when it dies (E8 in `fps-enemy`). The checks missed a module that stopped the game there
+  ([#70](https://github.com/rstevenson1237/display_engine/issues/70), which stays open for third-person play).
+- **`FirstPersonBot` takes the player's module,** not the whole, and shoots at any living hostile with `health` that it sees.
+
 ### What is fixed
 
 - A page no longer logs "The AudioContext was not allowed to start" when it opens. The warning did no harm, and came with 0.3.0. A game whose browser

@@ -1261,17 +1261,6 @@ No fields.
 | `on › at` | text | "" | config | property |
 | `always` | a list of the id of a effect | (empty) | config | one `always` child node per item |
 
-### `fps-player` (FpsPlayer)
-
-| Name | Type | Default | Kind | Written as |
-|---|---|---|---|---|
-| `camera` | the id of a first-person-camera | "" | config | property |
-| `speed` | a number | 4 | config | property |
-| `reach` | a number | 2 | config | property |
-| `player` | a whole number | 0 | config | property |
-| `dir-x` | a number | 0 | state | property |
-| `dir-z` | a number | 0 | state | property |
-
 ### `fps-enemy` (FpsEnemy)
 
 | Name | Type | Default | Kind | Written as |
@@ -1286,6 +1275,17 @@ No fields.
 | `unseen` | a number | 0 | state | property |
 | `retarget` | a number | 0 | state | property |
 | `heard-tick` | a whole number | -1 | state | property |
+
+### `fps-player` (FpsPlayer)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `camera` | the id of a first-person-camera | "" | config | property |
+| `speed` | a number | 4 | config | property |
+| `reach` | a number | 2 | config | property |
+| `player` | a whole number | 0 | config | property |
+| `dir-x` | a number | 0 | state | property |
+| `dir-z` | a number | 0 | state | property |
 
 ## Level blocks
 

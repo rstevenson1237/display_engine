@@ -4,7 +4,13 @@
 
 `import { … } from 'display-engine/contracts/first-person/sim';` Source: `packages/engine/src/contracts/first-person/sim/index.ts`.
 
-display-engine/contracts/first-person/sim: what the simulation code of any first-person module shares: the names, the shape of a module, and the scripted player that plays one (docs/design/E28-first-person-contract.md).
+display-engine/contracts/first-person/sim: the first-person package for simulation code: the names of its two modules, and the function that joins them (docs/design/E33-first-person-modules.md).
+
+## Functions
+
+| Name | What it is |
+|---|---|
+| `firstPersonOf`<br>`firstPersonOf(player: FpsPlayerSim, enemy: FpsEnemySim): FirstPersonSim` | Joins the two modules. Neither needs the other, so any two that pass their own checks go together. |
 
 ## Classes
 
@@ -16,8 +22,10 @@ display-engine/contracts/first-person/sim: what the simulation code of any first
 
 | Name | What it is |
 |---|---|
-| `FIRST_PERSON_CONTRACT`<br>`FIRST_PERSON_CONTRACT: 1` | The contract's version. It rises when a module that passed the checks before may no longer pass. |
-| `FPS_ENEMY_FIELDS`<br>`FPS_ENEMY_FIELDS: { attackRange: Field<number>; giveUp: Field<number>; repath: Field<number>; aimError: Field<number>; alert: Field<number>; }` | What KDL may set on `fps-enemy`, an enemy with `brain "fps-enemy"`. |
+| `FIRST_PERSON_CONTRACT`<br>`FIRST_PERSON_CONTRACT: 2` | The package's version. It rises when modules that passed its checks before may no longer pass. |
+| `FPS_ENEMY_CONTRACT`<br>`FPS_ENEMY_CONTRACT: 1` | The contract's version. It rises when a module that passed the checks before may no longer pass. |
+| `FPS_ENEMY_FIELDS`<br>`FPS_ENEMY_FIELDS: { attackRange: Field<number>; giveUp: Field<number>; repath: Field<number>; aimError: Field<number>; alert: Field<number>; }` | What KDL may set on `fps-enemy`, an enemy with `brain "fps-enemy"`. A module adds its own `.state()` fields after these. |
+| `FPS_PLAYER_CONTRACT`<br>`FPS_PLAYER_CONTRACT: 1` | The contract's version. It rises when a module that passed the checks before may no longer pass. |
 | `FPS_PLAYER_FIELDS`<br>`FPS_PLAYER_FIELDS: { camera: Field<string>; speed: Field<number>; reach: Field<number>; player: Field<number>; }` | What KDL may set on `fps-player`, the player's body. A module adds its own `.state()` fields after these. |
 | `FpsFire`<br>`FpsFire: CommandType<{ yaw: Field<number>; pitch: Field<number>; }>` | Fires along the rig's aim: yaw 0 looks along -z, pitch above 0 looks up (E4 rig convention). |
 | `FpsJump`<br>`FpsJump: CommandType<{}>` |  |
@@ -30,8 +38,10 @@ display-engine/contracts/first-person/sim: what the simulation code of any first
 
 | Name | What it is |
 |---|---|
-| `FirstPersonSim` | The simulation half of a first-person module. |
+| `FirstPersonSim` | A player module and an enemy module, ready to list in a game. |
 | `FpsBotOptions` |  |
+| `FpsEnemySim` | An enemy module. It has no page half. |
+| `FpsPlayerSim` | The simulation half of a player module. |
 
 ## Types
 

@@ -11,7 +11,7 @@ import { firstPerson } from './first-person.ts';
 export type { BotSend };
 
 export class DepthsBot {
-  readonly bot = new FirstPersonBot(firstPerson, { goal: 'far' });
+  readonly bot = new FirstPersonBot(firstPerson.player, { goal: 'far' });
   #goal = 'far';
 
   get state(): string { return `${this.#goal}:${this.bot.state}`; }

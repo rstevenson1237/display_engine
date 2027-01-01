@@ -8,6 +8,6 @@ export const Escaped = defineEvent('escaped', {});
 
 export const depths: Plugin = {
   name: 'depths',
-  requires: ['kit-fps'],
+  requires: ['fps-player'],
   events: [Escaped],
 };

@@ -52,7 +52,7 @@ describe('the crypt', () => {
     // Every keeper fell before the key was taken.
     expect(run.log.indexOf('took crypt-key')).toBe(3);
     expect(sim.world.get(findByName(sim.world, 'player'), Health)!.hp).toBeGreaterThan(0);
-    expect(sim.world.query(firstPerson.Enemy).entities()).toHaveLength(0);
+    expect(sim.world.query(firstPerson.enemy.Enemy).entities()).toHaveLength(0);
   }, 60_000);
 
   it('repeats exactly, and a fresh sim replaying the recording reaches the same state', async () => {

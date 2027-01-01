@@ -4,13 +4,13 @@
 
 `import { … } from 'display-engine/contracts/first-person/checks';` Source: `packages/engine/src/contracts/first-person/checks/index.ts`.
 
-display-engine/contracts/first-person/checks: the first-person contract's tests (docs/design/E28-first-person-contract.md). They see a module only through the contract, and need no test library: a game's own test file runs them.
+display-engine/contracts/first-person/checks: what only a whole first-person game can show (docs/design/E33-first-person-modules.md). Each module's own rules are in its own checks.
 
 ## Values
 
 | Name | What it is |
 |---|---|
-| `firstPersonChecks`<br>`firstPersonChecks: readonly ContractCheck<FirstPersonSim>[]` | Every check of the contract, in the order of its rules. |
+| `firstPersonChecks`<br>`firstPersonChecks: readonly ContractCheck<FirstPersonSim>[]` | Every check of the package, in the order of its rules. |
 
 ## Interfaces
 

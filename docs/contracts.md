@@ -20,6 +20,16 @@ decides what is specific to one game and what is general enough to keep.
 `kit-common` and `ai` stay code. Contracts work together only because they share the same `health`, teams, damage and events, so
 those must not differ between games.
 
+### Modules and packages
+
+A contract covers one part that makes sense alone, such as first-person enemies. A **package** lists the contracts that make up a whole kind of game, and has
+only the checks that need all of them. `first-person` is the first: it takes `fps-player` and `fps-enemy`, and a game may take either alone.
+
+- **Each module has its own version, text and checks.** A stricter rule for enemies does not touch a game that has only the player.
+- **A module does not import or name its neighbour,** and its checks use a plain stand-in for it. If that cannot be done, the two are one contract.
+- **Where two modules meet, the engine holds what they share:** health, teams, noises, shots and events. The texts say which side does what, so that nothing is
+  done twice or not at all.
+
 ## 2. Who changes what
 
 - **The engine owns every contract.** Its text, names and checks are changed only in this repository.
@@ -32,7 +42,7 @@ those must not differ between games.
 | Command | What it does |
 |---|---|
 | `npm run contract -- list` | The engine's contracts, and what this game follows |
-| `npm run contract -- add <name>` | Copies the text to `.claude/skills/`, adds the test that runs the checks, and records the version. `--example` also copies a module to start from |
+| `npm run contract -- add <name>` | Copies the text to `.claude/skills/`, adds the test that runs the checks, and records the version. A package takes its modules, and a contract takes what it builds on. `--example` also copies a module to start from |
 | `npm run contract -- sync` | Copies the texts again after an engine update |
 | `npm run content:check` | Fails when a copy was edited by hand or is behind the engine |
 

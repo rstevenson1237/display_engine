@@ -9,6 +9,6 @@ export const Escaped = defineEvent('escaped', {});
 
 export const crypt: Plugin = {
   name: 'crypt',
-  requires: ['kit-fps'],
+  requires: ['fps-player'],
   events: [Escaped],
 };

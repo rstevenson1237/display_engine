@@ -19,6 +19,6 @@ export default defineContentConfig({
   title: 'depths',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, KIT_COMMON_CONTENT, KIT_FPS_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, physicsContent, procgenContent, inputContent, uiContent, audioContent, navContent, aiContent,
-    kitCommonContent, effectsContent, firstPerson.content, depths],
+    kitCommonContent, effectsContent, ...firstPerson.content, depths],
   art: { exportDir: 'public/assets' },
 });

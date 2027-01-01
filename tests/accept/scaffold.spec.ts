@@ -8,7 +8,7 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test, expect, type Page } from '@playwright/test';
-import { engineContracts, type TakenContracts } from '../../packages/engine/src/content/dev/contracts.ts';
+import { engineContracts, neededBy, type TakenContracts } from '../../packages/engine/src/content/dev/contracts.ts';
 import { pack } from '../../tools/release/pack.ts';
 import { waitForHook } from '../../tools/harness/hook.ts';
 import { stepHook } from './fixtures.ts';
@@ -151,13 +151,15 @@ test('npm run dev serves the review page, which says that the starter game has n
 // E30 (docs/design/E30-contracts-in-games.md section 7). Last, because it adds files to the game.
 test('the game takes each contract with one command, runs its checks, and reports a copy edited by hand', () => {
   test.setTimeout(600_000);
-  const contracts = [...engineContracts().values()].filter((c) => c.manifest.example !== undefined)
-    // One that builds on another comes after it.
-    .sort((a, b) => (a.manifest.needs?.length ?? 0) - (b.manifest.needs?.length ?? 0));
+  const contracts = [...engineContracts().values()];
   expect(contracts.map((c) => c.name)).toContain('third-person');
-  for (const c of contracts) {
+  // A package takes its modules, and a contract takes what it builds on: those are not asked for again.
+  const taken = (): TakenContracts => JSON.parse(existsSync(path.join(game, 'contracts.json')) ? readFileSync(path.join(game, 'contracts.json'), 'utf8') : '{}') as TakenContracts;
+  for (const c of contracts.sort((a, b) => neededBy(b).length - neededBy(a).length)) {
+    if (taken()[c.name] !== undefined) continue;
     expect(run(game, 'npm', ['run', 'contract', '--', 'add', c.name, '--example'])).toContain(`npm test now runs the contract's checks on src/${c.name}.ts`);
   }
+  expect(Object.keys(taken()).sort()).toEqual(contracts.map((c) => c.name).sort());
   // An asset contract's makers go in the config, and their files are made (docs/design/E27-asset-contracts.md section 5).
   const makers = contracts.filter((c) => c.manifest.assets === true);
   expect(makers.length).toBeGreaterThan(0);

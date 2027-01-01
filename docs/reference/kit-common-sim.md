@@ -52,7 +52,7 @@ display-engine/kit-common/sim: the simulation half of the shared kit (docs/desig
 | `PickedUp`<br>`PickedUp: EventType<{ entity: Field<number>; by: Field<number>; item: Field<string>; }>` |  |
 | `Pickup`<br>`Pickup: Component<{ heal: Field<number>; ammo: Field<number>; item: Field<string>; weapon: Field<string>; }>` | Taken when a collector enters its sensor: heals, gives ammo or an item, or replaces the taker's weapon. |
 | `pickupsSystem`<br>`pickupsSystem: System` |  |
-| `PlayerDied`<br>`PlayerDied: EventType<{ entity: Field<number>; }>` | A player's health reached 0. Raised by the kit that owns the player (kit-fps, kit-tps). |
+| `PlayerDied`<br>`PlayerDied: EventType<{ entity: Field<number>; }>` | A player's health reached 0. Raised by the kit that owns the player (kit-fps-player, kit-tps). |
 | `Projectile`<br>`Projectile: Component<{ life: Field<number>; radius: Field<number>; owner: Field<number>; weapon: Field<string>; velocity: Field<Vector3>; left: Field<number>;…` | A moving shot. The weapon that fired it gives its damage; `radius` 0 sweeps a ray, above 0 a sphere. |
 | `projectilesSystem`<br>`projectilesSystem: System` | Moves projectiles, sweeping each step for something to hit, and removes them on a hit or at the end of life. |
 | `Shot`<br>`Shot: EventType<{ shooter: Field<number>; weapon: Field<string>; target: Field<number>; point: Field<Vector3>; }>` | A shot left `shooter`. `target` is what an instant hit struck, or 0; `point` where it ended. |

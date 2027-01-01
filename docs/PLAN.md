@@ -237,7 +237,7 @@ Systems always visit entities in ascending id order, so two runs with the same i
 | `ui` | Layers (world labels, HUD, menu, dialog, debug), a screen stack, reactive values, a widget set, keyboard and gamepad focus, a theme taken from the artgen palette, icons from artgen packs, text in more than one language, a settings store, the game-state flow from boot to pause |
 | `debug` | Timing per system, an entity inspector, collision and path drawings, pause and single-step, a command console, a test hook for browser checks, and a command-line tool for sessions |
 | `kit-common` | Health and damage, teams, weapons, projectiles, pickups, triggers, spawners |
-| `kit-fps` | First-person movement and look, a weapon view drawn over the scene, instant-hit and projectile weapons, enemy behaviour, a HUD |
+| `kit-fps-player`, `kit-fps-enemy` | First-person movement and look, a weapon view drawn over the scene, instant-hit and projectile weapons, enemy behaviour, a HUD |
 | `kit-tps` | Camera-relative movement, the spring-arm camera, melee attacks timed from clip data, target lock |
 | `kit-rts` | The strategy camera, click and box selection, control groups, order queues, group movement with formations, buildings and placement, production, resources, fog of war, a minimap, a simple computer opponent |
 
@@ -454,7 +454,7 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20 and E23 to E32 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+**E0 to E20 and E23 to E33 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
 feature becomes a new phase. E21 and E22 were a picture review design that was never built, and E26 takes its place.
 The next free number is E33.
 

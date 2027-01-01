@@ -1,0 +1,10 @@
+{
+  "checks": "fpsPlayerChecks",
+  "module": { "type": "FpsPlayerSim", "export": "fpsPlayer" },
+  "view": { "type": "FpsPlayerView", "export": "fpsPlayerView" },
+  "example": {
+    "source": "packages/engine/src/kit-fps-player",
+    "module": { "file": "sim/index.ts", "export": "kitFpsPlayerModule" },
+    "view": { "file": "index.ts", "export": "kitFpsPlayerView" }
+  }
+}
