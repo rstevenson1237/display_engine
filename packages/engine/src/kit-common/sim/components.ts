@@ -149,7 +149,7 @@ export const DoorLocked = defineEvent('door-locked', { door: t.entity(), by: t.e
 export const Spawned = defineEvent('spawned', { spawner: t.entity(), entity: t.entity() });
 /** A shooter took another weapon in hand. */
 export const WeaponSwitched = defineEvent('weapon-switched', { entity: t.entity(), weapon: t.str() });
-/** A player's health reached 0. Raised by the kit that owns the player (kit-fps, kit-tps). */
+/** A player's health reached 0. Raised by the kit that owns the player (kit-fps-player, kit-tps). */
 export const PlayerDied = defineEvent('player-died', { entity: t.entity() });
 
 export const KIT_COMMON_COMPONENTS = [Health, Team, Armed, Arsenal, Projectile, Collector, Pickup, Zone, Door, Spawner, WorldLabel];

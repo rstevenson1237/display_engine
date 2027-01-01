@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  addContract, contractCommand, contractProblems, copyState, ENGINE_CONTRACTS, engineContracts, listLines, readTaken, syncContracts, testText,
+  addContract, contractCommand, contractProblems, copyState, ENGINE_CONTRACTS, engineContracts, listLines, neededBy, readTaken, syncContracts, testText,
   type Contract,
 } from './contracts.ts';
 
@@ -42,8 +42,9 @@ describe('the engine\'s contracts', () => {
       expect(c.version, c.name).toBeGreaterThan(0);
       expect(c.skill).toBe(`${c.name}-contract`);
       expect(c.rules.length).toBeGreaterThan(0);
-      const { checks, module, view, needs } = c.manifest;
-      for (const need of needs ?? []) expect(folders).toContain(need);
+      const { checks, module, view, modules, join } = c.manifest;
+      for (const need of neededBy(c)) expect(folders).toContain(need);
+      if (modules !== undefined) expect((await import(`../../contracts/${c.name}/sim/index.ts`) as Record<string, unknown>)[join!]).toBeTypeOf('function');
       const loaded = (await import(`../../contracts/${c.name}/checks/index.ts`)) as Record<string, { rule: string }[]>;
       expect(loaded[checks]?.length, `${c.name}: ${checks}`).toBeGreaterThan(0);
       for (const check of loaded[checks]!) expect(c.rules).toContain(check.rule);
@@ -99,15 +100,19 @@ describe('display-engine contract add', () => {
     expect(() => addContract(path.join(game, 'i'), { ...c, example: undefined }, contracts, { example: true })).toThrow(/holds no example/);
   });
 
-  it('takes a contract that builds on another only after it, and makes its example from the game\'s module', () => {
+  it('takes what a contract builds on with it, and makes its example from the game\'s module', () => {
     put('example/index.ts', 'export const make = (s: unknown): unknown => s;\n');
     const foe: Contract = { ...third, name: 'foe', skill: 'foe-contract', example: path.join(game, 'example'), manifest: {
       checks: 'foeChecks', module: { type: 'Foe', export: 'foe' }, needs: ['third-person'],
       example: { source: 'x', module: { file: 'index.ts', export: 'make', call: true } },
     } };
     const both = new Map([...contracts, ['foe', foe]]);
+    const fresh = path.join(game, 'f');
+    addContract(fresh, foe, both, { module: 'game/foe.ts' });
+    expect(readTaken(fresh)).toMatchObject({ foe: { module: 'game/foe.ts' }, 'third-person': { module: 'src/third-person.ts' } });
     const root = path.join(game, 'g');
-    expect(() => addContract(root, foe, both, { example: true })).toThrow(/builds on third-person/);
+    // The engine here holds no packed example for third-person, so nothing is written.
+    expect(() => addContract(root, foe, both, { example: true })).toThrow(/no example module for third-person/);
     expect(existsSync(root)).toBe(false);
     addContract(root, third, both, { module: 'game/fight.ts' });
     addContract(root, foe, both, { example: true });
@@ -117,6 +122,34 @@ describe('display-engine contract add', () => {
     const { foe: alone } = readTaken(root);
     writeFileSync(path.join(root, 'contracts.json'), JSON.stringify({ foe: alone }));
     expect(contractProblems(root, both)).toEqual([expect.stringContaining('foe builds on third-person')]);
+  });
+
+  it('takes a package as its modules and a file that joins them, or one module alone', () => {
+    const pack = contracts.get('first-person')!;
+    const whole = path.join(game, 'whole');
+    addContract(whole, pack, contracts);
+    expect(Object.keys(readTaken(whole))).toEqual(['first-person', 'fps-enemy', 'fps-player']);
+    expect(readFileSync(path.join(whole, 'src/first-person.ts'), 'utf8')).toContain("import { fpsPlayer } from './fps-player.ts';\nimport { fpsEnemy } from './fps-enemy.ts';\n\n"
+      + 'export const firstPerson = firstPersonOf(fpsPlayer, fpsEnemy);');
+    expect(existsSync(path.join(whole, 'src/fps-player.ts'))).toBe(false);
+    expect(contractProblems(whole, contracts)).toEqual([]);
+
+    const one = path.join(game, 'one');
+    addContract(one, contracts.get('fps-enemy')!, contracts, { module: 'game/archers.ts' });
+    expect(Object.keys(readTaken(one))).toEqual(['fps-enemy']);
+    // The package then takes only what is not there, and joins the module that is.
+    addContract(one, pack, contracts);
+    expect(readFileSync(path.join(one, 'src/first-person.ts'), 'utf8')).toContain("import { fpsEnemy } from '../game/archers.ts';");
+    expect(listLines(one, contracts).join('\n')).toContain('a package of fps-player and fps-enemy');
+
+    expect(() => addContract(path.join(game, 'two'), pack, contracts, { module: 'src/fps-enemy.ts' })).toThrow(/written for two contracts/);
+    expect(existsSync(path.join(game, 'two'))).toBe(false);
+
+    const blocked = path.join(game, 'blocked');
+    mkdirSync(path.join(blocked, 'src'), { recursive: true });
+    writeFileSync(path.join(blocked, 'src/first-person.ts'), '// mine\n');
+    expect(() => addContract(blocked, pack, contracts)).toThrow(/first-person.ts is already there/);
+    expect(readdirSync(blocked)).toEqual(['src']);
   });
 
   it('runs an asset contract on the game\'s content, and copies the example\'s records', () => {

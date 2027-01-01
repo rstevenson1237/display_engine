@@ -24,7 +24,7 @@ export const SEED = 7;
 export async function createGameSim(game: Content = content): Promise<Sim> {
   return createSim({
     content: game,
-    plugins: [scenePlugin, await physicsPlugin(), await navPlugin(), aiPlugin(), audioContent, effectsContent, kitCommon, firstPerson.plugin, crypt],
+    plugins: [scenePlugin, await physicsPlugin(), await navPlugin(), aiPlugin(), audioContent, effectsContent, kitCommon, ...firstPerson.plugins, crypt],
     seed: SEED,
     tickRate: game.game.tickRate,
   });

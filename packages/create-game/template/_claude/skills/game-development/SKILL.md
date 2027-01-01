@@ -162,8 +162,9 @@ module no longer meets.
 
 ## First-person, third-person and strategy games
 
-First-person, third-person and strategy play each have a contract, with an example module that the game copies and then owns:
-`npm run contract -- add first-person --example` (or `third-person`, or `strategy` and then `strategy-opponent` for a computer side). All of them
+First-person, third-person and strategy play each have a contract, with an example module that the game copies and then owns. `first-person` is a
+package of two, `fps-player` and `fps-enemy`, and a game may take either alone.
+`npm run contract -- add first-person --example` (or `third-person`, or `strategy-opponent`, which takes `strategy` too, for a computer side). All of them
 stand on `display-engine/kit-common`, which stays in the engine (health, damage, teams, weapons, doors, waves). Each has a content layer of
 default keys, camera and names (`KIT_FPS_CONTENT`, `KIT_TPS_CONTENT`, `KIT_RTS_CONTENT` from `display-engine/content/node`). Copy the set-up from the
 matching example game (`crypt` or `depths`, `arena`, `skirmish`): its `content.config.ts`, the plugin list in `src/main.ts`, and the player

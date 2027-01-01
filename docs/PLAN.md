@@ -237,7 +237,7 @@ Systems always visit entities in ascending id order, so two runs with the same i
 | `ui` | Layers (world labels, HUD, menu, dialog, debug), a screen stack, reactive values, a widget set, keyboard and gamepad focus, a theme taken from the artgen palette, icons from artgen packs, text in more than one language, a settings store, the game-state flow from boot to pause |
 | `debug` | Timing per system, an entity inspector, collision and path drawings, pause and single-step, a command console, a test hook for browser checks, and a command-line tool for sessions |
 | `kit-common` | Health and damage, teams, weapons, projectiles, pickups, triggers, spawners |
-| `kit-fps` | First-person movement and look, a weapon view drawn over the scene, instant-hit and projectile weapons, enemy behaviour, a HUD |
+| `kit-fps-player`, `kit-fps-enemy` | First-person movement and look, a weapon view drawn over the scene, instant-hit and projectile weapons, enemy behaviour, a HUD |
 | `kit-tps` | Camera-relative movement, the spring-arm camera, melee attacks timed from clip data, target lock |
 | `kit-rts` | The strategy camera, click and box selection, control groups, order queues, group movement with formations, buildings and placement, production, resources, fog of war, a minimap, a simple computer opponent |
 
@@ -454,7 +454,7 @@ Each of these was outside what you asked for. Each is small next to the cost of 
 
 ## 10. Build phases
 
-**E0 to E20 and E23 to E32 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
+**E0 to E20 and E23 to E33 are built.** Each phase's note in [design/](design/) ends with what was built, where it differs and what was not done. A new
 feature becomes a new phase. E21 and E22 were a picture review design that was never built, and E26 takes its place.
 The next free number is E33.
 
@@ -495,6 +495,7 @@ The tick budget is 4 ms of simulation work per tick, measured in Node, unless a 
 | E30 | Contracts in game repositories | S–M | Opus | 1–2 |
 | E31 | Take the kits out of the engine's entry points, and release | S–M | Opus | 1–2 |
 | E32 | Low-poly shapes and merged forms | S | Opus | 1 |
+| E33 | The first-person contract in modules | M | Opus | 1–2 |
 
 **Order of E25 to E31.** E25, E26, E28, E29 and E30 do not depend on each other and can run side by side, each in its own session. E27 needs E25 and
 E26. E31 comes last. Robert decided on 2026-12-25 that no release is made before the plan is finished. The release then goes to `wargame` and `crpg`,
@@ -762,6 +763,14 @@ greybox shapes and art copied from the `image_tools` examples. Art of their own 
 - **Builds:** a number of sides, a shading switch and an icosahedron for `shape`, and `shape-form` records that merge several shapes into one drawing
   ([issue 52](https://github.com/rstevenson1237/display_engine/issues/52)). *Built 2026-12-25*: [the E32 design](design/E32-low-poly-shapes.md).
 - **Accept:** shapes that use none of it look the same. Trees and soldiers made of many parts draw in one batch for each form, in team colours.
+
+### E33. Split the first-person contract into modules (M)
+
+- **Builds:** `fps-player` and `fps-enemy`, each a contract of its own, and packages: a contract that lists others. `contract add first-person` takes both,
+  `contract add fps-enemy` takes one. Proposed in [issue 85](https://github.com/rstevenson1237/display_engine/issues/85), and approved by Robert on 2027-01-01:
+  [the E33 design](design/E33-first-person-modules.md).
+- **Accept:** the crypt and the depths play to the same state hash as before. Each module's checks run without the other. A session that has read only a
+  module's text builds one that passes. Third-person and strategy are split only if this works.
 
 ## 11. How each phase is run
 

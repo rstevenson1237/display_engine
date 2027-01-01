@@ -1,4 +1,7 @@
-// Which first-person module the crypt plays on. The game knows it only through the contract
-// (display-engine/contracts/first-person).
+// The first-person package: this game's modules, joined. To change one, change its own file.
 
-export { kitFpsModule as firstPerson } from 'display-engine/kit-fps/sim';
+import { firstPersonOf } from 'display-engine/contracts/first-person/sim';
+import { fpsPlayer } from './fps-player.ts';
+import { fpsEnemy } from './fps-enemy.ts';
+
+export const firstPerson = firstPersonOf(fpsPlayer, fpsEnemy);

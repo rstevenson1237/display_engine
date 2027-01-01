@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The E11 crypt: a small first-person game on kit-common and kit-fps. Clear the chamber, take the key, open the vault and escape.",
+  "description": "The E11 crypt: a small first-person game on kit-common and the kit's first-person modules. Clear the chamber, take the key, open the vault and escape.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

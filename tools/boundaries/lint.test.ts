@@ -19,8 +19,8 @@ describe('placeOf', () => {
   });
 
   it('splits kits into a sim half and a view half', () => {
-    expect(placeOf('packages/engine/src/kit-fps/sim/weapons.ts')).toMatchObject({ layer: 'kit', sim: true });
-    expect(placeOf('packages/engine/src/kit-fps/view/hud.ts')).toMatchObject({ layer: 'kit', sim: false });
+    expect(placeOf('packages/engine/src/kit-fps-player/sim/weapons.ts')).toMatchObject({ layer: 'kit', sim: true });
+    expect(placeOf('packages/engine/src/kit-fps-player/view/hud.ts')).toMatchObject({ layer: 'kit', sim: false });
   });
 
   it('puts contracts with the kits, with their names under the sim rules', () => {
@@ -69,16 +69,16 @@ describe('layers', () => {
   });
 
   it('stops simulation code in a kit or game from importing client code', () => {
-    expect(rules('packages/engine/src/kit-fps/sim/weapons.ts', `import { x } from '../view/hud.ts';`))
+    expect(rules('packages/engine/src/kit-fps-player/sim/weapons.ts', `import { x } from '../view/hud.ts';`))
       .toEqual(['sim-imports-client']);
     expect(rules('examples/crypt/src/sim/regen.ts', `import { x } from 'display-engine/render';`))
       .toEqual(['sim-imports-client']);
   });
 
   it('lets a kit view import its own sim half, and kits import kit-common only', () => {
-    expect(rules('packages/engine/src/kit-fps/view/hud.ts', `import { x } from '../sim/weapons.ts';`)).toEqual([]);
-    expect(rules('packages/engine/src/kit-fps/sim/a.ts', `import { x } from '../../kit-common/sim/health.ts';`)).toEqual([]);
-    expect(rules('packages/engine/src/kit-tps/sim/a.ts', `import { x } from '../../kit-fps/sim/weapons.ts';`))
+    expect(rules('packages/engine/src/kit-fps-player/view/hud.ts', `import { x } from '../sim/weapons.ts';`)).toEqual([]);
+    expect(rules('packages/engine/src/kit-fps-player/sim/a.ts', `import { x } from '../../kit-common/sim/health.ts';`)).toEqual([]);
+    expect(rules('packages/engine/src/kit-tps/sim/a.ts', `import { x } from '../../kit-fps-player/sim/weapons.ts';`))
       .toEqual(['kit-to-kit']);
   });
 

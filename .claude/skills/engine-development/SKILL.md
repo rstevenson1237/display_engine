@@ -7,7 +7,7 @@ description: How to build a phase of display-engine, add a module, example game 
 
 ## Run a phase (PLAN.md 11.1)
 
-Phases E0 to E20 and E23 to E32 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
+Phases E0 to E20 and E23 to E33 are built. A fix or a small change needs no phase. A new feature does: give it the next number in PLAN.md section 10
 and a design note first.
 
 1. Read the phase in docs/PLAN.md section 10 and its design note in docs/design/, if any. Phases marked as designed
@@ -36,7 +36,7 @@ and a design note first.
 3. Add an entry point to `exports` in `packages/engine/package.json`: `"./<module>": "./src/<module>/index.ts"`.
 4. Put tests beside the code as `<file>.test.ts`. Test files may time themselves; the clock ban skips them.
 
-Kits (`kit-common`, `kit-fps`, `kit-tps`, `kit-rts`) are already known to the lint: put the simulation half in
+Kits (`kit-common`, `kit-fps-player`, `kit-fps-enemy`, `kit-tps`, `kit-rts`) are already known to the lint: put the simulation half in
 `<kit>/sim/` and the view half anywhere else in the kit.
 
 ## Add an example game
@@ -181,18 +181,18 @@ The sandbox's `crowd` and `patrol` levels show all of it; `tests/accept/nav.spec
 
 ## First-person games and the kits
 
-Since E31 (docs/design/E31-kits-as-examples.md) games get `kit-fps`, `kit-rts` and `kit-rts-opponent` only as copies, with `contract add --example`. The
+Since E31 (docs/design/E31-kits-as-examples.md) games get `kit-fps-player`, `kit-fps-enemy`, `kit-rts` and `kit-rts-opponent` only as copies, with `contract add --example`. The
 example games here still import them by name, but `tools/release/exports.ts` keeps them out of the release. A new example module goes in
 its list. `kit-tps` has no entry point at all: it is a second module that the third-person checks and their broken copies run on.
 
 From E11 (docs/design/E11-first-person-kit.md). Kits have two entry points: game `sim/` code imports
-`display-engine/kit-common/sim` and `display-engine/kit-fps/sim`; pages import `display-engine/kit-common` and
-`display-engine/kit-fps`, which add the view half. Content configs list `kitCommonContent` and `kitFpsContent`; sims
-and pages list `kitCommon` then `kitFps` (after physics, nav and ai). Weapons are `weapon` records; anything fires with
+`display-engine/kit-common/sim` and `display-engine/kit-fps-player/sim`; pages import `display-engine/kit-common` and
+`display-engine/kit-fps-player`, which add the view half. Content configs list `kitCommonContent` and `...firstPerson.content`; sims
+and pages list `kitCommon` then `...firstPerson.plugins` (after physics, nav and ai). Weapons are `weapon` records; anything fires with
 `fireWeapon(world, shooter, from, dir)` and hurts with `damage(world, target, amount, source)`. `fps-player
 camera="eyes"` takes its eye height from that rig. Enemies are `brain "fps-enemy"` plus `fps-enemy`, `sight`, `hearing`
 and a nav agent. The page lists `fpsControls(input)`, `fpsHud(ui)` before the ui, `worldLabels({ ui })` after it,
-`weaponSounds(audio)` and `weaponView()` (in the examples these come from the module, as `firstPersonView.controls(input)` and so on); something must call `controls.start()` once the level has its player.
+`weaponSounds(audio)` and `weaponView()` (in the examples these come from the module, as `fpsPlayerView.controls(input)` and so on); something must call `controls.start()` once the level has its player.
 `examples/crypt` is the whole game; its scripted player (`src/bot.ts`) and `headless.ts` show how a check plays and
 replays a game. A player with `arsenal` carries more weapons (`switchWeapon`, `giveWeapon`; keys `weapon-1`.., `weapon-next`).
 
@@ -213,7 +213,7 @@ map's tile grid. A `t.file()` path is read at build time from the content layers
 publish anchors (`entrance`, `far`, `room-N`, `door-N`); hand ones are `anchor "<name>" { at … }`. Move between levels
 with the rule action `load-level "<id>" at="<anchor>"`; entities with `persist` go along. Content configs list
 `KIT_COMMON_CONTENT` for the prefab library (`solid`, `trigger`, `exit`, `kit-door`…; a `door` with `swing=` turns on
-its `hinge` away from its opener, and kit doors do; `double` map doors use the kit's double pieces). `FirstPersonBot` (`contracts/first-person/sim`) walks a
+its `hinge` away from its opener, and kit doors do; `double` map doors use the kit's double pieces). `FirstPersonBot` (`contracts/fps-player/sim`) walks a
 level to an anchor for checks. `examples/depths` shows all of it. From artgen 0.16.0 a dungeon file may also hold open-air
 rooms (`fill: "open"`: plain floor here, and `ceiling=#true` roofs them), `flooded` rooms and ship `hulls` (both ignored),
 and `shaft-up`/`shaft-down` exits (anchors and `symbol` prefabs, as stairs are). No test covers these.
@@ -226,8 +226,10 @@ a rule, change the text, its check and the broken copy in `teeth.test.ts` togeth
 fail. State what, never how. `third-person` is the first; the arena plugs in a module of its own,
 written from the contract, through `src/third-person.ts`.
 
-From E28 (docs/design/E28-first-person-contract.md). `first-person` is the second: the crypt and the depths play on `kit-fps` through their
-`src/first-person.ts` and import nothing else from it. The checks of all contracts share `src/contracts/checking.ts`, and their `teeth.test.ts` files
+From E28 and E33 (docs/design/E33-first-person-modules.md). `first-person` is a package: `modules` in its `contract.json` lists `fps-player` and `fps-enemy`, and
+`join` names the function that makes its module from theirs. The crypt and the depths play on `kit-fps-player` and `kit-fps-enemy` through their
+`src/first-person.ts`, which is the file that `contract add` writes. A module never names its neighbour, and its checks use a stand-in for it
+(`fps-enemy/checks/stand-in.ts`); only the package's checks see both. The checks of all contracts share `src/contracts/checking.ts`, and their `teeth.test.ts` files
 share `brokenKit` in `broken.testkit.ts`. When a broken copy no longer finds its text, the kit's line changed: update the copy, and see that it still
 fails in the check's own words.
 

@@ -27,7 +27,8 @@ Import these. Do not write your own versions.
 | `display-engine/procgen/gen` | `heightAt`, the height of generated ground |
 | `KIT_RTS_CONTENT` in `display-engine/content/node` | The keys and buttons, the camera record `overview` and the English names for the controls screen |
 
-The reference pages for each are in the engine's `docs/reference/`. KDL records and components are in `docs/content-reference.md`.
+The reference pages for each are in the engine's `docs/reference/`. KDL records and components are in the game's own
+`content-reference.md`, which `npm run content:build` writes from the plugins in `content.config.ts`.
 
 ## 2. What you hand over
 

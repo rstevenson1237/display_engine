@@ -22,7 +22,7 @@ export async function createGameSim(): Promise<Sim> {
   return createSim({
     content,
     plugins: [scenePlugin, await physicsPlugin(), await navPlugin(), aiPlugin(), audioContent, procgenContent, effectsContent, kitCommon,
-      firstPerson.plugin, depths],
+      ...firstPerson.plugins, depths],
     seed: SEED,
     tickRate: content.game.tickRate,
   });

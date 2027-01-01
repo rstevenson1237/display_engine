@@ -75,7 +75,7 @@ export function resolveSpecifier(fromPath: string, specifier: string): string | 
   if (specifier.startsWith('.')) return path.posix.normalize(path.posix.join(path.posix.dirname(fromPath), specifier));
   const engine = /^display-engine\/(.+)$/.exec(specifier);
   if (engine) {
-    // An entry point such as `display-engine/core` or `display-engine/kit-fps/sim` means that folder's index file.
+    // An entry point such as `display-engine/core` or `display-engine/kit-common/sim` means that folder's index file.
     return `${ENGINE_SRC}${engine[1]!}/index.ts`;
   }
   return undefined;

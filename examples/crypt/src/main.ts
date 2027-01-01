@@ -19,7 +19,7 @@ import {
   Armed, Collector, Damaged, Door, Health, kitCommon, PlayerDied, Shot, weaponSounds, worldLabels,
 } from 'display-engine/kit-common';
 import { firstPerson } from './first-person.ts';
-import { firstPersonView } from './first-person-view.ts';
+import { fpsPlayerView } from './fps-player-view.ts';
 import { content } from './content.gen.ts';
 import { crypt, Escaped } from './sim/game.ts';
 import { CryptBot, type Send } from './bot.ts';
@@ -54,10 +54,10 @@ const saves = saveSlots({ game: HEADLESS.id });
 const panel = replayPanel({ game: HEADLESS.id });
 const ui = uiPlugin({ input, saves });
 const audio = audioPlugin({ ui });
-const controls = firstPersonView.controls(input);
+const controls = fpsPlayerView.controls(input);
 const labels = worldLabels({ ui });
-const weapon = firstPersonView.weapon();
-const hud = firstPersonView.hud(ui);
+const weapon = fpsPlayerView.weapon();
+const hud = fpsPlayerView.hud(ui);
 let bot = new CryptBot();
 
 /** Puts the camera back in the player's eyes whenever a level load makes a new player. Reads the world only. */
@@ -66,7 +66,7 @@ const follow: ClientPlugin = {
   name: 'crypt-follow',
   client: (engine: Engine) => ({
     frameStart() {
-      const player = firstPersonView.findPlayer(engine.world);
+      const player = fpsPlayerView.findPlayer(engine.world);
       if (player === following) return;
       following = player;
       if (player === 0) return;
@@ -102,8 +102,8 @@ let died = false;
 
 function report(engine: Engine): void {
   const world = engine.world;
-  const player = firstPersonView.findPlayer(world);
-  const enemies = world.query(firstPerson.Enemy, Transform).entities().map((e) => ({
+  const player = fpsPlayerView.findPlayer(world);
+  const enemies = world.query(firstPerson.enemy.Enemy, Transform).entities().map((e) => ({
     name: ['ghoul-west', 'ghoul-east', 'caster'].find((n) => findByName(world, n) === e) ?? String(e),
     state: world.get(e, Brain)?.state ?? '',
     hp: world.get(e, Health)?.hp ?? 0,
@@ -152,7 +152,7 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, ai, kitCommon, firstPerson.plugin, crypt, input, follow, controls, botDriver, hud, ui,
+    plugins: [scenePlugin, budgets, effects, saves, panel, physics, nav, ai, kitCommon, ...firstPerson.plugins, crypt, input, follow, controls, botDriver, hud, ui,
       labels, audio, weaponSounds(audio), weapon],
     seed: SEED,
     loop: manual ? 'manual' : 'auto',
@@ -160,8 +160,8 @@ async function start(): Promise<void> {
     warn: (m) => { hook.warnings!.push(m); console.warn(m); },
   });
 
-  engine.sim.on(Shot, (e) => { if (e.shooter === firstPersonView.findPlayer(engine.world)) { shots++; if (e.target !== 0) hits++; } });
-  engine.sim.on(Damaged, (e) => { if (e.entity === firstPersonView.findPlayer(engine.world)) hurt++; });
+  engine.sim.on(Shot, (e) => { if (e.shooter === fpsPlayerView.findPlayer(engine.world)) { shots++; if (e.target !== 0) hits++; } });
+  engine.sim.on(Damaged, (e) => { if (e.entity === fpsPlayerView.findPlayer(engine.world)) hurt++; });
   // The end screens open over the main menu, so "Main menu" on them is a step back.
   engine.sim.on(Escaped, () => { escaped = true; if (menus) { ui.menu(); ui.open('escaped'); } });
   engine.sim.on(PlayerDied, () => { died = true; if (menus) { ui.menu(); ui.open('died'); } });

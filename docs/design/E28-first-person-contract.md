@@ -2,7 +2,8 @@
 
 - **Purpose:** Say what the first-person contract holds, how it differs from the third-person one, and how the two games move onto it.
 - **For:** The session that builds E28, and later sessions that change the contract.
-- **Version:** 1, 2026-12-25. Status: built, 2026-12-25 (sections 7 to 9).
+- **Version:** 1, 2026-12-25. Status: built, 2026-12-25 (sections 7 to 9). Since 2027-01-01 it is two
+  contracts and a package: [the E33 design](E33-first-person-modules.md).
 - **Read first:** [the plan](../PLAN.md) phase E28, [the E23 design](E23-contract-trial.md) for what a contract is and why, and
   [contracts.md](../contracts.md) for what belongs in one. The kit that the contract describes is in [the E11 design](E11-first-person-kit.md).
 

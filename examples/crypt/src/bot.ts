@@ -47,12 +47,12 @@ export class CryptBot {
   /** Reads the world and sends this tick's commands. */
   step(world: World, send: Send): void {
     const player = findByName(world, 'player');
-    if (player === 0 || !alive(world, player) || !world.has(player, firstPerson.Player)) {
+    if (player === 0 || !alive(world, player) || !world.has(player, firstPerson.player.Player)) {
       this.#walk(send, 0, 0);
       return;
     }
     const at = world.get(player, Transform)!.position;
-    eye.copy(at).setY(at.y + firstPerson.eyeHeight(world, player));
+    eye.copy(at).setY(at.y + firstPerson.player.eyeHeight(world, player));
 
     // Shoot first: any keeper in sight, in any phase.
     const target = this.#visibleEnemy(world, player);
@@ -126,7 +126,7 @@ export class CryptBot {
   /** The nearest living keeper with a clear line from the eye to its chest, within `SIGHT` metres, or 0. */
   #visibleEnemy(world: World, player: Entity): Entity {
     let best: Entity = 0, bestD = SIGHT;
-    for (const e of world.query(firstPerson.Enemy, Transform)) {
+    for (const e of world.query(firstPerson.enemy.Enemy, Transform)) {
       if (!alive(world, e) || world.get(e, Health)?.dead === true) continue;
       to.copy(world.get(e, Transform)!.position).setY(world.get(e, Transform)!.position.y + CHEST).sub(eye);
       const d = to.length();
@@ -139,7 +139,7 @@ export class CryptBot {
 
   #nearestEnemy(world: World, at: Vector3): Entity {
     let best: Entity = 0, bestD = Infinity;
-    for (const e of world.query(firstPerson.Enemy, Transform)) {
+    for (const e of world.query(firstPerson.enemy.Enemy, Transform)) {
       if (!alive(world, e)) continue;
       const d = world.get(e, Transform)!.position.distanceTo(at);
       if (d < bestD) { best = e; bestD = d; }

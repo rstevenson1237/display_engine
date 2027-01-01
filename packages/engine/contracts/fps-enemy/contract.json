@@ -1,0 +1,8 @@
+{
+  "checks": "fpsEnemyChecks",
+  "module": { "type": "FpsEnemySim", "export": "fpsEnemy" },
+  "example": {
+    "source": "packages/engine/src/kit-fps-enemy",
+    "module": { "file": "sim/index.ts", "export": "kitFpsEnemyModule" }
+  }
+}

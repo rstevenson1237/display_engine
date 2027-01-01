@@ -1,8 +1,6 @@
-// display-engine/contracts/first-person: the first-person contract for pages: the simulation half's names, and the shape
-// of the controls, the HUD and the held weapon (docs/design/E28-first-person-contract.md). The rules are in
-// contracts/first-person/SKILL.md.
+// display-engine/contracts/first-person: the first-person package for pages: the names of its two modules, the page half of the
+// player's, and the function that joins them (docs/design/E33-first-person-modules.md).
 
-export * from './sim/index.ts';
-export {
-  type FirstPersonView, type FpsControls, type FpsControlsOptions, type FpsHud, type FpsHudOptions, type WeaponView, type WeaponViewOptions,
-} from './view.ts';
+export * from '../fps-player/index.ts';
+export * from '../fps-enemy/sim/index.ts';
+export * from './sim/names.ts';

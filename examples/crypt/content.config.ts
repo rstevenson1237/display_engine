@@ -16,5 +16,5 @@ export default defineContentConfig({
   title: 'crypt',
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content'],
   plugins: [scenePlugin, physicsContent, inputContent, uiContent, audioContent, navContent, aiContent, kitCommonContent, effectsContent,
-    firstPerson.content, crypt],
+    ...firstPerson.content, crypt],
 });
